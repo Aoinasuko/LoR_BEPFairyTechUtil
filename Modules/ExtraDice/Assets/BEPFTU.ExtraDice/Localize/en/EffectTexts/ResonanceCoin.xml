@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPResonanceCoin">
+      <Name>Resonance Coin</Name>
+      <Desc>On heads, spend your side's entire red total and add it to the roll along with the printed modifier. The red total drops to zero. Resonance, your side's heads count this Scene, increases by one. Tails preserves the stored total.</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

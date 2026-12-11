@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPBanned">
+      <Name>禁書</Name>
+      <Desc>禁書を持つページは、種類を問わず1デッキに合計1枚まで編成できる。</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

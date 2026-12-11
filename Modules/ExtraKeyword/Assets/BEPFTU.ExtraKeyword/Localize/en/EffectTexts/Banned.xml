@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPBanned">
+      <Name>Banned</Name>
+      <Desc>A deck can contain only one Banned page in total.</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

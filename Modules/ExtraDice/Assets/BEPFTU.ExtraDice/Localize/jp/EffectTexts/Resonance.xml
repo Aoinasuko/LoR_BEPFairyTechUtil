@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPResonanceOnRoll">
+      <Name>共鳴 X</Name>
+      <Desc>このコインの表裏が決まったとき、この幕に自陣営が出した表の回数がX以上なら発動する。今回の表も数え、すでにX以上なら裏でも発動する。</Desc>
+    </BattleEffectText>
+    <BattleEffectText ID="BEPResonanceOnUse">
+      <Name>共鳴 X-使用時</Name>
+      <Desc>このページの使用時に、自陣営の共鳴がX以上なら発動する。</Desc>
+    </BattleEffectText>
+    <BattleEffectText ID="BEPResonanceOnHit">
+      <Name>共鳴 X-的中時</Name>
+      <Desc>このコインの攻撃が的中したとき、自陣営の共鳴がX以上なら発動する。</Desc>
+    </BattleEffectText>
+    <BattleEffectText ID="BEPResonanceOnClashWin">
+      <Name>共鳴 X-マッチ勝利時</Name>
+      <Desc>このコインがマッチに勝利したとき、自陣営の共鳴がX以上なら発動する。</Desc>
+    </BattleEffectText>
+    <BattleEffectText ID="BEPResonanceOnClashLose">
+      <Name>共鳴 X-マッチ敗北時</Name>
+      <Desc>このコインがマッチに敗北したとき、自陣営の共鳴がX以上なら発動する。</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>
+

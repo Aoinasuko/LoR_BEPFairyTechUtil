@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPEvolution">
+      <Name>Evolution</Name>
+      <Desc>Play this page the indicated number of times to evolve it. Add the evolved page to your hand at the start of the next Scene.</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

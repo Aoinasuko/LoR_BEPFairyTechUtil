@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPResonanceCoin">
+      <Name>共鳴コイン</Name>
+      <Desc>表なら、自陣営の赤い蓄積値をすべて消費し、表示値に加えてその値を威力に加算する。蓄積値は0になり、この幕の自陣営の表回数「共鳴」は1増える。裏なら蓄積を維持する。</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

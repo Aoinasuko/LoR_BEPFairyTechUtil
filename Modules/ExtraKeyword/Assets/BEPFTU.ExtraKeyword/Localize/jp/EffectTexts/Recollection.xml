@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <effectTextList>
+    <BattleEffectText ID="BEPReturnCardBuff">
+      <Name>追憶</Name>
+      <Desc>このキャラクターの追憶手札で待機しているページの枚数。各ページの上の数字は、手札に戻るまでの残り幕数を示す。</Desc>
+    </BattleEffectText>
+    
+    <BattleEffectText ID="BEPReturnCard">
+      <Name>追憶 X</Name>
+      <Desc>使用後、このページを追憶手札に移す。待機中は使用できない。使用後X回目の幕の開始時に手札に戻る。</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

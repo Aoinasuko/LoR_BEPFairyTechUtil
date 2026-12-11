@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manual version="1">
+  <Category id="pageappend">
+    <Title>PageAppend</Title>
+    <Entry id="combat-page-inscription">
+      <Title><jp>バトルページ追記</jp><en>Combat Page Inscription</en></Title>
+      <Page>
+        <Text>
+          <jp>ネズミの接待をクリアしたら、図書館で N キーを押すか、書庫の下の「…」をクリックし、拡張メニューから「ページ追記」を開きます。
+右の一覧でベース、素材の順に選びます。未装着の未合成ページを各1枚用意してください。同じ種類なら2枚必要です。通常は、元のコストがベース以下のページを素材にできます。</jp>
+          <en>After clearing the Rats’ reception, press N in the Library or click the “…” below Credenza. Open Page Inscription and pick the base, then the material from the list on the right.
+Use an unequipped, uninscribed copy of each page. Using the same page twice requires two copies. Normally, the material’s original cost must be at or below the base’s.</en>
+        </Text>
+        <Image>
+          <jp>BEPFTU.ExtraManual/ManualImages/LibraryMenu.png</jp>
+          <en>BEPFTU.ExtraManual/ManualImages/LibraryMenu-English.png</en>
+        </Image>
+      </Page>
+      <Page>
+        <Text>
+          <jp>両方のページ効果を引き継ぎます。「変更なし」はベースのダイスをそのまま使います。「ダイス置換」は選んだダイス1個を素材のダイスと入れ替え、「効果付与」は素材のダイス効果だけを加えます。
+中央で完成形を確認し、「2枚を消費して作成」を押します。「ページ名」を空欄にすると自動で名前が付きます。</jp>
+          <en>The result inherits both pages’ effects. Keep dice preserves the base dice. Replace die swaps one base die for a material die. Add effect copies the selected material die’s effect onto a base die.
+Check the preview and select “Consume 2 pages and create”. Leave the name blank to use an automatic name.</en>
+        </Text>
+        <Image>
+          <jp>BEPFTU.ExtraManual/ManualImages/PageAppend.png</jp>
+          <en>BEPFTU.ExtraManual/ManualImages/PageAppend-English.png</en>
+        </Image>
+      </Page>
+      <Page>
+        <Text>
+          <jp>削除するときは「作成済み」を開き、右の一覧で対象を選びます。中央でページを確認し、左の「このページを削除」→「削除を確定」を押します。
+複製分も含む全枚数が所持品・装着中のデッキ・保存デッキから消え、作成枠が1つ空きます。作成に使った素材は戻りません。</jp>
+          <en>To delete an inscription, open Created and select it from the list on the right. Check the page in the center, then choose “Delete this page” and “Confirm deletion” on the left.
+This frees one recipe slot and removes every copy from your inventory, equipped decks and saved decks. The ingredients are not refunded.</en>
+        </Text>
+        <Image>
+          <jp>BEPFTU.ExtraManual/ManualImages/CreatedPages.png</jp>
+          <en>BEPFTU.ExtraManual/ManualImages/CreatedPages-English.png</en>
+        </Image>
+      </Page>
+    </Entry>
+    <Entry id="key-page-fusion">
+      <Title><jp>コアページ合成</jp><en>Key Page Fusion</en></Title>
+      <Page>
+        <Text>
+          <jp>ネズミの接待をクリアしたら、図書館で N キーを押し、「コアページ合成」を開きます。左で合成元、中央で素材を1冊ずつ選びます。装着中や帰属に使用中のコアページは先に外してください。
+伝承を付ける場合は、右でページ効果を持つバトルページを1枚選びます。伝承を付けずに進むこともできます。右下の「次へ」を押します。</jp>
+          <en>After clearing the Rats’ reception, press N in the Library and open Key Page Fusion. Pick the base on the left and a material in the middle. Unequip both key pages and release any attributions first.
+To add a legacy, choose a combat page with a page effect on the right. You can leave this slot empty. Select Next.</en>
+        </Text>
+        <Image>
+          <jp>BEPFTU.ExtraManual/ManualImages/CoreFusionIngredients.png</jp>
+          <en>BEPFTU.ExtraManual/ManualImages/CoreFusionIngredients-English.png</en>
+        </Image>
+      </Page>
+      <Page>
+        <Text>
+          <jp>耐性を移す場合は、左の6枠から1つ選びます。中央の「合成元」「合成先」を切り替えて、継承する固有パッシブを選びます。
+通常は合計30ポイントまでです。伝承には「バトルページの元コスト×2＋2」を使います。右の完成品と名前を確認し、「合成」→「はい」で確定します。</jp>
+          <en>To transfer a resistance, select one of the six slots on the left. Switch between Base and Material in the middle to choose their passives.
+Standard fusion has a 30-point budget. A legacy costs twice the combat page’s original cost plus two points. Review the result and its name on the right, then select Fuse and confirm.</en>
+        </Text>
+        <Image>
+          <jp>BEPFTU.ExtraManual/ManualImages/CorePageFusion.png</jp>
+          <en>BEPFTU.ExtraManual/ManualImages/CorePageFusion-English.png</en>
+        </Image>
+      </Page>
+      <Page>
+        <Text>
+          <jp>分解するときは、合成コアページを司書から外し、通常帰属・拡張帰属にも使っていれば解除します。「本」→「コアページ」→「合成中のページ」で対象を選びます。
+確認画面の2冊を確かめて「はい」を押すと、合成元と素材が書庫に戻ります。伝承に使ったバトルページは戻りません。</jp>
+          <en>To dismantle a fused key page, unequip it and release any normal or extended attribution involving it. Open Book → Key Page → Fused Pages and select the page.
+Check the two names and choose Yes. Both key pages return to the Library. The combat page spent on the legacy is not refunded.</en>
+        </Text>
+        <Image>
+          <jp>BEPFTU.ExtraManual/ManualImages/CoreFusionDismantle.png</jp>
+          <en>BEPFTU.ExtraManual/ManualImages/CoreFusionDismantle-English.png</en>
+        </Image>
+      </Page>
+    </Entry>
+    <Entry id="extended-attribution">
+      <Title><jp>拡張帰属</jp><en>Extended Attribution</en></Title>
+      <Page>
+        <Text>
+          <jp>真エンディング後、パッシブを追加したいコアページの帰属ボタンを押し、「拡張帰属」を選びます。
+通常帰属とは別に、素材を4冊まで、パッシブを合計12コストまで追加できます。接待中、そのコアページを装着した司書の感情レベルが3に達すると、拡張帰属のパッシブが発動します。</jp>
+          <en>After the true ending, open the attribution menu on the key page you want to give passives to. Choose Extended Attribution.
+In addition to normal attribution, you can add up to four donor key pages and spend up to 12 points on their passives. These passives activate when the librarian wearing the key page reaches Emotion Level 3 in a reception.</en>
+        </Text>
+        <Image>
+          <jp>BEPFTU.ExtraManual/ManualImages/AttributionMode.png</jp>
+          <en>BEPFTU.ExtraManual/ManualImages/AttributionMode-English.png</en>
+        </Image>
+      </Page>
+      <Page>
+        <Text>
+          <jp>右の一覧で素材を追加し、中央でパッシブを選びます。図では「サンのページ」から「冷静」を選び、左の「使用中のパッシブスキル」に1コスト分が加わっています。「適用完了」を押して確定します。
+素材を再び装着したいときは、同じ画面で素材名の横にある「×」を押し、「適用完了」で確定します。</jp>
+          <en>Add a donor on the right, then select one of its passives in the center. The example shows Calmness from San’s Page. It costs one point. Check Passives in Use on the left, then select Confirm.
+To equip a donor again, return to this screen, click the × beside its name in the center, then apply and confirm.</en>
+        </Text>
+        <Image>
+          <jp>BEPFTU.ExtraManual/ManualImages/Attribution.png</jp>
+          <en>BEPFTU.ExtraManual/ManualImages/Attribution-English.png</en>
+        </Image>
+      </Page>
+    </Entry>
+  </Category>
+</Manual>

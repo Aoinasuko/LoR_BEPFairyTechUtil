@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPInstant">
+      <Name>瞬発</Name>
+      <Desc>この幕の間、速度ダイスを1つ得る。その速度ダイスにはコスト{0}以下のページのみセットできる。</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

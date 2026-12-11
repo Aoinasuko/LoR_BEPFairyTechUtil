@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manual version="1">
+  <Category id="extrakeyword">
+    <Title><jp>追加キーワード</jp><en>Additional Keywords</en></Title>
+    <Entry id="reminiscence">
+      <Title><jp>追憶</jp><en>Reminiscence</en></Title>
+      <Page>
+        <Text>
+          <jp>［追憶 X］のページを使うと、その1枚は「追憶」手札で待機し、X幕後の幕開始時に戻ります。例えば［追憶 2］を第1幕に使えば、第3幕の開始時にもう一度使えます。
+E.G.O切り替えボタンの上の六角形から「追憶」を選ぶと、ページごとの残り幕数を確認できます。待機中は使用・択一・焼却できません。司書に付く「追憶」の数字は、現在戻るのを待っているページの枚数です。</jp>
+          <en>Play a page with [Reminiscence X] to move it to the Reminiscence hand. The same copy returns to your hand at the start of the Scene X Scenes later. Play [Reminiscence 2] in Scene 1 to get it back at the start of Scene 3.
+Click the hexagon above the E.G.O toggle and choose Reminiscence to see the timer on each copy. Waiting pages cannot be played, switched with Choice, or burned. The Reminiscence status on the librarian shows how many pages are waiting to return.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/Reminiscence.png</Image>
+      </Page>
+    </Entry>
+    <Entry id="choice">
+      <Title><jp>択一</jp><en>Choice</en></Title>
+      <Page>
+        <Text>
+          <jp>ページ割り当て中、手札の択一ページにカーソルを合わせて Tab を押すと、次の面に切り替わります。2面ならもう一度押すと元に戻ります。付与済みの効果やコスト増減は引き継ぎ、選んだ面の能力とダイスを使います。
+デッキ編成では Tab を押している間、別の面を確認できます。現在の面に焼却もある場合、戦闘中に面を替える操作は Shift＋Tab です。</jp>
+          <en>During page assignment, hover over a Choice page in your hand and press Tab to switch faces. Press it again on a two-sided page to switch back. The new face supplies its abilities and dice, keeping applied effects and cost changes.
+In deck building, hold Tab to preview the other face. If the current face also has Incineration, use Shift+Tab in battle to change faces.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/Choice.png</Image>
+      </Page>
+    </Entry>
+    <Entry id="incineration">
+      <Title><jp>焼却</jp><en>Incineration</en></Title>
+      <Page>
+        <Text>
+          <jp>ページ割り当て中、手札の［焼却 X］のページを選ぶか、カーソルを合わせて Tab を押します。燃え尽きると光をX支払ってそのページを捨て、記載の焼却効果が発動します。図の「火種」は光0で焼却して1枚引けます。
+割り当て済みのページに使う光は予約されています。残りの光が足りなければページは手札に残ります。通常使用や別の効果による破棄では焼却効果は発動しません。</jp>
+          <en>During page assignment, select or hover over a page with [Incineration X] and press Tab. When it burns away, pay X Light, discard it and resolve its Incineration effect. The pictured Kindling costs 0 Light to burn and draws a page.
+Light reserved for assigned pages is unavailable. If you cannot pay the cost, the page stays in hand. Playing it normally or discarding it through another effect does not trigger Incineration.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/Incineration.png</Image>
+      </Page>
+    </Entry>
+    <Entry id="evolution">
+      <Title><jp>進化</jp><en>Evolution</en></Title>
+      <Page>
+        <Text>
+          <jp>［進化 X］の付いた1枚をX回使うと、次の幕の開始時に進化先が手札に加わります。同名の別の1枚は別に数えます。割り当ての取り消しや破棄では進みません。接待後は元のデッキに戻ります。
+デッキ編成では Tab 長押しで進化先を確認できます。択一もあるページでは、Tab が進化先、Shift＋Tab が択一先です。</jp>
+          <en>Play the same copy of an [Evolution X] page X times. Its evolved form enters your hand at the start of the next Scene. Each copy tracks its own uses. Cancelling an assignment or discarding a page does not advance it. Your equipped deck keeps its original pages after the reception.
+In deck building, hold Tab to preview the evolution. If the page also has Choice, hold Shift+Tab to preview the other face.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/Evolution.png</Image>
+      </Page>
+    </Entry>
+    <Entry id="group-combat">
+      <Title><jp>対群</jp><en>Group Combat</en></Title>
+      <Page>
+        <Text>
+          <jp>［対群 X］のページはメインと最大X人のサブに同時に激突します。セットした司書の速度ダイスを選択するか、カーソルを合わせて Tab を押すと、破線で示すサブターゲットが切り替わります。対抗ページ右下のSDアイコンで相手を確認できます。</jp>
+          <en>A [Group Combat X] page engages the main target and up to X other opponents simultaneously. Select or hover over the librarian’s assigned Speed die and press Tab to cycle the secondary targets marked by dashed lines. The portrait at the bottom right of each opposing page identifies its owner.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/GroupCombat.png</Image>
+      </Page>
+      <Page>
+        <Text>
+          <jp>各ダイスの開始時に使用者が先に1回だけ振り、その出目でメイン、サブの順に判定します。相手のページのダイスが尽きると、以降その相手への攻撃は一方攻撃になります。敵側の一番下がメインのページで、その上にマッチ中のサブのページと出目が並びます。</jp>
+          <en>The user rolls each die once, before any opponent rolls. Use that result against the main target, then each secondary target in order. Once an opposing page runs out of dice, further attacks against that opponent are one-sided. Each secondary clash shows its page and die roll above the main opposing page.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/GroupCombatClash.png</Image>
+      </Page>
+    </Entry>
+    <Entry id="banned">
+      <Title><jp>禁書</jp><en>Banned</en></Title>
+      <Page>
+        <Text>
+          <jp>赤い枠と［禁書］の表示が目印です。1デッキに装着できる禁書は、種類を問わず合計1枚です。別の禁書に替えるときは、今の1枚を外してから新しいページを入れます。
+禁書を2枚以上含むプリセットを選ぶと、理由が表示され、現在のデッキが維持されます。</jp>
+          <en>Look for a red frame and the [Banned] label. Each deck can contain one Banned page in total, across all titles. To equip a different one, remove the current Banned page first.
+Trying to load a preset with two or more Banned pages displays the reason and keeps your current deck.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/Banned.png</Image>
+      </Page>
+    </Entry>
+    <Entry id="instant">
+      <Title><jp>瞬発</jp><en>Instant</en></Title>
+      <Page>
+        <Text>
+          <jp>瞬発が有効な幕は、水色の速度ダイスが1個増えます。［瞬発 X］なら、そのダイスには現在のコストがX以下のページをセットできます。コストが下がって範囲内に入ったページも使えます。
+同じ幕に瞬発1が2つ重なると瞬発2になり、追加の1個にコスト2までセットできます。瞬発は幕終了時に消えます。</jp>
+          <en>While Instant is active, the character gains one cyan Speed die for the Scene. With Instant X, assign a page whose current cost is X or less to that die. Cost reductions count.
+Two stacks of Instant 1 give Instant 2, so that one extra die accepts pages costing up to 2. Instant expires at the end of the Scene.</en>
+        </Text>
+        <Image>Resource/BuffIcons/BEPInstant.png</Image>
+      </Page>
+    </Entry>
+  </Category>
+</Manual>

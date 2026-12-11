@@ -1,0 +1,2 @@
+# Feature patches are installed by the enabled modules.
+auto-patch = false

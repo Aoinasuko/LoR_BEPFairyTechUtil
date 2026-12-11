@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<localize>
+  <text id="bep.exmenu.Title">Extended Menu</text>
+  <text id="bep.exmenu.Back">Back</text>
+  <text id="bep.exmenu.Empty">No menu entries are available.</text>
+  <text id="bep.exmenu.Previous">Previous</text>
+  <text id="bep.exmenu.Next">Next</text>
+  <text id="bep.exmenu.ManualEmpty">No mod manuals are available.</text>
+  <text id="bep.exmenu.FeatureSettings">Feature settings</text>
+  <text id="bep.exmenu.Restart">Changes take effect the next time the game starts.</text>
+  <text id="bep.exmenu.Required">Required</text>
+  <text id="bep.exmenu.SaveError">Could not save the settings. See the game log.</text>
+</localize>

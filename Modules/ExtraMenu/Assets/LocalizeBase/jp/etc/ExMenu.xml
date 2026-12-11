@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<localize>
+  <text id="bep.exmenu.Title">拡張メニュー</text>
+  <text id="bep.exmenu.Back">戻る</text>
+  <text id="bep.exmenu.Empty">利用できるメニュー項目がありません。</text>
+  <text id="bep.exmenu.Previous">前へ</text>
+  <text id="bep.exmenu.Next">次へ</text>
+  <text id="bep.exmenu.ManualEmpty">表示できるMODマニュアルがありません。</text>
+  <text id="bep.exmenu.FeatureSettings">使用機能設定</text>
+  <text id="bep.exmenu.Restart">変更は次回のゲーム起動時に反映されます。</text>
+  <text id="bep.exmenu.Required">必須</text>
+  <text id="bep.exmenu.SaveError">設定を保存できませんでした。ログを確認してください。</text>
+</localize>

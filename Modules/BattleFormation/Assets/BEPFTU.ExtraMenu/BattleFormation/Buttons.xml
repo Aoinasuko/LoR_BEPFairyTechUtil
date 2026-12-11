@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ExMenu version="1">
+  <Button id="formations">
+    <Label textId="bep.savebattleformation.Title">
+      <jp>階層の編成</jp>
+      <en>Battle Formations</en>
+    </Label>
+    <Icon>ArtWork/Formations.png</Icon>
+    <Action assembly="BEPFTU.BattleFormation" type="BEPSaveBattleFormation.ExMenuActions" method="Open" visibleWhen="IsAvailable" />
+  </Button>
+</ExMenu>

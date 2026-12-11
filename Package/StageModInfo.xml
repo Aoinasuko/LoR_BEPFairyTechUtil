@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<NormalInvitation>
+  <Version>1.1</Version>
+  <Workshop>
+    <ID>bep.fairytechutil</ID>
+    <Title>B.E.P Fairy Tech Util</Title>
+    <Description>Device Of Hermes 用の図書館拡張。図書館の拡張メニューで、次回起動時に使う機能を選べます。</Description>
+    <PreviewImage>Icon.png</PreviewImage>
+  </Workshop>
+  <InvitationFile />
+</NormalInvitation>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<localize>
+  <text id="bep.inscribedreceptions.Title">Endless Inscriptions</text>
+  <text id="bep.inscribedreceptions.RequiresPageAppend">Enable Page Inscription to play Endless Inscriptions.</text>
+  <text id="bep.inscribedreceptions.Score">Wins {0}  /  Best {1}</text>
+  <text id="bep.inscribedreceptions.NoGuests">No eligible guests were found.</text>
+  <text id="bep.inscribedreceptions.StartFailed">Could not start the challenge.</text>
+  <text id="bep.inscribedreceptions.NoCards">No eligible combat pages were found.</text>
+  <text id="bep.inscribedreceptions.NextActFailed">The challenge ended because the next act could not be prepared.</text>
+</localize>

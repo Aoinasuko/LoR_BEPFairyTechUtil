@@ -1,0 +1,23 @@
+using HarmonyLib;
+using UnityEngine;
+
+namespace BEPPageAppend
+{
+    public sealed class Entry : ModInitializer
+    {
+        // Kept for generated LorIds and the revision stored in existing game saves.
+        public const string PackageId = "bep.pageappend";
+        internal const string PatchId = BEPFTU.Base.ModPaths.PackageId + ".pageappend";
+        internal const string LegacyPackageId = "aoi.pageappend";
+        public static string ModDirectory { get; private set; }
+
+        public override void OnInitializeMod()
+        {
+            ModDirectory = BEPFTU.Base.ModPaths.ModRoot;
+            if (!Harmony.HasAnyPatches(PatchId))
+                new Harmony(PatchId).PatchAll(typeof(Entry).Assembly);
+            L10n.Initialize();
+            Debug.Log("[PageAppend] Loaded Page Inscription.");
+        }
+    }
+}

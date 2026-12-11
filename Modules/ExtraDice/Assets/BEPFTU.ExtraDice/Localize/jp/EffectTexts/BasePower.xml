@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPBasePower">
+      <Name>基礎威力 X</Name>
+      <Desc>このページの最初のコインは、Xを参照して威力計算を行う。</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

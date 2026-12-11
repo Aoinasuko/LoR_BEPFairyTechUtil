@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<localize>
+  <text id="bep.savebattleformation.Title">Battle Formations</text>
+  <text id="bep.savebattleformation.Save">Save</text>
+  <text id="bep.savebattleformation.Load">Load</text>
+  <text id="bep.savebattleformation.Back">Back</text>
+  <text id="bep.savebattleformation.Previous">Previous</text>
+  <text id="bep.savebattleformation.Next">Next</text>
+  <text id="bep.savebattleformation.Empty">Empty slot</text>
+  <text id="bep.savebattleformation.SlotDetails">{0} · Librarians: {1}</text>
+  <text id="bep.savebattleformation.ClearFloor">Unequip this floor</text>
+  <text id="bep.savebattleformation.ClearAll">Unequip all floors</text>
+  <text id="bep.savebattleformation.ConfirmFloor">Remove attributions, Combat Pages, and Key Pages from the librarians on {0}?</text>
+  <text id="bep.savebattleformation.ConfirmAll">Remove attributions, Combat Pages, and Key Pages from librarians on all floors?</text>
+  <text id="bep.savebattleformation.NameHint">Enter a formation name</text>
+  <text id="bep.savebattleformation.OverwritePrompt">Overwrite the formation in slot {0}?</text>
+  <text id="bep.savebattleformation.DefaultName">{0} formation</text>
+  <text id="bep.savebattleformation.Saved">Formation saved.</text>
+  <text id="bep.savebattleformation.Partial">Some librarians’ equipment could not be changed.</text>
+  <text id="bep.savebattleformation.Loaded">Formation loaded.</text>
+  <text id="bep.savebattleformation.LoadPartial">Formation loaded. Equipment could not be changed for {0}.</text>
+  <text id="bep.savebattleformation.NameSeparator">, </text>
+  <text id="bep.savebattleformation.LibrarianSlot">Librarian slot {0}</text>
+  <text id="bep.savebattleformation.Cleared">Equipment removed.</text>
+  <text id="bep.savebattleformation.Failed">The operation could not be completed. See Player.log for details.</text>
+  <text id="bep.savebattleformation.InvalidName">Enter a formation name between 1 and {0} characters.</text>
+  <text id="bep.savebattleformation.UnreadableSlot">Unreadable formation</text>
+</localize>

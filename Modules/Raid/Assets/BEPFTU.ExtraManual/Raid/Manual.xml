@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manual version="1">
+  <Category id="raid-battles">
+    <Title><jp>レイドバトル</jp><en>Raid Battles</en></Title>
+    <Entry id="choose-reception">
+      <Title><jp>レイドを始める</jp><en>Starting a raid</en></Title>
+      <Page>
+        <Text>
+          <jp>ネズミの接待をクリアしたら、図書館で N キーを押すか、書庫の下の「…」を選びます。「レイドバトル」を開き、挑戦したい接待を選んでください。ここからの出撃では招待用の本を消費しません。
+「未解禁」の接待は、表示された前提レイドをクリアすると選べます。出撃には参加可能な階が2つ必要です。残響楽団を各階で迎え撃つ連続接待中は、拡張メニューの「レイドバトル」が一時的に非表示になります。</jp>
+          <en>After clearing the Rats’ reception, press N in the Library or select the ellipsis below Credenza. Open Raid Battles and choose a reception. Starting a raid here costs no invitation books.
+If a raid is locked, clear the prerequisite raids named in its row. You need two eligible floors. During the Reverberation Ensemble’s first assault, when each floor hosts its own reception, the Raid Battles entry is temporarily hidden.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/RaidList.png</Image>
+      </Page>
+    </Entry>
+    <Entry id="choose-floors">
+      <Title><jp>出撃する2階を選ぶ</jp><en>Choosing two floors</en></Title>
+      <Page>
+        <Text>
+          <jp>準備画面中央の階の印を左クリックしてメイン階、右クリックしてサブ階を指定します。もう一方に選ばれている階を指定すると、メインとサブが入れ替わります。
+右上の上段がメイン階、下段がサブ階の司書です。各階の解放済みの司書が最大5人ずつ出撃します。肖像を選んで装備とデッキを確認し、画面上の「開幕」を押してください。</jp>
+          <en>In the center of the preparation screen, left-click a floor emblem to set the main floor and right-click one to set the sub floor. Choosing the other floor’s emblem swaps their roles.
+The upper row on the right shows the main floor’s librarians, and the lower row shows the sub floor’s. Up to five available librarians from each floor take part. Select a portrait to check their key page and deck, then start the reception at the top of the screen.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/Preparation.png</Image>
+      </Page>
+    </Entry>
+    <Entry id="fight-together">
+      <Title><jp>2階で戦う</jp><en>Fighting together</en></Title>
+      <Page>
+        <Text>
+          <jp>両階の司書がメイン階の舞台に並びます。いつもの接待と同じように、各司書の速度ダイスにバトルページを割り当てて幕を進めます。6人以上で右のHPバーが後列のダイスに重なったら、そこにカーソルを合わせてください。バーが右へ退き、ダイスをクリックできます。
+幕の開始時、生存している司書に感情コインが加わります。シャオとねじれたヤンは1人1枚、黒い沈黙は1人2枚で、通常の取得上限が適用されます。次の舞台も同じ2階の生存者で戦い、最後の舞台に勝つと一覧に「クリア済み」と表示されます。</jp>
+          <en>Both floors fight on the main floor’s stage. Assign combat pages to each librarian’s Speed dice and start the Scene as in a regular reception. With six or more librarians, move the cursor over the HP bars on the right if they cover a back-row die. The bars slide aside so you can click the die.
+At the start of each Scene, each living librarian gains one extra Emotion Coin in the Xiao and Distorted Yan raids, or two in the Black Silence raid, up to the usual cap. Survivors from both floors continue into the next Act. Win the final Act to mark the raid as Cleared.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/Battle.png</Image>
+      </Page>
+    </Entry>
+    <Entry id="choose-rewards">
+      <Title><jp>幻想体・E.G.Oページ</jp><en>Abnormality and E.G.O pages</en></Title>
+      <Page>
+        <Text>
+          <jp>シャオやねじれたヤンのレイドでは、取得時に両階の候補から1枚選びます。「隠す」の上の「切り替え」で候補を見比べてから、使いたいページを選んでください。
+黒い沈黙のレイドではメイン階から1枚選ぶとサブ階の候補が開き、もう1枚選べます。片方の階だけに候補がある場合は、その階から1枚です。獲得したE.G.Oページは両階の司書が共有します。</jp>
+          <en>In the Xiao and Distorted Yan raids, pick one page from the two floors’ offers. Use Switch above Hide to compare the floors’ Abnormality or E.G.O pages before making your choice.
+In the Black Silence raid, picking a main-floor page opens the sub floor’s offer for a second pick. If only one floor has any candidates, take one page from that floor. Librarians from both floors share the E.G.O pages you acquire.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/RewardChoice.png</Image>
+      </Page>
+    </Entry>
+  </Category>
+</Manual>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPBasePower">
+      <Name>Base Power X</Name>
+      <Desc>The first Coin on this page uses X to calculate its Power.</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

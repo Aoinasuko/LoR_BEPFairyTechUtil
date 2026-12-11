@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<StoryLines version="1">
+  <Line id="FairyTech" title="@BEPFairyTech_StoryTitle" description="@BEPFairyTech_StoryRules"
+        start="@BEPFairyTech_StoryStart" emblem="Resource/StoryIcons/BEPFairyTechIcon_Default.png">
+    <Button chapter="2" x="-277" y="0" size="73.33" icon="Resource/Story/BEPStory.png"/>
+    <UnlockBook id="1" restoreAfterClear="1"/>
+    <Node x="0" y="325">
+      <Stage id="101"/>
+      <Stage id="102"/>
+    </Node>
+    <Node x="0" y="650" hint="@BEPFairyTech_StoryOwlUnlock">
+      <RequireClear id="2"/>
+      <Stage id="103"/>
+      <Stage id="104"/>
+    </Node>
+    <Node x="0" y="975" hint="@BEPFairyTech_StoryHoraxUnlock">
+      <RequireClear id="3"/>
+      <Stage id="105"/>
+      <Stage id="106"/>
+    </Node>
+    <Node x="0" y="1300" hint="@BEPFairyTech_StoryResanagiaUnlock">
+      <RequireClear id="4"/>
+      <Stage id="107"/>
+    </Node>
+  </Line>
+</StoryLines>

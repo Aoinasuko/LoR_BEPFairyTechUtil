@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPEvolution">
+      <Name>進化</Name>
+      <Desc>このページを指定回数使用すると進化し、次の幕の開始時に進化先を手札に加える。</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

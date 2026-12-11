@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<localize>
+  <text id="bep.libraryshop.Title">ショップ</text>
+  <text id="bep.libraryshop.Buy">購入</text>
+  <text id="bep.libraryshop.Sell">売却</text>
+  <text id="bep.libraryshop.Back">戻る</text>
+  <text id="bep.libraryshop.Balance">所持  {0:N0} PP</text>
+  <text id="bep.libraryshop.Price">{0:N0} PP</text>
+  <text id="bep.libraryshop.RemainingStock">残り{0:N0}点</text>
+  <text id="bep.libraryshop.SoldOut">完売</text>
+  <text id="bep.libraryshop.Quantity">×{0:N0}</text>
+  <text id="bep.libraryshop.NameAndPrice">{0}   ·   {1:N0} PP</text>
+  <text id="bep.libraryshop.NoPagesToSell">売却できるページがありません。</text>
+  <text id="bep.libraryshop.NoProducts">商品がありません。</text>
+  <text id="bep.libraryshop.SearchPages">名前・効果で検索</text>
+  <text id="bep.libraryshop.DangerLevel">危険度</text>
+  <text id="bep.libraryshop.ResetFilters">リセット</text>
+  <text id="bep.libraryshop.NoMatches">条件に一致するページがありません。</text>
+  <text id="bep.libraryshop.SelectSale">売却するページを選んでください。</text>
+  <text id="bep.libraryshop.SelectPurchase">購入する商品を選んでください。</text>
+  <text id="bep.libraryshop.SaleAmount">売却枚数</text>
+  <text id="bep.libraryshop.SaleAmountRange">1～{0:N0}枚の範囲で入力してください。</text>
+  <text id="bep.libraryshop.SellFor">合計 {0:N0} PPで売却</text>
+  <text id="bep.libraryshop.SourceCaption">MOD / {0}</text>
+  <text id="bep.libraryshop.SourceAll">すべて</text>
+  <text id="bep.libraryshop.SourceOrigin">ゲーム本体</text>
+  <text id="bep.libraryshop.SellMatching">一致したページをすべて売却</text>
+  <text id="bep.libraryshop.BulkSaleConfirm">現在の条件に一致するページをすべて売却しますか？&#10;売却枚数 {0:N0}枚 / 受取額 {1:N0} PP</text>
+  <text id="bep.libraryshop.BulkSaleComplete">{0:N0}枚を一括売却 (+{1:N0} PP)</text>
+  <text id="bep.libraryshop.BulkSaleChanged">売却対象が変わりました。内容を確認して、もう一度選んでください。</text>
+  <text id="bep.libraryshop.BulkSalePPOverflow">所持PPの上限を超えるため、一括売却できません。</text>
+  <text id="bep.libraryshop.BuyOne">1点購入</text>
+  <text id="bep.libraryshop.InsufficientPoints">PPが足りません。</text>
+  <text id="bep.libraryshop.RequiredPageSales">{0}を売却すると、この商品が解放されます。</text>
+  <text id="bep.libraryshop.CannotBuyMore">このページはこれ以上購入できません。</text>
+  <text id="bep.libraryshop.SoldAmount">{0}を{1:N0}枚売却　+{2:N0} PP</text>
+  <text id="bep.libraryshop.Purchased">購入しました  {0}</text>
+  <text id="bep.libraryshop.PurchasedLast">購入しました。{0}</text>
+  <text id="bep.libraryshop.KeyPageLimit">このコアページは所持上限に達しています。</text>
+  <text id="bep.libraryshop.CombatPageLimit">このバトルページの所持上限は、装備中の分を含めて{0:N0}枚です。</text>
+  <text id="bep.libraryshop.CannotEquip">このページには装備できません。</text>
+  <text id="bep.libraryshop.SaveFailed">取引を保存できませんでした。</text>
+  <text id="bep.libraryshop.CloseSaveFailed">保存できませんでした。「戻る」を選ぶと再度保存します。</text>
+  <text id="bep.libraryshop.SaveUnavailable">ショップのセーブを読み込めません。バックアップを復元してロードし直してください。</text>
+  <text id="bep.libraryshop.UnavailableForTrade">このページは現在取引できません。</text>
+  <text id="bep.libraryshop.Accessory">アクセサリ</text>
+  <text id="bep.libraryshop.EquipAccessory">アクセサリページ装備</text>
+  <text id="bep.libraryshop.Close">閉じる</text>
+  <text id="bep.libraryshop.Unequip">装備を外す</text>
+  <text id="bep.libraryshop.AccessoryShopHint">ショップでアクセサリページを購入できます。</text>
+  <text id="bep.libraryshop.Equipped">装備中</text>
+  <text id="bep.libraryshop.RequiresMods">前提MODを有効にしてください。{0}</text>
+  <text id="bep.libraryshop.Accessory.101.Name">路地裏の革巻き</text>
+  <text id="bep.libraryshop.Accessory.101.Description">斬撃ダイスの与ダメージが1増加（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.102.Name">見習いの靴紐</text>
+  <text id="bep.libraryshop.Accessory.102.Description">回避ダイスの威力が1増加（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.103.Name">鉄皮の継ぎ板</text>
+  <text id="bep.libraryshop.Accessory.103.Description">攻撃を受けるとき、受けるダメージを1軽減（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.104.Name">鉤の研ぎ石</text>
+  <text id="bep.libraryshop.Accessory.104.Description">斬撃攻撃的中時、30%の確率で次の幕に相手に出血1を付与（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.105.Name">事務所の鉛筆</text>
+  <text id="bep.libraryshop.Accessory.105.Description">接待で最初に出撃したとき、ページを1枚引く</text>
+  <text id="bep.libraryshop.Accessory.106.Name">ネズミの包帯</text>
+  <text id="bep.libraryshop.Accessory.106.Description">回避ダイスでマッチ勝利時、体力を2回復（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.107.Name">替えの銅線</text>
+  <text id="bep.libraryshop.Accessory.107.Description">打撃ダイスの混乱ダメージが3増加（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.108.Name">先達の腕章</text>
+  <text id="bep.libraryshop.Accessory.108.Description">マッチ勝利時、次の幕にパワー1を得る（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.109.Name">返しの鉤爪</text>
+  <text id="bep.libraryshop.Accessory.109.Description">斬撃攻撃的中時、次の幕に相手に出血2を付与（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.110.Name">裏路地の命綱</text>
+  <text id="bep.libraryshop.Accessory.110.Description">自身の最大体力を5増加した状態で接待を開始
+自分の体力が50%以下なら、被ダメージ時、体力を2回復（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.111.Name">鋼鉄兄弟の蓄電器</text>
+  <text id="bep.libraryshop.Accessory.111.Description">打撃ダイスの混乱ダメージが4増加（各幕1回まで）
+打撃ダイスでマッチ勝利時、次の幕に相手に麻痺1を付与（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.201.Name">街灯の留め金</text>
+  <text id="bep.libraryshop.Accessory.201.Description">防御ダイスの威力が1増加（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.202.Name">調理台の布巾</text>
+  <text id="bep.libraryshop.Accessory.202.Description">貫通攻撃的中時、体力を1回復（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.203.Name">くすぶる芯</text>
+  <text id="bep.libraryshop.Accessory.203.Description">攻撃的中時、40%の確率で相手に火傷1を付与（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.204.Name">資料綴じ</text>
+  <text id="bep.libraryshop.Accessory.204.Description">マッチ勝利時、混乱抵抗値を2回復（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.205.Name">生皮の前掛け</text>
+  <text id="bep.libraryshop.Accessory.205.Description">自身の最大体力を4増加した状態で接待を開始</text>
+  <text id="bep.libraryshop.Accessory.206.Name">街灯の反射板</text>
+  <text id="bep.libraryshop.Accessory.206.Description">防御ダイスでマッチ勝利時、光を1回復（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.207.Name">骨断ちの柄</text>
+  <text id="bep.libraryshop.Accessory.207.Description">相手の出血が1以上なら、打撃ダイスの与ダメージが3増加（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.208.Name">ガソリン染みの手袋</text>
+  <text id="bep.libraryshop.Accessory.208.Description">打撃攻撃的中時、相手に火傷2を付与（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.209.Name">仕込み用の革砥</text>
+  <text id="bep.libraryshop.Accessory.209.Description">攻撃的中時、次の幕に相手に出血2を付与（各幕1回まで）
+相手の出血が2以上なら、ダイスの混乱ダメージが3増加（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.210.Name">路灯守の徽章</text>
+  <text id="bep.libraryshop.Accessory.210.Description">防御ダイスでマッチ勝利時、次の幕に忍耐1を得る（各幕1回まで）
+回避ダイスでマッチ勝利時、ページを1枚引く（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.211.Name">肉詰めパイの焼き型</text>
+  <text id="bep.libraryshop.Accessory.211.Description">相手の出血が1以上なら、攻撃的中時、体力を3回復（各幕2回まで）
+相手の出血が3以上なら、ダイスの与ダメージが4増加（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.301.Name">ツヴァイの当て革</text>
+  <text id="bep.libraryshop.Accessory.301.Description">防御ダイスでマッチ勝利時、混乱抵抗値を2回復（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.302.Name">奥歯の小銭入れ</text>
+  <text id="bep.libraryshop.Accessory.302.Description">元のコストが1以下のページ使用時、混乱抵抗値を2回復（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.303.Name">拳を包む布</text>
+  <text id="bep.libraryshop.Accessory.303.Description">打撃ダイスの与ダメージが2増加（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.304.Name">夜警の笛</text>
+  <text id="bep.libraryshop.Accessory.304.Description">防御ダイスでマッチ勝利時、次の幕にクイック1を得る（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.305.Name">犬牙の指輪</text>
+  <text id="bep.libraryshop.Accessory.305.Description">マッチ時、打撃ダイスの威力が1増加（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.306.Name">請負の伝票</text>
+  <text id="bep.libraryshop.Accessory.306.Description">能力でページを1枚捨てたとき、光を1回復（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.307.Name">護衛の肩章</text>
+  <text id="bep.libraryshop.Accessory.307.Description">防御ダイスでマッチ勝利時、次の幕に保護2を得る（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.308.Name">懐の切り札</text>
+  <text id="bep.libraryshop.Accessory.308.Description">能力でページを1枚捨てたとき、ページを1枚引く（各幕1回まで）
+能力でページを1枚捨てたとき、混乱抵抗値を3回復（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.309.Name">野犬の首輪</text>
+  <text id="bep.libraryshop.Accessory.309.Description">元のコストが2以上のページの打撃ダイスの混乱ダメージが6増加（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.310.Name">南部支部の盾章</text>
+  <text id="bep.libraryshop.Accessory.310.Description">攻撃を受けるとき、受けるダメージを4軽減（各幕2回まで）
+防御ダイスでマッチ勝利時、次の幕に忍耐2を得る（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.311.Name">奥歯の予備工具箱</text>
+  <text id="bep.libraryshop.Accessory.311.Description">能力でページを1枚捨てたとき、ページを1枚引く（各幕2回まで）
+能力でページを1枚捨てたとき、次の幕にパワー1を得る（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.401.Name">照準器の小ねじ</text>
+  <text id="bep.libraryshop.Accessory.401.Description">遠距離ページのダイスの与ダメージが2増加（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.402.Name">楔の石突</text>
+  <text id="bep.libraryshop.Accessory.402.Description">貫通ダイスの威力が1増加（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.403.Name">夜明けの熾火</text>
+  <text id="bep.libraryshop.Accessory.403.Description">攻撃的中時、相手に火傷2を付与（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.404.Name">視線の試験端子</text>
+  <text id="bep.libraryshop.Accessory.404.Description">打撃攻撃的中時、次の幕に相手に麻痺1を付与（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.405.Name">黒雲の刀緒</text>
+  <text id="bep.libraryshop.Accessory.405.Description">斬撃攻撃的中時、次の幕に相手に出血3を付与（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.406.Name">楽師の音叉</text>
+  <text id="bep.libraryshop.Accessory.406.Description">マッチ勝利時、次の幕に相手に虚弱1を付与（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.407.Name">仕立屋の縫い針</text>
+  <text id="bep.libraryshop.Accessory.407.Description">貫通攻撃的中時、体力を3回復（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.408.Name">終止符の照星</text>
+  <text id="bep.libraryshop.Accessory.408.Description">遠距離ページのダイスの威力が2増加（各幕2回まで）
+遠距離ページのダイスの与ダメージが3増加（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.409.Name">焔の刻印環</text>
+  <text id="bep.libraryshop.Accessory.409.Description">攻撃的中時、相手に火傷2を付与（各幕2回まで）
+相手の火傷が3以上なら、ダイスの混乱ダメージが5増加（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.410.Name">楔の槍穂飾り</text>
+  <text id="bep.libraryshop.Accessory.410.Description">貫通ダイスの威力が2増加（各幕3回まで）
+貫通ダイスでマッチ勝利時、光を1回復（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.411.Name">墨染めの鞘</text>
+  <text id="bep.libraryshop.Accessory.411.Description">斬撃攻撃的中時、次の幕に相手に出血3を付与（各幕2回まで）
+相手の出血が3以上なら、斬撃ダイスの与ダメージが6増加（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.501.Name">シ協会の止血帯</text>
+  <text id="bep.libraryshop.Accessory.501.Description">自分の体力が50%以下なら、ダイスの威力が1増加（各幕3回まで）</text>
+  <text id="bep.libraryshop.Accessory.502.Name">人形の手首軸</text>
+  <text id="bep.libraryshop.Accessory.502.Description">元のコストが2以上のページの打撃ダイスの威力が2増加（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.503.Name">煙管の掃除針</text>
+  <text id="bep.libraryshop.Accessory.503.Description">攻撃的中時、相手に煙2を付与（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.504.Name">掃除屋の濾過布</text>
+  <text id="bep.libraryshop.Accessory.504.Description">攻撃的中時、体力を2回復（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.505.Name">列車の予備端子</text>
+  <text id="bep.libraryshop.Accessory.505.Description">ページ使用時、充電2を得る（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.506.Name">伝令の封蝋</text>
+  <text id="bep.libraryshop.Accessory.506.Description">「唯一」状態なら、ページ使用時、ページを1枚引く（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.507.Name">曲芸師の投げ輪</text>
+  <text id="bep.libraryshop.Accessory.507.Description">能力でページを1枚捨てたとき、次の幕にクイック1を得る（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.508.Name">香炉の吸い口</text>
+  <text id="bep.libraryshop.Accessory.508.Description">相手の煙が4以上なら、ダイスの与ダメージが6増加（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.509.Name">次元跳躍の整流器</text>
+  <text id="bep.libraryshop.Accessory.509.Description">自分の充電が5以上なら、ダイスの威力が2増加（各幕3回まで）
+自分の充電が5以上なら、ページ使用時、光を1回復（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.510.Name">深夜勤務の白い腕章</text>
+  <text id="bep.libraryshop.Accessory.510.Description">自分の体力が50%以下なら、ダイスの威力が3増加（各幕2回まで）
+自分の体力が25%以下なら、マッチ勝利時、体力を5回復（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.511.Name">唯一の指令書入れ</text>
+  <text id="bep.libraryshop.Accessory.511.Description">「唯一」状態なら、ダイスの威力が2増加（各幕3回まで）
+「唯一」状態なら、元のコストが3以上のページ使用時、ページを2枚引く（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.601.Name">親指の弾倉ばね</text>
+  <text id="bep.libraryshop.Accessory.601.Description">能力でページを1枚捨てたとき、光を1回復（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.602.Name">リウの旗紐</text>
+  <text id="bep.libraryshop.Accessory.602.Description">感情レベルが2以上なら、攻撃的中時、相手に火傷3を付与（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.603.Name">杖の絶縁輪</text>
+  <text id="bep.libraryshop.Accessory.603.Description">元のコストが1以下のページ使用時、充電3を得る（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.604.Name">煙工房の止め弁</text>
+  <text id="bep.libraryshop.Accessory.604.Description">攻撃的中時、相手に煙3を付与（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.605.Name">草食みの携行飼料</text>
+  <text id="bep.libraryshop.Accessory.605.Description">幕の開始時、充電4を得る</text>
+  <text id="bep.libraryshop.Accessory.606.Name">代行者の封印鍵</text>
+  <text id="bep.libraryshop.Accessory.606.Description">「唯一」状態なら、マッチ勝利時、ページを1枚引く（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.607.Name">蛇の鍔</text>
+  <text id="bep.libraryshop.Accessory.607.Description">マッチ時、防御ダイスの威力が2増加（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.608.Name">赤い霧の手甲</text>
+  <text id="bep.libraryshop.Accessory.608.Description">元のコストが3以上のページのダイスの与ダメージが10増加（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.609.Name">感情を綴る飾緒</text>
+  <text id="bep.libraryshop.Accessory.609.Description">感情レベルが3以上なら、幕の開始時、この幕にパワー2を得る
+感情レベルが3以上なら、攻撃的中時、相手に火傷3を付与（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.610.Name">四群の蓄電背嚢</text>
+  <text id="bep.libraryshop.Accessory.610.Description">自分の充電が8以上なら、ダイスの威力が3増加（各幕3回まで）
+自分の充電が10以上なら、ダイスの混乱ダメージが8増加（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.611.Name">紫の蛇の牙飾り</text>
+  <text id="bep.libraryshop.Accessory.611.Description">貫通攻撃的中時、次の幕に相手に出血5を付与（各幕2回まで）
+相手の出血が5以上なら、貫通ダイスの与ダメージが10増加（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.701.Name">ハナの組紐</text>
+  <text id="bep.libraryshop.Accessory.701.Description">マッチ時、ダイスの威力が1増加</text>
+  <text id="bep.libraryshop.Accessory.702.Name">四卦の護符入れ</text>
+  <text id="bep.libraryshop.Accessory.702.Description">元のコストが3以上のページ使用時、光を1回復（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.703.Name">残像の靴金</text>
+  <text id="bep.libraryshop.Accessory.703.Description">回避ダイスでマッチ勝利時、混乱抵抗値を3回復（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.704.Name">黒手袋の留め釦</text>
+  <text id="bep.libraryshop.Accessory.704.Description">元のコストが3以上のページ使用時、ページを1枚引く（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.705.Name">歯車の給油瓶</text>
+  <text id="bep.libraryshop.Accessory.705.Description">攻撃的中時、相手に煙4を付与（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.706.Name">四卦の結び目</text>
+  <text id="bep.libraryshop.Accessory.706.Description">偶数幕の開始時、この幕に忍耐2を得る
+偶数幕の開始時、この幕にパワー2を得る</text>
+  <text id="bep.libraryshop.Accessory.707.Name">肉切り人の鉄串</text>
+  <text id="bep.libraryshop.Accessory.707.Description">斬撃攻撃的中時、次の幕に相手に出血4を付与（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.708.Name">人形師の指ぬき</text>
+  <text id="bep.libraryshop.Accessory.708.Description">打撃ダイスの混乱ダメージが10増加（各幕1回まで）
+防御ダイスでマッチ勝利時、混乱抵抗値を3回復（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.709.Name">炎の芯金</text>
+  <text id="bep.libraryshop.Accessory.709.Description">攻撃的中時、相手に火傷4を付与（各幕2回まで）
+相手の火傷が5以上なら、ダイスの与ダメージが8増加（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.710.Name">ハナの朱印</text>
+  <text id="bep.libraryshop.Accessory.710.Description">感情レベルが2以上なら、マッチ時、ダイスの威力が3増加（各幕3回まで）
+マッチ勝利時、光を1回復（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.711.Name">残響の調律鍵</text>
+  <text id="bep.libraryshop.Accessory.711.Description">相手の振動が1以上なら、ダイスの威力が3増加（各幕3回まで）
+相手の振動が4以上なら、ダイスの与ダメージが12増加（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.801.Name">黒い沈黙の手首帯</text>
+  <text id="bep.libraryshop.Accessory.801.Description">元のコストが3以上のページのダイスの威力が2増加（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.802.Name">指揮台の拍子木</text>
+  <text id="bep.libraryshop.Accessory.802.Description">幕の開始時、この幕にクイック2を得る</text>
+  <text id="bep.libraryshop.Accessory.803.Name">人狼の踵鉄</text>
+  <text id="bep.libraryshop.Accessory.803.Description">攻撃的中時、混乱抵抗値を3回復（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.804.Name">泣く子の燃えさし</text>
+  <text id="bep.libraryshop.Accessory.804.Description">攻撃的中時、相手に火傷3を付与（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.805.Name">血染めのカフス</text>
+  <text id="bep.libraryshop.Accessory.805.Description">相手の出血が3以上なら、攻撃的中時、体力を5回復（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.806.Name">歯車仕掛けの留め針</text>
+  <text id="bep.libraryshop.Accessory.806.Description">相手の煙が5以上なら、ダイスの威力が2増加（各幕3回まで）</text>
+  <text id="bep.libraryshop.Accessory.807.Name">道化の曲芸玉</text>
+  <text id="bep.libraryshop.Accessory.807.Description">マッチ敗北時、ページを1枚引く（各幕2回まで）
+マッチ敗北時、混乱抵抗値を3回復（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.808.Name">操り手の糸巻き</text>
+  <text id="bep.libraryshop.Accessory.808.Description">打撃ダイスの混乱ダメージが12増加（各幕1回まで）
+防御ダイスの威力が2増加（各幕2回まで）</text>
+  <text id="bep.libraryshop.Accessory.809.Name">残響の共鳴箱</text>
+  <text id="bep.libraryshop.Accessory.809.Description">相手の振動が3以上なら、ダイスの混乱ダメージが15増加（各幕1回まで）
+相手の振動が1以上なら、マッチ勝利時、光を1回復（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.810.Name">黄昏の調理鋏</text>
+  <text id="bep.libraryshop.Accessory.810.Description">斬撃攻撃的中時、次の幕に相手に出血5を付与（各幕2回まで）
+相手の出血が8以上なら、ダイスの与ダメージが20増加（各幕1回まで）</text>
+  <text id="bep.libraryshop.Accessory.811.Name">終演の契約印</text>
+  <text id="bep.libraryshop.Accessory.811.Description">感情レベルが3以上なら、元のコストが3以上のページのダイスの威力が4増加（各幕3回まで）
+感情レベルが4以上なら、元のコストが3以上のページのダイスの混乱ダメージが24増加（各幕1回まで）</text>
+</localize>

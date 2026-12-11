@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPRetainedDie">
+      <Name>保持ダイス</Name>
+      <Desc>使用後、このダイスを使用したマッチに勝利するか攻撃が的中した場合、同じ幕のマッチ・被一方攻撃時にダイス列の末尾に加わる。幕終了時に保持中のダイスをすべて破棄する。</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

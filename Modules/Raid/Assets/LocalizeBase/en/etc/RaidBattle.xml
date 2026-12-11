@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<localize>
+  <text id="bep.bepraidbattle.Title">Raid Battles</text>
+  <text id="bep.bepraidbattle.Uncategorized">Uncategorized</text>
+  <text id="bep.bepraidbattle.Cleared">Cleared</text>
+  <text id="bep.bepraidbattle.RequiresRaidClear">Locked · Clear {0}</text>
+  <text id="bep.bepraidbattle.Xiao">Ten Librarians vs. Xiao</text>
+  <text id="bep.bepraidbattle.Yan">Ten Librarians vs. Distorted Yan</text>
+  <text id="bep.bepraidbattle.BlackSilence">Ten Librarians vs. the Black Silence</text>
+  <text id="bep.bepraidbattle.Empty">No raid receptions are registered.</text>
+  <text id="bep.bepraidbattle.Back">Back</text>
+  <text id="bep.bepraidbattle.NeedTwoFloors">This reception requires two available floors.</text>
+  <text id="bep.bepraidbattle.OpenError">Could not open this reception.\n{0}</text>
+  <text id="bep.bepraidbattle.Floors">Main floor   {0}     |     Sub floor   {1}</text>
+  <text id="bep.bepraidbattle.ChooseFloors">Left click · Main   {0}     |     Right click · Sub   {1}</text>
+  <text id="bep.bepraidbattle.MainStep">Main floor  {0}</text>
+  <text id="bep.bepraidbattle.SubStep">Sub floor  {0}</text>
+  <text id="bep.bepraidbattle.Switch">Switch</text>
+  <text id="bep.bepraidbattle.NextPage">Next page   {0} / {1}</text>
+  <text id="bep.bepraidbattle.RequiresExMenu">Enable B.E.P Ex Menu (bep.exmenu).</text>
+  <text id="bep.bepraidbattle.Stage1">Rematch with Xiao</text>
+  <text id="bep.bepraidbattle.Stage2">Rematch with Distorted Yan</text>
+  <text id="bep.bepraidbattle.Stage3">Rematch with the Black Silence</text>
+</localize>

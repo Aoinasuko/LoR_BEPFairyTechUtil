@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPSubtractiveDie">
+      <Name>Subtractive Die</Name>
+      <Desc>When this die wins a clash, subtract the opposing die's roll from its own before the attack hits. The resulting value is at least 1.</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

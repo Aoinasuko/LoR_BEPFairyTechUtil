@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ExMenu version="1">
+  <Button id="raid-battles">
+    <Label textId="bep.bepraidbattle.Title"><jp>レイドバトル</jp><en>Raid Battles</en></Label>
+    <Icon>ArtWork/RaidBattle.png</Icon>
+    <Action assembly="BEPFTU.Raid" type="BEPRaidBattle.ExMenuActions" method="OpenRaids" visibleWhen="IsAvailable" />
+  </Button>
+</ExMenu>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="ChangePageChoice">
+      <Name>Choice</Name>
+      <Desc>Hover over this page in your hand and press Tab to switch to its next face. Effects applied to the page carry over.</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

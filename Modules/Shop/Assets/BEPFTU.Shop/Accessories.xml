@@ -1,0 +1,619 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LibraryShop version="1">
+  <Accessory id="101" rarity="Common">
+    <Chapter>1</Chapter>
+    <Name textId="bep.libraryshop.Accessory.101.Name" />
+    <Description textId="bep.libraryshop.Accessory.101.Description" />
+    <Artwork packageId="@origin" cardId="101004" />
+    <Script>101</Script>
+  </Accessory>
+  <Accessory id="102" rarity="Common">
+    <Chapter>1</Chapter>
+    <Name textId="bep.libraryshop.Accessory.102.Name" />
+    <Description textId="bep.libraryshop.Accessory.102.Description" />
+    <Artwork packageId="@origin" cardId="100005" />
+    <Script>102</Script>
+  </Accessory>
+  <Accessory id="103" rarity="Common">
+    <Chapter>1</Chapter>
+    <Name textId="bep.libraryshop.Accessory.103.Name" />
+    <Description textId="bep.libraryshop.Accessory.103.Description" />
+    <Artwork packageId="@origin" cardId="103004" />
+    <Script>103</Script>
+  </Accessory>
+  <Accessory id="104" rarity="Common">
+    <Chapter>1</Chapter>
+    <Name textId="bep.libraryshop.Accessory.104.Name" />
+    <Description textId="bep.libraryshop.Accessory.104.Description" />
+    <Artwork packageId="@origin" cardId="104006" />
+    <Script>104</Script>
+  </Accessory>
+  <Accessory id="105" rarity="Uncommon">
+    <Chapter>1</Chapter>
+    <Name textId="bep.libraryshop.Accessory.105.Name" />
+    <Description textId="bep.libraryshop.Accessory.105.Description" />
+    <Artwork packageId="@origin" cardId="102006" />
+    <Script>105</Script>
+  </Accessory>
+  <Accessory id="106" rarity="Uncommon">
+    <Chapter>1</Chapter>
+    <Name textId="bep.libraryshop.Accessory.106.Name" />
+    <Description textId="bep.libraryshop.Accessory.106.Description" />
+    <Artwork packageId="@origin" cardId="101006" />
+    <Script>106</Script>
+  </Accessory>
+  <Accessory id="107" rarity="Uncommon">
+    <Chapter>1</Chapter>
+    <Name textId="bep.libraryshop.Accessory.107.Name" />
+    <Description textId="bep.libraryshop.Accessory.107.Description" />
+    <Artwork packageId="@origin" cardId="103003" />
+    <Script>107</Script>
+  </Accessory>
+  <Accessory id="108" rarity="Rare">
+    <Chapter>1</Chapter>
+    <Name textId="bep.libraryshop.Accessory.108.Name" />
+    <Description textId="bep.libraryshop.Accessory.108.Description" />
+    <Artwork packageId="@origin" cardId="102001" />
+    <Script>108</Script>
+  </Accessory>
+  <Accessory id="109" rarity="Rare">
+    <Chapter>1</Chapter>
+    <Name textId="bep.libraryshop.Accessory.109.Name" />
+    <Description textId="bep.libraryshop.Accessory.109.Description" />
+    <Artwork packageId="@origin" cardId="104004" />
+    <Script>109</Script>
+  </Accessory>
+  <Accessory id="110" rarity="Unique">
+    <Chapter>1</Chapter>
+    <Name textId="bep.libraryshop.Accessory.110.Name" />
+    <Description textId="bep.libraryshop.Accessory.110.Description" />
+    <Artwork packageId="@origin" cardId="101002" />
+    <Script>110</Script>
+  </Accessory>
+  <Accessory id="111" rarity="Unique">
+    <Chapter>1</Chapter>
+    <Name textId="bep.libraryshop.Accessory.111.Name" />
+    <Description textId="bep.libraryshop.Accessory.111.Description" />
+    <Artwork packageId="@origin" cardId="103001" />
+    <Script>111</Script>
+  </Accessory>
+  <Accessory id="201" rarity="Common">
+    <Chapter>2</Chapter>
+    <Name textId="bep.libraryshop.Accessory.201.Name" />
+    <Description textId="bep.libraryshop.Accessory.201.Description" />
+    <Artwork packageId="@origin" cardId="202001" />
+    <Script>201</Script>
+  </Accessory>
+  <Accessory id="202" rarity="Common">
+    <Chapter>2</Chapter>
+    <Name textId="bep.libraryshop.Accessory.202.Name" />
+    <Description textId="bep.libraryshop.Accessory.202.Description" />
+    <Artwork packageId="@origin" cardId="201004" />
+    <Script>202</Script>
+  </Accessory>
+  <Accessory id="203" rarity="Common">
+    <Chapter>2</Chapter>
+    <Name textId="bep.libraryshop.Accessory.203.Name" />
+    <Description textId="bep.libraryshop.Accessory.203.Description" />
+    <Artwork packageId="@origin" cardId="202003" />
+    <Script>203</Script>
+  </Accessory>
+  <Accessory id="204" rarity="Common">
+    <Chapter>2</Chapter>
+    <Name textId="bep.libraryshop.Accessory.204.Name" />
+    <Description textId="bep.libraryshop.Accessory.204.Description" />
+    <Artwork packageId="@origin" cardId="202009" />
+    <Script>204</Script>
+  </Accessory>
+  <Accessory id="205" rarity="Uncommon">
+    <Chapter>2</Chapter>
+    <Name textId="bep.libraryshop.Accessory.205.Name" />
+    <Description textId="bep.libraryshop.Accessory.205.Description" />
+    <Artwork packageId="@origin" cardId="201002" />
+    <Script>205</Script>
+  </Accessory>
+  <Accessory id="206" rarity="Uncommon">
+    <Chapter>2</Chapter>
+    <Name textId="bep.libraryshop.Accessory.206.Name" />
+    <Description textId="bep.libraryshop.Accessory.206.Description" />
+    <Artwork packageId="@origin" cardId="202002" />
+    <Script>206</Script>
+  </Accessory>
+  <Accessory id="207" rarity="Uncommon">
+    <Chapter>2</Chapter>
+    <Name textId="bep.libraryshop.Accessory.207.Name" />
+    <Description textId="bep.libraryshop.Accessory.207.Description" />
+    <Artwork packageId="@origin" cardId="201006" />
+    <Script>207</Script>
+  </Accessory>
+  <Accessory id="208" rarity="Rare">
+    <Chapter>2</Chapter>
+    <Name textId="bep.libraryshop.Accessory.208.Name" />
+    <Description textId="bep.libraryshop.Accessory.208.Description" />
+    <Artwork packageId="@origin" cardId="202004" />
+    <Script>208</Script>
+  </Accessory>
+  <Accessory id="209" rarity="Rare">
+    <Chapter>2</Chapter>
+    <Name textId="bep.libraryshop.Accessory.209.Name" />
+    <Description textId="bep.libraryshop.Accessory.209.Description" />
+    <Artwork packageId="@origin" cardId="201005" />
+    <Script>209</Script>
+  </Accessory>
+  <Accessory id="210" rarity="Unique">
+    <Chapter>2</Chapter>
+    <Name textId="bep.libraryshop.Accessory.210.Name" />
+    <Description textId="bep.libraryshop.Accessory.210.Description" />
+    <Artwork packageId="@origin" cardId="202008" />
+    <Script>210</Script>
+  </Accessory>
+  <Accessory id="211" rarity="Unique">
+    <Chapter>2</Chapter>
+    <Name textId="bep.libraryshop.Accessory.211.Name" />
+    <Description textId="bep.libraryshop.Accessory.211.Description" />
+    <Artwork packageId="@origin" cardId="201003" />
+    <Script>211</Script>
+  </Accessory>
+  <Accessory id="301" rarity="Common">
+    <Chapter>3</Chapter>
+    <Name textId="bep.libraryshop.Accessory.301.Name" />
+    <Description textId="bep.libraryshop.Accessory.301.Description" />
+    <Artwork packageId="@origin" cardId="301003" />
+    <Script>301</Script>
+  </Accessory>
+  <Accessory id="302" rarity="Common">
+    <Chapter>3</Chapter>
+    <Name textId="bep.libraryshop.Accessory.302.Name" />
+    <Description textId="bep.libraryshop.Accessory.302.Description" />
+    <Artwork packageId="@origin" cardId="302003" />
+    <Script>302</Script>
+  </Accessory>
+  <Accessory id="303" rarity="Common">
+    <Chapter>3</Chapter>
+    <Name textId="bep.libraryshop.Accessory.303.Name" />
+    <Description textId="bep.libraryshop.Accessory.303.Description" />
+    <Artwork packageId="@origin" cardId="303004" />
+    <Script>303</Script>
+  </Accessory>
+  <Accessory id="304" rarity="Common">
+    <Chapter>3</Chapter>
+    <Name textId="bep.libraryshop.Accessory.304.Name" />
+    <Description textId="bep.libraryshop.Accessory.304.Description" />
+    <Artwork packageId="@origin" cardId="301004" />
+    <Script>304</Script>
+  </Accessory>
+  <Accessory id="305" rarity="Uncommon">
+    <Chapter>3</Chapter>
+    <Name textId="bep.libraryshop.Accessory.305.Name" />
+    <Description textId="bep.libraryshop.Accessory.305.Description" />
+    <Artwork packageId="@origin" cardId="303004" />
+    <Script>305</Script>
+  </Accessory>
+  <Accessory id="306" rarity="Uncommon">
+    <Chapter>3</Chapter>
+    <Name textId="bep.libraryshop.Accessory.306.Name" />
+    <Description textId="bep.libraryshop.Accessory.306.Description" />
+    <Artwork packageId="@origin" cardId="302005" />
+    <Script>306</Script>
+  </Accessory>
+  <Accessory id="307" rarity="Uncommon">
+    <Chapter>3</Chapter>
+    <Name textId="bep.libraryshop.Accessory.307.Name" />
+    <Description textId="bep.libraryshop.Accessory.307.Description" />
+    <Artwork packageId="@origin" cardId="301004" />
+    <Script>307</Script>
+  </Accessory>
+  <Accessory id="308" rarity="Rare">
+    <Chapter>3</Chapter>
+    <Name textId="bep.libraryshop.Accessory.308.Name" />
+    <Description textId="bep.libraryshop.Accessory.308.Description" />
+    <Artwork packageId="@origin" cardId="302004" />
+    <Script>308</Script>
+  </Accessory>
+  <Accessory id="309" rarity="Rare">
+    <Chapter>3</Chapter>
+    <Name textId="bep.libraryshop.Accessory.309.Name" />
+    <Description textId="bep.libraryshop.Accessory.309.Description" />
+    <Artwork packageId="@origin" cardId="303005" />
+    <Script>309</Script>
+  </Accessory>
+  <Accessory id="310" rarity="Unique">
+    <Chapter>3</Chapter>
+    <Name textId="bep.libraryshop.Accessory.310.Name" />
+    <Description textId="bep.libraryshop.Accessory.310.Description" />
+    <Artwork packageId="@origin" cardId="301007" />
+    <Script>310</Script>
+  </Accessory>
+  <Accessory id="311" rarity="Unique">
+    <Chapter>3</Chapter>
+    <Name textId="bep.libraryshop.Accessory.311.Name" />
+    <Description textId="bep.libraryshop.Accessory.311.Description" />
+    <Artwork packageId="@origin" cardId="302001" />
+    <Script>311</Script>
+  </Accessory>
+  <Accessory id="401" rarity="Common">
+    <Chapter>4</Chapter>
+    <Name textId="bep.libraryshop.Accessory.401.Name" />
+    <Description textId="bep.libraryshop.Accessory.401.Description" />
+    <Artwork packageId="@origin" cardId="402001" />
+    <Script>401</Script>
+  </Accessory>
+  <Accessory id="402" rarity="Common">
+    <Chapter>4</Chapter>
+    <Name textId="bep.libraryshop.Accessory.402.Name" />
+    <Description textId="bep.libraryshop.Accessory.402.Description" />
+    <Artwork packageId="@origin" cardId="408001" />
+    <Script>402</Script>
+  </Accessory>
+  <Accessory id="403" rarity="Common">
+    <Chapter>4</Chapter>
+    <Name textId="bep.libraryshop.Accessory.403.Name" />
+    <Description textId="bep.libraryshop.Accessory.403.Description" />
+    <Artwork packageId="@origin" cardId="403001" />
+    <Script>403</Script>
+  </Accessory>
+  <Accessory id="404" rarity="Common">
+    <Chapter>4</Chapter>
+    <Name textId="bep.libraryshop.Accessory.404.Name" />
+    <Description textId="bep.libraryshop.Accessory.404.Description" />
+    <Artwork packageId="@origin" cardId="404006" />
+    <Script>404</Script>
+  </Accessory>
+  <Accessory id="405" rarity="Uncommon">
+    <Chapter>4</Chapter>
+    <Name textId="bep.libraryshop.Accessory.405.Name" />
+    <Description textId="bep.libraryshop.Accessory.405.Description" />
+    <Artwork packageId="@origin" cardId="406002" />
+    <Script>405</Script>
+  </Accessory>
+  <Accessory id="406" rarity="Uncommon">
+    <Chapter>4</Chapter>
+    <Name textId="bep.libraryshop.Accessory.406.Name" />
+    <Description textId="bep.libraryshop.Accessory.406.Description" />
+    <Artwork packageId="@origin" cardId="407002" />
+    <Script>406</Script>
+  </Accessory>
+  <Accessory id="407" rarity="Uncommon">
+    <Chapter>4</Chapter>
+    <Name textId="bep.libraryshop.Accessory.407.Name" />
+    <Description textId="bep.libraryshop.Accessory.407.Description" />
+    <Artwork packageId="@origin" cardId="401002" />
+    <Script>407</Script>
+  </Accessory>
+  <Accessory id="408" rarity="Rare">
+    <Chapter>4</Chapter>
+    <Name textId="bep.libraryshop.Accessory.408.Name" />
+    <Description textId="bep.libraryshop.Accessory.408.Description" />
+    <Artwork packageId="@origin" cardId="402007" />
+    <Script>408</Script>
+  </Accessory>
+  <Accessory id="409" rarity="Rare">
+    <Chapter>4</Chapter>
+    <Name textId="bep.libraryshop.Accessory.409.Name" />
+    <Description textId="bep.libraryshop.Accessory.409.Description" />
+    <Artwork packageId="@origin" cardId="403005" />
+    <Script>409</Script>
+  </Accessory>
+  <Accessory id="410" rarity="Unique">
+    <Chapter>4</Chapter>
+    <Name textId="bep.libraryshop.Accessory.410.Name" />
+    <Description textId="bep.libraryshop.Accessory.410.Description" />
+    <Artwork packageId="@origin" cardId="408002" />
+    <Script>410</Script>
+  </Accessory>
+  <Accessory id="411" rarity="Unique">
+    <Chapter>4</Chapter>
+    <Name textId="bep.libraryshop.Accessory.411.Name" />
+    <Description textId="bep.libraryshop.Accessory.411.Description" />
+    <Artwork packageId="@origin" cardId="406009" />
+    <Script>411</Script>
+  </Accessory>
+  <Accessory id="501" rarity="Common">
+    <Chapter>5</Chapter>
+    <Name textId="bep.libraryshop.Accessory.501.Name" />
+    <Description textId="bep.libraryshop.Accessory.501.Description" />
+    <Artwork packageId="@origin" cardId="501007" />
+    <Script>501</Script>
+  </Accessory>
+  <Accessory id="502" rarity="Common">
+    <Chapter>5</Chapter>
+    <Name textId="bep.libraryshop.Accessory.502.Name" />
+    <Description textId="bep.libraryshop.Accessory.502.Description" />
+    <Artwork packageId="@origin" cardId="502002" />
+    <Script>502</Script>
+  </Accessory>
+  <Accessory id="503" rarity="Common">
+    <Chapter>5</Chapter>
+    <Name textId="bep.libraryshop.Accessory.503.Name" />
+    <Description textId="bep.libraryshop.Accessory.503.Description" />
+    <Artwork packageId="@origin" cardId="507001" />
+    <Script>503</Script>
+  </Accessory>
+  <Accessory id="504" rarity="Common">
+    <Chapter>5</Chapter>
+    <Name textId="bep.libraryshop.Accessory.504.Name" />
+    <Description textId="bep.libraryshop.Accessory.504.Description" />
+    <Artwork packageId="@origin" cardId="504005" />
+    <Script>504</Script>
+  </Accessory>
+  <Accessory id="505" rarity="Uncommon">
+    <Chapter>5</Chapter>
+    <Name textId="bep.libraryshop.Accessory.505.Name" />
+    <Description textId="bep.libraryshop.Accessory.505.Description" />
+    <Artwork packageId="@origin" cardId="506006" />
+    <Script>505</Script>
+  </Accessory>
+  <Accessory id="506" rarity="Uncommon">
+    <Chapter>5</Chapter>
+    <Name textId="bep.libraryshop.Accessory.506.Name" />
+    <Description textId="bep.libraryshop.Accessory.506.Description" />
+    <Artwork packageId="@origin" cardId="505002" />
+    <Script>506</Script>
+  </Accessory>
+  <Accessory id="507" rarity="Uncommon">
+    <Chapter>5</Chapter>
+    <Name textId="bep.libraryshop.Accessory.507.Name" />
+    <Description textId="bep.libraryshop.Accessory.507.Description" />
+    <Artwork packageId="@origin" cardId="503009" />
+    <Script>507</Script>
+  </Accessory>
+  <Accessory id="508" rarity="Rare">
+    <Chapter>5</Chapter>
+    <Name textId="bep.libraryshop.Accessory.508.Name" />
+    <Description textId="bep.libraryshop.Accessory.508.Description" />
+    <Artwork packageId="@origin" cardId="507006" />
+    <Script>508</Script>
+  </Accessory>
+  <Accessory id="509" rarity="Rare">
+    <Chapter>5</Chapter>
+    <Name textId="bep.libraryshop.Accessory.509.Name" />
+    <Description textId="bep.libraryshop.Accessory.509.Description" />
+    <Artwork packageId="@origin" cardId="506001" />
+    <Script>509</Script>
+  </Accessory>
+  <Accessory id="510" rarity="Unique">
+    <Chapter>5</Chapter>
+    <Name textId="bep.libraryshop.Accessory.510.Name" />
+    <Description textId="bep.libraryshop.Accessory.510.Description" />
+    <Artwork packageId="@origin" cardId="501001" />
+    <Script>510</Script>
+  </Accessory>
+  <Accessory id="511" rarity="Unique">
+    <Chapter>5</Chapter>
+    <Name textId="bep.libraryshop.Accessory.511.Name" />
+    <Description textId="bep.libraryshop.Accessory.511.Description" />
+    <Artwork packageId="@origin" cardId="505004" />
+    <Script>511</Script>
+  </Accessory>
+  <Accessory id="601" rarity="Common">
+    <Chapter>6</Chapter>
+    <Name textId="bep.libraryshop.Accessory.601.Name" />
+    <Description textId="bep.libraryshop.Accessory.601.Description" />
+    <Artwork packageId="@origin" cardId="602001" />
+    <Script>601</Script>
+  </Accessory>
+  <Accessory id="602" rarity="Common">
+    <Chapter>6</Chapter>
+    <Name textId="bep.libraryshop.Accessory.602.Name" />
+    <Description textId="bep.libraryshop.Accessory.602.Description" />
+    <Artwork packageId="@origin" cardId="601002" />
+    <Script>602</Script>
+  </Accessory>
+  <Accessory id="603" rarity="Common">
+    <Chapter>6</Chapter>
+    <Name textId="bep.libraryshop.Accessory.603.Name" />
+    <Description textId="bep.libraryshop.Accessory.603.Description" />
+    <Artwork packageId="@origin" cardId="603003" />
+    <Script>603</Script>
+  </Accessory>
+  <Accessory id="604" rarity="Common">
+    <Chapter>6</Chapter>
+    <Name textId="bep.libraryshop.Accessory.604.Name" />
+    <Description textId="bep.libraryshop.Accessory.604.Description" />
+    <Artwork packageId="@origin" cardId="615006" />
+    <Script>604</Script>
+  </Accessory>
+  <Accessory id="605" rarity="Uncommon">
+    <Chapter>6</Chapter>
+    <Name textId="bep.libraryshop.Accessory.605.Name" />
+    <Description textId="bep.libraryshop.Accessory.605.Description" />
+    <Artwork packageId="@origin" cardId="608014" />
+    <Script>605</Script>
+  </Accessory>
+  <Accessory id="606" rarity="Uncommon">
+    <Chapter>6</Chapter>
+    <Name textId="bep.libraryshop.Accessory.606.Name" />
+    <Description textId="bep.libraryshop.Accessory.606.Description" />
+    <Artwork packageId="@origin" cardId="605008" />
+    <Script>606</Script>
+  </Accessory>
+  <Accessory id="607" rarity="Uncommon">
+    <Chapter>6</Chapter>
+    <Name textId="bep.libraryshop.Accessory.607.Name" />
+    <Description textId="bep.libraryshop.Accessory.607.Description" />
+    <Artwork packageId="@origin" cardId="609010" />
+    <Script>607</Script>
+  </Accessory>
+  <Accessory id="608" rarity="Rare">
+    <Chapter>6</Chapter>
+    <Name textId="bep.libraryshop.Accessory.608.Name" />
+    <Description textId="bep.libraryshop.Accessory.608.Description" />
+    <Artwork packageId="@origin" cardId="607003" />
+    <Script>608</Script>
+  </Accessory>
+  <Accessory id="609" rarity="Rare">
+    <Chapter>6</Chapter>
+    <Name textId="bep.libraryshop.Accessory.609.Name" />
+    <Description textId="bep.libraryshop.Accessory.609.Description" />
+    <Artwork packageId="@origin" cardId="606003" />
+    <Script>609</Script>
+  </Accessory>
+  <Accessory id="610" rarity="Unique">
+    <Chapter>6</Chapter>
+    <Name textId="bep.libraryshop.Accessory.610.Name" />
+    <Description textId="bep.libraryshop.Accessory.610.Description" />
+    <Artwork packageId="@origin" cardId="608015" />
+    <Script>610</Script>
+  </Accessory>
+  <Accessory id="611" rarity="Unique">
+    <Chapter>6</Chapter>
+    <Name textId="bep.libraryshop.Accessory.611.Name" />
+    <Description textId="bep.libraryshop.Accessory.611.Description" />
+    <Artwork packageId="@origin" cardId="609006" />
+    <Script>611</Script>
+  </Accessory>
+  <Accessory id="701" rarity="Common">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.701.Name" />
+    <Description textId="bep.libraryshop.Accessory.701.Description" />
+    <Artwork packageId="@origin" cardId="701003" />
+    <Script>701</Script>
+  </Accessory>
+  <Accessory id="702" rarity="Common">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.702.Name" />
+    <Description textId="bep.libraryshop.Accessory.702.Description" />
+    <Artwork packageId="@origin" cardId="701004" />
+    <Script>702</Script>
+  </Accessory>
+  <Accessory id="703" rarity="Common">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.703.Name" />
+    <Description textId="bep.libraryshop.Accessory.703.Description" />
+    <Artwork packageId="@origin" cardId="701009" />
+    <Script>703</Script>
+  </Accessory>
+  <Accessory id="704" rarity="Common">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.704.Name" />
+    <Description textId="bep.libraryshop.Accessory.704.Description" />
+    <Artwork packageId="@origin" cardId="702010" />
+    <Script>704</Script>
+  </Accessory>
+  <Accessory id="705" rarity="Uncommon">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.705.Name" />
+    <Description textId="bep.libraryshop.Accessory.705.Description" />
+    <Artwork packageId="@origin" cardId="704003" />
+    <Script>705</Script>
+  </Accessory>
+  <Accessory id="706" rarity="Uncommon">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.706.Name" />
+    <Description textId="bep.libraryshop.Accessory.706.Description" />
+    <Artwork packageId="@origin" cardId="701005" />
+    <Script>706</Script>
+  </Accessory>
+  <Accessory id="707" rarity="Uncommon">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.707.Name" />
+    <Description textId="bep.libraryshop.Accessory.707.Description" />
+    <Artwork packageId="@origin" cardId="704002" />
+    <Script>707</Script>
+  </Accessory>
+  <Accessory id="708" rarity="Rare">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.708.Name" />
+    <Description textId="bep.libraryshop.Accessory.708.Description" />
+    <Artwork packageId="@origin" cardId="704006" />
+    <Script>708</Script>
+  </Accessory>
+  <Accessory id="709" rarity="Rare">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.709.Name" />
+    <Description textId="bep.libraryshop.Accessory.709.Description" />
+    <Artwork packageId="@origin" cardId="704008" />
+    <Script>709</Script>
+  </Accessory>
+  <Accessory id="710" rarity="Unique">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.710.Name" />
+    <Description textId="bep.libraryshop.Accessory.710.Description" />
+    <Artwork packageId="@origin" cardId="701001" />
+    <Script>710</Script>
+  </Accessory>
+  <Accessory id="711" rarity="Unique">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.711.Name" />
+    <Description textId="bep.libraryshop.Accessory.711.Description" />
+    <Artwork packageId="@origin" cardId="704013" />
+    <Script>711</Script>
+  </Accessory>
+  <Accessory id="801" rarity="Common">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.801.Name" />
+    <Description textId="bep.libraryshop.Accessory.801.Description" />
+    <Artwork packageId="@origin" cardId="702010" />
+    <Script>801</Script>
+  </Accessory>
+  <Accessory id="802" rarity="Common">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.802.Name" />
+    <Description textId="bep.libraryshop.Accessory.802.Description" />
+    <Artwork packageId="@origin" cardId="704010" />
+    <Script>802</Script>
+  </Accessory>
+  <Accessory id="803" rarity="Common">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.803.Name" />
+    <Description textId="bep.libraryshop.Accessory.803.Description" />
+    <Artwork packageId="@origin" cardId="704016" />
+    <Script>803</Script>
+  </Accessory>
+  <Accessory id="804" rarity="Common">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.804.Name" />
+    <Description textId="bep.libraryshop.Accessory.804.Description" />
+    <Artwork packageId="@origin" cardId="704008" />
+    <Script>804</Script>
+  </Accessory>
+  <Accessory id="805" rarity="Uncommon">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.805.Name" />
+    <Description textId="bep.libraryshop.Accessory.805.Description" />
+    <Artwork packageId="@origin" cardId="704015" />
+    <Script>805</Script>
+  </Accessory>
+  <Accessory id="806" rarity="Uncommon">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.806.Name" />
+    <Description textId="bep.libraryshop.Accessory.806.Description" />
+    <Artwork packageId="@origin" cardId="704003" />
+    <Script>806</Script>
+  </Accessory>
+  <Accessory id="807" rarity="Uncommon">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.807.Name" />
+    <Description textId="bep.libraryshop.Accessory.807.Description" />
+    <Artwork packageId="@origin" cardId="704005" />
+    <Script>807</Script>
+  </Accessory>
+  <Accessory id="808" rarity="Rare">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.808.Name" />
+    <Description textId="bep.libraryshop.Accessory.808.Description" />
+    <Artwork packageId="@origin" cardId="704006" />
+    <Script>808</Script>
+  </Accessory>
+  <Accessory id="809" rarity="Rare">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.809.Name" />
+    <Description textId="bep.libraryshop.Accessory.809.Description" />
+    <Artwork packageId="@origin" cardId="704001" />
+    <Script>809</Script>
+  </Accessory>
+  <Accessory id="810" rarity="Unique">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.810.Name" />
+    <Description textId="bep.libraryshop.Accessory.810.Description" />
+    <Artwork packageId="@origin" cardId="704002" />
+    <Script>810</Script>
+  </Accessory>
+  <Accessory id="811" rarity="Unique">
+    <Chapter>7</Chapter>
+    <Name textId="bep.libraryshop.Accessory.811.Name" />
+    <Description textId="bep.libraryshop.Accessory.811.Description" />
+    <Artwork packageId="@origin" cardId="704004" />
+    <Script>811</Script>
+  </Accessory>
+</LibraryShop>

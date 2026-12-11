@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manual version="1">
+  <Category id="extrahand">
+    <Title><jp>追加手札</jp><en>Extended Hands</en></Title>
+    <Entry id="extendedHands">
+      <Title><jp>拡張手札</jp><en>Extended hands</en></Title>
+      <Page>
+        <Text>
+          <jp>表示中の司書の拡張手札にページがあると、E.G.O切り替えボタンの上に六角形の展開ボタンが現れます。すべて空になるとボタンも消えます。展開すると、最初の手札が右上に現れ、続く手札は左上・右上と交互に並びます。各アイコンの右下はその手札の枚数です。アイコンを押すとその手札に切り替わり、もう一度押すと通常手札に戻ります。</jp>
+          <en>The hexagonal button appears above the E.G.O toggle when the librarian you are viewing has pages in an extended hand. It disappears when all their extended hands are empty. Click it to see the first hand above and to the right. The others continue upward, first left, then right. Each icon shows its page count at the lower right. Click an icon to open that hand. Click it again to return to your normal hand.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/ExtendedHands.png</Image>
+      </Page>
+    </Entry>
+  </Category>
+</Manual>

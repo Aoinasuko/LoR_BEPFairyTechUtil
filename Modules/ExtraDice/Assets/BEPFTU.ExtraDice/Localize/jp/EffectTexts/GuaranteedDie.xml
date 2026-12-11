@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPGuaranteedDie">
+      <Name>必勝ダイス</Name>
+      <Desc>出目にかかわらずマッチに勝利する。広域ページの攻防と必勝ダイス同士のマッチには通常のルールを適用する。</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPCoinDie">
+      <Name>コイン</Name>
+      <Desc>同じページの直前のダイスから、バフ・威力補正前の出目を引き継ぐ（負の値・出目がない場合は0）。「基礎威力」があるページの最初のコインはその値から始まる。表なら表示値を加減算し、表・裏ともにコイン自身の威力補正を受ける。最小値・最大値の変動は受けない。表の基本確率は50%。ポジティブ感情コインが1枚多いごとに4ポイント上昇し、ネガティブなら低下する（10～90%）。このページでコインを振った場合、終了時に表が裏以上ならポジティブ、裏が多ければネガティブ感情コインを1枚得る。</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

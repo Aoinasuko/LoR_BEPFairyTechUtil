@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <PackagePath Condition="'$(PackagePath)' == ''">$(MSBuildThisFileDirectory)..\..\dist\B.E.P Fairy Tech Util</PackagePath>
+    <RunArguments>"$(PackagePath)" "$(GameManaged)" "$(HermesPath)"</RunArguments>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BEPFTU.Base" HintPath="$(PackagePath)\Assemblies\HermesAssemblies\BEPFTU.Base.dll" Private="false" />
+    <Reference Include="System.IO.Compression;System.IO.Compression.FileSystem" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<localize>
+  <text id="bep.savebattleformation.Title">階層の編成</text>
+  <text id="bep.savebattleformation.Save">保存</text>
+  <text id="bep.savebattleformation.Load">呼び出す</text>
+  <text id="bep.savebattleformation.Back">戻る</text>
+  <text id="bep.savebattleformation.Previous">前へ</text>
+  <text id="bep.savebattleformation.Next">次へ</text>
+  <text id="bep.savebattleformation.Empty">空き枠</text>
+  <text id="bep.savebattleformation.SlotDetails">{0} ・ 司書{1}人</text>
+  <text id="bep.savebattleformation.ClearFloor">この階の装備を解除</text>
+  <text id="bep.savebattleformation.ClearAll">全階の装備を解除</text>
+  <text id="bep.savebattleformation.ConfirmFloor">{0}の司書の帰属を解除し、バトルページとコアページを外しますか？</text>
+  <text id="bep.savebattleformation.ConfirmAll">全階の司書の帰属を解除し、バトルページとコアページを外しますか？</text>
+  <text id="bep.savebattleformation.NameHint">編成名を入力</text>
+  <text id="bep.savebattleformation.OverwritePrompt">保存枠 {0} の編成を上書きしますか？</text>
+  <text id="bep.savebattleformation.DefaultName">{0}の編成</text>
+  <text id="bep.savebattleformation.Saved">保存しました</text>
+  <text id="bep.savebattleformation.Partial">一部変更できないキャラが存在しました</text>
+  <text id="bep.savebattleformation.Loaded">編成を呼び出しました</text>
+  <text id="bep.savebattleformation.LoadPartial">読み込みが完了しました。一部変更できませんでした（{0}）</text>
+  <text id="bep.savebattleformation.NameSeparator">、</text>
+  <text id="bep.savebattleformation.LibrarianSlot">司書枠{0}</text>
+  <text id="bep.savebattleformation.Cleared">装備を解除しました</text>
+  <text id="bep.savebattleformation.Failed">操作を完了できませんでした。詳しくはPlayer.logをご確認ください。</text>
+  <text id="bep.savebattleformation.InvalidName">編成名を1～{0}文字で入力してください。</text>
+  <text id="bep.savebattleformation.UnreadableSlot">読み込めない保存枠</text>
+</localize>

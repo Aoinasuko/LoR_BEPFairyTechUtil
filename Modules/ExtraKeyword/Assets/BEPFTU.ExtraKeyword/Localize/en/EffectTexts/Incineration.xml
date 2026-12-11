@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPIncineration">
+      <Name>Incineration</Name>
+      <Desc>Hover over this page in your hand and press Tab to pay the indicated Light cost, discard the page, and activate its effect.</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

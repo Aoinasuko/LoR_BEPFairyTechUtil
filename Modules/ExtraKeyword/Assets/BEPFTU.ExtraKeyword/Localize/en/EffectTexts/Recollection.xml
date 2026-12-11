@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <effectTextList>
+    <BattleEffectText ID="BEPReturnCardBuff">
+      <Name>Reminiscence</Name>
+      <Desc>The number of pages in this character’s Reminiscence hand. The number above each page shows how many Scenes remain.</Desc>
+    </BattleEffectText>
+    
+    <BattleEffectText ID="BEPReturnCard">
+      <Name>Reminiscence X</Name>
+      <Desc>On use, move this page to the Reminiscence hand. It cannot be used there. It returns to your hand at the start of the Xth Scene after use.</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

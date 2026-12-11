@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<localize>
+  <text id="bep.inscribedreceptions.Title">追記の連戦</text>
+  <text id="bep.inscribedreceptions.RequiresPageAppend">「追記の連戦」を遊ぶには「ページ追記」を有効にしてください。</text>
+  <text id="bep.inscribedreceptions.Score">{0} 連勝  ／  最高 {1}</text>
+  <text id="bep.inscribedreceptions.NoGuests">接待できる敵が見つかりません。</text>
+  <text id="bep.inscribedreceptions.StartFailed">連戦を開始できません。</text>
+  <text id="bep.inscribedreceptions.NoCards">使用できる戦闘ページがありません。</text>
+  <text id="bep.inscribedreceptions.NextActFailed">次の舞台を準備できなかったため、連戦を終了しました。</text>
+</localize>

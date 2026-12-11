@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LibraryShop version="1">
+  <Product id="101" kind="Accessory" itemId="101" price="50">
+    <Unlock chapter="1" />
+  </Product>
+  <Product id="102" kind="Accessory" itemId="102" price="50">
+    <Unlock chapter="1" />
+  </Product>
+  <Product id="103" kind="Accessory" itemId="103" price="50">
+    <Unlock chapter="1">
+      <SoldBattlePage packageId="@origin" id="103004" />
+    </Unlock>
+  </Product>
+  <Product id="104" kind="Accessory" itemId="104" price="50">
+    <Unlock chapter="1">
+      <SoldBattlePage packageId="@origin" id="104006" />
+    </Unlock>
+  </Product>
+  <Product id="105" kind="Accessory" itemId="105" price="100">
+    <Unlock chapter="1" />
+  </Product>
+  <Product id="106" kind="Accessory" itemId="106" price="100">
+    <Unlock chapter="1">
+      <SoldBattlePage packageId="@origin" id="101006" />
+    </Unlock>
+  </Product>
+  <Product id="107" kind="Accessory" itemId="107" price="100">
+    <Unlock chapter="1">
+      <SoldBattlePage packageId="@origin" id="103003" />
+    </Unlock>
+  </Product>
+  <Product id="108" kind="Accessory" itemId="108" price="300">
+    <Unlock chapter="1">
+      <SoldBattlePage packageId="@origin" id="102001" />
+    </Unlock>
+  </Product>
+  <Product id="109" kind="Accessory" itemId="109" price="300">
+    <Unlock chapter="1">
+      <SoldBattlePage packageId="@origin" id="104004" />
+    </Unlock>
+  </Product>
+  <Product id="110" kind="Accessory" itemId="110" price="500">
+    <Unlock chapter="1">
+      <SoldBattlePage packageId="@origin" id="101002" />
+    </Unlock>
+  </Product>
+  <Product id="111" kind="Accessory" itemId="111" price="500">
+    <Unlock chapter="1">
+      <SoldBattlePage packageId="@origin" id="103001" />
+    </Unlock>
+  </Product>
+  <Product id="201" kind="Accessory" itemId="201" price="50">
+    <Unlock chapter="2" />
+  </Product>
+  <Product id="202" kind="Accessory" itemId="202" price="50">
+    <Unlock chapter="2" />
+  </Product>
+  <Product id="203" kind="Accessory" itemId="203" price="50">
+    <Unlock chapter="2" />
+  </Product>
+  <Product id="204" kind="Accessory" itemId="204" price="50">
+    <Unlock chapter="2">
+      <SoldBattlePage packageId="@origin" id="202009" />
+    </Unlock>
+  </Product>
+  <Product id="205" kind="Accessory" itemId="205" price="100">
+    <Unlock chapter="2" />
+  </Product>
+  <Product id="206" kind="Accessory" itemId="206" price="100">
+    <Unlock chapter="2">
+      <SoldBattlePage packageId="@origin" id="202002" />
+    </Unlock>
+  </Product>
+  <Product id="207" kind="Accessory" itemId="207" price="100">
+    <Unlock chapter="2">
+      <SoldBattlePage packageId="@origin" id="201006" />
+    </Unlock>
+  </Product>
+  <Product id="208" kind="Accessory" itemId="208" price="300">
+    <Unlock chapter="2">
+      <SoldBattlePage packageId="@origin" id="202004" />
+    </Unlock>
+  </Product>
+  <Product id="209" kind="Accessory" itemId="209" price="300">
+    <Unlock chapter="2">
+      <SoldBattlePage packageId="@origin" id="201005" />
+    </Unlock>
+  </Product>
+  <Product id="210" kind="Accessory" itemId="210" price="500">
+    <Unlock chapter="2">
+      <SoldBattlePage packageId="@origin" id="202008" />
+    </Unlock>
+  </Product>
+  <Product id="211" kind="Accessory" itemId="211" price="500">
+    <Unlock chapter="2">
+      <SoldBattlePage packageId="@origin" id="201003" />
+    </Unlock>
+  </Product>
+  <Product id="301" kind="Accessory" itemId="301" price="100">
+    <Unlock chapter="3" />
+  </Product>
+  <Product id="302" kind="Accessory" itemId="302" price="100">
+    <Unlock chapter="3" />
+  </Product>
+  <Product id="303" kind="Accessory" itemId="303" price="100">
+    <Unlock chapter="3" />
+  </Product>
+  <Product id="304" kind="Accessory" itemId="304" price="100">
+    <Unlock chapter="3" />
+  </Product>
+  <Product id="305" kind="Accessory" itemId="305" price="300">
+    <Unlock chapter="3" />
+  </Product>
+  <Product id="306" kind="Accessory" itemId="306" price="300">
+    <Unlock chapter="3">
+      <SoldBattlePage packageId="@origin" id="302005" />
+    </Unlock>
+  </Product>
+  <Product id="307" kind="Accessory" itemId="307" price="300">
+    <Unlock chapter="3">
+      <SoldBattlePage packageId="@origin" id="301004" />
+    </Unlock>
+  </Product>
+  <Product id="308" kind="Accessory" itemId="308" price="500">
+    <Unlock chapter="3">
+      <SoldBattlePage packageId="@origin" id="302004" />
+    </Unlock>
+  </Product>
+  <Product id="309" kind="Accessory" itemId="309" price="500">
+    <Unlock chapter="3">
+      <SoldBattlePage packageId="@origin" id="303005" />
+    </Unlock>
+  </Product>
+  <Product id="310" kind="Accessory" itemId="310" price="1000">
+    <Unlock chapter="3">
+      <SoldBattlePage packageId="@origin" id="301007" />
+    </Unlock>
+  </Product>
+  <Product id="311" kind="Accessory" itemId="311" price="1000">
+    <Unlock chapter="3">
+      <SoldBattlePage packageId="@origin" id="302001" />
+    </Unlock>
+  </Product>
+  <Product id="401" kind="Accessory" itemId="401" price="100">
+    <Unlock chapter="4" />
+  </Product>
+  <Product id="402" kind="Accessory" itemId="402" price="100">
+    <Unlock chapter="4" />
+  </Product>
+  <Product id="403" kind="Accessory" itemId="403" price="100">
+    <Unlock chapter="4" />
+  </Product>
+  <Product id="404" kind="Accessory" itemId="404" price="100">
+    <Unlock chapter="4" />
+  </Product>
+  <Product id="405" kind="Accessory" itemId="405" price="300">
+    <Unlock chapter="4" />
+  </Product>
+  <Product id="406" kind="Accessory" itemId="406" price="300">
+    <Unlock chapter="4" />
+  </Product>
+  <Product id="407" kind="Accessory" itemId="407" price="300">
+    <Unlock chapter="4">
+      <SoldBattlePage packageId="@origin" id="401002" />
+    </Unlock>
+  </Product>
+  <Product id="408" kind="Accessory" itemId="408" price="500">
+    <Unlock chapter="4">
+      <SoldBattlePage packageId="@origin" id="402007" />
+    </Unlock>
+  </Product>
+  <Product id="409" kind="Accessory" itemId="409" price="500">
+    <Unlock chapter="4">
+      <SoldBattlePage packageId="@origin" id="403005" />
+    </Unlock>
+  </Product>
+  <Product id="410" kind="Accessory" itemId="410" price="1000">
+    <Unlock chapter="4">
+      <SoldBattlePage packageId="@origin" id="408002" />
+    </Unlock>
+  </Product>
+  <Product id="411" kind="Accessory" itemId="411" price="1000">
+    <Unlock chapter="4">
+      <SoldBattlePage packageId="@origin" id="406009" />
+    </Unlock>
+  </Product>
+  <Product id="501" kind="Accessory" itemId="501" price="300">
+    <Unlock chapter="5" />
+  </Product>
+  <Product id="502" kind="Accessory" itemId="502" price="300">
+    <Unlock chapter="5" />
+  </Product>
+  <Product id="503" kind="Accessory" itemId="503" price="300">
+    <Unlock chapter="5" />
+  </Product>
+  <Product id="504" kind="Accessory" itemId="504" price="300">
+    <Unlock chapter="5" />
+  </Product>
+  <Product id="505" kind="Accessory" itemId="505" price="500">
+    <Unlock chapter="5" />
+  </Product>
+  <Product id="506" kind="Accessory" itemId="506" price="500">
+    <Unlock chapter="5" />
+  </Product>
+  <Product id="507" kind="Accessory" itemId="507" price="500">
+    <Unlock chapter="5" />
+  </Product>
+  <Product id="508" kind="Accessory" itemId="508" price="1000">
+    <Unlock chapter="5">
+      <SoldBattlePage packageId="@origin" id="507006" />
+    </Unlock>
+  </Product>
+  <Product id="509" kind="Accessory" itemId="509" price="1000">
+    <Unlock chapter="5">
+      <SoldBattlePage packageId="@origin" id="506001" />
+    </Unlock>
+  </Product>
+  <Product id="510" kind="Accessory" itemId="510" price="2000">
+    <Unlock chapter="5">
+      <SoldBattlePage packageId="@origin" id="501001" />
+    </Unlock>
+  </Product>
+  <Product id="511" kind="Accessory" itemId="511" price="2000">
+    <Unlock chapter="5">
+      <SoldBattlePage packageId="@origin" id="505004" />
+    </Unlock>
+  </Product>
+  <Product id="601" kind="Accessory" itemId="601" price="300">
+    <Unlock chapter="6" />
+  </Product>
+  <Product id="602" kind="Accessory" itemId="602" price="300">
+    <Unlock chapter="6" />
+  </Product>
+  <Product id="603" kind="Accessory" itemId="603" price="300">
+    <Unlock chapter="6" />
+  </Product>
+  <Product id="604" kind="Accessory" itemId="604" price="300">
+    <Unlock chapter="6" />
+  </Product>
+  <Product id="605" kind="Accessory" itemId="605" price="500">
+    <Unlock chapter="6" />
+  </Product>
+  <Product id="606" kind="Accessory" itemId="606" price="500">
+    <Unlock chapter="6" />
+  </Product>
+  <Product id="607" kind="Accessory" itemId="607" price="500">
+    <Unlock chapter="6" />
+  </Product>
+  <Product id="608" kind="Accessory" itemId="608" price="1000">
+    <Unlock chapter="6" />
+  </Product>
+  <Product id="609" kind="Accessory" itemId="609" price="1000">
+    <Unlock chapter="6">
+      <SoldBattlePage packageId="@origin" id="606003" />
+    </Unlock>
+  </Product>
+  <Product id="610" kind="Accessory" itemId="610" price="2000">
+    <Unlock chapter="6">
+      <SoldBattlePage packageId="@origin" id="608015" />
+    </Unlock>
+  </Product>
+  <Product id="611" kind="Accessory" itemId="611" price="2000">
+    <Unlock chapter="6">
+      <SoldBattlePage packageId="@origin" id="609006" />
+    </Unlock>
+  </Product>
+  <Product id="701" kind="Accessory" itemId="701" price="500">
+    <Unlock chapter="7" />
+  </Product>
+  <Product id="702" kind="Accessory" itemId="702" price="500">
+    <Unlock chapter="7" />
+  </Product>
+  <Product id="703" kind="Accessory" itemId="703" price="500">
+    <Unlock chapter="7" />
+  </Product>
+  <Product id="704" kind="Accessory" itemId="704" price="500">
+    <Unlock chapter="7" />
+  </Product>
+  <Product id="705" kind="Accessory" itemId="705" price="1000">
+    <Unlock chapter="7" />
+  </Product>
+  <Product id="706" kind="Accessory" itemId="706" price="1000">
+    <Unlock chapter="7" />
+  </Product>
+  <Product id="707" kind="Accessory" itemId="707" price="1000">
+    <Unlock chapter="7" />
+  </Product>
+  <Product id="708" kind="Accessory" itemId="708" price="2000">
+    <Unlock chapter="7" />
+  </Product>
+  <Product id="709" kind="Accessory" itemId="709" price="2000">
+    <Unlock chapter="7">
+      <SoldBattlePage packageId="@origin" id="704008" />
+    </Unlock>
+  </Product>
+  <Product id="710" kind="Accessory" itemId="710" price="5000">
+    <Unlock chapter="7">
+      <SoldBattlePage packageId="@origin" id="701001" />
+    </Unlock>
+  </Product>
+  <Product id="711" kind="Accessory" itemId="711" price="5000">
+    <Unlock chapter="7">
+      <SoldBattlePage packageId="@origin" id="704012" />
+    </Unlock>
+  </Product>
+  <Product id="801" kind="Accessory" itemId="801" price="1000">
+    <Unlock chapter="7" gameClear="true" />
+  </Product>
+  <Product id="802" kind="Accessory" itemId="802" price="1000">
+    <Unlock chapter="7" gameClear="true" />
+  </Product>
+  <Product id="803" kind="Accessory" itemId="803" price="1000">
+    <Unlock chapter="7" gameClear="true" />
+  </Product>
+  <Product id="804" kind="Accessory" itemId="804" price="1000">
+    <Unlock chapter="7" gameClear="true" />
+  </Product>
+  <Product id="805" kind="Accessory" itemId="805" price="2000">
+    <Unlock chapter="7" gameClear="true" />
+  </Product>
+  <Product id="806" kind="Accessory" itemId="806" price="2000">
+    <Unlock chapter="7" gameClear="true" />
+  </Product>
+  <Product id="807" kind="Accessory" itemId="807" price="2000">
+    <Unlock chapter="7" gameClear="true" />
+  </Product>
+  <Product id="808" kind="Accessory" itemId="808" price="5000">
+    <Unlock chapter="7" gameClear="true" />
+  </Product>
+  <Product id="809" kind="Accessory" itemId="809" price="5000">
+    <Unlock chapter="7" gameClear="true" />
+  </Product>
+  <Product id="810" kind="Accessory" itemId="810" price="10000">
+    <Unlock chapter="7" gameClear="true">
+      <SoldBattlePage packageId="@origin" id="704002" />
+    </Unlock>
+  </Product>
+  <Product id="811" kind="Accessory" itemId="811" price="10000">
+    <Unlock chapter="7" gameClear="true">
+      <SoldBattlePage packageId="@origin" id="704004" />
+    </Unlock>
+  </Product>
+  <Product id="4" kind="KeyPage" packageId="@origin" itemId="200004" price="8" />
+  <Product id="5" kind="BattlePage" packageId="@origin" itemId="101002" price="2" />
+  <Product id="6" kind="BattlePage" packageId="@origin" itemId="101004" price="2" />
+  <Product id="7" kind="BattlePage" packageId="@origin" itemId="101005" price="4" />
+  <Product id="8" kind="BattlePage" packageId="@origin" itemId="101006" price="4" />
+  <Product id="9" kind="BattlePage" packageId="@origin" itemId="101001" price="8" />
+  <Product id="10" kind="BattlePage" packageId="@origin" itemId="101003" price="8" />
+  <Product id="11" kind="BattlePage" packageId="@origin" itemId="102001" price="8" />
+  <Product id="12" kind="BattlePage" packageId="@origin" itemId="102002" price="4" />
+  <Product id="13" kind="BattlePage" packageId="@origin" itemId="102003" price="8" />
+  <Product id="14" kind="BattlePage" packageId="@origin" itemId="102004" price="2" />
+  <Product id="15" kind="BattlePage" packageId="@origin" itemId="102005" price="4" />
+  <Product id="16" kind="BattlePage" packageId="@origin" itemId="102006" price="2" />
+</LibraryShop>

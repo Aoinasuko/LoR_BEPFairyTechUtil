@@ -1,0 +1,117 @@
+window.BEPDocs = window.BEPDocs || {};
+window.BEPDocs["api-en"] = [
+  {
+    id: "api-integration", title: "Referencing the DLLs",
+    html: `<p>Compile your content DLL against the modules it uses and the game’s managed assemblies. Device Of Hermes initializes Util’s Base module. Base registers the selected modules with Ruina, so load content mods after Util.</p>
+<table><thead><tr><th>Reference in the installed Util package</th><th>Use</th></tr></thead><tbody>
+<tr><td><code>Assemblies/HermesAssemblies/BEPFTU.Base.dll</code></td><td>Feature selection, save paths and the shared Resonance context types.</td></tr>
+<tr><td><code>Features/&lt;id&gt;/BEPFTU.&lt;id&gt;.dll</code></td><td>The implementation for an optional feature or for ExtraMenu. Preserve case, for example <code>Features/ExtraHand/BEPFTU.ExtraHand.dll</code>.</td></tr>
+</tbody></table>
+<p>Set reference copy-local to false. Ship your own assembly with your mod and list the required Util features in its description so players can enable them. A type’s namespace and the name of the assembly that declares it can differ. For instance, <code>BEPKeywordSet.DiceUtilities</code> lives in <code>BEPFTU.ExtraDice.dll</code>.</p>
+<p><code>LorId</code>, <code>BattleUnitModel</code>, <code>DiceCardAbilityBase</code> and the invitation panel belong to the game. Battle event dispatch and mod initialization through Device Of Hermes belong to Hermes. The contracts below are declared by Util. Static XML declarations can be used without compiling a content DLL unless they name a custom script or button callback.</p>`
+  },
+  {
+    id: "api-base", title: "Active features and save paths",
+    html: `<p><code>BEPFTU.Base.Features</code> exposes the module catalog after Base initializes. <code>IsActive(id)</code> reports a successful registration in the current session. <code>IsEnabled(id)</code> reads the selection for the next launch. The two values can differ after the player changes settings, or if registration failed.</p>
+<pre><code>bool diceAvailable = BEPFTU.Base.Features.IsActive("ExtraDice");</code></pre>
+<p><code>All</code> enumerates <code>Feature</code> records (<code>Id</code>, <code>Dll</code>, <code>Required</code>, <code>Japanese</code>, <code>English</code>). <code>Active</code> enumerates the IDs registered this session. <code>SetEnabled(string id, bool enabled)</code> saves the choice and updates prerequisites or dependents. Pass an ID from the catalog. Base and ExtraMenu are required. To support an optional integration, also keep its types out of the methods and classes that must load when its DLL is absent.</p>
+<p><code>BEPFTU.Base.ModPaths.PackageId</code> is <code>bep.fairytechutil</code>. <code>ModRoot</code> is the installed Util directory. <code>SaveFolder(string feature)</code> accepts one directory name and creates that directory under the game profile’s <code>B.E.P Fairy Tech Util</code> folder. <code>LegacyCopy(sourceFile, feature, destinationFileName)</code> copies an existing file only when the destination is missing. A mod adding its own data should choose a distinct folder name.</p>`
+  },
+  {
+    id: "api-menu", title: "Extra menu callbacks",
+    html: `<p>In <code>BEPFTU.ExtraMenu/Buttons.xml</code>, the <code>Action</code> element names the declaring assembly (simple name), fully qualified type and method. Put a public static parameterless method returning <code>void</code> on a public type in the providing mod. An optional <code>visibleWhen</code> on the same type must return <code>bool</code>. The menu calls the visibility check while building its choices, so keep that check free of side effects.</p>
+<pre><code>namespace ExampleMod
+{
+    public static class MenuActions
+    {
+        public static bool CanShow() =&gt; BEPFTU.Base.Features.IsActive("PageAppend");
+        public static void Show() =&gt; UnityEngine.Debug.Log("Example button selected");
+    }
+}</code></pre>
+<pre><code>&lt;Action assembly="ExampleMod" type="ExampleMod.MenuActions"
+        method="Show" visibleWhen="CanShow" /&gt;</code></pre>
+<p>Built-in menu actions provide <code>IsAvailable()</code> along with <code>BEPSaveBattleFormation.ExMenuActions.Open()</code>, <code>BEPPageAppend.ExMenuActions.OpenInscription()</code> and <code>OpenCoreFusion()</code>, <code>BEPRaidBattle.ExMenuActions.OpenRaids()</code> or <code>BEPLibraryShop.ExMenuActions.OpenShop()</code>. Each requires its owning module and the corresponding game screen. ExtraManual registers its content through XML.</p>`
+  },
+  {
+    id: "api-hands", title: "Extra hand scripts and page movement",
+    html: `<p><code>BEPFTU.ExtraHand.dll</code> owns the <code>BEPKeywordSet.ExtendedHand_*</code> types. A hand declared with local ID <code>reserve</code> by package <code>example.mod</code> has runtime ID <code>example.mod:reserve</code>. <code>ExtendedHand_Catalog.Find(id)</code> returns its definition or null. <code>GetDefaultHand(LorId)</code> returns a registered routing ID or null.</p>
+<p><code>ExtendedHand_Runtime.MoveTo</code> moves a physical page while preserving its state. <code>AddNew</code> creates a battle copy from a printed ID and returns null on failure. <code>GetPages</code> snapshots unassigned pages, and <code>GetHandId</code> returns null for a page outside an unassigned extra-hand slot. <code>ReturnToHand</code> moves an eligible copy back to the ordinary hand. Subscribe to <code>Changed</code> to refresh your view for the affected unit and unsubscribe when the view closes.</p>
+<pre><code>public static bool Store(BattleUnitModel unit, BattleDiceCardModel page)
+{
+    return BEPKeywordSet.ExtendedHand_Runtime.MoveTo(unit, page, "example.mod:reserve");
+}</code></pre>
+<h3>Customize an individual hand</h3>
+<p>Set <code>&lt;Script&gt;Reserve&lt;/Script&gt;</code> on the hand and declare a public concrete <code>BEPExtraHand_Reserve</code> with a public parameterless constructor. Util creates an instance for each owner/hand pair. A transfer calls <code>OnPageMoved</code> on departure and <code>OnPageAdded</code> on arrival. Other hooks include <code>OnPageUsed</code>, <code>OnStartBattle</code>, <code>OnRoundStart</code> and <code>OnRoundEnd</code>. <code>OnDrawPage</code> can set the displayed <code>Tint</code> and optional <code>Number</code> for that draw.</p>
+<pre><code>public sealed class BEPExtraHand_Reserve : BEPKeywordSet.BEPExtraHand_Base
+{
+    public override void OnDrawPage(BattleDiceCardModel page,
+        BEPKeywordSet.ExtendedHand_PageVisual visual)
+    {
+        visual.Number = BEPKeywordSet.ExtendedHand_Runtime.GetPages(Owner, HandId).Count;
+    }
+}</code></pre>`
+  },
+  {
+    id: "api-dice", title: "Coins, special dice and Resonance",
+    html: `<p>Use <code>BEPKeywordSet.DiceUtilities</code> from <code>BEPFTU.ExtraDice.dll</code>. <code>TryConvertToCoin(page, diceIndex, coinPower, resonance)</code> operates on a single playing page and takes a zero-based printed die index. <code>SetBasePower</code> sets the signed base for its first coin. <code>TryGetCoinResult</code> returns the last recorded flip for the die. Check its boolean return before using the two outputs. A heads result can have a delta of zero.</p>
+<pre><code>public static bool DidRollHeads(BattleDiceBehavior die)
+{
+    return BEPKeywordSet.DiceUtilities.TryGetCoinResult(die, out bool heads, out _)
+        &amp;&amp; heads;
+}</code></pre>
+<p><code>MarkNonStandardDie(LOR_DiceSystem.DiceBehaviour definition)</code> marks a custom definition and its future native copies. <code>IsNonStandardDie(BattleDiceBehavior die)</code> checks a live die, including counter dice and the special types recognized by Util.</p>
+<h3>Choose the timing for a Resonance effect</h3>
+<p><code>GetResonance(Faction)</code> and the owner overload read that side’s heads in the current Scene. <code>TryGetResonanceAtRoll</code> returns the value immediately after this coin’s roll. <code>TryGetResonanceAtEvent</code> reads the current value for a live coin at hit/clash time. <code>TryGetResonanceOnUse</code> reads the value when a page is used. <code>HasResonance*</code> tests an inclusive threshold.</p>
+<p>Implement <code>BEPKeywordSet.IResonanceListener.OnResonanceEvent(Resonance_Context context)</code> on an equipped passive, a playing page’s ability, or a coin die’s ability. Reference Base as well as ExtraDice for <code>Resonance_Context</code> and <code>Resonance_Timing</code>. The context exposes <code>Page</code>, <code>Owner</code>, <code>Target</code>, <code>Die</code>, <code>Timing</code> and <code>Resonance</code>. A page-use event can have no die. Its timings are <code>OnRoll</code>, <code>OnUse</code>, <code>OnHit</code>, <code>OnClashWin</code> and <code>OnClashLose</code>.</p>`
+  },
+  {
+    id: "api-keywords", title: "Keywords and physical page state",
+    html: `<p><code>BEPKeywordSet.Keyword_Utilities</code> in <code>BEPFTU.ExtraKeyword.dll</code> works with a specific unit or battle copy. <code>BEPKeywordSet.Page_Keywords</code> reads the configuration for a printed <code>LorId</code>. Choose the former for changes made during battle and the latter to inspect a page definition.</p>
+<table><thead><tr><th>Mechanic</th><th>Methods and usage</th></tr></thead><tbody>
+<tr><td>Reminiscence</td><td><code>ReturnCard(owner, page, turn)</code> starts a wait. <code>AddTurnReturnCard</code> adjusts it by a signed number of Scenes. <code>TryGetRecollectionRemaining</code> checks one physical page. <code>GetRecollectionPages</code> snapshots the waiting copies.</td></tr>
+<tr><td>Evolution</td><td><code>IsEvolutionPage</code> checks the current face. <code>IsEvolvedPage</code> checks the history of that particular copy. <code>AdvanceEvolutionInHand</code> advances it by one use.</td></tr>
+<tr><td>Incineration</td><td><code>CanIncinerate(owner, page)</code> also checks ownership/hand and available Light. For Evolution and Incineration counts, choose <code>Scene</code>, <code>Wave</code> or <code>Reception</code> and a scope of <code>Self</code> or <code>All</code>.</td></tr>
+<tr><td>Other queries</td><td><code>IsBannedPage</code> checks restrictions. <code>AddInstantNextScene</code> schedules Instant for the next Scene. <code>Page_Keywords</code> also queries Choice targets, Incineration cost, base power and Group Combat count.</td></tr></tbody></table>
+<h3>Ability hooks</h3>
+<p>A <code>Recollection_Ability</code> subclass can override <code>UnconfiguredWait</code> as a fallback for a page without an XML wait. Call the base use hook at the point where a conditional ability should start its wait. Active passives can implement <code>Recollection_IWaitModifier.AdditionalRecollectionWait(page)</code> to adjust the scripted countdown. Subclass <code>Incineration_Ability</code> and implement <code>OnIncinerate(owner, page)</code> to run an XML-selected burn effect.</p>
+<p>For a generated page, <code>Page_Keywords.SetGeneratedPageKeywords(id, wait, nextFace)</code> records its wait and Choice target. Clear this registration with <code>(id, 0, null)</code> when the generated definition is removed. The <code>Keyword_Utilities</code> extra-hand and dice forwarding methods need ExtraHand or ExtraDice active for those features to work.</p>`
+  },
+  {
+    id: "api-pages", title: "Inscribed pages and fusions",
+    html: `<p><code>BEPPageAppend.PageInscriptionApi</code> in <code>BEPFTU.PageAppend.dll</code> exposes API version <code>1</code>. <code>GetCreatedPages()</code> includes equipped player inscriptions. Treat these definitions and the material books returned by <code>GetReservedKeyPageMaterials()</code> as read-only. <code>GetKeyPageFusionId(book)</code> returns the persistent identity of a fused key-page instance or null for an ordinary book.</p>
+<p>Use <code>CopyTemporary(owner, source)</code> to borrow an active player inscription for a battle. <code>CreateTemporary(owner, basis, material, baseDie, materialDie, effectOnly)</code> builds a battle-only page from ordinary source pages. The material must satisfy the ordinary inscription rules. Die indices start at zero. Passing -1 for both keeps the base dice. To copy just a die ability, specify both indices and a material die that has an ability.</p>
+<pre><code>var apiOwner = "example.mod";
+var pages = BEPPageAppend.PageInscriptionApi.GetCreatedPages();
+if (pages.Count &gt; 0)
+{
+    var copy = BEPPageAppend.PageInscriptionApi.CopyTemporary(apiOwner, pages[0]);
+    // Use copy.id in the battle deck. Keep the copy until that deck has finished.
+}</code></pre>
+<p>When the wave or battle is finished using the copies, call <code>ReleaseTemporary(owner, pages)</code> or <code>ClearTemporary(owner)</code> with your package ID. Temporary pages are excluded from player inventory; keep their IDs out of persistent decks. <code>GetDeploymentLibrarians(controller)</code> enumerates the selected participants checked by reception equipment restrictions.</p>`
+  },
+  {
+    id: "api-routes", title: "Selecting a custom reception",
+    html: `<p><code>BEPFTU.CustomReceptionLine.ReceptionRoutes</code> exposes the route selection used by the reception list. Pass the live <code>UI.UIInvitationPanel</code> while its map is available. <code>AvailableStages(panel)</code> enumerates playable stages on visible, unlocked routes. <code>CanSelect(panel, stage)</code> checks eligibility. <code>Select(panel, stage)</code> attempts to open the route and select the stage, and returns whether the operation succeeded.</p>
+<pre><code>public static bool SelectNext(UI.UIInvitationPanel panel, StageClassInfo stage)
+{
+    return BEPFTU.CustomReceptionLine.ReceptionRoutes.Select(panel, stage);
+}</code></pre>
+<p>Selection opens the relevant game UI. Let the game start the reception and process the result. The module records a victory launched on that route and associates its <code>Story</code> snapshot with the current save slot. Stage order, entry conditions and layout are declared in <code>BEPFTU.CustomReceptionLine/StoryLines.xml</code>.</p>`
+  },
+  {
+    id: "api-accessories", title: "Shop accessory effects",
+    html: `<p>Reference <code>BEPFTU.Shop.dll</code> and derive from <code>BEPLibraryShop.AccessoryEffect</code>. For <code>&lt;Script&gt;Lens&lt;/Script&gt;</code>, define one public concrete <code>BEPAccessories_Lens</code> with a public parameterless constructor in a DLL under the declaring mod’s <code>Assemblies</code> directory. The simple class name must be unique within that provider.</p>
+<pre><code>public sealed class BEPAccessories_Lens : BEPLibraryShop.AccessoryEffect
+{
+    public override int GetMaxHpBonus(UnitDataModel wearer) =&gt; 3;
+}</code></pre>
+<p>Each participating unit/accessory pair gets a battle script instance for the reception. <code>OnReceptionStart</code> runs at its first appearance. <code>OnWaveStart</code> and <code>OnRoundStart</code> provide the wave and Scene hooks. The page, die, hit, clash and discard hooks receive the native game model for that event.</p>
+<p><code>ModifyIncomingAttack(attacker, damage)</code> returns the adjusted base attack damage before the native calculation. <code>OnTakeDamage</code> receives actual HP lost when the wearer survives, including status damage where the attacker can be null. <code>GetMaxHpBonus(wearer)</code> can run on a separate instance before a battle owner exists. Read its argument and return the bonus without changing state.</p>`
+  },
+  {
+    id: "api-index", title: "DLL, type and member index",
+    html: `<p>Expand an assembly, then a type, to see the signatures from the distributed DLLs. The index includes all 142 exported types across 14 assemblies, their declared public members, and protected members for subclass authors. Accessors are grouped into properties or events. Inherited game and framework members are documented by their declaring libraries.</p>
+<p><code>Bootstrap</code>, <code>Entry</code> and the initializer classes run through the loader. Formation presets and <code>LibraryShopXml</code> are serialization models. <code>ReceptionListView</code> is a Unity component. Built-in accessory classes implement the shop’s effects. The <code>PackageId</code> constants on some feature entry classes identify content IDs; use <code>BEPFTU.Base.ModPaths.PackageId</code> to identify the Util mod.</p>` +
+      window.BEPApiIndex("en")
+  }
+];

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ExMenu version="1">
+  <Button id="page-inscription">
+    <Label textId="bep.pageappend.UiTitle">
+      <jp>ページ追記</jp>
+      <en>Page Inscription</en>
+    </Label>
+    <Icon>ArtWork/PageAppend.png</Icon>
+    <Action assembly="BEPFTU.PageAppend" type="BEPPageAppend.ExMenuActions" method="OpenInscription" visibleWhen="IsAvailable" />
+  </Button>
+  <Button id="key-page-fusion">
+    <Label textId="bep.pageappend.FusionTitle">
+      <jp>コアページ合成</jp>
+      <en>Key Page Fusion</en>
+    </Label>
+    <Icon>ArtWork/CorePageFusion.png</Icon>
+    <Action assembly="BEPFTU.PageAppend" type="BEPPageAppend.ExMenuActions" method="OpenCoreFusion" visibleWhen="IsAvailable" />
+  </Button>
+</ExMenu>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPInstant">
+      <Name>Instant</Name>
+      <Desc>Gain 1 additional Speed die this Scene. Only pages that cost {0} or less can be assigned to that die.</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

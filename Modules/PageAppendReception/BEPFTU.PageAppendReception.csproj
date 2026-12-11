@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../PageAppend/BEPFTU.PageAppend.csproj" Private="false" />
+  </ItemGroup>
+</Project>

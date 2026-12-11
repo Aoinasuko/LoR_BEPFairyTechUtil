@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<localize>
+  <text id="bep.libraryshop.Title">Shop</text>
+  <text id="bep.libraryshop.Buy">Buy</text>
+  <text id="bep.libraryshop.Sell">Sell</text>
+  <text id="bep.libraryshop.Back">Back</text>
+  <text id="bep.libraryshop.Balance">Balance  {0:N0} PP</text>
+  <text id="bep.libraryshop.Price">{0:N0} PP</text>
+  <text id="bep.libraryshop.RemainingStock">{0:N0} left</text>
+  <text id="bep.libraryshop.SoldOut">Sold out</text>
+  <text id="bep.libraryshop.Quantity">×{0:N0}</text>
+  <text id="bep.libraryshop.NameAndPrice">{0}   ·   {1:N0} PP</text>
+  <text id="bep.libraryshop.NoPagesToSell">You have no unequipped pages available to sell.</text>
+  <text id="bep.libraryshop.NoProducts">No products are available.</text>
+  <text id="bep.libraryshop.SearchPages">Search by name or effect</text>
+  <text id="bep.libraryshop.DangerLevel">Threat level</text>
+  <text id="bep.libraryshop.ResetFilters">Reset</text>
+  <text id="bep.libraryshop.NoMatches">No pages match these filters.</text>
+  <text id="bep.libraryshop.SelectSale">Select a page to sell.</text>
+  <text id="bep.libraryshop.SelectPurchase">Select a product to buy.</text>
+  <text id="bep.libraryshop.SaleAmount">Quantity</text>
+  <text id="bep.libraryshop.SaleAmountRange">Enter a quantity from 1 to {0:N0}.</text>
+  <text id="bep.libraryshop.SellFor">Sell for {0:N0} PP</text>
+  <text id="bep.libraryshop.SourceCaption">Mod · {0}</text>
+  <text id="bep.libraryshop.SourceAll">All sources</text>
+  <text id="bep.libraryshop.SourceOrigin">Base game</text>
+  <text id="bep.libraryshop.SellMatching">Sell all matching pages</text>
+  <text id="bep.libraryshop.BulkSaleConfirm">Sell all pages that match the current filters?&#10;{0:N0} copies for a total of {1:N0} PP</text>
+  <text id="bep.libraryshop.BulkSaleComplete">Sold {0:N0} copies   +{1:N0} PP</text>
+  <text id="bep.libraryshop.BulkSaleChanged">The pages available for sale have changed. Review the list and try again.</text>
+  <text id="bep.libraryshop.BulkSalePPOverflow">Selling all matching pages would exceed the PP limit.</text>
+  <text id="bep.libraryshop.BuyOne">Buy one</text>
+  <text id="bep.libraryshop.InsufficientPoints">Insufficient PP.</text>
+  <text id="bep.libraryshop.RequiredPageSales">Sell {0} to unlock this item.</text>
+  <text id="bep.libraryshop.CannotBuyMore">You cannot purchase another copy of this page.</text>
+  <text id="bep.libraryshop.SoldAmount">Sold {0} ×{1:N0}   +{2:N0} PP</text>
+  <text id="bep.libraryshop.Purchased">Purchased  {0}</text>
+  <text id="bep.libraryshop.PurchasedLast">Purchased. {0}</text>
+  <text id="bep.libraryshop.KeyPageLimit">Key page ownership limit reached.</text>
+  <text id="bep.libraryshop.CombatPageLimit">You can own up to {0:N0} copies of this Combat Page, including equipped copies.</text>
+  <text id="bep.libraryshop.CannotEquip">This accessory cannot be equipped here.</text>
+  <text id="bep.libraryshop.SaveFailed">The transaction could not be saved.</text>
+  <text id="bep.libraryshop.CloseSaveFailed">Could not save your trades. Select Back to try saving again.</text>
+  <text id="bep.libraryshop.SaveUnavailable">Could not load the shop save. Restore a backup and reload the game.</text>
+  <text id="bep.libraryshop.UnavailableForTrade">This page is unavailable for trade.</text>
+  <text id="bep.libraryshop.Accessory">Accessory</text>
+  <text id="bep.libraryshop.EquipAccessory">Equip an accessory page</text>
+  <text id="bep.libraryshop.Close">Close</text>
+  <text id="bep.libraryshop.Unequip">Unequip</text>
+  <text id="bep.libraryshop.AccessoryShopHint">Accessory pages are available in the shop.</text>
+  <text id="bep.libraryshop.Equipped">Equipped</text>
+  <text id="bep.libraryshop.RequiresMods">Enable the required mods. {0}</text>
+  <text id="bep.libraryshop.Accessory.101.Name">Backstreet Grip</text>
+  <text id="bep.libraryshop.Accessory.101.Description">Slash dice deal +1 damage (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.102.Name">Rookie’s Laces</text>
+  <text id="bep.libraryshop.Accessory.102.Description">Evade dice gain 1 Power (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.103.Name">Ironhide Patch</text>
+  <text id="bep.libraryshop.Accessory.103.Description">When hit by an attack, reduce the damage taken by 1 (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.104.Name">Hook Whetstone</text>
+  <text id="bep.libraryshop.Accessory.104.Description">On a successful Slash attack, have a 30% chance to inflict 1 Bleed next Scene (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.105.Name">Office Pencil</text>
+  <text id="bep.libraryshop.Accessory.105.Description">When first deployed in the reception, draw 1 page</text>
+  <text id="bep.libraryshop.Accessory.106.Name">Rats’ Bandage</text>
+  <text id="bep.libraryshop.Accessory.106.Description">On winning a clash with an Evade die, recover 2 HP (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.107.Name">Spare Copper Wire</text>
+  <text id="bep.libraryshop.Accessory.107.Description">Blunt dice deal +3 Stagger damage (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.108.Name">Veteran’s Armband</text>
+  <text id="bep.libraryshop.Accessory.108.Description">On winning a clash, gain 1 Strength next Scene (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.109.Name">Barbed Hook</text>
+  <text id="bep.libraryshop.Accessory.109.Description">On a successful Slash attack, inflict 2 Bleed next Scene (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.110.Name">Backstreet Lifeline</text>
+  <text id="bep.libraryshop.Accessory.110.Description">Start the reception with 5 additional Max HP
+At 50% HP or less, after taking HP damage, recover 2 HP (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.111.Name">Brotherhood Capacitor</text>
+  <text id="bep.libraryshop.Accessory.111.Description">Blunt dice deal +4 Stagger damage (once per Scene)
+On winning a clash with a Blunt die, inflict 1 Paralysis next Scene (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.201.Name">Streetlight Clasp</text>
+  <text id="bep.libraryshop.Accessory.201.Description">Block dice gain 1 Power (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.202.Name">Cook’s Towel</text>
+  <text id="bep.libraryshop.Accessory.202.Description">On a successful Pierce attack, recover 1 HP (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.203.Name">Smoldering Wick</text>
+  <text id="bep.libraryshop.Accessory.203.Description">On a successful attack, have a 40% chance to inflict 1 Burn (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.204.Name">Case File Binder</text>
+  <text id="bep.libraryshop.Accessory.204.Description">On winning a clash, recover 2 Stagger Resist (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.205.Name">Rawhide Apron</text>
+  <text id="bep.libraryshop.Accessory.205.Description">Start the reception with 4 additional Max HP</text>
+  <text id="bep.libraryshop.Accessory.206.Name">Lamplight Reflector</text>
+  <text id="bep.libraryshop.Accessory.206.Description">On winning a clash with a Block die, restore 1 Light (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.207.Name">Bonecleaver Hilt</text>
+  <text id="bep.libraryshop.Accessory.207.Description">If the opponent has 1 or more Bleed, Blunt dice deal +3 damage (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.208.Name">Fuel-Soaked Gloves</text>
+  <text id="bep.libraryshop.Accessory.208.Description">On a successful Blunt attack, inflict 2 Burn (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.209.Name">Butcher’s Strop</text>
+  <text id="bep.libraryshop.Accessory.209.Description">On a successful attack, inflict 2 Bleed next Scene (once per Scene)
+If the opponent has 2 or more Bleed, dice deal +3 Stagger damage (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.210.Name">Lamplighter’s Badge</text>
+  <text id="bep.libraryshop.Accessory.210.Description">On winning a clash with a Block die, gain 1 Endurance next Scene (once per Scene)
+On winning a clash with an Evade die, draw 1 page (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.211.Name">Meat Pie Tin</text>
+  <text id="bep.libraryshop.Accessory.211.Description">If the opponent has 1 or more Bleed, on a successful attack, recover 3 HP (up to twice per Scene)
+If the opponent has 3 or more Bleed, dice deal +4 damage (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.301.Name">Zwei Guard Patch</text>
+  <text id="bep.libraryshop.Accessory.301.Description">On winning a clash with a Block die, recover 2 Stagger Resist (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.302.Name">Molar Coin Purse</text>
+  <text id="bep.libraryshop.Accessory.302.Description">On using a page with an original Cost of 1 or less, recover 2 Stagger Resist (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.303.Name">Knuckle Wrap</text>
+  <text id="bep.libraryshop.Accessory.303.Description">Blunt dice deal +2 damage (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.304.Name">Night Watch Whistle</text>
+  <text id="bep.libraryshop.Accessory.304.Description">On winning a clash with a Block die, gain 1 Haste next Scene (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.305.Name">Houndstooth Ring</text>
+  <text id="bep.libraryshop.Accessory.305.Description">In a clash, Blunt dice gain 1 Power (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.306.Name">Job Docket</text>
+  <text id="bep.libraryshop.Accessory.306.Description">Whenever a page is discarded by an ability, restore 1 Light (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.307.Name">Escort’s Epaulet</text>
+  <text id="bep.libraryshop.Accessory.307.Description">On winning a clash with a Block die, gain 2 Protection next Scene (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.308.Name">Ace in the Sleeve</text>
+  <text id="bep.libraryshop.Accessory.308.Description">Whenever a page is discarded by an ability, draw 1 page (once per Scene)
+Whenever a page is discarded by an ability, recover 3 Stagger Resist (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.309.Name">Stray Dog Collar</text>
+  <text id="bep.libraryshop.Accessory.309.Description">Blunt dice on a page with an original Cost of 2 or more deal +6 Stagger damage (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.310.Name">Southern Branch Shield</text>
+  <text id="bep.libraryshop.Accessory.310.Description">When hit by an attack, reduce the damage taken by 4 (up to twice per Scene)
+On winning a clash with a Block die, gain 2 Endurance next Scene (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.311.Name">Molar Spare Toolkit</text>
+  <text id="bep.libraryshop.Accessory.311.Description">Whenever a page is discarded by an ability, draw 1 page (up to twice per Scene)
+Whenever a page is discarded by an ability, gain 1 Strength next Scene (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.401.Name">Sight Adjustment Screw</text>
+  <text id="bep.libraryshop.Accessory.401.Description">Dice on a Ranged page deal +2 damage (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.402.Name">Spear Ferrule</text>
+  <text id="bep.libraryshop.Accessory.402.Description">Pierce dice gain 1 Power (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.403.Name">Ember of Dawn</text>
+  <text id="bep.libraryshop.Accessory.403.Description">On a successful attack, inflict 2 Burn (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.404.Name">Gaze Test Contact</text>
+  <text id="bep.libraryshop.Accessory.404.Description">On a successful Blunt attack, inflict 1 Paralysis next Scene (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.405.Name">Kurokumo Sword Knot</text>
+  <text id="bep.libraryshop.Accessory.405.Description">On a successful Slash attack, inflict 3 Bleed next Scene (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.406.Name">Musician’s Tuning Fork</text>
+  <text id="bep.libraryshop.Accessory.406.Description">On winning a clash, inflict 1 Feeble next Scene (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.407.Name">Tailor’s Needle</text>
+  <text id="bep.libraryshop.Accessory.407.Description">On a successful Pierce attack, recover 3 HP (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.408.Name">Full-Stop Front Sight</text>
+  <text id="bep.libraryshop.Accessory.408.Description">Dice on a Ranged page gain 2 Power (up to twice per Scene)
+Dice on a Ranged page deal +3 damage (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.409.Name">Ember Signet</text>
+  <text id="bep.libraryshop.Accessory.409.Description">On a successful attack, inflict 2 Burn (up to twice per Scene)
+If the opponent has 3 or more Burn, dice deal +5 Stagger damage (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.410.Name">Wedged Spear Pennon</text>
+  <text id="bep.libraryshop.Accessory.410.Description">Pierce dice gain 2 Power (up to three times per Scene)
+On winning a clash with a Pierce die, restore 1 Light (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.411.Name">Ink-Dark Scabbard</text>
+  <text id="bep.libraryshop.Accessory.411.Description">On a successful Slash attack, inflict 3 Bleed next Scene (up to twice per Scene)
+If the opponent has 3 or more Bleed, Slash dice deal +6 damage (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.501.Name">Shi Tourniquet</text>
+  <text id="bep.libraryshop.Accessory.501.Description">At 50% HP or less, dice gain 1 Power (up to three times per Scene)</text>
+  <text id="bep.libraryshop.Accessory.502.Name">Puppet Wrist Axle</text>
+  <text id="bep.libraryshop.Accessory.502.Description">Blunt dice on a page with an original Cost of 2 or more gain 2 Power (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.503.Name">Pipe Pick</text>
+  <text id="bep.libraryshop.Accessory.503.Description">On a successful attack, inflict 2 Smoke (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.504.Name">Sweeper Filter Cloth</text>
+  <text id="bep.libraryshop.Accessory.504.Description">On a successful attack, recover 2 HP (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.505.Name">Train Car Contact</text>
+  <text id="bep.libraryshop.Accessory.505.Description">On using a page, gain 2 Charge (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.506.Name">Proselyte’s Seal</text>
+  <text id="bep.libraryshop.Accessory.506.Description">If the deck is Singleton, on using a page, draw 1 page (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.507.Name">Juggler’s Hoop</text>
+  <text id="bep.libraryshop.Accessory.507.Description">Whenever a page is discarded by an ability, gain 1 Haste next Scene (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.508.Name">Censer Mouthpiece</text>
+  <text id="bep.libraryshop.Accessory.508.Description">If the opponent has 4 or more Smoke, dice deal +6 damage (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.509.Name">Dimensional Rectifier</text>
+  <text id="bep.libraryshop.Accessory.509.Description">With 5 or more Charge, dice gain 2 Power (up to three times per Scene)
+With 5 or more Charge, on using a page, restore 1 Light (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.510.Name">White Night-Shift Armband</text>
+  <text id="bep.libraryshop.Accessory.510.Description">At 50% HP or less, dice gain 3 Power (up to twice per Scene)
+At 25% HP or less, on winning a clash, recover 5 HP (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.511.Name">Prescript Folio</text>
+  <text id="bep.libraryshop.Accessory.511.Description">If the deck is Singleton, dice gain 2 Power (up to three times per Scene)
+If the deck is Singleton, on using a page with an original Cost of 3 or more, draw 2 pages (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.601.Name">Thumb Magazine Spring</text>
+  <text id="bep.libraryshop.Accessory.601.Description">Whenever a page is discarded by an ability, restore 1 Light (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.602.Name">Liu Banner Cord</text>
+  <text id="bep.libraryshop.Accessory.602.Description">At Emotion Level 2 or higher, on a successful attack, inflict 3 Burn (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.603.Name">Cane Insulating Ring</text>
+  <text id="bep.libraryshop.Accessory.603.Description">On using a page with an original Cost of 1 or less, gain 3 Charge (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.604.Name">Smoke Workshop Stopcock</text>
+  <text id="bep.libraryshop.Accessory.604.Description">On a successful attack, inflict 3 Smoke (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.605.Name">Grazer’s Field Ration</text>
+  <text id="bep.libraryshop.Accessory.605.Description">At the start of each Scene, gain 4 Charge</text>
+  <text id="bep.libraryshop.Accessory.606.Name">Proxy’s Seal Key</text>
+  <text id="bep.libraryshop.Accessory.606.Description">If the deck is Singleton, on winning a clash, draw 1 page (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.607.Name">Serpent Guard</text>
+  <text id="bep.libraryshop.Accessory.607.Description">In a clash, Block dice gain 2 Power (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.608.Name">Red Mist Gauntlet</text>
+  <text id="bep.libraryshop.Accessory.608.Description">Dice on a page with an original Cost of 3 or more deal +10 damage (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.609.Name">Cord of Fervor</text>
+  <text id="bep.libraryshop.Accessory.609.Description">At Emotion Level 3 or higher, at the start of each Scene, gain 2 Strength this Scene
+At Emotion Level 3 or higher, on a successful attack, inflict 3 Burn (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.610.Name">Fourth Pack Capacitor</text>
+  <text id="bep.libraryshop.Accessory.610.Description">With 8 or more Charge, dice gain 3 Power (up to three times per Scene)
+With 10 or more Charge, dice deal +8 Stagger damage (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.611.Name">Violet Fang Pendant</text>
+  <text id="bep.libraryshop.Accessory.611.Description">On a successful Pierce attack, inflict 5 Bleed next Scene (up to twice per Scene)
+If the opponent has 5 or more Bleed, Pierce dice deal +10 damage (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.701.Name">Hana Braid</text>
+  <text id="bep.libraryshop.Accessory.701.Description">In a clash, dice gain 1 Power</text>
+  <text id="bep.libraryshop.Accessory.702.Name">Trigram Pouch</text>
+  <text id="bep.libraryshop.Accessory.702.Description">On using a page with an original Cost of 3 or more, restore 1 Light (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.703.Name">Afterimage Heel Plate</text>
+  <text id="bep.libraryshop.Accessory.703.Description">On winning a clash with an Evade die, recover 3 Stagger Resist (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.704.Name">Black Glove Fastener</text>
+  <text id="bep.libraryshop.Accessory.704.Description">On using a page with an original Cost of 3 or more, draw 1 page (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.705.Name">Gear Oil Flask</text>
+  <text id="bep.libraryshop.Accessory.705.Description">On a successful attack, inflict 4 Smoke (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.706.Name">Fourfold Knot</text>
+  <text id="bep.libraryshop.Accessory.706.Description">At the start of each even-numbered Scene, gain 2 Endurance this Scene
+At the start of each even-numbered Scene, gain 2 Strength this Scene</text>
+  <text id="bep.libraryshop.Accessory.707.Name">Carver’s Skewer</text>
+  <text id="bep.libraryshop.Accessory.707.Description">On a successful Slash attack, inflict 4 Bleed next Scene (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.708.Name">Puppeteer’s Thimble</text>
+  <text id="bep.libraryshop.Accessory.708.Description">Blunt dice deal +10 Stagger damage (once per Scene)
+On winning a clash with a Block die, recover 3 Stagger Resist (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.709.Name">Wick of Tempered Steel</text>
+  <text id="bep.libraryshop.Accessory.709.Description">On a successful attack, inflict 4 Burn (up to twice per Scene)
+If the opponent has 5 or more Burn, dice deal +8 damage (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.710.Name">Hana Vermilion Seal</text>
+  <text id="bep.libraryshop.Accessory.710.Description">At Emotion Level 2 or higher, in a clash, dice gain 3 Power (up to three times per Scene)
+On winning a clash, restore 1 Light (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.711.Name">Reverberant Tuning Key</text>
+  <text id="bep.libraryshop.Accessory.711.Description">If the opponent has 1 or more Vibration, dice gain 3 Power (up to three times per Scene)
+If the opponent has 4 or more Vibration, dice deal +12 damage (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.801.Name">Black Silence Wristband</text>
+  <text id="bep.libraryshop.Accessory.801.Description">Dice on a page with an original Cost of 3 or more gain 2 Power (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.802.Name">Conductor’s Clapper</text>
+  <text id="bep.libraryshop.Accessory.802.Description">At the start of each Scene, gain 2 Haste this Scene</text>
+  <text id="bep.libraryshop.Accessory.803.Name">Wolf’s Heel Iron</text>
+  <text id="bep.libraryshop.Accessory.803.Description">On a successful attack, recover 3 Stagger Resist (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.804.Name">Cinder of the Crying Children</text>
+  <text id="bep.libraryshop.Accessory.804.Description">On a successful attack, inflict 3 Burn (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.805.Name">Bloodstained Cuff</text>
+  <text id="bep.libraryshop.Accessory.805.Description">If the opponent has 3 or more Bleed, on a successful attack, recover 5 HP (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.806.Name">Clockwork Brooch</text>
+  <text id="bep.libraryshop.Accessory.806.Description">If the opponent has 5 or more Smoke, dice gain 2 Power (up to three times per Scene)</text>
+  <text id="bep.libraryshop.Accessory.807.Name">Clown’s Juggling Ball</text>
+  <text id="bep.libraryshop.Accessory.807.Description">On losing a clash, draw 1 page (up to twice per Scene)
+On losing a clash, recover 3 Stagger Resist (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.808.Name">Puppeteer’s Bobbin</text>
+  <text id="bep.libraryshop.Accessory.808.Description">Blunt dice deal +12 Stagger damage (once per Scene)
+Block dice gain 2 Power (up to twice per Scene)</text>
+  <text id="bep.libraryshop.Accessory.809.Name">Reverberating Soundbox</text>
+  <text id="bep.libraryshop.Accessory.809.Description">If the opponent has 3 or more Vibration, dice deal +15 Stagger damage (once per Scene)
+If the opponent has 1 or more Vibration, on winning a clash, restore 1 Light (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.810.Name">Twilight Kitchen Shears</text>
+  <text id="bep.libraryshop.Accessory.810.Description">On a successful Slash attack, inflict 5 Bleed next Scene (up to twice per Scene)
+If the opponent has 8 or more Bleed, dice deal +20 damage (once per Scene)</text>
+  <text id="bep.libraryshop.Accessory.811.Name">Finale Contract Seal</text>
+  <text id="bep.libraryshop.Accessory.811.Description">At Emotion Level 3 or higher, dice on a page with an original Cost of 3 or more gain 4 Power (up to three times per Scene)
+At Emotion Level 4 or higher, dice on a page with an original Cost of 3 or more deal +24 Stagger damage (once per Scene)</text>
+</localize>

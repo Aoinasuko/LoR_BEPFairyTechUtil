@@ -1,0 +1,242 @@
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const repo = 'https://github.com/Aoinasuko/LoR_BEPFairyTechUtil';
+  const language = new URL(location.href).searchParams.get('lang');
+  let saved;
+  try { saved = localStorage.getItem('bepftu-docs-language'); } catch (_) { /* file preview or restricted storage */ }
+  const lang = [language, saved].find(value => value === 'en' || value === 'ja') ||
+    (navigator.language.startsWith('ja') ? 'ja' : 'en');
+  try { localStorage.setItem('bepftu-docs-language', lang); } catch (_) { /* URL still works */ }
+
+  const text = lang === 'ja' ? {
+    index: 'ドキュメント', search: '目次・APIを検索', empty: '一致する項目がありません。',
+    nav: '目次', skip: '本文へ', home: 'はじめに', title: 'MOD開発ガイド',
+    intro: 'Library of RuinaのコンテンツMODから、B.E.P Fairy Tech Utilの機能を使うためのリファレンスです。',
+    xml: 'XML設定', api: 'C# API', xmlIntro: '独自接待の配置、追加手札、ショップの商品などをXMLで定義します。',
+    apiIntro: 'ゲーム内スクリプトから使える型・メソッドと、参照する機能DLLを調べます。',
+    setup: '開発前の準備', order: '読み込み順', features: '機能の有効化', manifest: 'XMLの配置',
+    orderText: 'Device Of Hermes、B.E.P Fairy Tech Util、自分のコンテンツMODの順で読み込みます。',
+    featuresText: 'ネズミの接待をクリアした後、図書館で N キーを押して拡張メニューを開きます。「使用機能設定」で使いたい機能を選び、ゲームを再起動します。',
+    manifestText: '自分のMODの直下に、機能名と同じ BEPFTU.○○ フォルダを作ります。フォルダ名・ファイル名は各項目に記載しています。',
+    sample: '独自接待の記述例', sampleText: 'B.E.P Fairy Techの7接待を使った例で、入口ボタン・本による解放・接待の進行条件を確認できます。',
+    viewSample: 'StoryLines.xml を見る', previous: '前の項目', next: '次の項目', pages: '項目の移動',
+    missing: '項目が見つかりません', back: '目次の先頭に戻る',
+    filter: 'DLL・型・メンバー名で絞り込み', noType: '該当する型がありません。'
+  } : {
+    index: 'Documentation', search: 'Search topics or APIs', empty: 'No matching topics.',
+    nav: 'Contents', skip: 'Skip to content', home: 'Getting started', title: 'Mod developer guide',
+    intro: 'A reference for using B.E.P Fairy Tech Util in your own Library of Ruina content mods.',
+    xml: 'XML configuration', api: 'C# API', xmlIntro: 'Define reception storylines, extra hands, shop products and other content in XML.',
+    apiIntro: 'Look up the types and methods available to game scripts and find the feature DLL to reference.',
+    setup: 'Before you start', order: 'Load order', features: 'Enable features', manifest: 'Place your XML',
+    orderText: 'Load Device Of Hermes first, followed by B.E.P Fairy Tech Util, then your content mod.',
+    featuresText: 'After clearing the Rats’ reception, press N in the Library to open the extra menu. Open “Feature settings,” select the features your mod uses, and restart the game.',
+    manifestText: 'Create a BEPFTU.<feature> folder at the root of your content mod. Each reference topic lists the exact folder and file names.',
+    sample: 'A reception storyline in practice', sampleText: 'The seven B.E.P Fairy Tech receptions show how to place an entry button, unlock it with a book, and set progression conditions.',
+    viewSample: 'View StoryLines.xml', previous: 'Previous topic', next: 'Next topic', pages: 'Topic navigation',
+    missing: 'Topic not found', back: 'Return to the guide',
+    filter: 'Filter by DLL, type or member name', noType: 'No matching types.'
+  };
+
+  document.documentElement.lang = lang;
+  byId('index-title').textContent = text.index;
+  byId('menu-toggle').textContent = text.nav;
+  byId('skip').textContent = text.skip;
+  byId('search').placeholder = text.search;
+  byId('search').setAttribute('aria-label', text.search);
+  byId('pager').setAttribute('aria-label', text.pages);
+  byId(lang).setAttribute('aria-current', 'true');
+
+  function element(tag, value, css) {
+    const node = document.createElement(tag);
+    if (value) node.textContent = value;
+    if (css) node.className = css;
+    return node;
+  }
+  function link(href, value, css) {
+    const a = element('a', value, css);
+    a.href = href;
+    return a;
+  }
+
+  const groups = ['xml', 'api'].map(key => ({key, name: text[key], pages: window.BEPDocs[key + '-' + lang]}));
+  const home = {id: 'overview', title: text.title};
+  const all = [home, ...groups.flatMap(group => group.pages)];
+  const pages = new Map(all.map(page => [page.id, page]));
+  const index = new Map();
+  const initiallyOpen = new Set();
+  let selected;
+
+  function buildHome(container) {
+    const cover = element('div', '', 'cover');
+    const tagline = element('div', 'Library of Ruina', 'game');
+    cover.append(tagline, element('h1', text.title), element('p', text.intro));
+    const cards = element('div', '', 'cards');
+    for (const group of groups) {
+      const card = link('#' + group.pages[0].id, '', 'card');
+      const cap = element('div', '', 'card-title');
+      cap.append(element('h2', group.name), element('span', '→', 'arrow'));
+      card.append(cap, element('p', text[group.key + 'Intro']));
+      cards.append(card);
+    }
+    container.append(cover, cards, element('h2', text.setup));
+    const steps = element('dl', '', 'setup');
+    for (const key of ['order', 'features', 'manifest']) {
+      const row = element('div');
+      row.append(element('dt', text[key]), element('dd', text[key + 'Text']));
+      steps.append(row);
+    }
+    container.append(steps, element('h2', text.sample), element('p', text.sampleText),
+      link(repo + '/blob/main/Modules/CustomReceptionLine/Assets/Examples/CustomReceptionLine/StoryLines.xml', text.viewSample + ' ↗'));
+  }
+
+  function normalized(value) { return value.normalize('NFKC').toLowerCase(); }
+
+  function enableApiFilter(content) {
+    const groups = [...content.querySelectorAll(':scope > details')];
+    if (!groups.length) return;
+    const details = [...content.querySelectorAll('details')];
+    const types = details.filter(node => node.querySelector(':scope > pre')).map(node => ({
+      node, terms: normalized(node.textContent + ' ' + node.closest('.reference > details').firstElementChild.textContent)
+    }));
+    const label = element('label', text.filter, 'api-filter');
+    const input = element('input');
+    input.type = 'search';
+    label.append(input);
+    const empty = element('p', text.noType);
+    empty.hidden = true;
+    groups[0].before(label, empty);
+    let previous;
+    input.addEventListener('input', () => {
+      const query = normalized(input.value.trim());
+      if (!query) {
+        for (const node of details) {
+          node.hidden = false;
+          if (previous) node.open = previous.has(node);
+        }
+        previous = null;
+        empty.hidden = true;
+        return;
+      }
+      if (!previous) previous = new Set(details.filter(node => node.open));
+      const visible = new Set();
+      for (const type of types) {
+        if (!type.terms.includes(query)) continue;
+        for (let node = type.node; node; node = node.parentElement.closest('details')) visible.add(node);
+      }
+      for (const node of details) {
+        node.hidden = !visible.has(node);
+        node.open = visible.has(node);
+      }
+      empty.hidden = visible.size > 0;
+    });
+  }
+
+  function matches(page, query) {
+    if (!query) return true;
+    if (!index.has(page.id)) {
+      const tmp = document.createElement('template');
+      tmp.innerHTML = page.html || '';
+      index.set(page.id, normalized(page.id + ' ' + page.title + ' ' + tmp.content.textContent));
+    }
+    return index.get(page.id).includes(query);
+  }
+  function topicLink(page, title) {
+    const node = link('#' + page.id, title || page.title, 'topic');
+    if (selected === page.id) node.setAttribute('aria-current', 'page');
+    return node;
+  }
+  function renderIndex() {
+    const query = normalized(byId('search').value.trim());
+    const toc = byId('toc');
+    toc.replaceChildren();
+    if (!query || matches(home, query)) toc.append(topicLink(home, text.home));
+    groups.forEach(group => {
+      const results = group.pages.filter(page => matches(page, query) || normalized(group.name).includes(query));
+      if (!results.length) return;
+      const details = element('details');
+      details.open = Boolean(query) || initiallyOpen.has(group.key);
+      const summary = element('summary', group.name);
+      const list = element('ul');
+      for (const page of results) {
+        const item = element('li');
+        item.append(topicLink(page));
+        list.append(item);
+      }
+      details.append(summary, list);
+      summary.addEventListener('click', () => {
+        if (!query) {
+          if (details.open) initiallyOpen.delete(group.key);
+          else initiallyOpen.add(group.key);
+        }
+      });
+      toc.append(details);
+    });
+    if (!toc.childElementCount) toc.append(element('p', text.empty, 'no-results'));
+  }
+  function toggleMenu(open) {
+    byId('menu-toggle').setAttribute('aria-expanded', String(open));
+    byId('sidebar').classList.toggle('open', open);
+  }
+  const mobile = matchMedia('(max-width: 48rem)');
+  function render(focus = false) {
+    selected = location.hash.slice(1) || 'overview';
+    const page = pages.get(selected);
+    const section = groups.find(group => group.pages.some(item => item.id === selected));
+    if (section) initiallyOpen.add(section.key);
+    else if (!initiallyOpen.size) initiallyOpen.add('xml');
+    for (const code of ['ja', 'en']) {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', code);
+      byId(code).href = url.href;
+    }
+    byId('search').value = '';
+    renderIndex();
+    toggleMenu(false);
+    const trail = byId('trail');
+    trail.replaceChildren(link('#overview', text.index), element('span', '/', 'slash'), element('span', section ? section.name : text.home));
+    const article = byId('page');
+    article.replaceChildren();
+    document.title = (page ? page.title : text.missing) + ' | B.E.P Fairy Tech Util';
+    if (page === home) buildHome(article);
+    else if (page) {
+      article.append(element('h1', page.title));
+      const content = element('div', '', 'reference');
+      content.innerHTML = page.html;
+      content.querySelectorAll('table').forEach(table => {
+        const wrap = element('div', '', 'table-wrap');
+        table.before(wrap);
+        wrap.append(table);
+      });
+      if (page.id === 'api-index') enableApiFilter(content);
+      article.append(content);
+    } else article.append(element('h1', text.missing), link('#overview', text.back));
+    const pager = byId('pager');
+    pager.replaceChildren();
+    const current = all.indexOf(page);
+    if (current >= 0) for (const step of [-1, 1]) {
+      const neighbor = all[current + step];
+      if (!neighbor) continue;
+      const item = link('#' + neighbor.id, '', step < 0 ? 'previous' : 'next');
+      item.append(element('small', step < 0 ? '← ' + text.previous : text.next + ' →'), element('span', neighbor.title));
+      pager.append(item);
+    }
+    if (focus) byId('main').focus({preventScroll: true});
+    window.scrollTo(0, 0);
+  }
+  byId('skip').addEventListener('click', event => { event.preventDefault(); byId('main').focus(); });
+  byId('menu-toggle').addEventListener('click', () => toggleMenu(!byId('sidebar').classList.contains('open')));
+  byId('toc').addEventListener('click', event => {
+    if (mobile.matches && event.target.closest('a')) toggleMenu(false);
+  });
+  byId('search').addEventListener('input', renderIndex);
+  window.addEventListener('hashchange', () => render(true));
+  window.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobile.matches && byId('sidebar').classList.contains('open')) {
+      toggleMenu(false);
+      byId('menu-toggle').focus();
+    }
+  });
+  render();
+})();

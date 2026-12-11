@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPGuaranteedDie">
+      <Name>Guaranteed Win Die</Name>
+      <Desc>Wins a clash regardless of the rolls. Mass Attacks and clashes between two Guaranteed Win dice follow the usual rules.</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

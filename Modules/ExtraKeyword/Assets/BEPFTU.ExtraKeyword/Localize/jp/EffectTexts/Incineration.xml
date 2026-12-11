@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPIncineration">
+      <Name>焼却</Name>
+      <Desc>手札のこのページをカーソルに合わせてTabを押すと、指定コストの光を払いこのページを捨てて効果が発動する。</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

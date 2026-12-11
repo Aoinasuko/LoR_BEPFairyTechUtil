@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ExMenu version="1">
+  <Button id="library-shop">
+    <Label textId="bep.libraryshop.Title" />
+    <Icon>ArtWork/Shop.png</Icon>
+    <Action assembly="BEPFTU.Shop" type="BEPLibraryShop.ExMenuActions" method="OpenShop" visibleWhen="IsAvailable" />
+  </Button>
+</ExMenu>

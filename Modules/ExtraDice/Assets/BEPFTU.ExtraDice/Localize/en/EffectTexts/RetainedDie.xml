@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPRetainedDie">
+      <Name>Retained Die</Name>
+      <Desc>If this die wins a clash or lands a hit, keep it after use. Add it after the owner's other dice when they next clash or defend against a one-sided attack this Scene. Discard all retained dice at the end of the Scene.</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

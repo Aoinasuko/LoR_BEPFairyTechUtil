@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<localize>
+  <text id="bep.bepraidbattle.Title">レイドバトル</text>
+  <text id="bep.bepraidbattle.Uncategorized">未分類</text>
+  <text id="bep.bepraidbattle.Cleared">クリア済み</text>
+  <text id="bep.bepraidbattle.RequiresRaidClear">未解禁 ({0}をクリア)</text>
+  <text id="bep.bepraidbattle.Xiao">10人で挑むシャオ</text>
+  <text id="bep.bepraidbattle.Yan">10人で挑むねじれたヤン</text>
+  <text id="bep.bepraidbattle.BlackSilence">10人で挑む黒い沈黙</text>
+  <text id="bep.bepraidbattle.Empty">レイド接待が登録されていません。</text>
+  <text id="bep.bepraidbattle.Back">戻る</text>
+  <text id="bep.bepraidbattle.NeedTwoFloors">この接待に参加できる階が2つ必要です。</text>
+  <text id="bep.bepraidbattle.OpenError">レイド接待を開始できませんでした。\n{0}</text>
+  <text id="bep.bepraidbattle.Floors">メイン階  {0}  /  サブ階  {1}</text>
+  <text id="bep.bepraidbattle.ChooseFloors">左クリック・メイン階  {0}  /  右クリック・サブ階  {1}</text>
+  <text id="bep.bepraidbattle.MainStep">メイン階  {0}</text>
+  <text id="bep.bepraidbattle.SubStep">サブ階  {0}</text>
+  <text id="bep.bepraidbattle.Switch">切り替え</text>
+  <text id="bep.bepraidbattle.NextPage">次のページ   {0} / {1}</text>
+  <text id="bep.bepraidbattle.RequiresExMenu">B.E.P Ex Menu (bep.exmenu) を有効にしてください。</text>
+  <text id="bep.bepraidbattle.Stage1">シャオ再接待</text>
+  <text id="bep.bepraidbattle.Stage2">ねじれたヤン再接待</text>
+  <text id="bep.bepraidbattle.Stage3">黒い沈黙再接待</text>
+</localize>

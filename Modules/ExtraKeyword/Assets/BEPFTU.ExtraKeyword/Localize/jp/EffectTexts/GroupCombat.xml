@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPGroupCombat">
+      <Name>対群 X</Name>
+      <Desc>メインと最大X人の他の相手の速度ダイスに対して、同時にマッチまたは一方攻撃を行う。各ダイスの開始時に使用者が先に1回だけ振り、その出目でメイン、サブの順に判定する。相手のページのダイスが尽きると、以降その相手への攻撃は一方攻撃になる。破線のサブターゲットはTabで切り替えられる。</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

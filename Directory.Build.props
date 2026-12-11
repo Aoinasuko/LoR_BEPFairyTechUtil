@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <GamePath Condition="'$(GamePath)' == ''">D:\Game\SteamLibrary\steamapps\common\Library Of Ruina</GamePath>
+    <GameManaged>$(GamePath)\LibraryOfRuina_Data\Managed</GameManaged>
+    <HermesPath Condition="'$(HermesPath)' == ''">$(GamePath)\..\..\workshop\content\1256670\3689874580</HermesPath>
+    <HermesAssembly>$(HermesPath)\Assemblies\DeviceOfHermes.dll</HermesAssembly>
+    <HermesAssembly Condition="!Exists('$(HermesAssembly)')">$(HermesPath)\Assemblies\HermesAssemblies\DeviceOfHermes.dll</HermesAssembly>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(GameManaged)\Assembly-CSharp*.dll;$(GameManaged)\UnityEngine*.dll;$(GameManaged)\Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="DeviceOfHermes" HintPath="$(HermesAssembly)" Private="false"/>
+    <Reference Include="0Harmony" HintPath="$(HermesPath)\Assemblies\0Harmony.dll" Private="false"/>
+    <ProjectReference Condition="'$(MSBuildProjectName)' != 'BEPFTU.Base' and $(MSBuildProjectName.StartsWith('BEPFTU.'))" Include="$(MSBuildThisFileDirectory)Modules\Base\BEPFTU.Base.csproj" Private="false"/>
+  </ItemGroup>
+</Project>

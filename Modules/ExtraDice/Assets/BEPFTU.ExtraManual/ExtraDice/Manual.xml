@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manual version="1">
+  <Category id="extradice">
+    <Title><jp>追加ダイス</jp><en>Additional Dice</en></Title>
+    <Entry id="retained">
+      <Title><jp>保持ダイス</jp><en>Retained Die</en></Title>
+      <Page>
+        <Text>
+          <jp>緑色の保持ダイスは、最初はページに並んだ順に振ります。そのダイスでマッチに勝つか攻撃が的中すると、使用後に保持します。再利用があれば最後まで解決してから保持し、ダイスが破壊されると失います。
+同じ幕に使用者が次にマッチをするか一方攻撃を受けると、保持したダイスが列の末尾に加わります。自分から一方攻撃する間は温存し、幕が終わると残りを破棄します。</jp>
+          <en>A green Retained die first rolls in its printed position. Win a clash or land a hit with it to keep it after use. If it is reused, retention is checked after the last reuse. Destroying the die removes it.
+The next time its owner clashes or receives a one-sided attack this Scene, the retained die joins the end of their dice queue. Making a one-sided attack leaves it in reserve. Unused reserves expire at Scene end.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/Retained.png</Image>
+      </Page>
+    </Entry>
+    <Entry id="guaranteed">
+      <Title><jp>必勝ダイス</jp><en>Guaranteed Win Die</en></Title>
+      <Page>
+        <Text>
+          <jp>金色にきらめく必勝ダイスは、相手より出目が低くてもマッチに勝利します。例えば、必勝の斬撃が2、相手の通常の攻撃ダイスが9なら、必勝側が出目2で的中させます。
+広域攻撃では、合算・個別ともに通常の出目で攻防を判定します。必勝ダイス同士のマッチも通常のルールに従います。</jp>
+          <en>A die with golden sparkles wins its clash even if its roll is lower. A Guaranteed Win Slash that rolls 2 against an ordinary attack die's 9 wins and hits with its original roll of 2.
+Mass Attacks use their usual Summation or Individual checks. Clashes between two Guaranteed Win dice also follow the normal rules.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/Guaranteed.png</Image>
+      </Page>
+    </Entry>
+    <Entry id="linked">
+      <Title><jp>連結ダイス</jp><en>Linked Die</en></Title>
+      <Page>
+        <Text>
+          <jp>灰色の連結ダイスを振ると、同じ幕に後から振る味方の連結ダイスに、そのダイス効果が引き継がれます。負けたダイスからも引き継ぎます。引き継いだ効果は元の発動条件に従います。
+例えば「マッチ勝利時に体力を2回復」を持つ連結ダイスが味方で3個続き、すべて勝てば、各使用者は順に2、4、6回復します。同じダイスの振り直しで重複は増えず、次の幕にはリセットされます。</jp>
+          <en>Rolling a gray Linked die shares its die abilities with allied Linked dice rolled later this Scene, even if the first die loses. Each ability keeps its original trigger.
+If three allied Linked dice each have “On Clash Win, recover 2 HP” and all three win, their users recover 2, 4 and 6 HP respectively. Rerolling the same die does not share another copy. The chain resets next Scene.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/Linked.png</Image>
+      </Page>
+    </Entry>
+    <Entry id="subtractive">
+      <Title><jp>減算ダイス</jp><en>Subtractive Die</en></Title>
+      <Page>
+        <Text>
+          <jp>紫色の減算攻撃ダイスは、まず通常の最終出目でマッチします。勝ったら、相手の出目を引いた値で的中します。例えば7対4なら、7で勝ち、3で的中します。減算後の値は最低1で、耐性やダメージ補正はその後に適用されます。
+防御ダイスに勝ったときも相手の出目を引くのは1回です。一方攻撃では元の出目で的中します。</jp>
+          <en>A purple Subtractive attack die clashes at its full final roll. On a win, subtract the opposing roll before resolving the hit. A 7 against a 4 wins with 7 and hits with 3. The reduced roll is at least 1, before resistances and damage modifiers.
+Subtract only once against a Block die. In a one-sided attack, use the full roll.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/Subtractive.png</Image>
+      </Page>
+    </Entry>
+    <Entry id="coin">
+      <Title><jp>コイン</jp><en>Coin</en></Title>
+      <Page>
+        <Text>
+          <jp>赤いコインは、同じページの直前のダイスがバフ・威力補正を受ける前の出目を引き継ぎます。前の出目がなければ0です。表なら表示値を足し引きし、裏なら0を加えます。
+パワー3の状態で攻撃ダイスの素の出目が7なら、最終出目は10です。続く「＋2」の攻撃コインは7から始まり、表なら7＋2＋3＝12、裏なら7＋0＋3＝10です。最小値・最大値を変える効果はコインに影響せず、最終値の下限は0です。振り直すときは同じ基準値を使います。</jp>
+          <en>A red Coin starts from the previous die’s roll on the same page before buffs or Power modifiers, or 0 if there is no prior roll. Heads applies its printed modifier. Tails adds 0.
+With 3 Strength, an attack die that rolls a natural 7 finishes at 10. The next +2 attack Coin starts at 7 and rolls 7 + 2 + 3 = 12 on heads or 7 + 0 + 3 = 10 on tails. Changes to minimum or maximum roll do not affect Coins. The final roll is at least 0. A reroll uses the same starting value.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/Coin.png</Image>
+      </Page>
+      <Page>
+        <Text>
+          <jp>使用者の現在のポジティブ・ネガティブ感情コインが同数なら表は50％です。ポジティブが1枚多いごとに表の確率が4ポイント上がり、ネガティブが1枚多いごとに4ポイント下がります。範囲は10～90％です。
+コインを1回以上振ったページは、終了時に表が裏以上ならポジティブ、裏が多ければネガティブ感情コインを1枚得ます。振り直しも数えます。コインの出目による最小・最大値の感情コインは発生しません。</jp>
+          <en>With equal numbers of Positive and Negative Emotion Coins on the user, heads has a 50% chance. Each excess Positive raises that chance by 4 percentage points, and each excess Negative lowers it by 4. The range is 10–90%.
+After a page flips at least one Coin, gain one Positive Emotion Coin if heads equal or outnumber tails, or one Negative if tails win. Rerolls count. Coin rolls do not award the usual minimum- or maximum-roll Emotion Coins.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/NormalFlip.png</Image>
+      </Page>
+    </Entry>
+    <Entry id="base-power">
+      <Title><jp>基礎威力</jp><en>Base Power</en></Title>
+      <Page>
+        <Text>
+          <jp>［基礎威力 X］は、そのページで最初に振るコインの開始値をXにします。先に通常ダイスを振った場合も、最初のコインはXから計算します。2個目以降のコインに引き継ぐ値の下限は0です。直前のダイスのバフ・威力補正前の出目を引き継ぎます。
+例えば図のページに基礎威力5が付いた場合、最初のコイン「＋3」は、威力補正がなければ表8、裏5です。戦闘中のページ効果でコインに変わったダイスにも、そのページの基礎威力が適用されます。</jp>
+          <en>[Base Power X] makes the first Coin flipped on that page start at X, even if an ordinary die rolled before it. Later Coins use the preceding die’s roll before buffs or Power modifiers, taking 0 if that value is negative.
+If the pictured page gains Base Power 5, its first Coin (+3) gives 8 on heads or 5 on tails before Power effects. Base Power also applies when a page effect turns a die into the first Coin of that page.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/Coin.png</Image>
+      </Page>
+    </Entry>
+    <Entry id="resonance">
+      <Title><jp>共鳴</jp><en>Resonance</en></Title>
+      <Page>
+        <Text>
+          <jp>感情ゲージ下の黄数字「共鳴」は、この幕に自陣営のコインが表になった回数です。通常・共鳴コインのどちらも数え、表示値が0やマイナスでも表なら1増えます。敵と味方で別に数え、次の幕に0へ戻ります。
+［共鳴 X］は今回の表裏が決まった時点でX以上なら発動し、すでに達していれば裏でも発動します。「使用時」「的中時」「マッチ勝利時」「マッチ敗北時」の指定があれば、記載の瞬間の黄数字を確認します。</jp>
+          <en>The yellow number below the Emotion gauge counts your side’s heads this Scene. Normal and Resonance Coins both count, including heads with a zero or negative modifier. Each side has its own count, which resets next Scene.
+[Resonance X] checks after the flip, counting the new heads. Tails can trigger it if your side already reached X. For On Use, On Hit, On Clash Win or On Clash Lose, check the count when that event occurs.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/Resonance.png</Image>
+      </Page>
+    </Entry>
+    <Entry id="resonance-coin">
+      <Title><jp>共鳴コイン</jp><en>Resonance Coin</en></Title>
+      <Page>
+        <Text>
+          <jp>ページ詳細の金色の印が共鳴コインです。感情ゲージの下には、表の回数を示す黄数字の隣に、威力の蓄積を示す赤数字があります。赤数字は、同じ幕に味方の通常コインで表を出すたび、その正の表示値だけ増えます。
+例えば通常コイン「＋3」の表で赤数字が3増えます。「−1」の表でも黄数字は1増えますが、赤数字はそのままです。どちらの数字も次の幕には0に戻ります。</jp>
+          <en>The gold symbols on the page are Resonance Coins. Below the Emotion gauge, the yellow number counts heads. The red number stores bonus Power from positive printed modifiers on your side’s normal Coin heads this Scene.
+Heads on a normal +3 Coin adds 3 to the red total. Heads on a −1 Coin still adds 1 to the yellow count and leaves the red total alone. Both reset next Scene.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/ResonanceCoin.png</Image>
+      </Page>
+      <Page>
+        <Text>
+          <jp>共鳴コインの表は、自身の表示値と、自陣営が貯めた赤数字の全量を出目に加えます。赤数字が0に戻り、貯めた威力があればゲージからコインに光が飛びます。裏なら赤数字を温存します。
+例えば直前のダイスの素の出目が7、赤数字が3、共鳴コインが「−2」のとき、威力補正がなければ表で 7−2＋3＝8。裏なら出目は7、赤数字は3のままです。</jp>
+          <en>On heads, a Resonance Coin applies its own printed modifier and spends your side’s entire red total as extra Power. When there is stored Power, light flies back from the gauge as the bonus lands. Tails leaves it stored.
+With a previous unmodified roll of 7, a red total of 3 and a −2 Resonance Coin, heads gives 7 − 2 + 3 = 8 before Power effects and clears the red total. Tails gives 7 and preserves the 3.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/CoinRoll.png</Image>
+      </Page>
+    </Entry>
+  </Category>
+</Manual>

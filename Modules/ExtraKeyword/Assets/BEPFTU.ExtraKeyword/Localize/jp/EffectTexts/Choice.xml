@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="ChangePageChoice">
+      <Name>択一</Name>
+      <Desc>手札のこのページをカーソルに合わせてTabを押すと、付与された効果を引き継いで次の面に切り替わる。</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

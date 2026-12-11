@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPGroupCombat">
+      <Name>Group Combat X</Name>
+      <Desc>Engage the main target and a Speed die on each of up to X other opponents at the same time. The user rolls each die once, before any opponent rolls. Use that result against the main target, then each secondary target in order. Once an opposing page runs out of dice, further attacks against that opponent are one-sided. Press Tab to cycle the secondary targets marked by dashed lines.</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

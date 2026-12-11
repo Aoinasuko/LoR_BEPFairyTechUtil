@@ -1,0 +1,44 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+
+internal static class Program
+{
+    internal static void Require(bool condition, string message)
+    {
+        if (!condition) throw new InvalidDataException(message);
+    }
+
+    private static int Main(string[] args)
+    {
+        try
+        {
+            if (args.Length != 3) throw new ArgumentException("Expected package directory, game Managed directory and Hermes mod directory.");
+            string package = Path.GetFullPath(args[0]);
+            var paths = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var folder in new[] { args[1], Path.Combine(args[2], "Assemblies"), package })
+            {
+                foreach (var file in Directory.GetFiles(folder, "*.dll", SearchOption.AllDirectories))
+                    paths[Path.GetFileNameWithoutExtension(file)] = file;
+            }
+            AppDomain.CurrentDomain.AssemblyResolve += (sender, e) =>
+                paths.TryGetValue(new AssemblyName(e.Name).Name, out var file) ? Assembly.LoadFrom(file) : null;
+            Run(package, paths);
+            return 0;
+        }
+        catch (Exception error) { Console.Error.WriteLine(error.GetBaseException()); return 1; }
+    }
+
+    // Install the resolver before the JIT requests the distributed Base assembly.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void Run(string package, Dictionary<string, string> paths)
+    {
+        Require(string.Equals(BEPFTU.Base.ModPaths.ModRoot, package, StringComparison.OrdinalIgnoreCase),
+            "Test resolved Base outside the selected distribution.");
+        FeatureChecks.Run(package);
+        DistributionChecks.Run(package, paths);
+        StoryChecks.Run(package);
+    }
+}

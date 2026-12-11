@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LocalizationInfo>
+  <LocalizationFile>
+    <DefaultLanguage>en</DefaultLanguage>
+    <TextDataInfo Exist="true">
+      <Path>LocalizeBase\{0}\etc</Path>
+    </TextDataInfo>
+  </LocalizationFile>
+</LocalizationInfo>

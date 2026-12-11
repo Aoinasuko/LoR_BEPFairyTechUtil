@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RaidBattles version="1">
+  <Raid stageId="1">
+    <EmotionCoinsPerScene>1</EmotionCoinsPerScene>
+    <Rewards abnormality="Shared" ego="Shared" />
+    <Icon story="Shyao" />
+    <Label textId="bep.bepraidbattle.Xiao" />
+  </Raid>
+  <Raid stageId="2">
+    <EmotionCoinsPerScene>1</EmotionCoinsPerScene>
+    <Icon story="Yan" />
+    <Label textId="bep.bepraidbattle.Yan" />
+  </Raid>
+  <Raid stageId="3">
+    <EmotionCoinsPerScene>2</EmotionCoinsPerScene>
+    <Rewards abnormality="PerFloor" ego="PerFloor" />
+    <Icon story="BlackSilence" />
+    <Label textId="bep.bepraidbattle.BlackSilence" />
+  </Raid>
+</RaidBattles>

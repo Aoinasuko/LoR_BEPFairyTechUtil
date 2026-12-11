@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<StageXmlRoot>
+  <Stage id="1">
+    <Name>シャオ再接待</Name>
+    <Wave>
+      <Formation>5</Formation><FormationType>AscendingOrder</FormationType><AvailableUnit>5</AvailableUnit>
+      <Unit Pid="@origin">50036</Unit><Unit Pid="@origin">50037</Unit>
+    </Wave>
+    <Wave>
+      <Formation>13</Formation><AvailableUnit>5</AvailableUnit>
+      <Unit Pid="@origin">50038</Unit>
+    </Wave>
+    <StageType>Invitation</StageType><FloorNum>1</FloorNum><Chapter>6</Chapter>
+    <Invitation Combine="BookRecipe"><Book Pid="@origin">250035</Book><Book Pid="@origin">250036</Book></Invitation>
+    <MapInfo>Xiao</MapInfo><StoryType>Shyao</StoryType>
+  </Stage>
+  <Stage id="2">
+    <Name>ねじれたヤン再接待</Name>
+    <Wave>
+      <Formation>31</Formation><FormationType>AscendingOrder</FormationType><AvailableUnit>5</AvailableUnit>
+      <Unit Pid="@origin">50051</Unit><Unit Pid="@origin">50039</Unit><Unit Pid="@origin">50040</Unit>
+    </Wave>
+    <StageType>Invitation</StageType><FloorNum>1</FloorNum><Chapter>6</Chapter>
+    <Invitation Combine="BookRecipe"><Book Pid="@origin">250037</Book><Book Pid="@origin">250019</Book></Invitation>
+    <MapInfo>Yan</MapInfo><StoryType>Yan</StoryType>
+  </Stage>
+  <Stage id="3">
+    <Name>黒い沈黙再接待</Name>
+    <Wave>
+      <Formation>1</Formation><AvailableUnit>5</AvailableUnit>
+      <ManagerScript>BlackSilence</ManagerScript><Unit Pid="@origin">60005</Unit>
+    </Wave>
+    <StageType>Invitation</StageType><FloorNum>1</FloorNum><Chapter>7</Chapter>
+    <Invitation Combine="BookRecipe"><Book Pid="@origin">260001</Book><Book Pid="@origin">260004</Book></Invitation>
+    <ExceptFloor>Keter</ExceptFloor>
+    <MapInfo>BlackSilence2</MapInfo><MapInfo>BlackSilence3</MapInfo><MapInfo>BlackSilence4</MapInfo>
+    <StoryType>BlackSilence</StoryType>
+  </Stage>
+</StageXmlRoot>

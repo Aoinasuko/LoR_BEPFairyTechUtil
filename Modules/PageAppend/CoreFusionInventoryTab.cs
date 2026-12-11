@@ -1,0 +1,148 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using TMPro;
+using UI;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace BEPPageAppend
+{
+    internal sealed class CoreFusionInventoryTab : MonoBehaviour
+    {
+        private static readonly AccessTools.FieldRef<UIEquipPageScrollList, UIBookListSortPanel> SortPanel =
+            AccessTools.FieldRefAccess<UIEquipPageScrollList, UIBookListSortPanel>("bookSortFilter");
+        private static readonly AccessTools.FieldRef<UIBookListSortPanel, UICustomTabsController> TabController =
+            AccessTools.FieldRefAccess<UIBookListSortPanel, UICustomTabsController>("bookListFilterTabsController");
+        private static readonly AccessTools.FieldRef<UIAlarmPopup, TextMeshProUGUI> AlarmText =
+            AccessTools.FieldRefAccess<UIAlarmPopup, TextMeshProUGUI>("txt_alarm");
+        private UICustomTabButton tab;
+        private UICustomTabsController controller;
+        private UIEquipPageScrollList list;
+
+        private bool Selected
+        {
+            get
+            {
+                if (controller == null || tab == null) return false;
+                var tabs = controller.CustomTabs;
+                int index = controller.GetCurrentIndex();
+                return tabs != null && index >= 0 && index < tabs.Length && tabs[index] == tab;
+            }
+        }
+
+        private void Setup(UIEquipPageScrollList owner)
+        {
+            list = owner;
+            controller = TabController(SortPanel(list));
+            var previous = controller.CustomTabs.Last();
+            tab = Instantiate(previous, previous.transform.parent, false);
+            tab.name = "BEP Fused Key Pages";
+            tab.transform.SetSiblingIndex(previous.transform.GetSiblingIndex() + 1);
+            var loader = tab.TabName.GetComponent<UITextDataLoader>();
+            if (loader != null) { loader.key = ""; loader.enabled = false; }
+            tab.TabName.enableAutoSizing = true;
+            tab.TabName.fontSizeMin = Mathf.Min(12, tab.TabName.fontSize);
+            tab.TabName.fontSizeMax = tab.TabName.fontSize;
+            tab.TabName.enableWordWrapping = false;
+            Array.Resize(ref controller.CustomTabs, controller.CustomTabs.Length + 1);
+            int index = controller.CustomTabs.Length - 1;
+            controller.CustomTabs[index] = tab;
+            if (controller.CustomPanels.Length > 0 && controller.CustomPanels.Length <= index)
+                Array.Resize(ref controller.CustomPanels, index + 1);
+            tab.Init(index, controller);
+            var lastNavigation = previous.selectable.navigation;
+            var navigation = lastNavigation;
+            navigation.selectOnLeft = previous.selectable;
+            tab.selectable.navigation = navigation;
+            lastNavigation.selectOnRight = tab.selectable;
+            previous.selectable.navigation = lastNavigation;
+            RefreshText();
+            L10n.LanguageChanged += RefreshText;
+        }
+
+        private void RefreshText() => tab.TabName.text = L10n.Get("FusionInventoryTab");
+        private void OnDestroy() => L10n.LanguageChanged -= RefreshText;
+
+        private static bool IsFusionSlot(UIInvenEquipPageSlot slot, out CoreFusionInventoryTab view)
+        {
+            view = slot.GetEquipPageInventoryPanel()?.EquipPageScrollListPanel.GetComponent<CoreFusionInventoryTab>();
+            return view != null && view.Selected;
+        }
+
+        private void Select(BookModel book)
+        {
+            if (!CoreFusionStore.Recipes.TryGetValue(book.instanceId, out var recipe)) return;
+            string basis = SourceName(recipe.Basis);
+            string material = SourceName(recipe.Material);
+            string pair = L10n.Format("FusionDismantlePair", basis, material);
+            string reason = CoreFusionStore.DismantleError(book);
+            var popup = UIAlarmPopup.instance;
+            if (reason != null) { popup.SetAlarmText(pair + "\n" + reason); return; }
+            popup.SetAlarmText(UIAlarmType.PassiveSuccessionChange, UIAlarmButtonType.YesNo, yes =>
+            {
+                if (!yes || this == null || !list.isActiveAndEnabled || !Selected) return;
+                if (!CoreFusionStore.TryDismantle(book, out var error)) { popup.SetAlarmText(error); return; }
+                var panel = list.GetEquipPageInventoryPanel();
+                panel.ReleaseSelectedSlot();
+                panel.currentOverSlot = null;
+                list.OnChangeBookSort();
+                panel.UpdateLeftPanel();
+                panel.UpdateRightPanel();
+                UIControlManager.Instance.SelectSelectableForcely(tab.selectable);
+            });
+            AlarmText(popup).text = pair + "\n" + L10n.Get(recipe.Legend == null || recipe.Legend.IsNone()
+                ? "FusionDismantleConfirm" : "FusionDismantleConfirmLegacy");
+        }
+
+        private static string SourceName(LorId id)
+        {
+            var info = Singleton<BookXmlList>.Instance.GetData(id);
+            return info != null && !info.isError ? info.Name : id.ToString();
+        }
+
+        [HarmonyPatch(typeof(UIEquipPageScrollList), nameof(UIEquipPageScrollList.OpenInit))]
+        private static class AddTab
+        {
+            [HarmonyPriority(Priority.Last)]
+            private static void Prefix(UIEquipPageScrollList __instance)
+            {
+                if (__instance.GetComponent<CoreFusionInventoryTab>() == null)
+                    __instance.gameObject.AddComponent<CoreFusionInventoryTab>().Setup(__instance);
+            }
+        }
+
+        [HarmonyPatch(typeof(UIEquipPageScrollList), "FilterBookModels")]
+        private static class Filter
+        {
+            [HarmonyPriority(Priority.Last)]
+            private static bool Prefix(UIEquipPageScrollList __instance, UIStoryGradeFilter ___GradeFilter,
+                ref List<BookModel> __result)
+            {
+                var view = __instance.GetComponent<CoreFusionInventoryTab>();
+                if (view == null || !view.Selected) return true;
+                var grades = ___GradeFilter.GetStoryGradeFilter();
+                __result = CoreFusionStore.FusedBooks()
+                    .Where(book => grades.Count == 0 || grades.Contains((Grade)book.ClassInfo.Chapter)).ToList();
+                return false;
+            }
+        }
+
+        [HarmonyPatch(typeof(UIInvenEquipPageSlot), nameof(UIInvenEquipPageSlot.OnPointerClick))]
+        private static class Click
+        {
+            [HarmonyPriority(Priority.Last)]
+            private static bool Prefix(UIInvenEquipPageSlot __instance, BaseEventData data)
+            {
+                if (!IsFusionSlot(__instance, out var view)) return true;
+                if (!__instance.IsEmptyBook && __instance.BookDataModel != null &&
+                    UIControlManager.GetInpuTypeOf(data) != InputType.RightClick)
+                    view.Select(__instance.BookDataModel);
+                return false;
+            }
+        }
+
+    }
+}

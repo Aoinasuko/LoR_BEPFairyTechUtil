@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPSubtractiveDie">
+      <Name>減算ダイス</Name>
+      <Desc>このダイスはマッチに勝利した場合、相手のダイスの値だけ威力が低下した状態で的中する。減算後の値が1以下の場合は1として扱う。</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

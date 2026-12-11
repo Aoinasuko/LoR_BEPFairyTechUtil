@@ -1,0 +1,24 @@
+# Local build, test and editor output
+bin/
+obj/
+/dist/
+TestResults/
+.vs/
+.idea/
+*.user
+*.suo
+*.pubxml.user
+*.binlog
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Private drafts, local credentials and compiled game/mod dependencies
+/Docs_Private/
+.env
+.env.*
+*.pfx
+*.snk
+*.dll
+*.pdb

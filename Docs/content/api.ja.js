@@ -1,0 +1,117 @@
+window.BEPDocs = window.BEPDocs || {};
+window.BEPDocs["api-ja"] = [
+  {
+    id: "api-integration", title: "DLLの参照方法",
+    html: `<p>コンテンツMODをビルドするときは、使う機能のDLLとゲーム本体のマネージドDLLを参照します。Device Of HermesがUtilのBaseを初期化し、Baseが選択された機能をゲームに登録します。コンテンツMODの読み込み順はUtilの後にします。</p>
+<table><thead><tr><th>Utilの配布フォルダからの参照先</th><th>用途</th></tr></thead><tbody>
+<tr><td><code>Assemblies/HermesAssemblies/BEPFTU.Base.dll</code></td><td>機能の使用状態、保存先、共鳴イベントの共通型。</td></tr>
+<tr><td><code>Features/&lt;機能ID&gt;/BEPFTU.&lt;機能ID&gt;.dll</code></td><td>各機能とExtraMenuの実装。例として追加手札なら <code>Features/ExtraHand/BEPFTU.ExtraHand.dll</code> を参照します。</td></tr>
+</tbody></table>
+<p>参照の「ローカルにコピー」を無効にし、自作MODには自身のDLLを同梱します。必要なUtilの機能名をMODの導入説明に記載してください。名前空間とDLL名は異なることがあります。たとえば <code>BEPKeywordSet.DiceUtilities</code> の宣言元は <code>BEPFTU.ExtraDice.dll</code> です。</p>
+<p><code>LorId</code>、<code>BattleUnitModel</code>、<code>DiceCardAbilityBase</code>、接待パネルはゲーム本体の型です。Device Of HermesによるMOD初期化や戦闘イベントの配信はHermesが担当します。以下はUtil側で宣言しているAPIです。データをXMLに記述するだけなら、自作DLLのビルドは不要です。独自スクリプトやメニューボタンのコールバックを追加する際にDLLを用意します。</p>`
+  },
+  {
+    id: "api-base", title: "機能の使用状態と保存先",
+    html: `<p>Baseの初期化後に <code>BEPFTU.Base.Features</code> から機能の状態を取得できます。<code>IsActive(id)</code> は今回の起動で登録できたか、<code>IsEnabled(id)</code> は次回の起動に向けて選択されているかを返します。設定変更後や読み込み失敗時には、両者が異なることがあります。</p>
+<pre><code>bool diceAvailable = BEPFTU.Base.Features.IsActive("ExtraDice");</code></pre>
+<p><code>All</code> は <code>Feature</code> の一覧（<code>Id</code>、<code>Dll</code>、<code>Required</code>、<code>Japanese</code>、<code>English</code>）、<code>Active</code> は現在登録済みの機能IDを返します。<code>SetEnabled(string id, bool enabled)</code> に一覧内のIDを渡すと、依存関係を含めて次回用の選択を保存します。BaseとExtraMenuは必須です。任意連携を実装する場合は、そのDLLがなくても読み込む必要があるクラスやメソッドから、任意機能固有の型を分離してください。</p>
+<p><code>BEPFTU.Base.ModPaths.PackageId</code> は <code>bep.fairytechutil</code>、<code>ModRoot</code> はインストール済みUtilのルートです。<code>SaveFolder(string feature)</code> にフォルダ名を1つ渡すと、ゲームプロファイルの <code>B.E.P Fairy Tech Util</code> 配下にフォルダを作成して絶対パスを返します。<code>LegacyCopy(sourceFile, feature, destinationFileName)</code> はコピー元が存在し、コピー先が未作成の場合にファイルを移行します。外部MOD独自のデータには固有のフォルダ名を使います。</p>`
+  },
+  {
+    id: "api-menu", title: "エクストラメニューのコールバック",
+    html: `<p><code>BEPFTU.ExtraMenu/Buttons.xml</code> の <code>Action</code> に、提供MODのアセンブリ名（拡張子なし）、名前空間を含む型名、メソッド名を指定します。公開型に <code>public static void</code> の引数なしメソッドを定義してください。任意の <code>visibleWhen</code> は同じ型の <code>public static bool</code> の引数なしメソッドです。表示判定はメニューの項目を組み立てるときに評価されるため、状態を変更せず結果を返します。</p>
+<pre><code>namespace ExampleMod
+{
+    public static class MenuActions
+    {
+        public static bool CanShow() =&gt; BEPFTU.Base.Features.IsActive("PageAppend");
+        public static void Show() =&gt; UnityEngine.Debug.Log("Example button selected");
+    }
+}</code></pre>
+<pre><code>&lt;Action assembly="ExampleMod" type="ExampleMod.MenuActions"
+        method="Show" visibleWhen="CanShow" /&gt;</code></pre>
+<p>内蔵画面を開く公開メソッドには <code>BEPSaveBattleFormation.ExMenuActions.Open()</code>、<code>BEPPageAppend.ExMenuActions.OpenInscription()</code> と <code>OpenCoreFusion()</code>、<code>BEPRaidBattle.ExMenuActions.OpenRaids()</code>、<code>BEPLibraryShop.ExMenuActions.OpenShop()</code> があります。対象機能が有効な状態で、各クラスの <code>IsAvailable()</code> から現在のゲーム画面で開けるかを確認できます。追加マニュアルの内容はXMLで登録します。</p>`
+  },
+  {
+    id: "api-hands", title: "追加手札のスクリプトとページ移動",
+    html: `<p><code>BEPKeywordSet.ExtendedHand_*</code> は <code>BEPFTU.ExtraHand.dll</code> にあります。MOD ID <code>example.mod</code> が <code>reserve</code> と定義した手札の実行時IDは <code>example.mod:reserve</code> です。<code>ExtendedHand_Catalog.Find(id)</code> は手札の定義、<code>GetDefaultHand(LorId)</code> はページに割り当てた手札IDを返します。登録がなければどちらもnullです。</p>
+<p><code>ExtendedHand_Runtime.MoveTo</code> は実体のページとその状態を保ったまま移動します。<code>AddNew</code> はページIDから戦闘用の実体を生成し、失敗時はnullを返します。<code>GetPages</code> は速度ダイスに割り当てていないページを抽出した時点の一覧です。<code>GetHandId</code> も未割り当ての追加手札にある実体を対象とし、それ以外はnullを返します。<code>ReturnToHand</code> で移動可能なページを通常手札に戻せます。表示更新には <code>Changed</code> イベントを購読し、画面を閉じるときに購読を解除します。</p>
+<pre><code>public static bool Store(BattleUnitModel unit, BattleDiceCardModel page)
+{
+    return BEPKeywordSet.ExtendedHand_Runtime.MoveTo(unit, page, "example.mod:reserve");
+}</code></pre>
+<h3>手札ごとの処理を追加する</h3>
+<p>手札に <code>&lt;Script&gt;Reserve&lt;/Script&gt;</code> を指定し、公開された引数なしコンストラクターを持つ具象クラス <code>BEPExtraHand_Reserve</code> を定義します。ユニットと手札ごとにインスタンスが作成されます。移動時は、移動元の <code>OnPageMoved</code>、移動先の <code>OnPageAdded</code> の順に呼ばれます。ほかに <code>OnPageUsed</code>、<code>OnStartBattle</code>、<code>OnRoundStart</code>、<code>OnRoundEnd</code> があります。<code>OnDrawPage</code> ではその描画に使う色 <code>Tint</code> と任意の表示数値 <code>Number</code> を変更できます。</p>
+<pre><code>public sealed class BEPExtraHand_Reserve : BEPKeywordSet.BEPExtraHand_Base
+{
+    public override void OnDrawPage(BattleDiceCardModel page,
+        BEPKeywordSet.ExtendedHand_PageVisual visual)
+    {
+        visual.Number = BEPKeywordSet.ExtendedHand_Runtime.GetPages(Owner, HandId).Count;
+    }
+}</code></pre>`
+  },
+  {
+    id: "api-dice", title: "コイン・特殊ダイス・共鳴",
+    html: `<p><code>BEPFTU.ExtraDice.dll</code> の <code>BEPKeywordSet.DiceUtilities</code> を使用します。<code>TryConvertToCoin(page, diceIndex, coinPower, resonance)</code> は使用中のページ上で、指定した印刷順のダイスをコインに変換します。番号は0始まりです。<code>SetBasePower</code> はそのページで最初に振るコインの基礎値を符号付きで設定します。<code>TryGetCoinResult</code> がtrueを返したとき、直近のコイントスの表裏と増減値を取得できます。増減値が0でも表になる場合があります。</p>
+<pre><code>public static bool DidRollHeads(BattleDiceBehavior die)
+{
+    return BEPKeywordSet.DiceUtilities.TryGetCoinResult(die, out bool heads, out _)
+        &amp;&amp; heads;
+}</code></pre>
+<p><code>MarkNonStandardDie(LOR_DiceSystem.DiceBehaviour definition)</code> は独自ダイスの定義を特殊ダイスとして登録します。以降、ゲームがこの定義をコピーしても引き継がれます。<code>IsNonStandardDie(BattleDiceBehavior die)</code> は反撃ダイスやUtilが認識する特殊ダイスを含め、戦闘中のダイスを判定します。</p>
+<h3>共鳴を参照するタイミング</h3>
+<p><code>GetResonance(Faction)</code> とユニットを受け取るオーバーロードは、対象陣営が現在の幕に出した表の回数を返します。<code>TryGetResonanceAtRoll</code> はそのコインを振った直後、<code>TryGetResonanceAtEvent</code> は命中・マッチ時点、<code>TryGetResonanceOnUse</code> はページ使用時の値です。<code>HasResonance*</code> は指定値以上かを判定します。</p>
+<p>装着中のパッシブ、使用中のページ能力、コインのダイス能力に <code>BEPKeywordSet.IResonanceListener.OnResonanceEvent(Resonance_Context context)</code> を実装できます。<code>Resonance_Context</code> と <code>Resonance_Timing</code> はBaseにあるため、ExtraDiceとBaseを参照します。<code>context</code> から <code>Page</code>、<code>Owner</code>、<code>Target</code>、<code>Die</code>、<code>Timing</code>、<code>Resonance</code> を取得できます。ページ使用時はダイスがnullの場合があります。タイミングは <code>OnRoll</code>、<code>OnUse</code>、<code>OnHit</code>、<code>OnClashWin</code>、<code>OnClashLose</code> です。</p>`
+  },
+  {
+    id: "api-keywords", title: "キーワードと戦闘中のページ状態",
+    html: `<p><code>BEPFTU.ExtraKeyword.dll</code> の <code>BEPKeywordSet.Keyword_Utilities</code> は、ユニットや戦闘中のページの実体を扱います。<code>BEPKeywordSet.Page_Keywords</code> は、ページID <code>LorId</code> に登録された定義を参照します。たとえば同じIDのページが2枚あっても、それぞれの追憶の残り幕数は前者から個別に取得できます。</p>
+<table><thead><tr><th>機能</th><th>主なメソッド</th></tr></thead><tbody>
+<tr><td>追憶</td><td><code>ReturnCard(owner, page, turn)</code> で待機を開始し、<code>AddTurnReturnCard</code> で待ち時間を符号付きの幕数だけ調整します。<code>TryGetRecollectionRemaining</code> は1枚の残り幕数、<code>GetRecollectionPages</code> はその時点で待機中の実体一覧を返します。</td></tr>
+<tr><td>進化</td><td><code>IsEvolutionPage</code> は現在のページ面が進化の定義を持つか、<code>IsEvolvedPage</code> はその実体が進化で手札に加わったかを調べます。<code>AdvanceEvolutionInHand</code> は使用せずに進行を1回分進めます。</td></tr>
+<tr><td>焼却</td><td><code>CanIncinerate(owner, page)</code> は手札と使用可能な光を含めて判定します。進化・焼却回数は <code>Scene</code>（幕）、<code>Wave</code>（舞台）、<code>Reception</code>（接待）から期間を選び、<code>Self</code> または <code>All</code> で対象を指定します。</td></tr>
+<tr><td>その他</td><td><code>IsBannedPage</code> は禁書を判定し、<code>AddInstantNextScene</code> は次の幕の瞬発を付与します。<code>Page_Keywords</code> では択一の切り替え先、焼却コスト、基礎値、対群の追加対象数なども参照できます。</td></tr></tbody></table>
+<h3>能力スクリプトの拡張</h3>
+<p><code>Recollection_Ability</code> の派生クラスは、XMLに待ち時間の指定がない場合の <code>UnconfiguredWait</code> を上書きできます。条件付きで追憶に入る能力では、待機を開始したい時点で基底クラスの使用時処理を呼びます。有効なパッシブに <code>Recollection_IWaitModifier.AdditionalRecollectionWait(page)</code> を実装すると、この処理で設定する待ち時間を加減できます。焼却時の独自処理は <code>Incineration_Ability</code> の <code>OnIncinerate(owner, page)</code> に実装し、XMLでスクリプトを指定します。</p>
+<p>動的に生成したページには <code>Page_Keywords.SetGeneratedPageKeywords(id, wait, nextFace)</code> で待ち時間と選択先の面を登録できます。ページ定義を取り除く際は <code>(id, 0, null)</code> で登録を解除します。<code>Keyword_Utilities</code> 経由で追加手札やダイスを操作するときは、対応するExtraHandまたはExtraDiceも有効にします。</p>`
+  },
+  {
+    id: "api-pages", title: "合成ページとコアページ",
+    html: `<p><code>BEPFTU.PageAppend.dll</code> の <code>BEPPageAppend.PageInscriptionApi</code> で、現在のAPIバージョン <code>1</code> を利用できます。<code>GetCreatedPages()</code> には装備中のものを含むプレイヤーの合成ページが入ります。取得した定義や、<code>GetReservedKeyPageMaterials()</code> が返す素材のコアページは読み取り専用として扱います。<code>GetKeyPageFusionId(book)</code> は合成したコアページの実体をロード後も識別するIDを返し、通常の本ならnullです。</p>
+<p>プレイヤーの合成ページを戦闘で借りる場合は <code>CopyTemporary(owner, source)</code> を使用します。<code>CreateTemporary(owner, basis, material, baseDie, materialDie, effectOnly)</code> は通常のページ2枚から戦闘専用の合成ページを作ります。素材には通常の追記条件を満たすページを渡します。ダイス番号は0始まりで、両方を-1にするとベースのダイスを維持します。ダイス能力のみをコピーする場合は両方の番号を指定し、能力を持つ素材ダイスを選びます。</p>
+<pre><code>var apiOwner = "example.mod";
+var pages = BEPPageAppend.PageInscriptionApi.GetCreatedPages();
+if (pages.Count &gt; 0)
+{
+    var copy = BEPPageAppend.PageInscriptionApi.CopyTemporary(apiOwner, pages[0]);
+    // 戦闘デッキに copy.id を渡し、そのデッキを使い終えるまでコピーを保持します。
+}</code></pre>
+<p>舞台や戦闘が終わり一時ページが不要になったら、自作MODのパッケージIDで <code>ReleaseTemporary(owner, pages)</code> または <code>ClearTemporary(owner)</code> を呼びます。一時ページは所持品に入らないため、保存するデッキには永続IDのページを使います。<code>GetDeploymentLibrarians(controller)</code> は接待の装備制限で検査する出撃司書の一覧を取得します。</p>`
+  },
+  {
+    id: "api-routes", title: "独自接待の選択",
+    html: `<p><code>BEPFTU.CustomReceptionLine.ReceptionRoutes</code> から、接待一覧でも使っている独自ラインの選択処理を呼べます。マップが使える状態で、ゲーム上の <code>UI.UIInvitationPanel</code> を渡します。<code>AvailableStages(panel)</code> は表示中で解放済みの入口から選択可能な接待を列挙します。<code>CanSelect(panel, stage)</code> で条件を確認し、<code>Select(panel, stage)</code> でラインを開いて接待を選択します。選択できた場合はtrueです。</p>
+<pre><code>public static bool SelectNext(UI.UIInvitationPanel panel, StageClassInfo stage)
+{
+    return BEPFTU.CustomReceptionLine.ReceptionRoutes.Select(panel, stage);
+}</code></pre>
+<p>選択後の接待開始と勝敗の反映はゲーム本体の処理に任せます。独自ラインから出撃して勝利すると、モジュールがその進行を現在のスロットに対応する <code>Story</code> に保存します。接待の順番、入口の解放条件、配置は <code>BEPFTU.CustomReceptionLine/StoryLines.xml</code> で設定します。</p>`
+  },
+  {
+    id: "api-accessories", title: "ショップ装備品の効果",
+    html: `<p><code>BEPFTU.Shop.dll</code> を参照し、<code>BEPLibraryShop.AccessoryEffect</code> から派生します。<code>&lt;Script&gt;Lens&lt;/Script&gt;</code> を指定した場合、提供MODの <code>Assemblies</code> 配下のDLLに公開具象クラス <code>BEPAccessories_Lens</code> と公開の引数なしコンストラクターを用意します。同じ提供MOD内でこのクラス名が一意になるようにします。</p>
+<pre><code>public sealed class BEPAccessories_Lens : BEPLibraryShop.AccessoryEffect
+{
+    public override int GetMaxHpBonus(UnitDataModel wearer) =&gt; 3;
+}</code></pre>
+<p>参加ユニットと装備品の組み合わせごとに、接待を通して使う戦闘用インスタンスが作られます。初登場時の処理は <code>OnReceptionStart</code>、舞台・幕の開始時の処理は <code>OnWaveStart</code> と <code>OnRoundStart</code> に実装します。ページ使用、ダイス、命中、マッチ、捨てる処理では、それぞれのイベントのゲームモデルを受け取ります。</p>
+<p><code>ModifyIncomingAttack(attacker, damage)</code> はゲーム本体で計算する前の攻撃ダメージを受け取り、調整後の値を返します。<code>OnTakeDamage</code> は装備者が生存したときの実際のHP減少量を受け取ります。状態異常によるダメージなど、攻撃者がnullの場合もあります。<code>GetMaxHpBonus(wearer)</code> は戦闘用の <code>Owner</code> が確定する前に、別インスタンスで呼ばれることがあります。引数を参照し、状態を変更せず補正値を返してください。</p>`
+  },
+  {
+    id: "api-index", title: "DLL別の型・メンバー一覧",
+    html: `<p>DLL名、型名の順に開くと、配布DLLにあるシグネチャを確認できます。14 DLLの公開型142件について、その型が宣言する公開メンバーと、派生クラスから利用できるprotectedメンバーを収録しています。アクセサーはプロパティ・イベントにまとめています。ゲーム本体や.NETから継承するメンバーは宣言元のライブラリを参照してください。</p>
+<p><code>Bootstrap</code>、<code>Entry</code>、各Initializerはローダーが呼び出します。編成プリセットと <code>LibraryShopXml</code> はシリアライズ用の型、<code>ReceptionListView</code> はUnityコンポーネントです。同梱の装備品クラスには各効果の実装が入っています。一部の機能の <code>Entry.PackageId</code> はコンテンツIDの識別に使われます。Util全体のMOD IDを取得する場合は <code>BEPFTU.Base.ModPaths.PackageId</code> を使います。</p>` +
+      window.BEPApiIndex("ja")
+  }
+];

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manual version="1">
+  <Category id="libraryshop">
+    <Title>LibraryShop</Title>
+    <Entry id="buy">
+      <Title><jp>ショップで購入する</jp><en>Buying from the shop</en></Title>
+      <Page>
+        <Text>
+          <jp>ネズミの接待をクリアしたら、図書館で N を押すか、書庫の下の「…」から「ショップ」を開きます。右上の「所持」が、買い物に使えるPPです。
+「購入」で商品にカーソルを合わせて効果を確認し、商品を選んで右下の「1点購入」を押します。例えば、左上の「路地裏の革巻き」は50 PPです。PPは「売却」で増やせます。</jp>
+          <en>After clearing the Rats’ reception, press N in the Library or select the ellipsis below Credenza, then open Shop. Your PP balance is at the top right.
+On the Buy tab, hover over an item to read its effects. Select it and choose Buy one at the bottom right. For example, Backstreet Grip at the top left costs 50 PP. Earn PP on the Sell tab.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/Shop.png</Image>
+      </Page>
+      <Page>
+        <Text>
+          <jp>品揃えは図書館の進行に応じて増えます。名前や効果を入力するか、危険度のアイコンを選んで商品を絞り込みます。「リセット」で全商品に戻ります。
+灰色の商品を選ぶと、画面下に解放に必要なバトルページが表示されます。指定された各ページを1枚ずつこのショップで売ると購入できます。購入回数に限りがある商品には残りの点数が表示されます。</jp>
+          <en>More items appear as the Library progresses. Enter part of a name or effect, or select a threat level icon to filter the shelves. Reset clears the filters.
+Select a greyed-out item to see which Combat Pages it requires at the bottom. Sell a copy of each listed page to unlock the item. Offers with a purchase limit show the remaining stock.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/ShopSearch.png</Image>
+      </Page>
+    </Entry>
+    <Entry id="sell">
+      <Title><jp>ページを売ってPPを得る</jp><en>Selling for PP</en></Title>
+      <Page>
+        <Text>
+          <jp>「売却」で余っている未装着のバトルページかアクセサリを選びます。下の「売却枚数」を入力するか＋／－で調整し、右下の「合計 … PPで売却」を押します。
+1枚あたり普及は1 PP、高級は2 PP、限定は5 PP、芸術は10 PPです。「戻る」でショップを閉じると、その来店中の売買が保存されます。</jp>
+          <en>On the Sell tab, select a spare, unequipped Combat Page or accessory. Enter a quantity or use + and −, then select Sell for the displayed PP total at the bottom right.
+Each Paperback sells for 1 PP, Hardcover for 2, Limited for 5 and Objet d’art for 10. Choose Back to close the shop and save your trades.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/Sell.png</Image>
+      </Page>
+      <Page>
+        <Text>
+          <jp>まとめて売るには、名前・効果、危険度、追加元のMODで対象を絞り、「一致したページをすべて売却」を選びます。確認画面で売却枚数と受取額を確認し、「はい」で確定します。
+対象はスクロール先を含む、一致したページの売却可能な全枚数です。絞り込みがない場合は売却可能なページすべてが対象になります。</jp>
+          <en>For a bulk sale, filter by name or effect, threat level, or source mod. Select Sell all matching pages. Check the number of copies and the total PP in the confirmation, then choose Yes.
+This includes every sellable copy matching the filters, even on shelves below the screen. With no filters, it includes all sellable pages.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/BulkSale.png</Image>
+      </Page>
+    </Entry>
+    <Entry id="equip">
+      <Title><jp>アクセサリの装着と解除</jp><en>Equipping accessories</en></Title>
+      <Page>
+        <Text>
+          <jp>ショップでアクセサリページを購入して「戻る」を押したら、司書のバトルページ編成を開きます。装備先のコアページを確認し、司書のデッキ右下にある「＋」をクリックします。購入したページにカーソルを合わせて効果を読み、左クリックで装備します。
+アクセサリ枠はコアページ1冊につき1つです。バトルページ9枚はそのまま使えます。</jp>
+          <en>Buy an accessory and choose Back. Open the librarian’s Combat Pages, check the equipped Key Page and click the + at the bottom right of the librarian’s deck. Hover over an accessory to read its effect, then click it to equip.
+Each individual Key Page has one accessory slot in addition to its nine Combat Pages.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/AccessoryPicker.png</Image>
+      </Page>
+      <Page>
+        <Text>
+          <jp>装備中は「＋」の位置にアクセサリが表示されます。その枠をクリックし、別のアクセサリを選ぶと交換できます。外すときは装備一覧の右下にある「装備を外す」を選びます。
+外した1枚は別のコアページに装備したり、ショップで売却したりできます。接待の準備画面でも、まだ出撃していない階で装備変更が許可されていれば交換できます。</jp>
+          <en>The equipped accessory appears in place of the +. Click that slot and select another accessory to swap. To remove it, choose Unequip at the bottom right of the picker.
+The freed copy can be equipped on another Key Page or sold in the shop. You can also change accessories during reception preparation on floors that have yet to fight, if equipment changes are available.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/Accessory.png</Image>
+      </Page>
+    </Entry>
+    <Entry id="battle">
+      <Title><jp>接待でのアクセサリ効果</jp><en>Accessories in battle</en></Title>
+      <Page>
+        <Text>
+          <jp>アクセサリは、装備したコアページで出撃すると、説明に書かれた条件で自動的に効果を発揮します。例えば「路地裏の革巻き」は、各幕1回まで斬撃ダイスの与ダメージを1増やします。
+戦闘中に司書やゲストを選ぶと、そのユニットが装備しているアクセサリが幻想体ページの欄に並びます。カードにカーソルを合わせると、効果と発動条件を確認できます。</jp>
+          <en>Take the equipped Key Page into a reception. Its accessory works automatically when its conditions are met. For example, Backstreet Grip adds 1 damage to a Slash die once per Scene.
+Select a librarian or guest in battle to see their equipped accessory alongside their Abnormality Pages. Hover over the accessory to check its effect and trigger conditions.</en>
+        </Text>
+        <Image>BEPFTU.ExtraManual/ManualImages/BattleAlly.png</Image>
+      </Page>
+    </Entry>
+  </Category>
+</Manual>

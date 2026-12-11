@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPCoinDie">
+      <Name>Coin</Name>
+      <Desc>Starts from the previous die's roll on this page before buffs or Power modifiers. A negative or missing previous roll counts as 0. If the page has Base Power, its first Coin starts at that value. Heads applies the printed modifier. The Coin's own Power applies on either face. Changes to the minimum or maximum roll have no effect. The chance of heads starts at 50% and rises by 4 percentage points per excess Positive Emotion Coin or falls by 4 per excess Negative (10–90%). If this page flipped any coins, gain 1 Negative Emotion Coin when tails outnumber heads, or 1 Positive Emotion Coin otherwise.</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

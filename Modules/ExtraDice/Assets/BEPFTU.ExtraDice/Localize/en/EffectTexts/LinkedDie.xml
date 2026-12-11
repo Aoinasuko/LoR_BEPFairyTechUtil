@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPLinkedDie">
+      <Name>Linked Die</Name>
+      <Desc>When this die is rolled, share its die abilities with allied Linked dice rolled later this Scene. Multiple copies of the same ability stack.</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

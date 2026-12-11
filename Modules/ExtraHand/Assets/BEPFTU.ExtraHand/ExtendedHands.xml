@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ExtendedHands>
+  <Hand Id="recollection" Icon="Resource/HandIcons/Recollection.png" Tint="#B4D2DA" CanPlay="false" CanChoose="false" CanIncinerate="false">
+    <Name><jp>追憶</jp><en>Reminiscence</en></Name>
+    <Script>Recollection</Script>
+  </Hand>
+</ExtendedHands>

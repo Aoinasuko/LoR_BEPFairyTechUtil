@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Features version="1">
+  <Feature id="Base" dll="BEPFTU.Base.dll" required="true" jp="基礎機能" en="Base"/>
+  <Feature id="ExtraMenu" dll="BEPFTU.ExtraMenu.dll" required="true" jp="拡張メニュー" en="Extra menu"/>
+  <Feature id="ExtraManual" dll="BEPFTU.ExtraManual.dll" requires="ExtraMenu" jp="追加マニュアル" en="Mod manuals"/>
+  <Feature id="ExtraHand" dll="BEPFTU.ExtraHand.dll" jp="追加手札" en="Extra hands"/>
+  <Feature id="BattleFormation" dll="BEPFTU.BattleFormation.dll" jp="戦闘構成保存" en="Battle formations"/>
+  <Feature id="UI" dll="BEPFTU.UI.dll" jp="UI拡張" en="Interface"/>
+  <Feature id="CustomReceptionLine" dll="BEPFTU.CustomReceptionLine.dll" jp="カスタム接待ストーリーライン" en="Custom reception storylines"/>
+  <Feature id="ReceptionList" dll="BEPFTU.ReceptionList.dll" jp="接待一覧" en="Reception list"/>
+  <Feature id="ExtraDice" dll="BEPFTU.ExtraDice.dll" jp="追加ダイス" en="Additional dice"/>
+  <Feature id="ExtraKeyword" dll="BEPFTU.ExtraKeyword.dll" jp="追加キーワード" en="Additional keywords"/>
+  <Feature id="PageAppend" dll="BEPFTU.PageAppend.dll" jp="ページ追記・合成" en="Page inscription and fusion"/>
+  <Feature id="PageAppendReception" dll="BEPFTU.PageAppendReception.dll" requires="PageAppend" jp="ページ合成連戦" en="Inscribed receptions"/>
+  <Feature id="Raid" dll="BEPFTU.Raid.dll" jp="レイドバトル" en="Raid battles"/>
+  <Feature id="Shop" dll="BEPFTU.Shop.dll" jp="ショップ" en="Library shop"/>
+</Features>

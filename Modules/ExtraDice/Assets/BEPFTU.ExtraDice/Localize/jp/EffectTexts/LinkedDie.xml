@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPLinkedDie">
+      <Name>連結ダイス</Name>
+      <Desc>このダイスを振ると、そのダイス効果を、同じ幕で後から振る味方の連結ダイスも得る。同じ効果は重複する。</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>
