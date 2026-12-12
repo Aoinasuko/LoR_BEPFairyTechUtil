@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Dice>
   <!-- Points はダイスの基本価格。コインは直前に振る攻撃ダイスがある場合のみ候補に入ります。 -->
-  <Die Detail="Slash" Trait="Normal" Min="1" Max="3" Points="3" />
+  <!-- Weight は出現率の重み。省略時 1、0 で除外。小数も指定できます。 -->
+  <Die Detail="Slash" Trait="Normal" Min="1" Max="3" Points="3" Weight="1" />
   <Die Detail="Slash" Trait="Normal" Min="1" Max="4" Points="4" />
   <Die Detail="Slash" Trait="Normal" Min="2" Max="4" Points="5" />
   <Die Detail="Slash" Trait="Normal" Min="1" Max="6" Points="5" />

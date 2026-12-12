@@ -55,6 +55,11 @@ window.BEPDocs["play-en"] = [
 <tr><th scope="row">7 · Impuritas Civitatis</th><td>3–5</td><td>×2</td><td>Same options as Star of the City, with tougher guests</td></tr>
 </tbody>
 </table>
+<h2>Use paired effects and Incineration</h2>
+<p>Exploration has 750 possible page effects. Limited pages unlock 100 pairs of effects that share a trigger, such as drawing one page and restoring 1 Light on use. Objet d'art adds another 100 pairs.</p>
+<p>[Combat Start] triggers before the page takes its turn. The Shield from Device Of Hermes absorbs damage only for the current Scene. Clash Power Up boosts clashes in the next Scene.</p>
+<p>To trigger [<a href="#play-keywords">Incineration X</a>] during page assignment, hover over the page in hand and press <kbd>Tab</kbd> to spend X Light and discard it. Playing the page or discarding it another way won’t trigger the effect. For example, [Incineration 0] with a one-page draw lets you replace the page without spending Light.</p>
+<p>By default, each page effect roll has a 5% chance to include Incineration alongside ordinary effects. The roll can still pick an ordinary effect. All rarities can have Incineration effects that help the user. Limited and higher pages can also support all allies or weaken all enemies.</p>
 <h2>After ten wins at one level</h2>
 <p>Win ten regular receptions at the same level to turn its icon red and reveal <strong>BOSS</strong>. Each level keeps its own count. A loss leaves your progress intact, and you can play another level before returning to the boss.</p>
 <figure><a href="assets/play/exploration-boss.png"><img src="assets/play/exploration-boss.png" width="1600" height="900" loading="lazy" alt="The Japanese Invitation panel shows red BOSS markers for Canard and Star of the City. Star of the City is selected."></a><figcaption>At Star of the City, the two escorts have 1.5 times their base HP and Stagger Resist. The boss has three times its base values.</figcaption></figure>

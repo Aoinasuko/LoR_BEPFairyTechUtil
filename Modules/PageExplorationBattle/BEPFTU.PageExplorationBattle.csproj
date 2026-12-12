@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <Reference Include="LimbufOfHermes" HintPath="$(HermesPath)\Assemblies\HermesAssemblies\LimbufOfHermes.dll" Private="false" />
     <ProjectReference Include="..\ExtraDice\BEPFTU.ExtraDice.csproj" Private="false" />
     <ProjectReference Include="..\ExtraKeyword\BEPFTU.ExtraKeyword.csproj" Private="false" />
   </ItemGroup>

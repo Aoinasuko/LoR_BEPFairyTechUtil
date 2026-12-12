@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Effects>
   <!-- When は発動条件、Action は効果、Amount は効果量、Points は必要ポイント。 -->
-  <Effect When="Hit" Action="Burn" Amount="1" Points="2" />
+  <!-- Weight は出現率の重み。省略時 1、0 で除外。小数も指定できます。 -->
+  <Effect When="Hit" Action="Burn" Amount="1" Points="2" Weight="1" />
   <Effect When="Hit" Action="Burn" Amount="3" Points="4" />
   <Effect When="Hit" Action="Poison" Amount="1" Points="3" />
   <Effect When="Hit" Action="Poison" Amount="2" Points="6" />

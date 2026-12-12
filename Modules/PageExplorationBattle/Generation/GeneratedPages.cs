@@ -88,7 +88,9 @@ namespace BEPFTU.PageExplorationBattle
             workshopID = ExplorationGenerator.PackageId, _id = Id, workshopName = Name,
             Artwork = Artwork, Rarity = Rarity, Chapter = Danger,
             Spec = new DiceCardSpec { Cost = Cost, Ranged = Range, affection = IsMass ? CardAffection.Team : CardAffection.One },
-            Script = Effect?.Script(true) ?? "", ScriptDesc = Effect?.Text ?? "",
+            // Incineration belongs to the physical page, not its on-play script.
+            Script = Effect?.When == Trigger.Incinerate ? "" : Effect?.Script(true) ?? "",
+            ScriptDesc = Effect?.Text ?? "",
             DiceBehaviourList = Dice.Select(die => die.ToXml()).ToList()
         };
     }
@@ -104,6 +106,7 @@ namespace BEPFTU.PageExplorationBattle
         [XmlAttribute] public int Max;
         [XmlAttribute] public int CoinPower;
         [XmlAttribute] public int Points;
+        [XmlAttribute, DefaultValue(1f)] public float Weight = 1;
         [XmlAttribute, DefaultValue(Rarity.Common)] public Rarity MinRarity = Rarity.Common;
         public ExplorationEffect Effect;
 

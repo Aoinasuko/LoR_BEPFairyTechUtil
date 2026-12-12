@@ -38,6 +38,18 @@ window.BEPDocs["xml-ja"] = [
 <p>SimulationBattleはExtraMenuに依存します。<a href="#play-exploration">ページ探索バトル</a>（PageExplorationBattle）にはExtraMenu、ExtraDice、ExtraKeywordが必要です。プレイ中の操作は<a href="#play-start">機能説明</a>を参照してください。</p>
 <h3>探索用の生成設定</h3>
 <p>統合MOD内の <code>BEPFTU.PageExplorationBattle/</code> にある <code>Dice.xml</code>、<code>PageEffects.xml</code>、<code>DiceEffects.xml</code> は、それぞれダイス、ページ効果、ダイス効果の候補です。<code>MinRarity="Rare"</code> は限定以上、<code>MinRarity="Unique"</code> は芸術限定です。設定を変更して再起動すると、新しく生成するページに反映されます。<a href="https://github.com/Aoinasuko/LoR_BEPFairyTechUtil/blob/main/Modules/PageExplorationBattle/Assets/BEPFTU.PageExplorationBattle/README.ja.md">生成ポイントと効果の設定例を見る ↗</a></p>
+<p>3ファイルの各 <code>&lt;Die&gt;</code> と <code>&lt;Effect&gt;</code> に <code>Weight</code> を指定できます。同じ抽選に参加する候補同士の相対的な重みです。省略時は1、<code>0.5</code> ならその半分、<code>0</code> なら抽選対象外です。</p>
+<h3>複合効果と焼却の設定</h3>
+<p><code>PageEffects.xml</code> の <code>IncinerationChance</code> は、ページ効果の抽選時に焼却を候補に加える確率です。0～1の小数で指定し、省略時は <code>0.05</code>（5%）です。<code>0</code> で焼却を無効にし、<code>1</code> で毎回候補に加えます。候補に加わっても、通常効果と一緒に各行の <code>Weight</code> で抽選するため、焼却が付くとは限りません。</p>
+<pre><code>&lt;Effects IncinerationChance="0.05"&gt;
+  &lt;Effect MinRarity="Rare" When="Use" Action="Draw" Amount="1" Then="Light" ThenAmount="1" Points="9" /&gt;
+  &lt;Effect When="Incinerate" Incineration="0" Action="Draw" Amount="1" Points="2" /&gt;
+  &lt;Effect MinRarity="Rare" When="Incinerate" Incineration="1" All="true" Action="Draw" Amount="1" Points="4" /&gt;
+&lt;/Effects&gt;</code></pre>
+<p>1件目は使用時に1枚引き、続けて光を1回復します。<code>Then</code> には <code>Action</code> と異なる効果、<code>ThenAmount</code> にはその量（1～99）を指定します。<code>When="Start"</code> は戦闘開始時に発動します。Device Of Hermesの <code>Shield</code> はこの幕のみ、<code>ClashPowerUp</code> は次の幕に有効です。</p>
+<p><code>When="Incinerate"</code> は焼却時だけ発動します。<code>Incineration</code> は消費する光（0～99）、<code>Points</code> は生成時の必要ポイントです。2件目は光0で自分が1枚引き、3件目は光1で味方全員が1枚ずつ引きます。</p>
+<p><code>All</code> を省略すると、自分に作用する効果のみ指定できます。<code>All="true"</code> なら支援は味方全員、弱体化は敵全員が対象です。焼却には <code>Then</code>、<code>Special</code>、<code>Condition</code>、<code>Recollection</code> を併記できません。</p>
+<p>標準の焼却効果は通常効果より必要ポイントが低めです。自分に作用する50種は全レアリティ共通で、全体効果は限定以上に30種、芸術専用に20種あります。</p>
 <h3>ユーザー設定と進行記録</h3>
 <p>初回は全機能が有効です。プレイヤーが変更した次回起動時の選択はゲームの保存先 <code>B.E.P Fairy Tech Util/Base/Features.xml</code> に記録されます。機能別のセーブは <code>BattleFormation</code>、<code>PageAppend</code>、<code>PageExplorationBattle</code>、<code>Raid</code>、<code>Shop</code>、<code>Story</code> に保存されます。Windowsの標準の親フォルダは <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code> です。</p>
 `

@@ -23,22 +23,30 @@ internal static class ExplorationChecks
             // Exercise the real script factories without booting Unity or opening a library.
             var assembly = typeof(ExplorationGenerator).Assembly;
             foreach (var type in assembly.GetTypes().Where(t => t.DeclaringType == typeof(ExplorationScripts) ||
-                t.DeclaringType == typeof(ExplorationPassives)))
+                t.DeclaringType == typeof(ExplorationPassives) || t.DeclaringType == typeof(ExplorationCardCatalog)))
                 if (type.IsDefined(typeof(HarmonyPatch), false)) harmony.CreateClassProcessor(type).Patch();
             AccessTools.Method(typeof(AssemblyManager), "LoadTypesFromAssembly")
                 .Invoke(Singleton<AssemblyManager>.Instance, new object[] { assembly });
             harmony.CreateClassProcessor(AccessTools.Inner(typeof(Recollection_Runtime), "Patch_OnPlay")).Patch();
+            harmony.CreateClassProcessor(AccessTools.Inner(typeof(KeywordSet_Initializer), "Patch_PageTooltips")).Patch();
+            harmony.Patch(AccessTools.Method(typeof(UnityEngine.Debug), "LogWarning", new[] { typeof(object) }),
+                prefix: new HarmonyMethod(typeof(ExplorationChecks), nameof(ShowWarning)));
+            // A headless battle has no story stage for the gift progress checks.
+            harmony.Patch(AccessTools.Method(typeof(BattleUnitBufListDetail), "CheckGift"),
+                prefix: new HarmonyMethod(typeof(ExplorationChecks), nameof(SkipGift)));
             CheckTables(directory);
             CheckRarityTables(directory);
             CheckGeneration();
-            CheckReachableRolls();
             CheckRewards();
             CheckBossBattles();
             CheckTransfers();
         }
         finally { harmony.UnpatchSelf(); }
-        Console.WriteLine("PASS exploration tables, 450 page and 300 die effects, rarity gates, Singleton, Recollection, unique effects, 7 danger levels, boss cycles, copy limits, budgets, transfers, independent saves, PP and capacities.");
+        Console.WriteLine("PASS exploration tables, 750 page and 300 die effects, weights, rarity gates, paired effects, Incineration, Singleton, Recollection, unique effects, 7 danger levels, boss cycles, copy limits, budgets, transfers, independent saves, PP and capacities.");
     }
+
+    private static bool ShowWarning(object __0) => throw new InvalidOperationException(__0.ToString());
+    private static bool SkipGift() => false;
 
     private static T[] Read<T>(string directory, string file, string root)
     {
@@ -62,10 +70,11 @@ internal static class ExplorationChecks
         }
         var manager = Singleton<AssemblyManager>.Instance;
         var text = Singleton<BattleCardAbilityDescXmlList>.Instance;
+        text.Init(new Dictionary<string, LOR_XML.BattleCardAbilityDesc>());
         foreach (bool page in new[] { true, false })
         {
             var effects = Read<ExplorationEffect>(directory, page ? "PageEffects" : "DiceEffects", "Effects");
-            int total = page ? 450 : 300;
+            int total = page ? 750 : 300;
             Program.Require(effects.Length == total && effects.Select(x => x.Script(page)).Distinct().Count() == total,
                 "Duplicate or missing exploration effects.");
             foreach (var effect in effects)
@@ -97,10 +106,24 @@ internal static class ExplorationChecks
         var conditions = effects.Where(e => e.Condition != EffectCondition.None).ToArray();
         var waits = effects.Where(e => e.Recollection > 0).ToArray();
         var specials = effects.Where(e => e.Special != SpecialAction.None).ToArray();
+        var pairs = effects.Where(e => e.Then != EffectAction.None).ToArray();
+        var burns = effects.Where(e => e.When == Trigger.Incinerate).ToArray();
+        Program.Require(pairs.Length == 200 && pairs.Count(e => e.MinRarity == Rarity.Rare) == 100 &&
+            pairs.Count(e => e.MinRarity == Rarity.Unique) == 100 &&
+            pairs.Select(e => e.Action < e.Then ? (e.Action, e.Then) : (e.Then, e.Action)).Distinct().Count() == 200 &&
+            pairs.Any(e => e.Text == "[使用時] ページを1枚引き、光を1回復") &&
+            pairs.Any(e => e.Text == "[戦闘開始] 保護2とシールドを20獲得") &&
+            pairs.Any(e => e.Text == "[使用時] 次の幕にパワーと忍耐を1獲得") &&
+            pairs.Any(e => e.Keywords.Contains("LimbufOfHermes_ClashPowerUp")), "Missing compound page effects.");
+        Program.Require(burns.Length == 100 && burns.Count(e => e.MinRarity == Rarity.Common) == 50 &&
+            burns.Count(e => e.MinRarity == Rarity.Rare) == 30 && burns.Count(e => e.MinRarity == Rarity.Unique) == 20 &&
+            burns.Average(e => e.Points) < effects.Where(e => e.When != Trigger.Incinerate).Average(e => e.Points) &&
+            burns.All(e => e.Text.StartsWith("[焼却 " + e.Incineration + "] ") && e.Keywords.Contains("BEPIncineration")),
+            "Incorrect Incineration costs, rarity gates or descriptions.");
         Program.Require(conditions.Length == 50 && waits.Length == 50 && specials.Length == 50 &&
             conditions.Concat(waits).All(e => e.MinRarity == Rarity.Rare) &&
             specials.All(e => e.MinRarity == Rarity.Unique) && specials.Select(e => e.Special).Distinct().Count() == 50 &&
-            effects.Count(e => e.MinRarity == Rarity.Common) == 300, "Incorrect rarity or effect totals.");
+            effects.Count(e => e.MinRarity == Rarity.Common) == 350, "Incorrect rarity or effect totals.");
         Program.Require(effects.Select(e => e.Text).Distinct().Count() == effects.Length, "Repeated effect description.");
         foreach (var e in effects)
         {
@@ -123,7 +146,7 @@ internal static class ExplorationChecks
 
         var inventory = new ExplorationCardCatalog();
         var added = new Dictionary<int, ExplorationEffect>();
-        foreach (var effect in conditions.Concat(waits).Concat(specials))
+        foreach (var effect in conditions.Concat(waits).Concat(specials).Concat(pairs).Concat(burns))
         {
             card.Id++;
             card.Effect = effect;
@@ -138,6 +161,8 @@ internal static class ExplorationChecks
         var print = inventory[added.First(p => p.Value.When == Trigger.Hit && p.Value.Recollection >= 2).Key];
         Program.Require(Page_Keywords.TryGetRecollectionWait(print.id, out int wait) && wait >= 2,
             "Loss of the campaign copy disabled the exploration copy.");
+        var burn = inventory[added.First(p => p.Value.When == Trigger.Incinerate).Key].id;
+        Program.Require(Page_Keywords.HasIncineration(burn), "Lost the manual burn on the second copy.");
         CampaignCatalog.Restore(save);
         inventory.Clear();
         foreach (var pair in added)
@@ -145,13 +170,62 @@ internal static class ExplorationChecks
             var loaded = CampaignCatalog.Cards[pair.Key];
             var e = pair.Value;
             bool waiting = Page_Keywords.TryGetRecollectionWait(loaded.id, out int turns);
-            Program.Require(loaded.ScriptDesc == e.Text && loaded.Script == e.Script(true) && loaded.Rarity == e.MinRarity &&
+            bool burning = Page_Keywords.TryGetIncinerationCost(loaded.id, out int cost);
+            Program.Require(loaded.ScriptDesc == e.Text && loaded.Script == (burning ? "" : e.Script(true)) &&
+                burning == (e.When == Trigger.Incinerate) && (!burning || cost == e.Incineration) && loaded.Rarity == e.MinRarity &&
                 waiting == (e.Recollection > 0) && turns == e.Recollection && e.Keywords.Contains("BEPReturnCard") == waiting,
                 "Effect changed on campaign transfer and reload: " + e.Text);
         }
+        CheckIncineration(added);
         CheckReturnToHand(owner, CampaignCatalog.Cards[print.id.id], wait);
         CampaignCatalog.Reset();
         Program.Require(!Page_Keywords.TryGetRecollectionWait(print.id, out _), "Recollection leaked to another save.");
+        Program.Require(!Page_Keywords.HasIncineration(burn), "Incineration leaked to another save.");
+    }
+
+    private static void CheckIncineration(Dictionary<int, ExplorationEffect> added)
+    {
+        var owner = new BattleUnitModel(1) { faction = Faction.Player };
+        var ally = new BattleUnitModel(2) { faction = Faction.Player };
+        var enemy = new BattleUnitModel(3) { faction = Faction.Enemy };
+        foreach (var unit in new[] { owner, ally, enemy }) ExplorationBehaviorChecks.InitializeUnit(unit);
+        var units = BattleObjectManager.instance.GetList();
+        units.Add(owner);
+        units.Add(ally);
+        units.Add(enemy);
+        var scripts = typeof(Incineration_Ability).Assembly.GetType("BEPKeywordSet.Incineration_Scripts");
+        var activate = AccessTools.Method(scripts, "Activate");
+        void Burn(EffectAction action, bool all)
+        {
+            var entry = added.First(p => p.Value.When == Trigger.Incinerate && p.Value.Action == action &&
+                p.Value.Amount == 1 && p.Value.All == all);
+            var xml = CampaignCatalog.Cards[entry.Key];
+            var page = BattleDiceCardModel.CreatePlayingCard(xml);
+            var text = Singleton<BattleCardAbilityDescXmlList>.Instance;
+            Program.Require(page.CreateDiceCardSelfAbilityScript() == null && Keyword_Utilities.IsIncinerationPage(page) &&
+                text.GetAbilityDesc(xml).Contains(entry.Value.Text) && !entry.Value.Keywords.Except(text.GetAbilityKeywords(xml)).Any(),
+                "Incineration is a normal play or lost its search description or keyword.");
+            activate.Invoke(null, new object[] { owner, page, xml.id });
+        }
+        try
+        {
+            Burn(EffectAction.Strength, false);
+            Burn(EffectAction.Protection, true);
+            Burn(EffectAction.Weak, true);
+            Program.Require(owner.bufListDetail.GetReadyBuf(KeywordBuf.Strength)?.stack == 1 &&
+                ally.bufListDetail.GetReadyBuf(KeywordBuf.Strength) == null &&
+                owner.bufListDetail.GetReadyBuf(KeywordBuf.Protection)?.stack == 1 &&
+                ally.bufListDetail.GetReadyBuf(KeywordBuf.Protection)?.stack == 1 &&
+                enemy.bufListDetail.GetReadyBuf(KeywordBuf.Protection) == null &&
+                enemy.bufListDetail.GetReadyBuf(KeywordBuf.Weak)?.stack == 1 &&
+                owner.bufListDetail.GetReadyBuf(KeywordBuf.Weak) == null, "Burn effects targeted the wrong units.");
+        }
+        finally
+        {
+            units.Remove(owner);
+            units.Remove(ally);
+            units.Remove(enemy);
+        }
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
@@ -200,6 +274,19 @@ internal static class ExplorationChecks
             }
             Program.Require(pageRanks.SetEquals(new[] { Rarity.Uncommon, Rarity.Rare, Rarity.Unique }) &&
                 dieRanks.SetEquals(new[] { Rarity.Unique }), "Custom MinRarity was ignored.");
+
+            // Test reachability with the gate open on every page. Low-frequency
+            // burns would otherwise need hundreds of thousands of random guests.
+            var effects = new System.Xml.XmlDocument();
+            effects.Load(Path.Combine(directory, "PageEffects.xml"));
+            Program.Require(effects.DocumentElement.GetAttribute("IncinerationChance") == "0.05",
+                "Expected the shipped Incineration gate to be 5%.");
+            effects.DocumentElement.SetAttribute("IncinerationChance", "1");
+            effects.Save(Path.Combine(folder, "PageEffects.xml"));
+            File.Copy(Path.Combine(directory, "DiceEffects.xml"), Path.Combine(folder, "DiceEffects.xml"), true);
+            ExplorationGenerator.Load(folder);
+            CheckReachableRolls();
+            CheckWeights(folder);
         }
         finally
         {
@@ -207,6 +294,61 @@ internal static class ExplorationChecks
                 File.Delete(Path.Combine(folder, file));
             Directory.Delete(folder);
             ExplorationGenerator.Load(directory);
+        }
+    }
+
+    private static void CheckWeights(string folder)
+    {
+        File.WriteAllText(Path.Combine(folder, "Dice.xml"), "<Dice>" +
+            "<Die Detail='Slash' Trait='Normal' Min='1' Max='3' Points='3' />" +
+            "<Die Detail='Hit' Trait='Normal' Min='1' Max='3' Points='3' Weight='3' />" +
+            "<Die Detail='Penetrate' Trait='Normal' Min='1' Max='3' Points='1' Weight='0' /></Dice>");
+        File.WriteAllText(Path.Combine(folder, "DiceEffects.xml"), "<Effects>" +
+            "<Effect When='Hit' Action='Burn' Amount='1' Points='1' Weight='0.5' />" +
+            "<Effect When='Hit' Action='Burn' Amount='2' Points='1' />" +
+            "<Effect When='Hit' Action='Burn' Amount='3' Points='1' Weight='0' /></Effects>");
+        // Normal candidates have a combined weight of four, the same as the
+        // two burn candidates. Passing the gate therefore gives a 50% burn roll.
+        const string table =
+            "<Effect When='Use' Action='Heal' Amount='1' Points='1' />" +
+            "<Effect When='Use' Action='Heal' Amount='2' Points='1' Weight='3' />" +
+            "<Effect When='Use' Action='Heal' Amount='3' Points='1' Weight='0' />" +
+            "<Effect When='Incinerate' Incineration='0' Action='Draw' Amount='1' Points='1' Weight='2' />" +
+            "<Effect When='Incinerate' Incineration='1' Action='Draw' Amount='2' Points='1' Weight='2' /></Effects>";
+        var file = Path.Combine(folder, "PageEffects.xml");
+        foreach (var chance in new[] { "", "0", "1" })
+        {
+            File.WriteAllText(file, (chance == "" ? "<Effects>" : $"<Effects IncinerationChance='{chance}'>") + table);
+            ExplorationGenerator.Load(folder);
+            var random = new Random(498);
+            int id = 0;
+            var rolls = Enumerable.Range(0, 2200).SelectMany(_ =>
+                ExplorationGenerator.Create(1, random, () => ++id).Cards).ToArray();
+            var dice = rolls.SelectMany(c => c.Dice).ToArray();
+            var attacks = dice.Where(d => d.Effect != null).ToArray();
+            var effects = rolls.Where(c => c.Effect != null).Select(c => c.Effect).ToArray();
+            var regular = effects.Where(e => e.When == Trigger.Use).ToArray();
+            double burns = (effects.Length - regular.Length) / (double)effects.Length;
+            Program.Require(chance == "0" ? burns == 0 : chance == "1" ? Math.Abs(burns - 0.5) < 0.02 :
+                Math.Abs(burns - 0.025) < 0.006, $"Wrong burn fraction {burns:P2} at gate '{chance}'.");
+            if (chance == "") Console.WriteLine("PASS default 5% gate with equal weights: {0}/{1} ({2:P2}) burns.",
+                effects.Length - regular.Length, effects.Length, burns);
+            Program.Require(dice.All(d => d.Detail != BehaviourDetail.Penetrate) &&
+                attacks.All(d => d.Effect.Amount != 3) && regular.All(e => e.Amount != 3) &&
+                Math.Abs(dice.Average(d => d.Detail == BehaviourDetail.Slash ? 1d : 0) - 0.25) < 0.02 &&
+                Math.Abs(attacks.Average(d => d.Effect.Amount == 1 ? 1d : 0) - 1d / 3) < 0.02 &&
+                Math.Abs(regular.Average(e => e.Amount == 1 ? 1d : 0) - 0.25) < 0.025, "Invalid candidate weights.");
+        }
+        foreach (var invalid in new[] { "<Effects IncinerationChance='1.1'>" + table,
+            "<Effects>" + table.Replace("Weight='3'", "Weight='-1'"),
+            "<Effects>" + table.Replace("Weight='3'", "Weight='NaN'"),
+            "<Effects>" + table.Replace("Incineration='0'", "Incineration='-1'"),
+            "<Effects>" + table.Replace("Action='Heal'", "Action='Heal' Then='Light'") })
+        {
+            File.WriteAllText(file, invalid);
+            try { ExplorationGenerator.Load(folder); }
+            catch (InvalidDataException) { continue; }
+            throw new InvalidDataException("Accepted an invalid exploration table: " + invalid);
         }
     }
 
@@ -222,7 +364,7 @@ internal static class ExplorationChecks
         var counters = new HashSet<int>();
         var special = new HashSet<int>();
         var thresholds = new HashSet<(Rarity, Rarity)>();
-        bool singleton = false, conditional = false, recollection = false, unique = false;
+        bool singleton = false, conditional = false, recollection = false, unique = false, burn = false, pair = false;
         var initialLight = new HashSet<(int, Rarity, int)>();
         var bonus = new[] { 1m, 1m, 1m, 1m, 1.2m, 1.5m, 2m };
         var sizes = new[] { (1, 3), (2, 3), (3, 4), (3, 5), (3, 5), (3, 5), (3, 5) };
@@ -262,6 +404,8 @@ internal static class ExplorationChecks
                     conditional |= effect.Condition != EffectCondition.None;
                     recollection |= effect.Recollection > 0;
                     unique |= effect.Special != SpecialAction.None;
+                    burn |= effect.When == Trigger.Incinerate;
+                    pair |= effect.Then != EffectAction.None;
                     if (effect.Condition == EffectCondition.Singleton)
                     {
                         singleton = true;
@@ -278,7 +422,8 @@ internal static class ExplorationChecks
                 Program.Require(xml.Spec.Cost == page.Cost && xml.DiceBehaviourList.Any(d => d.Type == BehaviourType.Atk),
                     "An exploration page cannot attack.");
                 var playing = BattleDiceCardModel.CreatePlayingCard(xml);
-                Program.Require((playing.CreateDiceCardSelfAbilityScript() != null) == (page.Effect != null) &&
+                bool ordinary = page.Effect != null && page.Effect.When != Trigger.Incinerate;
+                Program.Require((playing.CreateDiceCardSelfAbilityScript() != null) == ordinary &&
                     playing.CreateDiceCardBehaviorList().Sum(x => x.abilityList.Count) == page.Dice.Count(d => d.Effect != null),
                     "A generated effect was lost when constructing a battle page.");
                 foreach (var die in page.Dice)
@@ -294,7 +439,7 @@ internal static class ExplorationChecks
                 }
             }
         }
-        Program.Require(singleton && conditional && recollection && unique, "Missing new effects from generated decks.");
+        Program.Require(singleton && conditional && recollection && unique && burn && pair, "Missing new effects from generated decks.");
         Program.Require(thresholds.Count == 7, "Expected four base, two Rare+ and one Unique-only die pools.");
         Program.Require(skills.SetEquals(Enumerable.Range(1, 50)) &&
             traits.Count == Enum.GetValues(typeof(DieTrait)).Length, "An ability or die trait is unreachable.");
@@ -331,9 +476,9 @@ internal static class ExplorationChecks
                 if (page.Effect != null) pages.Add(page.Effect.Script(true));
                 foreach (var d in page.Dice) dice.Add((d.Trait, d.Detail, d.Min, d.Max, d.CoinPower));
             }
-            if (dice.Count == 400 && pages.Count == 450) return;
+            if (dice.Count == 400 && pages.Count == 750) return;
         }
-        Program.Require(false, $"Only {dice.Count}/400 dice and {pages.Count}/450 effects rolled.");
+        Program.Require(false, $"Only {dice.Count}/400 dice and {pages.Count}/750 effects rolled.");
     }
 
     private static void CheckBossBattles()
@@ -449,7 +594,7 @@ internal static class ExplorationChecks
         {
             var xml = CampaignCatalog.Cards[row.Page.Id];
             Program.Require(xml.Spec.Ranged == row.Page.Range && xml.Spec.Cost == row.Page.Cost &&
-                xml.workshopName == row.Page.Name && xml.Script == (row.Page.Effect?.Script(true) ?? "") &&
+                xml.workshopName == row.Page.Name && xml.Script == row.Page.ToXml().Script &&
                 xml.DiceBehaviourList.Select(d => d.Script).SequenceEqual(row.Page.Dice.Select(d => d.Effect?.Script(false) ?? "")),
                 "Transferred combat page changed on reload.");
         }

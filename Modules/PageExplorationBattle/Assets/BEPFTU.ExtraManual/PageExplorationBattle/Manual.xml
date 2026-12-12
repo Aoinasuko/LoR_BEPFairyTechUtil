@@ -65,6 +65,20 @@ Objet d'art pages can also have special effects such as destroying an opposing d
 Limited and Objet d'art each add 100 more possible dice.</en>
         </Text>
       </Page>
+      <Page>
+        <Text>
+          <jp>ページ効果の候補は全750種です。限定以上では複合効果が100種、芸術ではさらに100種加わります。例えば、使用時にページを1枚引き、続けて光を1回復します。
+
+［戦闘開始］はページの行動順が来る前に発動します。シールドはその幕だけダメージを吸収し、マッチ威力増加は次の幕に有効です。
+
+［焼却 X］は、割り当て中に手札のページにカーソルを合わせて Tab を押し、光をX支払って捨てると発動します。通常使用や他の効果による破棄では発動しません。自分に効く焼却に加え、限定以上では味方全員の支援や敵全員の弱体化も登場します。</jp>
+          <en>There are 750 possible page effects. Limited pages unlock 100 pairs of effects, and Objet d'art adds another 100. For example, one page draws a page and restores 1 Light on use.
+
+[Combat Start] triggers before the page takes its turn. Shield absorbs damage only for the current Scene. Clash Power Up applies in the next Scene.
+
+To trigger [Incineration X] during assignment, hover over the page in hand and press Tab to spend X Light and discard it. Normal play and other discards won’t trigger it. Incineration can help the user at any rarity. Limited and higher pages can also support all allies or weaken all enemies.</en>
+        </Text>
+      </Page>
     </Entry>
     <Entry id="transfer">
       <Title><jp>本編にページを持ち出す</jp><en>Moving pages to the campaign</en></Title>

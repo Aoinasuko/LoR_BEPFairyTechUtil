@@ -8,12 +8,12 @@
 
 | 指定 | 抽選対象 | 標準のダイス候補 | 標準のページ効果候補 |
 |---|---|---:|---:|
-| 省略または `Common` | 普及・高級・限定・芸術 | 200種 | 300種 |
+| 省略または `Common` | 普及・高級・限定・芸術 | 200種 | 通常300種、焼却50種 |
 | `Uncommon` | 高級・限定・芸術 | 0種 | 0種 |
-| `Rare` | 限定・芸術 | 100種 | 条件付き50種、追憶付き50種 |
-| `Unique` | 芸術のみ | 100種 | ユニーク効果50種 |
+| `Rare` | 限定・芸術 | 100種 | 条件付き50種、追憶付き50種、複合100種、焼却30種 |
+| `Unique` | 芸術のみ | 100種 | ユニーク効果50種、複合100種、焼却20種 |
 
-各行はそのレアリティから加わる候補数です。例えば芸術には全400種のダイスと全450種のページ効果が候補に入り、危険度、射程、残りポイントなどに合ったものだけが抽選されます。ダイス効果は標準で全レアリティ共通の300種です。
+各行はそのレアリティから加わる候補数です。芸術では全400種のダイスと全750種のページ効果のうち、危険度、射程、残りポイントなどに合ったものを抽選します。焼却には事前抽選があります。ダイス効果は全レアリティ共通の300種です。
 
 設定例は以下の通りです。それぞれ対応するファイル内に置いてください。
 
@@ -26,6 +26,28 @@
 
 <!-- PageEffects.xml  芸術のみで最初に的中した攻撃ダイスを再使用 -->
 <Effect When="Hit" Special="Reuse" Amount="1" Points="17" MinRarity="Unique" />
+```
+
+## 抽選の重み
+
+3ファイルの各 `<Die>` と `<Effect>` に `Weight` を指定できます。省略すると1、0なら出現しません。0.5などの小数も使えます。有限の非負数を指定してください。ダイスは残りポイントから目標価格を決め、価格や出目の条件に合った候補の中で重みを比較します。
+
+次の2つだけが抽選対象になった場合、光の回復が75%、ドローが25%です。
+
+```xml
+<Effect When="Use" Action="Light" Amount="1" Points="6" Weight="3" />
+<Effect When="Use" Action="Draw" Amount="1" Points="7" Weight="1" />
+```
+
+ページ効果の抽選時に、焼却を候補に加えるかをページごとに1回判定します。`PageEffects.xml` のルート要素にある `IncinerationChance` がその確率です。省略時は `0.05`（5%）、`0` で無効、`1` で毎回候補に加えます。事前抽選に当たった場合、レアリティやポイントの条件を満たす通常効果と焼却を合わせて `Weight` で抽選します。
+
+例えば次の表で両方を選べるとき、ページ効果の抽選で焼却が選ばれる確率は 5% × 1/2 = 2.5% です。
+
+```xml
+<Effects IncinerationChance="0.05">
+  <Effect When="Use" Action="Draw" Amount="1" Points="7" />
+  <Effect When="Incinerate" Incineration="0" Action="Draw" Amount="1" Points="2" />
+</Effects>
 ```
 
 ## ポイントの計算
@@ -78,6 +100,7 @@
 |---|---|
 | `Hit` 的中、`Win` マッチ勝利、`Lose` マッチ敗北 | 両方 |
 | `Use` 使用時、`Clash` マッチ開始時、`OneSide` 一方攻撃時 | ページのみ |
+| `Start` 戦闘開始、`Incinerate` 手札から焼却したとき | ページのみ |
 | `Draw` マッチ引き分け、`Even` 元の出目が偶数、`Odd` 元の出目が奇数 | ダイスのみ |
 
 | 効果の対象と時期 | `Action` |
@@ -87,8 +110,39 @@
 | 次の幕に相手に付与 | `Bleeding` 出血、`Paralysis` 麻痺、`Vulnerable` 脆弱、`Weak` 虚弱、`Disarm` 武装解除、`Binding` 束縛、`Smoke` 煙、`Fairy` 妖精 |
 | 次の幕に自分が得る | `Strength` パワー、`Endurance` 忍耐、`Quickness` クイック、`Protection` 保護、`BreakProtection` 混乱保護、`Instant` 瞬発、`DmgUp` ダメージ量増加 |
 | 次の幕の威力増加 | `SlashPowerUp` 斬撃、`PenetratePowerUp` 貫通、`HitPowerUp` 打撃、`AllPowerUp` 全ダイス |
+| Device Of Hermes | `Shield` この幕のシールド、`ClashPowerUp` 次の幕のマッチ威力増加 |
 
 `Amount` は1～99の整数です。どの表でも `Points` は1以上の整数にし、候補を最低1つ残してください。表を読み込めないときはゲームの MOD ログにエラーを表示し、ページ探索バトルの起動を見送ります。
+
+## 複合効果と戦闘開始
+
+`PageEffects.xml` で `Then` と `ThenAmount` を組にすると、1回の条件判定で `Action`、`Then` の順に2つの効果が発動します。異なる効果を選び、それぞれの量を1～99で設定してください。`Points` は2つを合わせた価格です。
+
+```xml
+<!-- [使用時] ページを1枚引き、光を1回復 -->
+<Effect MinRarity="Rare" When="Use" Action="Draw" Amount="1" Then="Light" ThenAmount="1" Points="9" />
+<!-- [使用時] 次の幕にパワーと忍耐を1獲得 -->
+<Effect MinRarity="Rare" When="Use" Action="Strength" Amount="1" Then="Endurance" ThenAmount="1" Points="9" />
+<!-- [戦闘開始] 保護2とシールドを20獲得 -->
+<Effect MinRarity="Unique" When="Start" Action="Protection" Amount="2" Then="Shield" ThenAmount="20" Points="18" />
+```
+
+`When="Start"` は戦闘開始時に発動し、保護やパワーなど本編の状態はその幕に付与します。シールドは体力へのダメージを肩代わりし、通常は幕の終了時に消えます。瞬発とマッチ威力増加は発動時期にかかわらず次の幕に付与します。マッチ威力増加を得ると、マッチ時にその数値だけ威力が増え、与えるダメージ量が減ります。
+
+## 焼却
+
+手札のページにカーソルを合わせて **Tab** を押すと、指定の光を消費してページを捨て、焼却効果が発動します。通常使用や他の効果で捨てたときには発動しません。生成に使う `Points` は低めに設定しています。`Incineration` は焼却で消費する光（0～99）で、通常使用時の光コストとは別に設定できます。
+
+```xml
+<!-- [焼却 0] ページを1枚引く -->
+<Effect When="Incinerate" Incineration="0" Action="Draw" Amount="1" Points="2" />
+<!-- [焼却 1] 味方全員が次の幕にパワーを1得る -->
+<Effect MinRarity="Rare" When="Incinerate" Incineration="1" All="true" Action="Strength" Amount="1" Points="5" />
+<!-- [焼却 2] 次の幕に敵全員に虚弱を2付与 -->
+<Effect MinRarity="Unique" When="Incinerate" Incineration="2" All="true" Action="Weak" Amount="2" Points="7" />
+```
+
+`All` を省略した場合は自分への効果だけを指定できます。`All="true"` なら、回復や強化は自分を含む味方全員、状態異常は敵全員が対象になります。焼却には `Then`、`Condition`、`Recollection`、`Special` を併記できません。
 
 ## 条件付き効果と追憶
 

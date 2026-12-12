@@ -1,5 +1,8 @@
+using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Serialization;
 using BEPFTU.PageExplorationBattle;
+using HarmonyLib;
 using LOR_DiceSystem;
 
 internal static class ExplorationBehaviorChecks
@@ -15,6 +18,90 @@ internal static class ExplorationBehaviorChecks
         CheckWin(Find(SpecialAction.DestroyRest), true);
         CheckReuse(Find(SpecialAction.Reuse));
         CheckAppendedDice(Find(SpecialAction.Rearguard), Find(SpecialAction.Mirror), Find(SpecialAction.Counterblow));
+        CheckPairedEffects(effects);
+    }
+
+    private static void CheckPairedEffects(ExplorationEffect[] effects)
+    {
+        ExplorationEffect Pair(Trigger when, EffectAction first, EffectAction second) =>
+            effects.Single(e => e.When == when && e.Action == first && e.Then == second &&
+                e.Condition == EffectCondition.None && e.Recollection == 0);
+
+        // Applying a current-Scene buff queries the platform even in a battle
+        // between guests. Skip only the achievement query outside Unity.
+        var harmony = new Harmony("bep.fairytechutil.tests.paired-effects");
+        try
+        {
+            harmony.Patch(AccessTools.Method(typeof(BattleUnitBufListDetail), "CheckAchievements"),
+                prefix: new HarmonyMethod(typeof(ExplorationBehaviorChecks), nameof(SkipAchievements)));
+            CheckResources(Pair(Trigger.Use, EffectAction.Draw, EffectAction.Light));
+            CheckBuffPair(Pair(Trigger.Use, EffectAction.Strength, EffectAction.Endurance), false);
+            CheckBuffPair(Pair(Trigger.Start, EffectAction.Strength, EffectAction.Protection), true);
+        }
+        finally { harmony.UnpatchSelf(); }
+    }
+
+    private static bool SkipAchievements() => false;
+
+    private static BattlePlayingCardDataInUnitModel StartPair(ExplorationEffect effect)
+    {
+        var play = Start(effect);
+        // A guest does not need the player's stage-specific gift history.
+        play.owner.faction = Faction.Enemy;
+        play.target.faction = Faction.Player;
+        InitializeUnit(play.owner);
+        return play;
+    }
+
+    internal static void InitializeUnit(BattleUnitModel unit)
+    {
+        var data = (UnitBattleDataModel)FormatterServices.GetUninitializedObject(typeof(UnitBattleDataModel));
+        data.emotionDetail = new BattleUnitEmotionDetail(unit);
+        AccessTools.Field(typeof(BattleUnitModel), "_unitData").SetValue(unit, data);
+        unit.equipment.book = new BookModel(new BookXmlInfo
+        {
+            _id = 200001, EquipEffect = new BookEquipEffect { MaxPlayPoint = 5 }
+        });
+        unit.allyCardDetail.Init(new List<DiceCardXmlInfo>());
+    }
+
+    private static void CheckResources(ExplorationEffect effect)
+    {
+        var play = StartPair(effect);
+        var pile = play.owner.allyCardDetail;
+        var deck = new List<BattleDiceCardModel>
+        {
+            BattleDiceCardModel.CreatePlayingCard(play.card.XmlData),
+            BattleDiceCardModel.CreatePlayingCard(play.card.XmlData)
+        };
+        pile.AddCardToDeck(deck);
+        play.OnStartBattle();
+        Program.Require(play.owner.PlayPoint == 0 && pile.GetHand().Count == 0 && pile.GetDeck().Count == 2,
+            "Draw and Light triggered before the page was used.");
+        play.OnUseCard();
+        Program.Require(play.owner.PlayPoint == 1 && pile.GetHand().Single() == deck[1] &&
+            pile.GetDeck().Single() == deck[0] && play.target.PlayPoint == 0,
+            "Draw and Light must draw the top page and restore one Light to the user.");
+    }
+
+    private static void CheckBuffPair(ExplorationEffect effect, bool immediate)
+    {
+        var play = StartPair(effect);
+        var buffs = play.owner.bufListDetail;
+        var first = (KeywordBuf)effect.Action;
+        var second = (KeywordBuf)effect.Then;
+        bool Applied() =>
+            (immediate ? buffs.GetActivatedBuf(first) : buffs.GetReadyBuf(first))?.stack == effect.Amount &&
+            (immediate ? buffs.GetActivatedBuf(second) : buffs.GetReadyBuf(second))?.stack == effect.ThenAmount &&
+            (immediate ? buffs.GetReadyBufList() : buffs.GetActivatedBufList()).Count == 0;
+
+        play.OnStartBattle();
+        Program.Require(immediate ? Applied() : buffs.GetActivatedBufList().Count == 0 && buffs.GetReadyBufList().Count == 0,
+            "Incorrect Combat Start timing for " + effect.Action + " and " + effect.Then);
+        play.OnUseCard();
+        Program.Require(Applied() && play.target.bufListDetail.GetActivatedBufList().Count == 0 &&
+            play.target.bufListDetail.GetReadyBufList().Count == 0,
+            "Incorrect buff timing, target or stacks after use for " + effect.Action + " and " + effect.Then);
     }
 
     private static GeneratedDie Die(BehaviourDetail type, int max) =>

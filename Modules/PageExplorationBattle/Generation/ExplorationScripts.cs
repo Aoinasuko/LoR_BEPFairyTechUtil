@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using BEPKeywordSet;
 using HarmonyLib;
 using LOR_DiceSystem;
 
@@ -17,6 +18,9 @@ namespace BEPFTU.PageExplorationBattle
             string key = (page ? Page : Die) + effect.When + "_" + effect.Action + "_" + effect.Amount;
             // Keep existing script names stable for saved pages and recipes.
             // Only properties that change the behavior belong in this key.
+            if (effect.Then != EffectAction.None) key += "_Then_" + effect.Then + "_" + effect.ThenAmount;
+            if (effect.When == Trigger.Incinerate) key += "_Cost_" + effect.Incineration;
+            if (effect.All) key += "_All";
             if (effect.Condition != EffectCondition.None) key += "_If_" + effect.Condition;
             if (effect.Recollection != 0) key += "_Wait_" + effect.Recollection;
             if (effect.Special != SpecialAction.None) key += "_Special_" + effect.Special;
@@ -30,6 +34,7 @@ namespace BEPFTU.PageExplorationBattle
             private BattlePlayingCardDataInUnitModel resolved;
             internal PageAbility(ExplorationEffect effect) { this.effect = effect; }
             public override string[] Keywords => effect.Keywords;
+            public override void OnStartBattle() => Resolve(Trigger.Start);
             public override void OnUseCard() => Resolve(Trigger.Use);
             public override void OnStartParrying() => Resolve(Trigger.Clash);
             public override void OnStartOneSideAction() => Resolve(Trigger.OneSide);
@@ -56,6 +61,14 @@ namespace BEPFTU.PageExplorationBattle
             }
         }
 
+        private sealed class BurnAbility : Incineration_Ability
+        {
+            private readonly ExplorationEffect effect;
+            internal BurnAbility(ExplorationEffect effect) { this.effect = effect; }
+            public override string[] Keywords => effect.Keywords;
+            public override void OnIncinerate(BattleUnitModel owner, BattleDiceCardModel page) => effect.Incinerate(owner);
+        }
+
         private sealed class DieAbility : DiceCardAbilityBase
         {
             private readonly ExplorationEffect effect;
@@ -76,7 +89,8 @@ namespace BEPFTU.PageExplorationBattle
             private static bool Prefix(string name, ref DiceCardSelfAbilityBase __result)
             {
                 if (name == null || !Effects.TryGetValue(name, out var effect) || !name.StartsWith(Page)) return true;
-                __result = new PageAbility(effect);
+                if (effect.When == Trigger.Incinerate) __result = new BurnAbility(effect);
+                else __result = new PageAbility(effect);
                 return false;
             }
         }

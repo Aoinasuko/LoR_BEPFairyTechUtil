@@ -13,7 +13,8 @@ namespace BEPFTU.PageExplorationBattle
     {
         internal const string PackageId = "bep.fairytechutil.pageexplorationbattle";
         private static GeneratedDie[] dice;
-        private static ExplorationEffect[] pages, abilities;
+        private static ExplorationEffect[] pages, pagesWithBurns, abilities;
+        private static double incinerationChance;
         private static readonly int[] MinimumAttack = new int[(int)Rarity.Unique + 1];
 
         private static readonly string[] Crews =
@@ -46,32 +47,45 @@ namespace BEPFTU.PageExplorationBattle
         internal static void Load(string directory)
         {
             var rolls = Read<GeneratedDie>(directory, "Dice", "Dice");
-            var pageEffects = Read<ExplorationEffect>(directory, "PageEffects", "Effects");
+            double burnChance = 0.05;
+            var pageEffects = Read<ExplorationEffect>(directory, "PageEffects", "Effects", reader =>
+            {
+                var chance = reader.GetAttribute("IncinerationChance");
+                if (chance != null) burnChance = XmlConvert.ToDouble(chance);
+                if (!(burnChance >= 0 && burnChance <= 1))
+                    throw new InvalidDataException("PageEffects.xml: IncinerationChance must be between 0 and 1.");
+            });
             var dieEffects = Read<ExplorationEffect>(directory, "DiceEffects", "Effects");
             foreach (var die in rolls)
                 if (die.Detail == BehaviourDetail.None || die.Min < 1 || die.Max < die.Min || die.Max > 99 ||
-                    die.Points < 1 || die.MinRarity < Rarity.Common || die.MinRarity > Rarity.Unique ||
+                    die.Points < 1 || !ValidWeight(die.Weight) || die.MinRarity < Rarity.Common || die.MinRarity > Rarity.Unique ||
                     die.Effect != null || (die.Trait == DieTrait.Subtractive && !die.Attack) ||
                     die.CoinPower < -99 || die.CoinPower > 99 || die.Coin != (die.CoinPower != 0))
                     throw new InvalidDataException("Dice.xml: invalid die (" + die.Detail + ", " + die.Trait + ").");
             foreach (var effect in pageEffects) effect.Validate(true);
             foreach (var effect in dieEffects) effect.Validate(false);
+            // Disabled candidates must not influence the opening reserve or the target price.
+            rolls = rolls.Where(d => d.Weight > 0).ToArray();
             var first = rolls.Where(d => d.Trait == DieTrait.Normal && d.Attack).ToArray();
             if (!first.Any(d => d.MinRarity == Rarity.Common && d.Points <= Budget(1, Rarity.Common, 0)))
                 throw new InvalidDataException("Dice.xml: at least one Common normal attack die must cost 10 points or less.");
             for (int i = 0; i < MinimumAttack.Length; i++)
                 MinimumAttack[i] = first.Where(d => (int)d.MinRarity <= i).Min(d => d.Points);
             dice = rolls;
-            pages = pageEffects;
-            abilities = dieEffects;
+            pagesWithBurns = pageEffects.Where(e => e.Weight > 0).ToArray();
+            pages = pagesWithBurns.Where(e => e.When != Trigger.Incinerate).ToArray();
+            incinerationChance = pages.Length == pagesWithBurns.Length ? 0 : burnChance;
+            abilities = dieEffects.Where(e => e.Weight > 0).ToArray();
         }
 
-        private static T[] Read<T>(string directory, string file, string root)
+        private static T[] Read<T>(string directory, string file, string root, Action<XmlReader> readRoot = null)
         {
             var path = Path.Combine(directory, file + ".xml");
             var settings = new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null };
             using (var reader = XmlReader.Create(path, settings))
             {
+                reader.MoveToContent();
+                readRoot?.Invoke(reader);
                 var values = (T[])new XmlSerializer(typeof(T[]), new XmlRootAttribute(root)).Deserialize(reader);
                 if (values == null || values.Length == 0) throw new InvalidDataException("Empty table: " + path);
                 return values;
@@ -106,6 +120,20 @@ namespace BEPFTU.PageExplorationBattle
 
         internal static int CopyLimit(Rarity rarity) => rarity == Rarity.Unique ? 1 : rarity == Rarity.Rare ? 2 : 3;
         private static T Pick<T>(Random random, IList<T> list) => list[random.Next(list.Count)];
+
+        internal static bool ValidWeight(float weight) => weight >= 0 && !float.IsInfinity(weight);
+
+        // Accumulating single-precision XML weights in double precision also
+        // keeps the sum finite for very large, individually valid weights.
+        private static T WeightedPick<T>(Random random, List<T> candidates, Func<T, float> weight)
+        {
+            double total = 0;
+            foreach (var candidate in candidates) total += weight(candidate);
+            double ticket = random.NextDouble() * total;
+            foreach (var candidate in candidates)
+                if ((ticket -= weight(candidate)) < 0) return candidate;
+            return candidates[candidates.Count - 1];
+        }
 
         private static Rarity Rank(Random random, int danger)
         {
@@ -232,7 +260,10 @@ namespace BEPFTU.PageExplorationBattle
             int minimumAttack = MinimumAttack[(int)rank];
             if (random.Next(4) != 0)
             {
-                page.Effect = PickEffect(random, pages, remaining - minimumAttack, null, page, allowSingleton);
+                // Roll once per page, not per burn entry. Success adds burns to
+                // the same weighted draw; it does not guarantee a burn.
+                var pool = incinerationChance > 0 && random.NextDouble() < incinerationChance ? pagesWithBurns : pages;
+                page.Effect = PickEffect(random, pool, remaining - minimumAttack, null, page, allowSingleton);
                 remaining -= page.Effect?.Points ?? 0;
             }
 
@@ -262,7 +293,8 @@ namespace BEPFTU.PageExplorationBattle
                 // available roll to avoid filling expensive pages with cheap dice.
                 int target = page.Range == CardRange.FarArea ? remaining : remaining * random.Next(35, 101) / 100;
                 int distance = pool.Min(d => Math.Abs(d.Points - target));
-                var die = Pick(random, pool.Where(d => Math.Abs(d.Points - target) <= distance + 2).ToList()).Copy();
+                var close = pool.Where(d => Math.Abs(d.Points - target) <= distance + 2).ToList();
+                var die = WeightedPick(random, close, d => d.Weight).Copy();
                 reserve = 0;
                 remaining -= die.Points;
                 if (die.Trait == DieTrait.Linked || page.Effect == null || random.Next(3) != 0)
@@ -286,7 +318,7 @@ namespace BEPFTU.PageExplorationBattle
         {
             var valid = table.Where(e => e.FitsPage(page, points) && (allowSingleton || e.Condition != EffectCondition.Singleton) &&
                 (die == null || e.Fits(die))).ToList();
-            return valid.Count == 0 ? null : Pick(random, valid).Copy();
+            return valid.Count == 0 ? null : WeightedPick(random, valid, e => e.Weight).Copy();
         }
     }
 }
