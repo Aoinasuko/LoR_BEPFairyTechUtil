@@ -6,6 +6,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="BEPFTU.Base" HintPath="$(PackagePath)\Assemblies\HermesAssemblies\BEPFTU.Base.dll" Private="false" />
+    <Reference Include="BEPFTU.PageExplorationBattle" HintPath="$(PackagePath)\Features\PageExplorationBattle\BEPFTU.PageExplorationBattle.dll" Private="false" />
+    <Reference Include="BEPFTU.ExtraKeyword" HintPath="$(PackagePath)\Features\ExtraKeyword\BEPFTU.ExtraKeyword.dll" Private="false" />
     <Reference Include="System.IO.Compression;System.IO.Compression.FileSystem" />
   </ItemGroup>
 </Project>

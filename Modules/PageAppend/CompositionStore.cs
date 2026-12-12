@@ -627,7 +627,11 @@ namespace BEPPageAppend
                 {
                     var basis = ResolveIngredient(recipe.Basis, built);
                     var material = ResolveIngredient(recipe.Material, built);
-                    if (basis == null || material == null || EditIssue(basis, material, recipe.Mode, recipe.BaseDie, recipe.MaterialDie) != null)
+                    // A disabled source feature can leave a cached error placeholder
+                    // even for errNull lookups. Keep the recipe dormant until both
+                    // definitions (including consumed exploration pages) are back.
+                    if (basis == null || basis.isError || material == null || material.isError ||
+                        EditIssue(basis, material, recipe.Mode, recipe.BaseDie, recipe.MaterialDie) != null)
                         throw new InvalidOperationException(L10n.Get("CoreSourceMissing"));
                     var card = recipe.Build(basis, material);
                     if (recipe.Hidden) recipe.HiddenDefinition = card;

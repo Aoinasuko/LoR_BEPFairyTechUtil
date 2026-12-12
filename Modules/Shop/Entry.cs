@@ -24,6 +24,7 @@ namespace BEPLibraryShop
                 AccessoryBattle.Initialize();
                 CombatPageCapacity.RaiseDefaultLimits(ItemXmlDataList.instance.GetCardList());
                 BEPFTU.Base.SparringEquipment.Current = new SparringAccessories();
+                BEPFTU.Base.ExplorationServices.DepositAndSave = ShopEconomy.DepositExplorationPoints;
                 Ready = true;
                 Debug.Log("[B.E.P LibraryShop] Loaded " + PackageId);
             }

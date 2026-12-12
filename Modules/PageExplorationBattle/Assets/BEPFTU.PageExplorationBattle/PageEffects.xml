@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Effects>
+  <!-- When は発動条件、Action は効果、Amount は効果量、Points は必要ポイント。 -->
+  <Effect When="Use" Action="Burn" Amount="1" Points="3" />
+  <Effect When="Use" Action="Burn" Amount="3" Points="5" />
+  <Effect When="Use" Action="Poison" Amount="1" Points="4" />
+  <Effect When="Use" Action="Poison" Amount="2" Points="8" />
+  <Effect When="Use" Action="Bleeding" Amount="2" Points="3" />
+  <Effect When="Use" Action="Bleeding" Amount="4" Points="5" />
+  <Effect When="Use" Action="Paralysis" Amount="1" Points="3" />
+  <Effect When="Use" Action="Paralysis" Amount="2" Points="5" />
+  <Effect When="Use" Action="Vulnerable" Amount="1" Points="4" />
+  <Effect When="Use" Action="Vulnerable" Amount="2" Points="8" />
+  <Effect When="Use" Action="AllPowerUp" Amount="1" Points="11" />
+  <Effect When="Use" Action="AllPowerUp" Amount="2" Points="21" />
+  <Effect When="Use" Action="Weak" Amount="1" Points="7" />
+  <Effect When="Use" Action="Weak" Amount="2" Points="13" />
+  <Effect When="Use" Action="Disarm" Amount="1" Points="4" />
+  <Effect When="Use" Action="Disarm" Amount="2" Points="8" />
+  <Effect When="Use" Action="Binding" Amount="1" Points="3" />
+  <Effect When="Use" Action="Binding" Amount="3" Points="5" />
+  <Effect When="Use" Action="Smoke" Amount="2" Points="3" />
+  <Effect When="Use" Action="Smoke" Amount="4" Points="5" />
+  <Effect When="Use" Action="Fairy" Amount="1" Points="8" />
+  <Effect When="Use" Action="Fairy" Amount="2" Points="16" />
+  <Effect When="Use" Action="Protection" Amount="1" Points="4" />
+  <Effect When="Use" Action="Protection" Amount="2" Points="8" />
+  <Effect When="Use" Action="BreakProtection" Amount="1" Points="3" />
+  <Effect When="Use" Action="BreakProtection" Amount="3" Points="5" />
+  <Effect When="Use" Action="Strength" Amount="1" Points="7" />
+  <Effect When="Use" Action="Strength" Amount="2" Points="13" />
+  <Effect When="Use" Action="Endurance" Amount="1" Points="4" />
+  <Effect When="Use" Action="Endurance" Amount="2" Points="8" />
+  <Effect When="Use" Action="Quickness" Amount="1" Points="3" />
+  <Effect When="Use" Action="Quickness" Amount="3" Points="5" />
+  <Effect When="Use" Action="Instant" Amount="1" Points="7" />
+  <Effect When="Use" Action="Instant" Amount="2" Points="13" />
+  <Effect When="Use" Action="DmgUp" Amount="1" Points="6" />
+  <Effect When="Use" Action="DmgUp" Amount="2" Points="11" />
+  <Effect When="Use" Action="SlashPowerUp" Amount="1" Points="4" />
+  <Effect When="Use" Action="SlashPowerUp" Amount="2" Points="8" />
+  <Effect When="Use" Action="PenetratePowerUp" Amount="1" Points="4" />
+  <Effect When="Use" Action="PenetratePowerUp" Amount="2" Points="8" />
+  <Effect When="Use" Action="HitPowerUp" Amount="1" Points="4" />
+  <Effect When="Use" Action="HitPowerUp" Amount="2" Points="8" />
+  <Effect When="Use" Action="Heal" Amount="2" Points="3" />
+  <Effect When="Use" Action="Heal" Amount="4" Points="5" />
+  <Effect When="Use" Action="RecoverBreak" Amount="2" Points="3" />
+  <Effect When="Use" Action="RecoverBreak" Amount="5" Points="5" />
+  <Effect When="Use" Action="Light" Amount="1" Points="6" />
+  <Effect When="Use" Action="Light" Amount="2" Points="11" />
+  <Effect When="Use" Action="Draw" Amount="1" Points="7" />
+  <Effect When="Use" Action="Draw" Amount="2" Points="13" />
+  <Effect When="Clash" Action="Burn" Amount="1" Points="2" />
+  <Effect When="Clash" Action="Burn" Amount="3" Points="4" />
+  <Effect When="Clash" Action="Poison" Amount="1" Points="3" />
+  <Effect When="Clash" Action="Poison" Amount="2" Points="6" />
+  <Effect When="Clash" Action="Bleeding" Amount="2" Points="2" />
+  <Effect When="Clash" Action="Bleeding" Amount="4" Points="4" />
+  <Effect When="Clash" Action="Paralysis" Amount="1" Points="2" />
+  <Effect When="Clash" Action="Paralysis" Amount="2" Points="4" />
+  <Effect When="Clash" Action="Vulnerable" Amount="1" Points="3" />
+  <Effect When="Clash" Action="Vulnerable" Amount="2" Points="6" />
+  <Effect When="Clash" Action="AllPowerUp" Amount="1" Points="9" />
+  <Effect When="Clash" Action="AllPowerUp" Amount="2" Points="17" />
+  <Effect When="Clash" Action="Weak" Amount="1" Points="6" />
+  <Effect When="Clash" Action="Weak" Amount="2" Points="10" />
+  <Effect When="Clash" Action="Disarm" Amount="1" Points="3" />
+  <Effect When="Clash" Action="Disarm" Amount="2" Points="6" />
+  <Effect When="Clash" Action="Binding" Amount="1" Points="2" />
+  <Effect When="Clash" Action="Binding" Amount="3" Points="4" />
+  <Effect When="Clash" Action="Smoke" Amount="2" Points="2" />
+  <Effect When="Clash" Action="Smoke" Amount="4" Points="4" />
+  <Effect When="Clash" Action="Fairy" Amount="1" Points="7" />
+  <Effect When="Clash" Action="Fairy" Amount="2" Points="13" />
+  <Effect When="Clash" Action="Protection" Amount="1" Points="3" />
+  <Effect When="Clash" Action="Protection" Amount="2" Points="6" />
+  <Effect When="Clash" Action="BreakProtection" Amount="1" Points="2" />
+  <Effect When="Clash" Action="BreakProtection" Amount="3" Points="4" />
+  <Effect When="Clash" Action="Strength" Amount="1" Points="6" />
+  <Effect When="Clash" Action="Strength" Amount="2" Points="10" />
+  <Effect When="Clash" Action="Endurance" Amount="1" Points="3" />
+  <Effect When="Clash" Action="Endurance" Amount="2" Points="6" />
+  <Effect When="Clash" Action="Quickness" Amount="1" Points="2" />
+  <Effect When="Clash" Action="Quickness" Amount="3" Points="4" />
+  <Effect When="Clash" Action="Instant" Amount="1" Points="6" />
+  <Effect When="Clash" Action="Instant" Amount="2" Points="10" />
+  <Effect When="Clash" Action="DmgUp" Amount="1" Points="4" />
+  <Effect When="Clash" Action="DmgUp" Amount="2" Points="8" />
+  <Effect When="Clash" Action="SlashPowerUp" Amount="1" Points="3" />
+  <Effect When="Clash" Action="SlashPowerUp" Amount="2" Points="6" />
+  <Effect When="Clash" Action="PenetratePowerUp" Amount="1" Points="3" />
+  <Effect When="Clash" Action="PenetratePowerUp" Amount="2" Points="6" />
+  <Effect When="Clash" Action="HitPowerUp" Amount="1" Points="3" />
+  <Effect When="Clash" Action="HitPowerUp" Amount="2" Points="6" />
+  <Effect When="Clash" Action="Heal" Amount="2" Points="2" />
+  <Effect When="Clash" Action="Heal" Amount="4" Points="4" />
+  <Effect When="Clash" Action="RecoverBreak" Amount="2" Points="2" />
+  <Effect When="Clash" Action="RecoverBreak" Amount="5" Points="4" />
+  <Effect When="Clash" Action="Light" Amount="1" Points="4" />
+  <Effect When="Clash" Action="Light" Amount="2" Points="8" />
+  <Effect When="Clash" Action="Draw" Amount="1" Points="6" />
+  <Effect When="Clash" Action="Draw" Amount="2" Points="10" />
+  <Effect When="OneSide" Action="Burn" Amount="1" Points="2" />
+  <Effect When="OneSide" Action="Burn" Amount="3" Points="4" />
+  <Effect When="OneSide" Action="Poison" Amount="1" Points="3" />
+  <Effect When="OneSide" Action="Poison" Amount="2" Points="6" />
+  <Effect When="OneSide" Action="Bleeding" Amount="2" Points="2" />
+  <Effect When="OneSide" Action="Bleeding" Amount="4" Points="4" />
+  <Effect When="OneSide" Action="Paralysis" Amount="1" Points="2" />
+  <Effect When="OneSide" Action="Paralysis" Amount="2" Points="4" />
+  <Effect When="OneSide" Action="Vulnerable" Amount="1" Points="3" />
+  <Effect When="OneSide" Action="Vulnerable" Amount="2" Points="6" />
+  <Effect When="OneSide" Action="AllPowerUp" Amount="1" Points="8" />
+  <Effect When="OneSide" Action="AllPowerUp" Amount="2" Points="15" />
+  <Effect When="OneSide" Action="Weak" Amount="1" Points="5" />
+  <Effect When="OneSide" Action="Weak" Amount="2" Points="10" />
+  <Effect When="OneSide" Action="Disarm" Amount="1" Points="3" />
+  <Effect When="OneSide" Action="Disarm" Amount="2" Points="6" />
+  <Effect When="OneSide" Action="Binding" Amount="1" Points="2" />
+  <Effect When="OneSide" Action="Binding" Amount="3" Points="4" />
+  <Effect When="OneSide" Action="Smoke" Amount="2" Points="2" />
+  <Effect When="OneSide" Action="Smoke" Amount="4" Points="4" />
+  <Effect When="OneSide" Action="Fairy" Amount="1" Points="6" />
+  <Effect When="OneSide" Action="Fairy" Amount="2" Points="11" />
+  <Effect When="OneSide" Action="Protection" Amount="1" Points="3" />
+  <Effect When="OneSide" Action="Protection" Amount="2" Points="6" />
+  <Effect When="OneSide" Action="BreakProtection" Amount="1" Points="2" />
+  <Effect When="OneSide" Action="BreakProtection" Amount="3" Points="4" />
+  <Effect When="OneSide" Action="Strength" Amount="1" Points="5" />
+  <Effect When="OneSide" Action="Strength" Amount="2" Points="10" />
+  <Effect When="OneSide" Action="Endurance" Amount="1" Points="3" />
+  <Effect When="OneSide" Action="Endurance" Amount="2" Points="6" />
+  <Effect When="OneSide" Action="Quickness" Amount="1" Points="2" />
+  <Effect When="OneSide" Action="Quickness" Amount="3" Points="4" />
+  <Effect When="OneSide" Action="Instant" Amount="1" Points="5" />
+  <Effect When="OneSide" Action="Instant" Amount="2" Points="10" />
+  <Effect When="OneSide" Action="DmgUp" Amount="1" Points="4" />
+  <Effect When="OneSide" Action="DmgUp" Amount="2" Points="8" />
+  <Effect When="OneSide" Action="SlashPowerUp" Amount="1" Points="3" />
+  <Effect When="OneSide" Action="SlashPowerUp" Amount="2" Points="6" />
+  <Effect When="OneSide" Action="PenetratePowerUp" Amount="1" Points="3" />
+  <Effect When="OneSide" Action="PenetratePowerUp" Amount="2" Points="6" />
+  <Effect When="OneSide" Action="HitPowerUp" Amount="1" Points="3" />
+  <Effect When="OneSide" Action="HitPowerUp" Amount="2" Points="6" />
+  <Effect When="OneSide" Action="Heal" Amount="2" Points="2" />
+  <Effect When="OneSide" Action="Heal" Amount="4" Points="4" />
+  <Effect When="OneSide" Action="RecoverBreak" Amount="2" Points="2" />
+  <Effect When="OneSide" Action="RecoverBreak" Amount="5" Points="4" />
+  <Effect When="OneSide" Action="Light" Amount="1" Points="4" />
+  <Effect When="OneSide" Action="Light" Amount="2" Points="8" />
+  <Effect When="OneSide" Action="Draw" Amount="1" Points="5" />
+  <Effect When="OneSide" Action="Draw" Amount="2" Points="10" />
+  <Effect When="Hit" Action="Burn" Amount="1" Points="3" />
+  <Effect When="Hit" Action="Burn" Amount="3" Points="5" />
+  <Effect When="Hit" Action="Poison" Amount="1" Points="4" />
+  <Effect When="Hit" Action="Poison" Amount="2" Points="8" />
+  <Effect When="Hit" Action="Bleeding" Amount="2" Points="3" />
+  <Effect When="Hit" Action="Bleeding" Amount="4" Points="5" />
+  <Effect When="Hit" Action="Paralysis" Amount="1" Points="3" />
+  <Effect When="Hit" Action="Paralysis" Amount="2" Points="5" />
+  <Effect When="Hit" Action="Vulnerable" Amount="1" Points="4" />
+  <Effect When="Hit" Action="Vulnerable" Amount="2" Points="8" />
+  <Effect When="Hit" Action="AllPowerUp" Amount="1" Points="11" />
+  <Effect When="Hit" Action="AllPowerUp" Amount="2" Points="21" />
+  <Effect When="Hit" Action="Weak" Amount="1" Points="7" />
+  <Effect When="Hit" Action="Weak" Amount="2" Points="13" />
+  <Effect When="Hit" Action="Disarm" Amount="1" Points="4" />
+  <Effect When="Hit" Action="Disarm" Amount="2" Points="8" />
+  <Effect When="Hit" Action="Binding" Amount="1" Points="3" />
+  <Effect When="Hit" Action="Binding" Amount="3" Points="5" />
+  <Effect When="Hit" Action="Smoke" Amount="2" Points="3" />
+  <Effect When="Hit" Action="Smoke" Amount="4" Points="5" />
+  <Effect When="Hit" Action="Fairy" Amount="1" Points="8" />
+  <Effect When="Hit" Action="Fairy" Amount="2" Points="15" />
+  <Effect When="Hit" Action="Protection" Amount="1" Points="4" />
+  <Effect When="Hit" Action="Protection" Amount="2" Points="8" />
+  <Effect When="Hit" Action="BreakProtection" Amount="1" Points="3" />
+  <Effect When="Hit" Action="BreakProtection" Amount="3" Points="5" />
+  <Effect When="Hit" Action="Strength" Amount="1" Points="7" />
+  <Effect When="Hit" Action="Strength" Amount="2" Points="13" />
+  <Effect When="Hit" Action="Endurance" Amount="1" Points="4" />
+  <Effect When="Hit" Action="Endurance" Amount="2" Points="8" />
+  <Effect When="Hit" Action="Quickness" Amount="1" Points="3" />
+  <Effect When="Hit" Action="Quickness" Amount="3" Points="5" />
+  <Effect When="Hit" Action="Instant" Amount="1" Points="7" />
+  <Effect When="Hit" Action="Instant" Amount="2" Points="13" />
+  <Effect When="Hit" Action="DmgUp" Amount="1" Points="5" />
+  <Effect When="Hit" Action="DmgUp" Amount="2" Points="10" />
+  <Effect When="Hit" Action="SlashPowerUp" Amount="1" Points="4" />
+  <Effect When="Hit" Action="SlashPowerUp" Amount="2" Points="8" />
+  <Effect When="Hit" Action="PenetratePowerUp" Amount="1" Points="4" />
+  <Effect When="Hit" Action="PenetratePowerUp" Amount="2" Points="8" />
+  <Effect When="Hit" Action="HitPowerUp" Amount="1" Points="4" />
+  <Effect When="Hit" Action="HitPowerUp" Amount="2" Points="8" />
+  <Effect When="Hit" Action="Heal" Amount="2" Points="3" />
+  <Effect When="Hit" Action="Heal" Amount="4" Points="5" />
+  <Effect When="Hit" Action="RecoverBreak" Amount="2" Points="3" />
+  <Effect When="Hit" Action="RecoverBreak" Amount="5" Points="5" />
+  <Effect When="Hit" Action="Light" Amount="1" Points="5" />
+  <Effect When="Hit" Action="Light" Amount="2" Points="10" />
+  <Effect When="Hit" Action="Draw" Amount="1" Points="7" />
+  <Effect When="Hit" Action="Draw" Amount="2" Points="13" />
+  <Effect When="Win" Action="Burn" Amount="1" Points="3" />
+  <Effect When="Win" Action="Burn" Amount="3" Points="5" />
+  <Effect When="Win" Action="Poison" Amount="1" Points="4" />
+  <Effect When="Win" Action="Poison" Amount="2" Points="8" />
+  <Effect When="Win" Action="Bleeding" Amount="2" Points="3" />
+  <Effect When="Win" Action="Bleeding" Amount="4" Points="5" />
+  <Effect When="Win" Action="Paralysis" Amount="1" Points="3" />
+  <Effect When="Win" Action="Paralysis" Amount="2" Points="5" />
+  <Effect When="Win" Action="Vulnerable" Amount="1" Points="4" />
+  <Effect When="Win" Action="Vulnerable" Amount="2" Points="8" />
+  <Effect When="Win" Action="AllPowerUp" Amount="1" Points="11" />
+  <Effect When="Win" Action="AllPowerUp" Amount="2" Points="21" />
+  <Effect When="Win" Action="Weak" Amount="1" Points="7" />
+  <Effect When="Win" Action="Weak" Amount="2" Points="13" />
+  <Effect When="Win" Action="Disarm" Amount="1" Points="4" />
+  <Effect When="Win" Action="Disarm" Amount="2" Points="8" />
+  <Effect When="Win" Action="Binding" Amount="1" Points="3" />
+  <Effect When="Win" Action="Binding" Amount="3" Points="5" />
+  <Effect When="Win" Action="Smoke" Amount="2" Points="3" />
+  <Effect When="Win" Action="Smoke" Amount="4" Points="5" />
+  <Effect When="Win" Action="Fairy" Amount="1" Points="8" />
+  <Effect When="Win" Action="Fairy" Amount="2" Points="16" />
+  <Effect When="Win" Action="Protection" Amount="1" Points="4" />
+  <Effect When="Win" Action="Protection" Amount="2" Points="8" />
+  <Effect When="Win" Action="BreakProtection" Amount="1" Points="3" />
+  <Effect When="Win" Action="BreakProtection" Amount="3" Points="5" />
+  <Effect When="Win" Action="Strength" Amount="1" Points="7" />
+  <Effect When="Win" Action="Strength" Amount="2" Points="13" />
+  <Effect When="Win" Action="Endurance" Amount="1" Points="4" />
+  <Effect When="Win" Action="Endurance" Amount="2" Points="8" />
+  <Effect When="Win" Action="Quickness" Amount="1" Points="3" />
+  <Effect When="Win" Action="Quickness" Amount="3" Points="5" />
+  <Effect When="Win" Action="Instant" Amount="1" Points="7" />
+  <Effect When="Win" Action="Instant" Amount="2" Points="13" />
+  <Effect When="Win" Action="DmgUp" Amount="1" Points="6" />
+  <Effect When="Win" Action="DmgUp" Amount="2" Points="11" />
+  <Effect When="Win" Action="SlashPowerUp" Amount="1" Points="4" />
+  <Effect When="Win" Action="SlashPowerUp" Amount="2" Points="8" />
+  <Effect When="Win" Action="PenetratePowerUp" Amount="1" Points="4" />
+  <Effect When="Win" Action="PenetratePowerUp" Amount="2" Points="8" />
+  <Effect When="Win" Action="HitPowerUp" Amount="1" Points="4" />
+  <Effect When="Win" Action="HitPowerUp" Amount="2" Points="8" />
+  <Effect When="Win" Action="Heal" Amount="2" Points="3" />
+  <Effect When="Win" Action="Heal" Amount="4" Points="5" />
+  <Effect When="Win" Action="RecoverBreak" Amount="2" Points="3" />
+  <Effect When="Win" Action="RecoverBreak" Amount="5" Points="5" />
+  <Effect When="Win" Action="Light" Amount="1" Points="6" />
+  <Effect When="Win" Action="Light" Amount="2" Points="11" />
+  <Effect When="Win" Action="Draw" Amount="1" Points="7" />
+  <Effect When="Win" Action="Draw" Amount="2" Points="13" />
+  <Effect When="Lose" Action="Burn" Amount="1" Points="3" />
+  <Effect When="Lose" Action="Burn" Amount="3" Points="5" />
+  <Effect When="Lose" Action="Poison" Amount="1" Points="4" />
+  <Effect When="Lose" Action="Poison" Amount="2" Points="7" />
+  <Effect When="Lose" Action="Bleeding" Amount="2" Points="3" />
+  <Effect When="Lose" Action="Bleeding" Amount="4" Points="5" />
+  <Effect When="Lose" Action="Paralysis" Amount="1" Points="3" />
+  <Effect When="Lose" Action="Paralysis" Amount="2" Points="5" />
+  <Effect When="Lose" Action="Vulnerable" Amount="1" Points="4" />
+  <Effect When="Lose" Action="Vulnerable" Amount="2" Points="7" />
+  <Effect When="Lose" Action="AllPowerUp" Amount="1" Points="10" />
+  <Effect When="Lose" Action="AllPowerUp" Amount="2" Points="20" />
+  <Effect When="Lose" Action="Weak" Amount="1" Points="7" />
+  <Effect When="Lose" Action="Weak" Amount="2" Points="12" />
+  <Effect When="Lose" Action="Disarm" Amount="1" Points="4" />
+  <Effect When="Lose" Action="Disarm" Amount="2" Points="7" />
+  <Effect When="Lose" Action="Binding" Amount="1" Points="3" />
+  <Effect When="Lose" Action="Binding" Amount="3" Points="5" />
+  <Effect When="Lose" Action="Smoke" Amount="2" Points="3" />
+  <Effect When="Lose" Action="Smoke" Amount="4" Points="5" />
+  <Effect When="Lose" Action="Fairy" Amount="1" Points="8" />
+  <Effect When="Lose" Action="Fairy" Amount="2" Points="15" />
+  <Effect When="Lose" Action="Protection" Amount="1" Points="4" />
+  <Effect When="Lose" Action="Protection" Amount="2" Points="7" />
+  <Effect When="Lose" Action="BreakProtection" Amount="1" Points="3" />
+  <Effect When="Lose" Action="BreakProtection" Amount="3" Points="5" />
+  <Effect When="Lose" Action="Strength" Amount="1" Points="7" />
+  <Effect When="Lose" Action="Strength" Amount="2" Points="12" />
+  <Effect When="Lose" Action="Endurance" Amount="1" Points="4" />
+  <Effect When="Lose" Action="Endurance" Amount="2" Points="7" />
+  <Effect When="Lose" Action="Quickness" Amount="1" Points="3" />
+  <Effect When="Lose" Action="Quickness" Amount="3" Points="5" />
+  <Effect When="Lose" Action="Instant" Amount="1" Points="7" />
+  <Effect When="Lose" Action="Instant" Amount="2" Points="12" />
+  <Effect When="Lose" Action="DmgUp" Amount="1" Points="5" />
+  <Effect When="Lose" Action="DmgUp" Amount="2" Points="10" />
+  <Effect When="Lose" Action="SlashPowerUp" Amount="1" Points="4" />
+  <Effect When="Lose" Action="SlashPowerUp" Amount="2" Points="7" />
+  <Effect When="Lose" Action="PenetratePowerUp" Amount="1" Points="4" />
+  <Effect When="Lose" Action="PenetratePowerUp" Amount="2" Points="7" />
+  <Effect When="Lose" Action="HitPowerUp" Amount="1" Points="4" />
+  <Effect When="Lose" Action="HitPowerUp" Amount="2" Points="7" />
+  <Effect When="Lose" Action="Heal" Amount="2" Points="3" />
+  <Effect When="Lose" Action="Heal" Amount="4" Points="5" />
+  <Effect When="Lose" Action="RecoverBreak" Amount="2" Points="3" />
+  <Effect When="Lose" Action="RecoverBreak" Amount="5" Points="5" />
+  <Effect When="Lose" Action="Light" Amount="1" Points="5" />
+  <Effect When="Lose" Action="Light" Amount="2" Points="10" />
+  <Effect When="Lose" Action="Draw" Amount="1" Points="7" />
+  <Effect When="Lose" Action="Draw" Amount="2" Points="12" />
+
+  <!-- 限定以上。唯一は本編と同じ判定を使う。 -->
+  <Effect When="Use" Condition="Singleton" Action="Draw" Amount="2" Points="9" MinRarity="Rare" />
+  <Effect When="Use" Condition="Singleton" Action="Light" Amount="2" Points="8" MinRarity="Rare" />
+  <Effect When="Use" Condition="Singleton" Action="AllPowerUp" Amount="1" Points="8" MinRarity="Rare" />
+  <Effect When="Clash" Condition="Singleton" Action="Protection" Amount="2" Points="5" MinRarity="Rare" />
+  <Effect When="Win" Condition="Singleton" Action="RecoverBreak" Amount="5" Points="4" MinRarity="Rare" />
+
+  <!-- 手元・山札・光 -->
+  <Effect When="Use" Condition="LowHand" Action="Draw" Amount="2" Points="8" MinRarity="Rare" />
+  <Effect When="Win" Condition="LowHand" Action="Light" Amount="1" Points="4" MinRarity="Rare" />
+  <Effect When="Use" Condition="LargeHand" Action="Strength" Amount="2" Points="7" MinRarity="Rare" />
+  <Effect When="Use" Condition="LowDeck" Action="Instant" Amount="2" Points="7" MinRarity="Rare" />
+  <Effect When="Clash" Condition="LowDeck" Action="Draw" Amount="2" Points="6" MinRarity="Rare" />
+  <Effect When="Use" Condition="LowLight" Action="Light" Amount="2" Points="8" MinRarity="Rare" />
+  <Effect When="Lose" Condition="LowLight" Action="Draw" Amount="1" Points="4" MinRarity="Rare" />
+  <Effect When="Use" Condition="SpareLight" Action="DmgUp" Amount="2" Points="7" MinRarity="Rare" />
+
+  <!-- 体力・混乱抵抗値・感情レベル -->
+  <Effect When="Use" Condition="FullHealth" Action="Protection" Amount="2" Points="5" MinRarity="Rare" />
+  <Effect When="OneSide" Condition="FullHealth" Action="Bleeding" Amount="5" Points="3" MinRarity="Rare" />
+  <Effect When="Use" Condition="LowHealth" Action="Heal" Amount="6" Points="5" MinRarity="Rare" />
+  <Effect When="Clash" Condition="LowHealth" Action="Weak" Amount="2" Points="6" MinRarity="Rare" />
+  <Effect When="Win" Condition="LowHealth" Action="Strength" Amount="1" Points="4" MinRarity="Rare" />
+  <Effect When="Use" Condition="LowStagger" Action="RecoverBreak" Amount="7" Points="5" MinRarity="Rare" />
+  <Effect When="Lose" Condition="LowStagger" Action="BreakProtection" Amount="3" Points="3" MinRarity="Rare" />
+  <Effect When="Use" Condition="HighEmotion" Action="AllPowerUp" Amount="1" Points="8" MinRarity="Rare" />
+  <Effect When="Win" Condition="HighEmotion" Action="Fairy" Amount="1" Points="5" MinRarity="Rare" />
+
+  <!-- 速度・幕 -->
+  <Effect When="OneSide" Condition="Fast" Action="Poison" Amount="2" Points="4" MinRarity="Rare" />
+  <Effect When="Hit" Condition="Fast" Action="Binding" Amount="2" Points="3" MinRarity="Rare" />
+  <Effect When="Use" Condition="Slow" Action="Quickness" Amount="3" Points="3" MinRarity="Rare" />
+  <Effect When="Clash" Condition="Slow" Action="Endurance" Amount="2" Points="4" MinRarity="Rare" />
+  <Effect When="Use" Condition="EarlyScene" Action="Draw" Amount="2" Points="7" MinRarity="Rare" />
+  <Effect When="Hit" Condition="EarlyScene" Action="Smoke" Amount="4" Points="3" MinRarity="Rare" />
+  <Effect When="Use" Condition="LateScene" Action="Light" Amount="2" Points="7" MinRarity="Rare" />
+  <Effect When="Win" Condition="LateScene" Action="Heal" Amount="4" Points="3" MinRarity="Rare" />
+  <Effect When="Use" Condition="OddScene" Action="Instant" Amount="2" Points="7" MinRarity="Rare" />
+  <Effect When="Use" Condition="EvenScene" Action="Endurance" Amount="2" Points="4" MinRarity="Rare" />
+
+  <!-- 残存人数・自分の状態異常 -->
+  <Effect When="Use" Condition="FewAllies" Action="Protection" Amount="3" Points="6" MinRarity="Rare" />
+  <Effect When="Lose" Condition="FewAllies" Action="Light" Amount="1" Points="3" MinRarity="Rare" />
+  <Effect When="Clash" Condition="Outnumbered" Action="AllPowerUp" Amount="1" Points="5" MinRarity="Rare" />
+  <Effect When="Use" Condition="Debuffed" Action="BreakProtection" Amount="4" Points="3" MinRarity="Rare" />
+  <Effect When="Lose" Condition="Debuffed" Action="Weak" Amount="1" Points="4" MinRarity="Rare" />
+
+  <!-- 相手の体力・混乱抵抗値・状態異常 -->
+  <Effect When="Use" Condition="TargetHealthy" Action="Vulnerable" Amount="2" Points="5" MinRarity="Rare" />
+  <Effect When="Hit" Condition="TargetWounded" Action="Burn" Amount="3" Points="3" MinRarity="Rare" />
+  <Effect When="OneSide" Condition="TargetWounded" Action="Draw" Amount="1" Points="3" MinRarity="Rare" />
+  <Effect When="Clash" Condition="TargetHigherHp" Action="Heal" Amount="5" Points="3" MinRarity="Rare" />
+  <Effect When="Win" Condition="TargetHigherHp" Action="Disarm" Amount="2" Points="5" MinRarity="Rare" />
+  <Effect When="Use" Condition="TargetLowStagger" Action="Paralysis" Amount="3" Points="4" MinRarity="Rare" />
+  <Effect When="Hit" Condition="TargetLowStagger" Action="Bleeding" Amount="4" Points="3" MinRarity="Rare" />
+  <Effect When="Clash" Condition="TargetDebuffed" Action="Light" Amount="2" Points="5" MinRarity="Rare" />
+  <Effect When="Hit" Condition="TargetDebuffed" Action="Poison" Amount="1" Points="3" MinRarity="Rare" />
+  <Effect When="Hit" Condition="TargetBurning" Action="Burn" Amount="4" Points="3" MinRarity="Rare" />
+  <Effect When="Use" Condition="TargetBleeding" Action="Bleeding" Amount="6" Points="3" MinRarity="Rare" />
+  <Effect When="Win" Condition="TargetPoisoned" Action="Fairy" Amount="1" Points="3" MinRarity="Rare" />
+  <Effect When="Use" Condition="TargetSmoke" Action="DmgUp" Amount="2" Points="5" MinRarity="Rare" />
+
+  <!-- 限定以上。Recollection は使用後、手元に戻るまでの幕数。 -->
+  <Effect When="Use" Action="Burn" Amount="1" Points="10" Recollection="1" MinRarity="Rare" />
+  <Effect When="Use" Action="Poison" Amount="1" Points="9" Recollection="2" MinRarity="Rare" />
+  <Effect When="Use" Action="Protection" Amount="2" Points="11" Recollection="3" MinRarity="Rare" />
+  <Effect When="Use" Action="Endurance" Amount="1" Points="11" Recollection="1" MinRarity="Rare" />
+  <Effect When="Use" Action="Quickness" Amount="3" Points="10" Recollection="2" MinRarity="Rare" />
+  <Effect When="Use" Action="Instant" Amount="1" Points="10" Recollection="3" MinRarity="Rare" />
+  <Effect When="Use" Action="Heal" Amount="4" Points="10" Recollection="2" MinRarity="Rare" />
+  <Effect When="Use" Action="RecoverBreak" Amount="2" Points="10" Recollection="1" MinRarity="Rare" />
+  <Effect When="Use" Action="Light" Amount="1" Points="11" Recollection="2" MinRarity="Rare" />
+  <Effect When="Use" Action="Draw" Amount="1" Points="10" Recollection="3" MinRarity="Rare" />
+  <Effect When="Clash" Action="Bleeding" Amount="4" Points="7" Recollection="3" MinRarity="Rare" />
+  <Effect When="Clash" Action="Paralysis" Amount="2" Points="9" Recollection="2" MinRarity="Rare" />
+  <Effect When="Clash" Action="Weak" Amount="1" Points="9" Recollection="3" MinRarity="Rare" />
+  <Effect When="Clash" Action="Disarm" Amount="2" Points="9" Recollection="3" MinRarity="Rare" />
+  <Effect When="Clash" Action="Strength" Amount="1" Points="11" Recollection="2" MinRarity="Rare" />
+  <Effect When="Clash" Action="BreakProtection" Amount="3" Points="9" Recollection="2" MinRarity="Rare" />
+  <Effect When="Clash" Action="SlashPowerUp" Amount="1" Points="10" Recollection="1" MinRarity="Rare" />
+  <Effect When="Clash" Action="HitPowerUp" Amount="2" Points="8" Recollection="4" MinRarity="Rare" />
+  <Effect When="OneSide" Action="Vulnerable" Amount="2" Points="8" Recollection="4" MinRarity="Rare" />
+  <Effect When="OneSide" Action="Binding" Amount="3" Points="7" Recollection="3" MinRarity="Rare" />
+  <Effect When="OneSide" Action="Smoke" Amount="4" Points="9" Recollection="2" MinRarity="Rare" />
+  <Effect When="OneSide" Action="Fairy" Amount="1" Points="9" Recollection="3" MinRarity="Rare" />
+  <Effect When="OneSide" Action="DmgUp" Amount="1" Points="11" Recollection="1" MinRarity="Rare" />
+  <Effect When="OneSide" Action="PenetratePowerUp" Amount="2" Points="11" Recollection="2" MinRarity="Rare" />
+  <Effect When="OneSide" Action="AllPowerUp" Amount="1" Points="11" Recollection="3" MinRarity="Rare" />
+  <Effect When="OneSide" Action="Draw" Amount="2" Points="12" Recollection="4" MinRarity="Rare" />
+  <Effect When="Hit" Action="Burn" Amount="3" Points="8" Recollection="3" MinRarity="Rare" />
+  <Effect When="Hit" Action="Poison" Amount="1" Points="7" Recollection="3" MinRarity="Rare" />
+  <Effect When="Hit" Action="Bleeding" Amount="2" Points="10" Recollection="1" MinRarity="Rare" />
+  <Effect When="Hit" Action="Paralysis" Amount="1" Points="8" Recollection="2" MinRarity="Rare" />
+  <Effect When="Hit" Action="Fairy" Amount="1" Points="10" Recollection="4" MinRarity="Rare" />
+  <Effect When="Hit" Action="Smoke" Amount="2" Points="8" Recollection="2" MinRarity="Rare" />
+  <Effect When="Hit" Action="Heal" Amount="2" Points="8" Recollection="2" MinRarity="Rare" />
+  <Effect When="Hit" Action="Light" Amount="1" Points="8" Recollection="3" MinRarity="Rare" />
+  <Effect When="Win" Action="Endurance" Amount="1" Points="11" Recollection="1" MinRarity="Rare" />
+  <Effect When="Win" Action="Strength" Amount="1" Points="10" Recollection="3" MinRarity="Rare" />
+  <Effect When="Win" Action="AllPowerUp" Amount="1" Points="13" Recollection="4" MinRarity="Rare" />
+  <Effect When="Win" Action="SlashPowerUp" Amount="1" Points="9" Recollection="2" MinRarity="Rare" />
+  <Effect When="Win" Action="PenetratePowerUp" Amount="1" Points="11" Recollection="1" MinRarity="Rare" />
+  <Effect When="Win" Action="HitPowerUp" Amount="1" Points="9" Recollection="2" MinRarity="Rare" />
+  <Effect When="Win" Action="DmgUp" Amount="1" Points="9" Recollection="3" MinRarity="Rare" />
+  <Effect When="Win" Action="Disarm" Amount="1" Points="9" Recollection="2" MinRarity="Rare" />
+  <Effect When="Lose" Action="Protection" Amount="2" Points="10" Recollection="3" MinRarity="Rare" />
+  <Effect When="Lose" Action="Quickness" Amount="1" Points="10" Recollection="1" MinRarity="Rare" />
+  <Effect When="Lose" Action="Instant" Amount="1" Points="12" Recollection="2" MinRarity="Rare" />
+  <Effect When="Lose" Action="RecoverBreak" Amount="5" Points="10" Recollection="2" MinRarity="Rare" />
+  <Effect When="Lose" Action="Weak" Amount="1" Points="9" Recollection="4" MinRarity="Rare" />
+  <Effect When="Lose" Action="BreakProtection" Amount="3" Points="10" Recollection="2" MinRarity="Rare" />
+  <Effect When="Lose" Action="Vulnerable" Amount="1" Points="9" Recollection="2" MinRarity="Rare" />
+  <Effect When="Lose" Action="Binding" Amount="3" Points="8" Recollection="3" MinRarity="Rare" />
+
+  <!-- 芸術限定。Special はページ1回の使用につき1回のみ発動。 -->
+  <Effect MinRarity="Unique" Special="DestroyFirst" When="Clash" Amount="1" Points="15" />
+  <Effect MinRarity="Unique" Special="DestroyHighest" When="Clash" Amount="1" Points="18" />
+  <Effect MinRarity="Unique" Special="DestroyAttacks" When="Win" Amount="1" Points="10" />
+  <Effect MinRarity="Unique" Special="DestroyRest" When="Win" Amount="1" Points="16" />
+  <Effect MinRarity="Unique" Special="Reuse" When="Hit" Amount="1" Points="17" />
+  <Effect MinRarity="Unique" Special="Counterblow" When="Lose" Amount="7" Points="9" />
+  <Effect MinRarity="Unique" Special="Rearguard" When="Use" Amount="8" Points="9" />
+  <Effect MinRarity="Unique" Special="Mirror" When="Clash" Amount="12" Points="12" />
+  <Effect MinRarity="Unique" Special="Sunder" When="Clash" Amount="2" Points="12" />
+  <Effect MinRarity="Unique" Special="FairFight" When="Clash" Amount="1" Points="8" />
+  <Effect MinRarity="Unique" Special="Outpace" When="Clash" Amount="3" Points="11" />
+  <Effect MinRarity="Unique" Special="Ambush" When="OneSide" Amount="5" Points="10" />
+  <Effect MinRarity="Unique" Special="Underdog" When="Clash" Amount="2" Points="10" />
+  <Effect MinRarity="Unique" Special="Opening" When="Use" Amount="4" Points="12" />
+  <Effect MinRarity="Unique" Special="Crescendo" When="Use" Amount="2" Points="11" />
+  <Effect MinRarity="Unique" Special="Revenge" When="Lose" Amount="3" Points="8" />
+  <Effect MinRarity="Unique" Special="LastStand" When="Use" Amount="2" Points="12" />
+  <Effect MinRarity="Unique" Special="Conserve" When="Use" Amount="2" Points="10" />
+  <Effect MinRarity="Unique" Special="Momentum" When="Use" Amount="5" Points="10" />
+  <Effect MinRarity="Unique" Special="Equalizer" When="Clash" Amount="3" Points="9" />
+  <Effect MinRarity="Unique" Special="Leech" When="Hit" Amount="6" Points="9" />
+  <Effect MinRarity="Unique" Special="Drain" When="Hit" Amount="1" Points="10" />
+  <Effect MinRarity="Unique" Special="ResidualFlame" When="Hit" Amount="4" Points="10" />
+  <Effect MinRarity="Unique" Special="Rupture" When="Hit" Amount="3" Points="9" />
+  <Effect MinRarity="Unique" Special="ToxicMist" When="Hit" Amount="2" Points="11" />
+  <Effect MinRarity="Unique" Special="Ignition" When="Use" Amount="3" Points="15" />
+  <Effect MinRarity="Unique" Special="Splinter" When="Hit" Amount="4" Points="13" />
+  <Effect MinRarity="Unique" Special="Frailty" When="Hit" Amount="1" Points="10" />
+  <Effect MinRarity="Unique" Special="Seal" When="Hit" Amount="1" Points="13" />
+  <Effect MinRarity="Unique" Special="Hex" When="Hit" Amount="2" Points="12" />
+  <Effect MinRarity="Unique" Special="Cycle" When="Use" Amount="3" Points="12" />
+  <Effect MinRarity="Unique" Special="Gambit" When="Use" Amount="3" Points="11" />
+  <Effect MinRarity="Unique" Special="HandRefill" When="Use" Amount="4" Points="15" />
+  <Effect MinRarity="Unique" Special="Insight" When="Use" Amount="2" Points="12" />
+  <Effect MinRarity="Unique" Special="Recharge" When="Use" Amount="5" Points="9" />
+  <Effect MinRarity="Unique" Special="Overdrive" When="Use" Amount="3" Points="10" />
+  <Effect MinRarity="Unique" Special="Balance" When="Use" Amount="2" Points="11" />
+  <Effect MinRarity="Unique" Special="Resolve" When="Use" Amount="2" Points="9" />
+  <Effect MinRarity="Unique" Special="Baptism" When="Use" Amount="4" Points="9" />
+  <Effect MinRarity="Unique" Special="Berserk" When="Lose" Amount="2" Points="8" />
+  <Effect MinRarity="Unique" Special="Rally" When="Use" Amount="1" Points="17" />
+  <Effect MinRarity="Unique" Special="Bulwark" When="Use" Amount="2" Points="13" />
+  <Effect MinRarity="Unique" Special="Rescue" When="Use" Amount="6" Points="10" />
+  <Effect MinRarity="Unique" Special="Supply" When="Use" Amount="2" Points="12" />
+  <Effect MinRarity="Unique" Special="Inspiration" When="Win" Amount="1" Points="12" />
+  <Effect MinRarity="Unique" Special="Evasion" When="Use" Amount="1" Points="15" />
+  <Effect MinRarity="Unique" Special="Binding" When="Use" Amount="2" Points="13" />
+  <Effect MinRarity="Unique" Special="Unravel" When="Use" Amount="1" Points="11" />
+  <Effect MinRarity="Unique" Special="Refuge" When="Use" Amount="7" Points="10" />
+  <Effect MinRarity="Unique" Special="BattleOrder" When="Win" Amount="2" Points="16" />
+</Effects>

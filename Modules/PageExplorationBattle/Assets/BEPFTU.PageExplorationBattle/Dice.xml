@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Dice>
+  <!-- Points はダイスの基本価格。コインは直前に振る攻撃ダイスがある場合のみ候補に入ります。 -->
+  <Die Detail="Slash" Trait="Normal" Min="1" Max="3" Points="3" />
+  <Die Detail="Slash" Trait="Normal" Min="1" Max="4" Points="4" />
+  <Die Detail="Slash" Trait="Normal" Min="2" Max="4" Points="5" />
+  <Die Detail="Slash" Trait="Normal" Min="1" Max="6" Points="5" />
+  <Die Detail="Slash" Trait="Normal" Min="2" Max="5" Points="6" />
+  <Die Detail="Slash" Trait="Normal" Min="3" Max="5" Points="7" />
+  <Die Detail="Slash" Trait="Normal" Min="3" Max="6" Points="8" />
+  <Die Detail="Slash" Trait="Normal" Min="2" Max="8" Points="8" />
+  <Die Detail="Slash" Trait="Normal" Min="4" Max="7" Points="9" />
+  <Die Detail="Slash" Trait="Normal" Min="4" Max="9" Points="11" />
+  <Die Detail="Slash" Trait="Normal" Min="5" Max="10" Points="12" />
+  <Die Detail="Slash" Trait="Normal" Min="6" Max="11" Points="14" />
+  <Die Detail="Slash" Trait="Normal" Min="5" Max="14" Points="15" />
+  <Die Detail="Slash" Trait="Normal" Min="7" Max="15" Points="18" />
+  <Die Detail="Slash" Trait="Normal" Min="9" Max="17" Points="21" />
+  <Die Detail="Slash" Trait="Counter" Min="1" Max="4" Points="5" />
+  <Die Detail="Slash" Trait="Counter" Min="2" Max="5" Points="7" />
+  <Die Detail="Slash" Trait="Counter" Min="3" Max="7" Points="10" />
+  <Die Detail="Slash" Trait="Counter" Min="4" Max="8" Points="12" />
+  <Die Detail="Slash" Trait="Counter" Min="5" Max="10" Points="15" />
+  <Die Detail="Slash" Trait="Retained" Min="1" Max="4" Points="6" />
+  <Die Detail="Slash" Trait="Retained" Min="2" Max="5" Points="8" />
+  <Die Detail="Slash" Trait="Retained" Min="3" Max="7" Points="11" />
+  <Die Detail="Slash" Trait="Retained" Min="4" Max="9" Points="14" />
+  <Die Detail="Slash" Trait="Retained" Min="5" Max="11" Points="17" />
+  <Die Detail="Slash" Trait="Linked" Min="1" Max="4" Points="5" />
+  <Die Detail="Slash" Trait="Linked" Min="2" Max="5" Points="7" />
+  <Die Detail="Slash" Trait="Linked" Min="3" Max="6" Points="9" />
+  <Die Detail="Slash" Trait="Linked" Min="4" Max="8" Points="12" />
+  <Die Detail="Slash" Trait="Linked" Min="6" Max="10" Points="15" />
+  <Die Detail="Slash" Trait="Guaranteed" Min="1" Max="2" Points="12" />
+  <Die Detail="Slash" Trait="Guaranteed" Min="2" Max="4" Points="16" />
+  <Die Detail="Slash" Trait="Guaranteed" Min="3" Max="6" Points="20" />
+  <Die Detail="Slash" Trait="Subtractive" Min="2" Max="5" Points="4" />
+  <Die Detail="Slash" Trait="Subtractive" Min="3" Max="7" Points="6" />
+  <Die Detail="Slash" Trait="Subtractive" Min="4" Max="9" Points="8" />
+  <Die Detail="Slash" Trait="Subtractive" Min="5" Max="11" Points="10" />
+  <Die Detail="Slash" Trait="Subtractive" Min="6" Max="14" Points="13" />
+  <Die Detail="Slash" Trait="Coin" Min="1" Max="1" CoinPower="-2" Points="9" />
+  <Die Detail="Slash" Trait="Coin" Min="1" Max="1" CoinPower="2" Points="13" />
+  <Die Detail="Slash" Trait="ResonanceCoin" Min="1" Max="1" CoinPower="-1" Points="11" />
+  <Die Detail="Slash" Trait="ResonanceCoin" Min="1" Max="1" CoinPower="3" Points="15" />
+  <Die Detail="Penetrate" Trait="Normal" Min="1" Max="3" Points="3" />
+  <Die Detail="Penetrate" Trait="Normal" Min="1" Max="4" Points="4" />
+  <Die Detail="Penetrate" Trait="Normal" Min="2" Max="4" Points="5" />
+  <Die Detail="Penetrate" Trait="Normal" Min="1" Max="6" Points="5" />
+  <Die Detail="Penetrate" Trait="Normal" Min="2" Max="5" Points="6" />
+  <Die Detail="Penetrate" Trait="Normal" Min="3" Max="5" Points="7" />
+  <Die Detail="Penetrate" Trait="Normal" Min="3" Max="6" Points="8" />
+  <Die Detail="Penetrate" Trait="Normal" Min="2" Max="8" Points="8" />
+  <Die Detail="Penetrate" Trait="Normal" Min="4" Max="7" Points="9" />
+  <Die Detail="Penetrate" Trait="Normal" Min="4" Max="9" Points="11" />
+  <Die Detail="Penetrate" Trait="Normal" Min="5" Max="10" Points="12" />
+  <Die Detail="Penetrate" Trait="Normal" Min="6" Max="11" Points="14" />
+  <Die Detail="Penetrate" Trait="Normal" Min="5" Max="14" Points="15" />
+  <Die Detail="Penetrate" Trait="Normal" Min="7" Max="15" Points="18" />
+  <Die Detail="Penetrate" Trait="Normal" Min="9" Max="17" Points="21" />
+  <Die Detail="Penetrate" Trait="Counter" Min="1" Max="4" Points="5" />
+  <Die Detail="Penetrate" Trait="Counter" Min="2" Max="5" Points="7" />
+  <Die Detail="Penetrate" Trait="Counter" Min="3" Max="7" Points="10" />
+  <Die Detail="Penetrate" Trait="Counter" Min="4" Max="8" Points="12" />
+  <Die Detail="Penetrate" Trait="Counter" Min="5" Max="10" Points="15" />
+  <Die Detail="Penetrate" Trait="Retained" Min="1" Max="4" Points="6" />
+  <Die Detail="Penetrate" Trait="Retained" Min="2" Max="5" Points="8" />
+  <Die Detail="Penetrate" Trait="Retained" Min="3" Max="7" Points="11" />
+  <Die Detail="Penetrate" Trait="Retained" Min="4" Max="9" Points="14" />
+  <Die Detail="Penetrate" Trait="Retained" Min="5" Max="11" Points="17" />
+  <Die Detail="Penetrate" Trait="Linked" Min="1" Max="4" Points="5" />
+  <Die Detail="Penetrate" Trait="Linked" Min="2" Max="5" Points="7" />
+  <Die Detail="Penetrate" Trait="Linked" Min="3" Max="6" Points="9" />
+  <Die Detail="Penetrate" Trait="Linked" Min="4" Max="8" Points="12" />
+  <Die Detail="Penetrate" Trait="Linked" Min="6" Max="10" Points="15" />
+  <Die Detail="Penetrate" Trait="Guaranteed" Min="1" Max="2" Points="12" />
+  <Die Detail="Penetrate" Trait="Guaranteed" Min="2" Max="4" Points="16" />
+  <Die Detail="Penetrate" Trait="Guaranteed" Min="3" Max="6" Points="20" />
+  <Die Detail="Penetrate" Trait="Subtractive" Min="2" Max="5" Points="4" />
+  <Die Detail="Penetrate" Trait="Subtractive" Min="3" Max="7" Points="6" />
+  <Die Detail="Penetrate" Trait="Subtractive" Min="4" Max="9" Points="8" />
+  <Die Detail="Penetrate" Trait="Subtractive" Min="5" Max="11" Points="10" />
+  <Die Detail="Penetrate" Trait="Subtractive" Min="6" Max="14" Points="13" />
+  <Die Detail="Penetrate" Trait="Coin" Min="1" Max="1" CoinPower="-2" Points="9" />
+  <Die Detail="Penetrate" Trait="Coin" Min="1" Max="1" CoinPower="2" Points="13" />
+  <Die Detail="Penetrate" Trait="ResonanceCoin" Min="1" Max="1" CoinPower="-1" Points="11" />
+  <Die Detail="Penetrate" Trait="ResonanceCoin" Min="1" Max="1" CoinPower="3" Points="15" />
+  <Die Detail="Hit" Trait="Normal" Min="1" Max="3" Points="3" />
+  <Die Detail="Hit" Trait="Normal" Min="1" Max="4" Points="4" />
+  <Die Detail="Hit" Trait="Normal" Min="2" Max="4" Points="5" />
+  <Die Detail="Hit" Trait="Normal" Min="1" Max="6" Points="5" />
+  <Die Detail="Hit" Trait="Normal" Min="2" Max="5" Points="6" />
+  <Die Detail="Hit" Trait="Normal" Min="3" Max="5" Points="7" />
+  <Die Detail="Hit" Trait="Normal" Min="3" Max="6" Points="8" />
+  <Die Detail="Hit" Trait="Normal" Min="2" Max="8" Points="8" />
+  <Die Detail="Hit" Trait="Normal" Min="4" Max="7" Points="9" />
+  <Die Detail="Hit" Trait="Normal" Min="4" Max="9" Points="11" />
+  <Die Detail="Hit" Trait="Normal" Min="5" Max="10" Points="12" />
+  <Die Detail="Hit" Trait="Normal" Min="6" Max="11" Points="14" />
+  <Die Detail="Hit" Trait="Normal" Min="5" Max="14" Points="15" />
+  <Die Detail="Hit" Trait="Normal" Min="7" Max="15" Points="18" />
+  <Die Detail="Hit" Trait="Normal" Min="9" Max="17" Points="21" />
+  <Die Detail="Hit" Trait="Counter" Min="1" Max="4" Points="5" />
+  <Die Detail="Hit" Trait="Counter" Min="2" Max="5" Points="7" />
+  <Die Detail="Hit" Trait="Counter" Min="3" Max="7" Points="10" />
+  <Die Detail="Hit" Trait="Counter" Min="4" Max="8" Points="12" />
+  <Die Detail="Hit" Trait="Counter" Min="5" Max="10" Points="15" />
+  <Die Detail="Hit" Trait="Retained" Min="1" Max="4" Points="6" />
+  <Die Detail="Hit" Trait="Retained" Min="2" Max="5" Points="8" />
+  <Die Detail="Hit" Trait="Retained" Min="3" Max="7" Points="11" />
+  <Die Detail="Hit" Trait="Retained" Min="4" Max="9" Points="14" />
+  <Die Detail="Hit" Trait="Retained" Min="5" Max="11" Points="17" />
+  <Die Detail="Hit" Trait="Linked" Min="1" Max="4" Points="5" />
+  <Die Detail="Hit" Trait="Linked" Min="2" Max="5" Points="7" />
+  <Die Detail="Hit" Trait="Linked" Min="3" Max="6" Points="9" />
+  <Die Detail="Hit" Trait="Linked" Min="4" Max="8" Points="12" />
+  <Die Detail="Hit" Trait="Linked" Min="6" Max="10" Points="15" />
+  <Die Detail="Hit" Trait="Guaranteed" Min="1" Max="2" Points="12" />
+  <Die Detail="Hit" Trait="Guaranteed" Min="2" Max="4" Points="16" />
+  <Die Detail="Hit" Trait="Guaranteed" Min="3" Max="6" Points="20" />
+  <Die Detail="Hit" Trait="Subtractive" Min="2" Max="5" Points="4" />
+  <Die Detail="Hit" Trait="Subtractive" Min="3" Max="7" Points="6" />
+  <Die Detail="Hit" Trait="Subtractive" Min="4" Max="9" Points="8" />
+  <Die Detail="Hit" Trait="Subtractive" Min="5" Max="11" Points="10" />
+  <Die Detail="Hit" Trait="Subtractive" Min="6" Max="14" Points="13" />
+  <Die Detail="Hit" Trait="Coin" Min="1" Max="1" CoinPower="-2" Points="9" />
+  <Die Detail="Hit" Trait="Coin" Min="1" Max="1" CoinPower="2" Points="13" />
+  <Die Detail="Hit" Trait="ResonanceCoin" Min="1" Max="1" CoinPower="-1" Points="11" />
+  <Die Detail="Hit" Trait="ResonanceCoin" Min="1" Max="1" CoinPower="3" Points="15" />
+  <Die Detail="Guard" Trait="Normal" Min="1" Max="3" Points="3" />
+  <Die Detail="Guard" Trait="Normal" Min="1" Max="4" Points="4" />
+  <Die Detail="Guard" Trait="Normal" Min="2" Max="4" Points="5" />
+  <Die Detail="Guard" Trait="Normal" Min="1" Max="6" Points="5" />
+  <Die Detail="Guard" Trait="Normal" Min="2" Max="5" Points="6" />
+  <Die Detail="Guard" Trait="Normal" Min="3" Max="5" Points="7" />
+  <Die Detail="Guard" Trait="Normal" Min="3" Max="6" Points="8" />
+  <Die Detail="Guard" Trait="Normal" Min="2" Max="8" Points="8" />
+  <Die Detail="Guard" Trait="Normal" Min="4" Max="7" Points="9" />
+  <Die Detail="Guard" Trait="Normal" Min="4" Max="9" Points="11" />
+  <Die Detail="Guard" Trait="Normal" Min="5" Max="10" Points="12" />
+  <Die Detail="Guard" Trait="Normal" Min="6" Max="11" Points="14" />
+  <Die Detail="Guard" Trait="Normal" Min="5" Max="14" Points="15" />
+  <Die Detail="Guard" Trait="Normal" Min="7" Max="15" Points="18" />
+  <Die Detail="Guard" Trait="Normal" Min="9" Max="17" Points="21" />
+  <Die Detail="Guard" Trait="Counter" Min="1" Max="4" Points="5" />
+  <Die Detail="Guard" Trait="Counter" Min="2" Max="5" Points="7" />
+  <Die Detail="Guard" Trait="Counter" Min="3" Max="7" Points="10" />
+  <Die Detail="Guard" Trait="Counter" Min="4" Max="8" Points="12" />
+  <Die Detail="Guard" Trait="Counter" Min="5" Max="10" Points="15" />
+  <Die Detail="Guard" Trait="Retained" Min="1" Max="4" Points="6" />
+  <Die Detail="Guard" Trait="Retained" Min="2" Max="5" Points="8" />
+  <Die Detail="Guard" Trait="Retained" Min="3" Max="7" Points="11" />
+  <Die Detail="Guard" Trait="Retained" Min="4" Max="9" Points="14" />
+  <Die Detail="Guard" Trait="Retained" Min="5" Max="11" Points="17" />
+  <Die Detail="Guard" Trait="Linked" Min="1" Max="4" Points="5" />
+  <Die Detail="Guard" Trait="Linked" Min="2" Max="5" Points="7" />
+  <Die Detail="Guard" Trait="Linked" Min="3" Max="6" Points="9" />
+  <Die Detail="Guard" Trait="Linked" Min="4" Max="8" Points="12" />
+  <Die Detail="Guard" Trait="Linked" Min="6" Max="10" Points="15" />
+  <Die Detail="Guard" Trait="Guaranteed" Min="1" Max="2" Points="12" />
+  <Die Detail="Guard" Trait="Guaranteed" Min="2" Max="4" Points="16" />
+  <Die Detail="Guard" Trait="Guaranteed" Min="3" Max="6" Points="20" />
+  <Die Detail="Guard" Trait="Coin" Min="1" Max="1" CoinPower="-2" Points="9" />
+  <Die Detail="Guard" Trait="Coin" Min="1" Max="1" CoinPower="2" Points="13" />
+  <Die Detail="Guard" Trait="ResonanceCoin" Min="1" Max="1" CoinPower="-1" Points="11" />
+  <Die Detail="Guard" Trait="ResonanceCoin" Min="1" Max="1" CoinPower="3" Points="15" />
+  <Die Detail="Evasion" Trait="Normal" Min="1" Max="3" Points="3" />
+  <Die Detail="Evasion" Trait="Normal" Min="1" Max="4" Points="4" />
+  <Die Detail="Evasion" Trait="Normal" Min="2" Max="4" Points="5" />
+  <Die Detail="Evasion" Trait="Normal" Min="1" Max="6" Points="5" />
+  <Die Detail="Evasion" Trait="Normal" Min="2" Max="5" Points="6" />
+  <Die Detail="Evasion" Trait="Normal" Min="3" Max="5" Points="7" />
+  <Die Detail="Evasion" Trait="Normal" Min="3" Max="6" Points="8" />
+  <Die Detail="Evasion" Trait="Normal" Min="2" Max="8" Points="8" />
+  <Die Detail="Evasion" Trait="Normal" Min="4" Max="7" Points="9" />
+  <Die Detail="Evasion" Trait="Normal" Min="4" Max="9" Points="11" />
+  <Die Detail="Evasion" Trait="Normal" Min="5" Max="10" Points="12" />
+  <Die Detail="Evasion" Trait="Normal" Min="6" Max="11" Points="14" />
+  <Die Detail="Evasion" Trait="Normal" Min="5" Max="14" Points="15" />
+  <Die Detail="Evasion" Trait="Normal" Min="7" Max="15" Points="18" />
+  <Die Detail="Evasion" Trait="Normal" Min="9" Max="17" Points="21" />
+  <Die Detail="Evasion" Trait="Counter" Min="1" Max="4" Points="5" />
+  <Die Detail="Evasion" Trait="Counter" Min="2" Max="5" Points="7" />
+  <Die Detail="Evasion" Trait="Counter" Min="3" Max="7" Points="10" />
+  <Die Detail="Evasion" Trait="Counter" Min="4" Max="8" Points="12" />
+  <Die Detail="Evasion" Trait="Counter" Min="5" Max="10" Points="15" />
+  <Die Detail="Evasion" Trait="Retained" Min="1" Max="4" Points="6" />
+  <Die Detail="Evasion" Trait="Retained" Min="2" Max="5" Points="8" />
+  <Die Detail="Evasion" Trait="Retained" Min="3" Max="7" Points="11" />
+  <Die Detail="Evasion" Trait="Retained" Min="4" Max="9" Points="14" />
+  <Die Detail="Evasion" Trait="Retained" Min="5" Max="11" Points="17" />
+  <Die Detail="Evasion" Trait="Linked" Min="1" Max="4" Points="5" />
+  <Die Detail="Evasion" Trait="Linked" Min="2" Max="5" Points="7" />
+  <Die Detail="Evasion" Trait="Linked" Min="3" Max="6" Points="9" />
+  <Die Detail="Evasion" Trait="Linked" Min="4" Max="8" Points="12" />
+  <Die Detail="Evasion" Trait="Linked" Min="6" Max="10" Points="15" />
+  <Die Detail="Evasion" Trait="Guaranteed" Min="1" Max="2" Points="12" />
+  <Die Detail="Evasion" Trait="Guaranteed" Min="2" Max="4" Points="16" />
+  <Die Detail="Evasion" Trait="Guaranteed" Min="3" Max="6" Points="20" />
+  <Die Detail="Evasion" Trait="Coin" Min="1" Max="1" CoinPower="-2" Points="9" />
+  <Die Detail="Evasion" Trait="Coin" Min="1" Max="1" CoinPower="2" Points="13" />
+  <Die Detail="Evasion" Trait="ResonanceCoin" Min="1" Max="1" CoinPower="-1" Points="11" />
+  <Die Detail="Evasion" Trait="ResonanceCoin" Min="1" Max="1" CoinPower="3" Points="15" />
+
+  <!-- 限定以上のダイス 100種 -->
+  <Die Detail="Slash" Trait="Normal" Min="2" Max="6" Points="7" MinRarity="Rare" />
+  <Die Detail="Slash" Trait="Normal" Min="4" Max="5" Points="8" MinRarity="Rare" />
+  <Die Detail="Slash" Trait="Normal" Min="3" Max="9" Points="10" MinRarity="Rare" />
+  <Die Detail="Slash" Trait="Normal" Min="6" Max="8" Points="12" MinRarity="Rare" />
+  <Die Detail="Slash" Trait="Normal" Min="7" Max="10" Points="14" MinRarity="Rare" />
+  <Die Detail="Slash" Trait="Normal" Min="8" Max="13" Points="17" MinRarity="Rare" />
+  <Die Detail="Slash" Trait="Normal" Min="10" Max="15" Points="21" MinRarity="Rare" />
+  <Die Detail="Slash" Trait="Counter" Min="2" Max="6" Points="8" MinRarity="Rare" />
+  <Die Detail="Slash" Trait="Counter" Min="4" Max="6" Points="10" MinRarity="Rare" />
+  <Die Detail="Slash" Trait="Counter" Min="6" Max="11" Points="17" MinRarity="Rare" />
+  <Die Detail="Slash" Trait="Retained" Min="3" Max="5" Points="9" MinRarity="Rare" />
+  <Die Detail="Slash" Trait="Retained" Min="6" Max="9" Points="16" MinRarity="Rare" />
+  <Die Detail="Slash" Trait="Linked" Min="3" Max="8" Points="10" MinRarity="Rare" />
+  <Die Detail="Slash" Trait="Linked" Min="5" Max="9" Points="13" MinRarity="Rare" />
+  <Die Detail="Slash" Trait="Guaranteed" Min="1" Max="5" Points="16" MinRarity="Rare" />
+  <Die Detail="Slash" Trait="Subtractive" Min="3" Max="5" Points="5" MinRarity="Rare" />
+  <Die Detail="Slash" Trait="Subtractive" Min="4" Max="8" Points="7" MinRarity="Rare" />
+  <Die Detail="Slash" Trait="Subtractive" Min="4" Max="11" Points="9" MinRarity="Rare" />
+  <Die Detail="Slash" Trait="Subtractive" Min="7" Max="12" Points="12" MinRarity="Rare" />
+  <Die Detail="Slash" Trait="Subtractive" Min="9" Max="15" Points="15" MinRarity="Rare" />
+  <Die Detail="Slash" Trait="Coin" Min="1" Max="1" CoinPower="3" Points="14" MinRarity="Rare" />
+  <Die Detail="Slash" Trait="ResonanceCoin" Min="1" Max="1" CoinPower="4" Points="16" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="Normal" Min="2" Max="6" Points="7" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="Normal" Min="4" Max="5" Points="8" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="Normal" Min="3" Max="9" Points="10" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="Normal" Min="6" Max="8" Points="12" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="Normal" Min="7" Max="10" Points="14" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="Normal" Min="8" Max="13" Points="17" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="Normal" Min="10" Max="15" Points="21" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="Counter" Min="2" Max="6" Points="8" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="Counter" Min="4" Max="6" Points="10" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="Counter" Min="6" Max="11" Points="17" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="Retained" Min="3" Max="5" Points="9" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="Retained" Min="6" Max="9" Points="16" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="Linked" Min="3" Max="8" Points="10" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="Linked" Min="5" Max="9" Points="13" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="Guaranteed" Min="1" Max="5" Points="16" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="Subtractive" Min="3" Max="5" Points="5" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="Subtractive" Min="4" Max="8" Points="7" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="Subtractive" Min="4" Max="11" Points="9" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="Subtractive" Min="7" Max="12" Points="12" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="Subtractive" Min="9" Max="15" Points="15" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="Coin" Min="1" Max="1" CoinPower="3" Points="14" MinRarity="Rare" />
+  <Die Detail="Penetrate" Trait="ResonanceCoin" Min="1" Max="1" CoinPower="4" Points="16" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="Normal" Min="2" Max="6" Points="7" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="Normal" Min="4" Max="5" Points="8" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="Normal" Min="3" Max="9" Points="10" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="Normal" Min="6" Max="8" Points="12" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="Normal" Min="7" Max="10" Points="14" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="Normal" Min="8" Max="13" Points="17" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="Normal" Min="10" Max="15" Points="21" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="Counter" Min="2" Max="6" Points="8" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="Counter" Min="4" Max="6" Points="10" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="Counter" Min="6" Max="11" Points="17" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="Retained" Min="3" Max="5" Points="9" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="Retained" Min="6" Max="9" Points="16" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="Linked" Min="3" Max="8" Points="10" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="Linked" Min="5" Max="9" Points="13" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="Guaranteed" Min="1" Max="5" Points="16" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="Subtractive" Min="3" Max="5" Points="5" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="Subtractive" Min="4" Max="8" Points="7" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="Subtractive" Min="4" Max="11" Points="9" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="Subtractive" Min="7" Max="12" Points="12" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="Subtractive" Min="9" Max="15" Points="15" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="Coin" Min="1" Max="1" CoinPower="3" Points="14" MinRarity="Rare" />
+  <Die Detail="Hit" Trait="ResonanceCoin" Min="1" Max="1" CoinPower="4" Points="16" MinRarity="Rare" />
+  <Die Detail="Guard" Trait="Normal" Min="2" Max="6" Points="7" MinRarity="Rare" />
+  <Die Detail="Guard" Trait="Normal" Min="4" Max="5" Points="8" MinRarity="Rare" />
+  <Die Detail="Guard" Trait="Normal" Min="3" Max="9" Points="10" MinRarity="Rare" />
+  <Die Detail="Guard" Trait="Normal" Min="6" Max="8" Points="12" MinRarity="Rare" />
+  <Die Detail="Guard" Trait="Normal" Min="7" Max="10" Points="14" MinRarity="Rare" />
+  <Die Detail="Guard" Trait="Normal" Min="8" Max="13" Points="17" MinRarity="Rare" />
+  <Die Detail="Guard" Trait="Normal" Min="10" Max="15" Points="21" MinRarity="Rare" />
+  <Die Detail="Guard" Trait="Counter" Min="2" Max="6" Points="8" MinRarity="Rare" />
+  <Die Detail="Guard" Trait="Counter" Min="4" Max="6" Points="10" MinRarity="Rare" />
+  <Die Detail="Guard" Trait="Counter" Min="6" Max="11" Points="17" MinRarity="Rare" />
+  <Die Detail="Guard" Trait="Retained" Min="3" Max="5" Points="9" MinRarity="Rare" />
+  <Die Detail="Guard" Trait="Retained" Min="6" Max="9" Points="16" MinRarity="Rare" />
+  <Die Detail="Guard" Trait="Linked" Min="3" Max="8" Points="10" MinRarity="Rare" />
+  <Die Detail="Guard" Trait="Linked" Min="5" Max="9" Points="13" MinRarity="Rare" />
+  <Die Detail="Guard" Trait="Guaranteed" Min="1" Max="5" Points="16" MinRarity="Rare" />
+  <Die Detail="Guard" Trait="Coin" Min="1" Max="1" CoinPower="3" Points="14" MinRarity="Rare" />
+  <Die Detail="Guard" Trait="ResonanceCoin" Min="1" Max="1" CoinPower="4" Points="16" MinRarity="Rare" />
+  <Die Detail="Evasion" Trait="Normal" Min="2" Max="6" Points="7" MinRarity="Rare" />
+  <Die Detail="Evasion" Trait="Normal" Min="4" Max="5" Points="8" MinRarity="Rare" />
+  <Die Detail="Evasion" Trait="Normal" Min="3" Max="9" Points="10" MinRarity="Rare" />
+  <Die Detail="Evasion" Trait="Normal" Min="6" Max="8" Points="12" MinRarity="Rare" />
+  <Die Detail="Evasion" Trait="Normal" Min="7" Max="10" Points="14" MinRarity="Rare" />
+  <Die Detail="Evasion" Trait="Normal" Min="8" Max="13" Points="17" MinRarity="Rare" />
+  <Die Detail="Evasion" Trait="Normal" Min="10" Max="15" Points="21" MinRarity="Rare" />
+  <Die Detail="Evasion" Trait="Counter" Min="2" Max="6" Points="8" MinRarity="Rare" />
+  <Die Detail="Evasion" Trait="Counter" Min="4" Max="6" Points="10" MinRarity="Rare" />
+  <Die Detail="Evasion" Trait="Counter" Min="6" Max="11" Points="17" MinRarity="Rare" />
+  <Die Detail="Evasion" Trait="Retained" Min="3" Max="5" Points="9" MinRarity="Rare" />
+  <Die Detail="Evasion" Trait="Retained" Min="6" Max="9" Points="16" MinRarity="Rare" />
+  <Die Detail="Evasion" Trait="Linked" Min="3" Max="8" Points="10" MinRarity="Rare" />
+  <Die Detail="Evasion" Trait="Linked" Min="5" Max="9" Points="13" MinRarity="Rare" />
+  <Die Detail="Evasion" Trait="Guaranteed" Min="1" Max="5" Points="16" MinRarity="Rare" />
+  <Die Detail="Evasion" Trait="Coin" Min="1" Max="1" CoinPower="3" Points="14" MinRarity="Rare" />
+  <Die Detail="Evasion" Trait="ResonanceCoin" Min="1" Max="1" CoinPower="4" Points="16" MinRarity="Rare" />
+
+  <!-- 芸術限定のダイス 100種 -->
+  <Die Detail="Slash" Trait="Normal" Min="3" Max="4" Points="6" MinRarity="Unique" />
+  <Die Detail="Slash" Trait="Normal" Min="5" Max="6" Points="9" MinRarity="Unique" />
+  <Die Detail="Slash" Trait="Normal" Min="4" Max="11" Points="12" MinRarity="Unique" />
+  <Die Detail="Slash" Trait="Normal" Min="8" Max="9" Points="14" MinRarity="Unique" />
+  <Die Detail="Slash" Trait="Normal" Min="9" Max="12" Points="17" MinRarity="Unique" />
+  <Die Detail="Slash" Trait="Normal" Min="6" Max="18" Points="19" MinRarity="Unique" />
+  <Die Detail="Slash" Trait="Normal" Min="11" Max="19" Points="24" MinRarity="Unique" />
+  <Die Detail="Slash" Trait="Counter" Min="3" Max="5" Points="8" MinRarity="Unique" />
+  <Die Detail="Slash" Trait="Counter" Min="6" Max="8" Points="14" MinRarity="Unique" />
+  <Die Detail="Slash" Trait="Counter" Min="8" Max="13" Points="21" MinRarity="Unique" />
+  <Die Detail="Slash" Trait="Retained" Min="4" Max="6" Points="11" MinRarity="Unique" />
+  <Die Detail="Slash" Trait="Retained" Min="7" Max="12" Points="20" MinRarity="Unique" />
+  <Die Detail="Slash" Trait="Linked" Min="4" Max="7" Points="10" MinRarity="Unique" />
+  <Die Detail="Slash" Trait="Linked" Min="8" Max="12" Points="19" MinRarity="Unique" />
+  <Die Detail="Slash" Trait="Guaranteed" Min="4" Max="6" Points="22" MinRarity="Unique" />
+  <Die Detail="Slash" Trait="Subtractive" Min="4" Max="6" Points="6" MinRarity="Unique" />
+  <Die Detail="Slash" Trait="Subtractive" Min="5" Max="8" Points="8" MinRarity="Unique" />
+  <Die Detail="Slash" Trait="Subtractive" Min="5" Max="13" Points="11" MinRarity="Unique" />
+  <Die Detail="Slash" Trait="Subtractive" Min="8" Max="14" Points="14" MinRarity="Unique" />
+  <Die Detail="Slash" Trait="Subtractive" Min="10" Max="18" Points="17" MinRarity="Unique" />
+  <Die Detail="Slash" Trait="Coin" Min="1" Max="1" CoinPower="4" Points="15" MinRarity="Unique" />
+  <Die Detail="Slash" Trait="ResonanceCoin" Min="1" Max="1" CoinPower="5" Points="17" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="Normal" Min="3" Max="4" Points="6" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="Normal" Min="5" Max="6" Points="9" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="Normal" Min="4" Max="11" Points="12" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="Normal" Min="8" Max="9" Points="14" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="Normal" Min="9" Max="12" Points="17" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="Normal" Min="6" Max="18" Points="19" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="Normal" Min="11" Max="19" Points="24" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="Counter" Min="3" Max="5" Points="8" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="Counter" Min="6" Max="8" Points="14" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="Counter" Min="8" Max="13" Points="21" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="Retained" Min="4" Max="6" Points="11" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="Retained" Min="7" Max="12" Points="20" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="Linked" Min="4" Max="7" Points="10" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="Linked" Min="8" Max="12" Points="19" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="Guaranteed" Min="4" Max="6" Points="22" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="Subtractive" Min="4" Max="6" Points="6" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="Subtractive" Min="5" Max="8" Points="8" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="Subtractive" Min="5" Max="13" Points="11" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="Subtractive" Min="8" Max="14" Points="14" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="Subtractive" Min="10" Max="18" Points="17" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="Coin" Min="1" Max="1" CoinPower="4" Points="15" MinRarity="Unique" />
+  <Die Detail="Penetrate" Trait="ResonanceCoin" Min="1" Max="1" CoinPower="5" Points="17" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="Normal" Min="3" Max="4" Points="6" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="Normal" Min="5" Max="6" Points="9" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="Normal" Min="4" Max="11" Points="12" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="Normal" Min="8" Max="9" Points="14" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="Normal" Min="9" Max="12" Points="17" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="Normal" Min="6" Max="18" Points="19" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="Normal" Min="11" Max="19" Points="24" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="Counter" Min="3" Max="5" Points="8" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="Counter" Min="6" Max="8" Points="14" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="Counter" Min="8" Max="13" Points="21" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="Retained" Min="4" Max="6" Points="11" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="Retained" Min="7" Max="12" Points="20" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="Linked" Min="4" Max="7" Points="10" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="Linked" Min="8" Max="12" Points="19" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="Guaranteed" Min="4" Max="6" Points="22" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="Subtractive" Min="4" Max="6" Points="6" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="Subtractive" Min="5" Max="8" Points="8" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="Subtractive" Min="5" Max="13" Points="11" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="Subtractive" Min="8" Max="14" Points="14" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="Subtractive" Min="10" Max="18" Points="17" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="Coin" Min="1" Max="1" CoinPower="4" Points="15" MinRarity="Unique" />
+  <Die Detail="Hit" Trait="ResonanceCoin" Min="1" Max="1" CoinPower="5" Points="17" MinRarity="Unique" />
+  <Die Detail="Guard" Trait="Normal" Min="3" Max="4" Points="6" MinRarity="Unique" />
+  <Die Detail="Guard" Trait="Normal" Min="5" Max="6" Points="9" MinRarity="Unique" />
+  <Die Detail="Guard" Trait="Normal" Min="4" Max="11" Points="12" MinRarity="Unique" />
+  <Die Detail="Guard" Trait="Normal" Min="8" Max="9" Points="14" MinRarity="Unique" />
+  <Die Detail="Guard" Trait="Normal" Min="9" Max="12" Points="17" MinRarity="Unique" />
+  <Die Detail="Guard" Trait="Normal" Min="6" Max="18" Points="19" MinRarity="Unique" />
+  <Die Detail="Guard" Trait="Normal" Min="11" Max="19" Points="24" MinRarity="Unique" />
+  <Die Detail="Guard" Trait="Counter" Min="3" Max="5" Points="8" MinRarity="Unique" />
+  <Die Detail="Guard" Trait="Counter" Min="6" Max="8" Points="14" MinRarity="Unique" />
+  <Die Detail="Guard" Trait="Counter" Min="8" Max="13" Points="21" MinRarity="Unique" />
+  <Die Detail="Guard" Trait="Retained" Min="4" Max="6" Points="11" MinRarity="Unique" />
+  <Die Detail="Guard" Trait="Retained" Min="7" Max="12" Points="20" MinRarity="Unique" />
+  <Die Detail="Guard" Trait="Linked" Min="4" Max="7" Points="10" MinRarity="Unique" />
+  <Die Detail="Guard" Trait="Linked" Min="8" Max="12" Points="19" MinRarity="Unique" />
+  <Die Detail="Guard" Trait="Guaranteed" Min="4" Max="6" Points="22" MinRarity="Unique" />
+  <Die Detail="Guard" Trait="Coin" Min="1" Max="1" CoinPower="4" Points="15" MinRarity="Unique" />
+  <Die Detail="Guard" Trait="ResonanceCoin" Min="1" Max="1" CoinPower="5" Points="17" MinRarity="Unique" />
+  <Die Detail="Evasion" Trait="Normal" Min="3" Max="4" Points="6" MinRarity="Unique" />
+  <Die Detail="Evasion" Trait="Normal" Min="5" Max="6" Points="9" MinRarity="Unique" />
+  <Die Detail="Evasion" Trait="Normal" Min="4" Max="11" Points="12" MinRarity="Unique" />
+  <Die Detail="Evasion" Trait="Normal" Min="8" Max="9" Points="14" MinRarity="Unique" />
+  <Die Detail="Evasion" Trait="Normal" Min="9" Max="12" Points="17" MinRarity="Unique" />
+  <Die Detail="Evasion" Trait="Normal" Min="6" Max="18" Points="19" MinRarity="Unique" />
+  <Die Detail="Evasion" Trait="Normal" Min="11" Max="19" Points="24" MinRarity="Unique" />
+  <Die Detail="Evasion" Trait="Counter" Min="3" Max="5" Points="8" MinRarity="Unique" />
+  <Die Detail="Evasion" Trait="Counter" Min="6" Max="8" Points="14" MinRarity="Unique" />
+  <Die Detail="Evasion" Trait="Counter" Min="8" Max="13" Points="21" MinRarity="Unique" />
+  <Die Detail="Evasion" Trait="Retained" Min="4" Max="6" Points="11" MinRarity="Unique" />
+  <Die Detail="Evasion" Trait="Retained" Min="7" Max="12" Points="20" MinRarity="Unique" />
+  <Die Detail="Evasion" Trait="Linked" Min="4" Max="7" Points="10" MinRarity="Unique" />
+  <Die Detail="Evasion" Trait="Linked" Min="8" Max="12" Points="19" MinRarity="Unique" />
+  <Die Detail="Evasion" Trait="Guaranteed" Min="4" Max="6" Points="22" MinRarity="Unique" />
+  <Die Detail="Evasion" Trait="Coin" Min="1" Max="1" CoinPower="4" Points="15" MinRarity="Unique" />
+  <Die Detail="Evasion" Trait="ResonanceCoin" Min="1" Max="1" CoinPower="5" Points="17" MinRarity="Unique" />
+</Dice>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manual version="1">
+  <Category id="pageexplorationbattle">
+    <Title><jp>ページ探索バトル</jp><en>Page Exploration Battle</en></Title>
+    <Entry id="expedition">
+      <Title><jp>ページを集める</jp><en>Collecting pages</en></Title>
+      <Page>
+        <Text>
+          <jp>図書館で N を押し、「ページ探索バトル」を選ぶと探索用の図書館に移動します。もう一度選ぶと本編に戻ります。
+
+司書の初期デッキには基本バトルページが入っています。右の司書一覧から装備を変更できます。本編と探索の所持品は別々です。探索で入手したページは、一覧で Z を押すと本編に持ち出せます。
+
+「招待状」で危険度を選び、「挑戦開始」を押します。本は必要ありません。司書を選んで「開幕」を押すと接待が始まります。
+
+ゲストはあらぬ噂で1～3名、都市怪談で2～3名、都市伝説で3～4名、都市疾病以降で3～5名です。遠距離は都市伝説、拡張ダイスは都市疾病、広域は都市悪夢から登場します。広域は限定・芸術のみです。
+
+ゲストの体力・混乱抵抗値は都市悪夢で1.2倍、都市の星で1.5倍、不純物で2倍になります。獲得後は本来の値に戻ります。都市の星以降では、限定・芸術に初期光4のコアページも登場します。</jp>
+          <en>Press N in the Library and choose Page Exploration Battle. Choose it again to return to the campaign.
+
+Select a librarian on the right to change equipment. The two libraries have separate inventories. Press Z over a collected page to move it to the campaign.
+
+Open Invitation, choose a threat level and select Start challenge. No books are required.
+
+Face 1–3 guests at Canard, 2–3 at Urban Myth, 3–4 at Urban Legend and 3–5 from Urban Plague onward. Ranged pages appear at Urban Legend, extra dice at Urban Plague and mass attacks at Urban Nightmare. Only Limited and Objet d'art pages can be mass attacks.
+
+Guests have 1.2× HP and Stagger Resist at Urban Nightmare, 1.5× at Star of the City and 2× at Impuritas Civitatis. The key pages you collect retain their base stats. Starting at Star of the City, Limited and Objet d'art key pages can start with 4 Light.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>接待に勝利すると、ゲストのコアページとデッキのバトルページを獲得します。ショップが有効なら、ゲスト全員のデッキの売却額に危険度（1～7）を掛けたPPも獲得します。
+
+所持上限はそれぞれ1,000枚です。装備中のページも含みます。上限を超えた分は獲得できません。
+
+一覧でページにカーソルを合わせて Ctrl を押すと1枚、絞り込み中に Shift + Ctrl を押すと検索結果をまとめて売却できます。確認画面で枚数とPPを確認してください。基本ページと装備中のページは売却できません。</jp>
+          <en>Win to collect the guests’ key pages and decks. With the shop enabled, you also earn the combined sale value of their combat pages multiplied by the threat level (1–7).
+
+Each inventory holds 1,000 collected copies, including equipped pages. Excess rewards are lost.
+
+Hover over a page and press Ctrl to sell one, or filter the list and press Shift + Ctrl to sell all matches. Confirm the quantity and PP before selling. Equipped and basic pages are protected.</en>
+        </Text>
+      </Page>
+    </Entry>
+    <Entry id="rarity">
+      <Title><jp>レアリティとページ効果</jp><en>Rarity and page effects</en></Title>
+      <Page>
+        <Text>
+          <jp>限定以上のバトルページには、条件付きの効果や「追憶」が付くことがあります。
+
+「唯一」は同じバトルページがデッキに2枚以上ないときに成立します。例えば「[使用時] 『唯一』状態なら、ページを2枚引く」は、使用時にその条件を満たしていれば発動します。
+
+「追憶 2」のページは、使用後に追憶に入り、2幕後に手元に戻ります。的中しなくても追憶に入ります。
+
+芸術には、相手のダイスを破壊したり、的中したダイスを再使用したりする固有の効果も登場します。同じ効果の発動はページの使用1回につき1回までです。
+
+限定と芸術で、それぞれ新たに100種のダイスが抽選候補に加わります。</jp>
+          <en>Limited and Objet d'art combat pages can have conditional effects or Reminiscence.
+
+Singleton activates when there are no duplicate combat pages in your deck. For example, a Singleton draw effect checks your deck when you use the page.
+
+A page with Reminiscence 2 returns to your hand two Scenes after use, even if its attack missed.
+
+Objet d'art pages can also have special effects such as destroying an opposing die or reusing a die that hit. Each special effect can trigger once per play.
+
+Limited and Objet d'art each add 100 more possible dice.</en>
+        </Text>
+      </Page>
+    </Entry>
+    <Entry id="transfer">
+      <Title><jp>本編にページを持ち出す</jp><en>Moving pages to the campaign</en></Title>
+      <Page>
+        <Text>
+          <jp>探索のコアページ一覧かバトルページ一覧で、持ち出したいページにカーソルを合わせて Z を押します。「はい」を選ぶと、探索の所持品から本編へ1枚移ります。探索には戻せません。
+
+初期コアページ、基本バトルページ、装備中のコアページ、デッキに入っているバトルページは持ち出せません。コアページを持ち出すと、そのデッキの中身は探索の所持品に戻ります。
+
+本編に戻ると、移したページを装備できます。「ページ追記・合成」が有効なら合成素材にも使えます。
+
+このセーブを遊ぶときは、引き続き「ページ探索バトル」と前提の拡張ダイス・拡張キーワードを有効にしてください。</jp>
+          <en>In the exploration library, hover over a key page or combat page in the inventory and press Z. Select Yes to move one copy to the campaign. This is a one-way transfer.
+
+Starting key pages, basic combat pages, equipped key pages and combat pages in decks are protected. Moving a key page returns its deck to the exploration inventory.
+
+Return to the campaign to equip the page. With Page Append enabled you can also use it as fusion material.
+
+Keep Page Exploration Battle, Extra Dice and Extra Keyword enabled when playing this save.</en>
+        </Text>
+      </Page>
+    </Entry>
+    <Entry id="boss">
+      <Title><jp>ボス戦</jp><en>Boss battles</en></Title>
+      <Page>
+        <Text>
+          <jp>同じ危険度の通常接待で10勝すると、招待状でその危険度が赤くなり「BOSS」と表示されます。勝利数は危険度ごとに記録され、途中で負けても減りません。
+
+次の接待には芸術コアページのボス1名と手下2名が現れます。ボスの体力と混乱抵抗値は通常のゲストの2倍です。ボスが使うバトルページの生成ポイント上限は通常の1.5倍です。
+
+接待準備で引き返してもボスは残ります。開幕すると勝利数が0に戻り、勝敗にかかわらず、次のボスが現れるまでに通常の接待で再び10勝する必要があります。</jp>
+          <en>Win 10 regular receptions at the same threat level to turn its icon red and reveal BOSS. Each level tracks its own wins. Losing a regular reception preserves your progress.
+
+Face a boss with an Objet d'art key page and two escorts. The boss has twice the usual HP and Stagger Resist. Its combat pages have 1.5 times the regular point budget.
+
+Backing out of preparation keeps the boss available. Starting the battle resets that level's counter. Win or lose, you need another 10 regular wins before the next boss.</en>
+        </Text>
+      </Page>
+    </Entry>
+  </Category>
+</Manual>

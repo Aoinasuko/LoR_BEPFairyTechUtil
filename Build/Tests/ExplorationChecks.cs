@@ -1,0 +1,499 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Xml.Serialization;
+using BEPFTU.PageExplorationBattle;
+using BEPKeywordSet;
+using GameSave;
+using HarmonyLib;
+using LOR_DiceSystem;
+
+internal static class ExplorationChecks
+{
+    internal static void Run(string package)
+    {
+        var directory = Path.Combine(package, "BEPFTU.PageExplorationBattle");
+        ExplorationGenerator.Initialize();
+        var harmony = new Harmony("bep.fairytechutil.exploration.tests");
+        try
+        {
+            // Exercise the real script factories without booting Unity or opening a library.
+            var assembly = typeof(ExplorationGenerator).Assembly;
+            foreach (var type in assembly.GetTypes().Where(t => t.DeclaringType == typeof(ExplorationScripts) ||
+                t.DeclaringType == typeof(ExplorationPassives)))
+                if (type.IsDefined(typeof(HarmonyPatch), false)) harmony.CreateClassProcessor(type).Patch();
+            AccessTools.Method(typeof(AssemblyManager), "LoadTypesFromAssembly")
+                .Invoke(Singleton<AssemblyManager>.Instance, new object[] { assembly });
+            harmony.CreateClassProcessor(AccessTools.Inner(typeof(Recollection_Runtime), "Patch_OnPlay")).Patch();
+            CheckTables(directory);
+            CheckRarityTables(directory);
+            CheckGeneration();
+            CheckReachableRolls();
+            CheckRewards();
+            CheckBossBattles();
+            CheckTransfers();
+        }
+        finally { harmony.UnpatchSelf(); }
+        Console.WriteLine("PASS exploration tables, 450 page and 300 die effects, rarity gates, Singleton, Recollection, unique effects, 7 danger levels, boss cycles, copy limits, budgets, transfers, independent saves, PP and capacities.");
+    }
+
+    private static T[] Read<T>(string directory, string file, string root)
+    {
+        using (var input = File.OpenRead(Path.Combine(directory, file + ".xml")))
+            return (T[])new XmlSerializer(typeof(T[]), new XmlRootAttribute(root)).Deserialize(input);
+    }
+
+    // Keep the patched game calls out of Run's JIT compilation, which precedes patching.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void CheckTables(string directory)
+    {
+        var dice = Read<GeneratedDie>(directory, "Dice", "Dice");
+        Program.Require(dice.Length == 400 && dice.Select(d => (d.Trait, d.Detail, d.Min, d.Max, d.CoinPower))
+            .Distinct().Count() == 400, "Duplicate or missing exploration dice.");
+        foreach (var rank in new[] { Rarity.Common, Rarity.Rare, Rarity.Unique })
+        {
+            var group = dice.Where(d => d.MinRarity == rank).ToArray();
+            Program.Require(group.Length == (rank == Rarity.Common ? 200 : 100) &&
+                group.Select(d => d.Trait).Distinct().Count() == Enum.GetValues(typeof(DieTrait)).Length,
+                "Incorrect dice pool for " + rank);
+        }
+        var manager = Singleton<AssemblyManager>.Instance;
+        var text = Singleton<BattleCardAbilityDescXmlList>.Instance;
+        foreach (bool page in new[] { true, false })
+        {
+            var effects = Read<ExplorationEffect>(directory, page ? "PageEffects" : "DiceEffects", "Effects");
+            int total = page ? 450 : 300;
+            Program.Require(effects.Length == total && effects.Select(x => x.Script(page)).Distinct().Count() == total,
+                "Duplicate or missing exploration effects.");
+            foreach (var effect in effects)
+            {
+                string key = effect.Script(page);
+                Program.Require(page ? manager.CreateInstance_DiceCardSelfAbility(key) != null :
+                    manager.CreateInstance_DiceCardAbility(key) != null, "Missing exploration script " + key);
+                Program.Require(effect.Text.Length > 0 && text.GetAbilityDesc(key).Single() == effect.Text &&
+                    text.GetAbilityKeywords_byScript(key).SequenceEqual(effect.Keywords), "Missing text for " + key);
+            }
+            Program.Require(effects.Any(x => x.Action == EffectAction.Poison) &&
+                effects.Any(x => x.Action == EffectAction.Instant), "Extra keywords are absent.");
+            if (page) CheckAdditionalEffects(effects);
+        }
+        var names = new HashSet<string>();
+        for (int i = 1; i <= 50; i++)
+        {
+            var info = Singleton<PassiveXmlList>.Instance.GetData(new LorId(ExplorationGenerator.PackageId, i));
+            Program.Require(info != null && names.Add(info.name) && !string.IsNullOrWhiteSpace(info.desc) &&
+                manager.CreateInstance_PassiveAbility(info.script) is PassiveAbility_BEPFTUExplore, "Invalid passive " + i);
+        }
+        Program.Require(Singleton<PassiveXmlList>.Instance.GetDataAll().Count == 0,
+            "Private exploration passives leaked into the campaign.");
+    }
+
+    private static void CheckAdditionalEffects(ExplorationEffect[] effects)
+    {
+        ExplorationBehaviorChecks.Run(effects);
+        var conditions = effects.Where(e => e.Condition != EffectCondition.None).ToArray();
+        var waits = effects.Where(e => e.Recollection > 0).ToArray();
+        var specials = effects.Where(e => e.Special != SpecialAction.None).ToArray();
+        Program.Require(conditions.Length == 50 && waits.Length == 50 && specials.Length == 50 &&
+            conditions.Concat(waits).All(e => e.MinRarity == Rarity.Rare) &&
+            specials.All(e => e.MinRarity == Rarity.Unique) && specials.Select(e => e.Special).Distinct().Count() == 50 &&
+            effects.Count(e => e.MinRarity == Rarity.Common) == 300, "Incorrect rarity or effect totals.");
+        Program.Require(effects.Select(e => e.Text).Distinct().Count() == effects.Length, "Repeated effect description.");
+        foreach (var e in effects)
+        {
+            var page = new GeneratedCard { Range = CardRange.Near, Rarity = e.MinRarity };
+            Program.Require(e.FitsPage(page, e.Points) && !e.FitsPage(page, e.Points - 1) &&
+                e.Points <= ExplorationGenerator.Budget(7, e.MinRarity, 3) - 3,
+                "Unreachable exploration page effect: " + e.Text);
+        }
+        var singleton = conditions.First(e => e.Condition == EffectCondition.Singleton);
+        var owner = new BattleUnitModel(1) { faction = Faction.Enemy };
+        owner.allyCardDetail.Init(new List<DiceCardXmlInfo>());
+        var play = new BattlePlayingCardDataInUnitModel { owner = owner };
+        var card = new GeneratedCard { Id = 1, Rarity = Rarity.Rare, Effect = singleton,
+            Dice = new[] { new GeneratedDie { Detail = BehaviourDetail.Slash, Min = 1, Max = 3 } } };
+        var xml = card.ToXml();
+        owner.allyCardDetail.AddCardToHand(BattleDiceCardModel.CreatePlayingCard(xml));
+        Program.Require(singleton.Matches(singleton.When, play, null), "Singleton ignored a distinct deck.");
+        owner.allyCardDetail.AddCardToDeck(new List<BattleDiceCardModel> { BattleDiceCardModel.CreatePlayingCard(xml) });
+        Program.Require(!singleton.Matches(singleton.When, play, null), "Singleton ignored a duplicate in another pile.");
+
+        var inventory = new ExplorationCardCatalog();
+        var added = new Dictionary<int, ExplorationEffect>();
+        foreach (var effect in conditions.Concat(waits).Concat(specials))
+        {
+            card.Id++;
+            card.Effect = effect;
+            card.Rarity = effect.MinRarity;
+            added.Add(card.Id, effect);
+            inventory.Add(card);
+            CampaignCatalog.Register(null, card);
+        }
+        var save = new SaveData();
+        CampaignCatalog.Save(save);
+        CampaignCatalog.Reset();
+        var print = inventory[added.First(p => p.Value.When == Trigger.Hit && p.Value.Recollection >= 2).Key];
+        Program.Require(Page_Keywords.TryGetRecollectionWait(print.id, out int wait) && wait >= 2,
+            "Loss of the campaign copy disabled the exploration copy.");
+        CampaignCatalog.Restore(save);
+        inventory.Clear();
+        foreach (var pair in added)
+        {
+            var loaded = CampaignCatalog.Cards[pair.Key];
+            var e = pair.Value;
+            bool waiting = Page_Keywords.TryGetRecollectionWait(loaded.id, out int turns);
+            Program.Require(loaded.ScriptDesc == e.Text && loaded.Script == e.Script(true) && loaded.Rarity == e.MinRarity &&
+                waiting == (e.Recollection > 0) && turns == e.Recollection && e.Keywords.Contains("BEPReturnCard") == waiting,
+                "Effect changed on campaign transfer and reload: " + e.Text);
+        }
+        CheckReturnToHand(owner, CampaignCatalog.Cards[print.id.id], wait);
+        CampaignCatalog.Reset();
+        Program.Require(!Page_Keywords.TryGetRecollectionWait(print.id, out _), "Recollection leaked to another save.");
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void CheckReturnToHand(BattleUnitModel owner, DiceCardXmlInfo xml, int wait)
+    {
+        var card = BattleDiceCardModel.CreatePlayingCard(xml);
+        card.owner = owner;
+        owner.allyCardDetail.AddCardToHand(card);
+        var play = new BattlePlayingCardDataInUnitModel { owner = owner, card = card,
+            cardAbility = card.CreateDiceCardSelfAbilityScript() };
+        play.cardAbility.card = play;
+        play.OnUseCard();
+        var buff = Recollection_Runtime.Get(owner);
+        for (int remaining = wait; remaining > 0; remaining--)
+        {
+            Program.Require(buff != null && buff.Waiting[card] == remaining && !owner.allyCardDetail.GetAllDeck().Contains(card),
+                "Incorrect Recollection countdown or page still in deck.");
+            buff.AdvanceWaitingPages();
+        }
+        Program.Require(owner.allyCardDetail.GetHand().Count(c => c == card) == 1 &&
+            !buff.Waiting.ContainsKey(card), "The waiting page did not return exactly once.");
+    }
+
+    private static void CheckRarityTables(string directory)
+    {
+        // Exercise the XML loader and the actual selection paths with only
+        // gated candidates, including the case of no available die effects.
+        var folder = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), Path.GetRandomFileName())).FullName;
+        try
+        {
+            File.Copy(Path.Combine(directory, "Dice.xml"), Path.Combine(folder, "Dice.xml"));
+            File.WriteAllText(Path.Combine(folder, "PageEffects.xml"),
+                "<Effects><Effect When=\"Use\" Action=\"Light\" Amount=\"1\" Points=\"1\" MinRarity=\"Uncommon\" /></Effects>");
+            File.WriteAllText(Path.Combine(folder, "DiceEffects.xml"),
+                "<Effects><Effect When=\"Hit\" Action=\"Burn\" Amount=\"1\" Points=\"1\" MinRarity=\"Unique\" /></Effects>");
+            ExplorationGenerator.Load(folder);
+            var random = new Random(163);
+            int id = 0;
+            var pageRanks = new HashSet<Rarity>();
+            var dieRanks = new HashSet<Rarity>();
+            for (int i = 0; i < 100; i++)
+            foreach (var page in ExplorationGenerator.Create(5, random, () => ++id).Cards)
+            {
+                if (page.Effect != null) pageRanks.Add(page.Rarity);
+                if (page.Dice.Any(d => d.Effect != null)) dieRanks.Add(page.Rarity);
+            }
+            Program.Require(pageRanks.SetEquals(new[] { Rarity.Uncommon, Rarity.Rare, Rarity.Unique }) &&
+                dieRanks.SetEquals(new[] { Rarity.Unique }), "Custom MinRarity was ignored.");
+        }
+        finally
+        {
+            foreach (var file in new[] { "Dice.xml", "PageEffects.xml", "DiceEffects.xml" })
+                File.Delete(Path.Combine(folder, file));
+            Directory.Delete(folder);
+            ExplorationGenerator.Load(directory);
+        }
+    }
+
+    private static void CheckGeneration()
+    {
+        var random = new Random(3245);
+        int sequence = 0;
+        var skills = new HashSet<int>();
+        var ids = new HashSet<int>();
+        var traits = new HashSet<DieTrait>();
+        var limits = new[] { 3, 3, 2, 1 };
+        var ranges = new HashSet<(int, CardRange)>();
+        var counters = new HashSet<int>();
+        var special = new HashSet<int>();
+        var thresholds = new HashSet<(Rarity, Rarity)>();
+        bool singleton = false, conditional = false, recollection = false, unique = false;
+        var initialLight = new HashSet<(int, Rarity, int)>();
+        var bonus = new[] { 1m, 1m, 1m, 1m, 1.2m, 1.5m, 2m };
+        var sizes = new[] { (1, 3), (2, 3), (3, 4), (3, 5), (3, 5), (3, 5), (3, 5) };
+        for (int danger = 1; danger <= 7; danger++)
+        for (int test = 0; test < 100; test++)
+        {
+            Program.Require(ExplorationGenerator.GuestCount(danger) == sizes[danger - 1], "Incorrect guest count range.");
+            var enemy = ExplorationGenerator.Create(danger, random, () => ++sequence);
+            var guest = enemy.Book.ToGuestXml().EquipEffect;
+            var book = enemy.Book.ToXml();
+            var original = book.EquipEffect;
+            initialLight.Add((danger, book.Rarity, original.StartPlayPoint));
+            Program.Require(guest.Hp == Math.Round(original.Hp * bonus[danger - 1], MidpointRounding.AwayFromZero) &&
+                guest.Break == Math.Round(original.Break * bonus[danger - 1], MidpointRounding.AwayFromZero) &&
+                original.Hp == enemy.Book.Hp && original.Break == enemy.Book.Break &&
+                original.StartPlayPoint == guest.StartPlayPoint && original.MaxPlayPoint == original.StartPlayPoint &&
+                (original.StartPlayPoint == 3 || (danger >= 6 && book.Rarity >= Rarity.Rare && original.StartPlayPoint == 4)),
+                "Incorrect guest bonus, base stats or initial Light.");
+            Program.Require(ids.Add(book.id.id) && book.RangeType == EquipRangeType.Hybrid &&
+                book.Chapter == danger && book.EquipEffect.Hp > 0 &&
+                book.EquipEffect.Break > 0 && !string.IsNullOrWhiteSpace(book.Name), "Invalid exploration key page.");
+            skills.UnionWith(enemy.Book.Passives);
+            Program.Require(enemy.Deck.Count == 9 && enemy.Deck.Distinct().Count() == enemy.Cards.Count,
+                "Incomplete exploration deck.");
+            foreach (var page in enemy.Cards)
+            {
+                int copies = enemy.Deck.Count(id => id == page.Id);
+                Program.Require(ids.Add(page.Id) && copies > 0 && copies <= limits[(int)page.Rarity],
+                    "Invalid exploration deck multiplicity.");
+                int expected = 10 + (danger - 1) * 3 + (int)page.Rarity * 2 + page.Cost * 5;
+                Program.Require(page.Budget == expected && page.Spent <= expected, "Exploration page exceeds its budget.");
+                var xml = page.ToXml();
+                if (page.Effect != null)
+                {
+                    var effect = page.Effect;
+                    Program.Require(page.Rarity >= effect.MinRarity, "Page effect below its minimum rarity.");
+                    conditional |= effect.Condition != EffectCondition.None;
+                    recollection |= effect.Recollection > 0;
+                    unique |= effect.Special != SpecialAction.None;
+                    if (effect.Condition == EffectCondition.Singleton)
+                    {
+                        singleton = true;
+                        Program.Require(enemy.Cards.Count == 9, "Guest Singleton effect cannot activate.");
+                    }
+                }
+                ranges.Add((danger, xml.Spec.Ranged));
+                Program.Require(xml.Spec.Ranged == page.Range && (page.Effect == null || page.Effect.FitsRange(page.Range)),
+                    "Invalid exploration range or page effect.");
+                if (page.IsMass)
+                    Program.Require(danger >= 5 && page.Rarity >= Rarity.Rare && xml.Spec.affection == CardAffection.Team &&
+                        page.Dice.All(d => d.Trait == DieTrait.Normal && d.Attack) &&
+                        (page.Range != CardRange.FarArea || page.Dice.Length == 1), "Invalid mass attack.");
+                Program.Require(xml.Spec.Cost == page.Cost && xml.DiceBehaviourList.Any(d => d.Type == BehaviourType.Atk),
+                    "An exploration page cannot attack.");
+                var playing = BattleDiceCardModel.CreatePlayingCard(xml);
+                Program.Require((playing.CreateDiceCardSelfAbilityScript() != null) == (page.Effect != null) &&
+                    playing.CreateDiceCardBehaviorList().Sum(x => x.abilityList.Count) == page.Dice.Count(d => d.Effect != null),
+                    "A generated effect was lost when constructing a battle page.");
+                foreach (var die in page.Dice)
+                {
+                    traits.Add(die.Trait);
+                    thresholds.Add((die.MinRarity, page.Rarity));
+                    Program.Require(die.MinRarity <= page.Rarity, "Die below its minimum rarity.");
+                    if (die.Trait == DieTrait.Counter) counters.Add(danger);
+                    else if (die.Trait != DieTrait.Normal) special.Add(danger);
+                    Program.Require(die.Effect == null || (die.Effect.Fits(die) && die.Effect.FitsRange(page.Range) &&
+                        page.Rarity >= die.Effect.MinRarity),
+                        "Incompatible die effect.");
+                }
+            }
+        }
+        Program.Require(singleton && conditional && recollection && unique, "Missing new effects from generated decks.");
+        Program.Require(thresholds.Count == 7, "Expected four base, two Rare+ and one Unique-only die pools.");
+        Program.Require(skills.SetEquals(Enumerable.Range(1, 50)) &&
+            traits.Count == Enum.GetValues(typeof(DieTrait)).Length, "An ability or die trait is unreachable.");
+        Program.Require(counters.SetEquals(Enumerable.Range(1, 7)) && special.SetEquals(Enumerable.Range(4, 4)),
+            "Incorrect threat levels for counter or special dice.");
+        foreach (int tier in new[] { 6, 7 })
+        foreach (var rarity in new[] { Rarity.Rare, Rarity.Unique })
+            Program.Require(initialLight.Contains((tier, rarity, 3)) && initialLight.Contains((tier, rarity, 4)),
+                "Both 3 and 4 Light should be available for high-rarity key pages at threat " + tier);
+        for (int i = 1; i <= 7; i++)
+            Program.Require(ranges.Contains((i, CardRange.Near)) && ranges.Contains((i, CardRange.Far)) == (i >= 3) &&
+                ranges.Contains((i, CardRange.FarArea)) == (i >= 5) && ranges.Contains((i, CardRange.FarAreaEach)) == (i >= 5),
+                "Incorrect range availability for threat " + i);
+    }
+
+    // Sampling checks the intersection of the budget, range, trait, placement
+    // and rarity rules. A valid XML row alone does not guarantee it can roll.
+    private static void CheckReachableRolls()
+    {
+        var dice = new HashSet<(DieTrait, BehaviourDetail, int, int, int)>();
+        var pages = new HashSet<string>();
+        var random = new Random(8302);
+        int id = 0;
+        for (int i = 0; i < 28000; i++)
+        {
+            int tier = i % 7 + 1;
+            var guest = i % 5 == 0 ? ExplorationGenerator.CreateEncounter(tier, true, random, () => ++id)[0] :
+                ExplorationGenerator.Create(tier, random, () => ++id);
+            foreach (var page in guest.Cards)
+            {
+                Program.Require(page.Spent <= page.Budget && page.Dice.Any(d => d.Attack) &&
+                    (page.Effect == null || page.Effect.MinRarity <= page.Rarity) &&
+                    page.Dice.All(d => d.MinRarity <= page.Rarity), "Illegal generated roll.");
+                if (page.Effect != null) pages.Add(page.Effect.Script(true));
+                foreach (var d in page.Dice) dice.Add((d.Trait, d.Detail, d.Min, d.Max, d.CoinPower));
+            }
+            if (dice.Count == 400 && pages.Count == 450) return;
+        }
+        Program.Require(false, $"Only {dice.Count}/400 dice and {pages.Count}/450 effects rolled.");
+    }
+
+    private static void CheckBossBattles()
+    {
+        // Existing saves predate per-tier counters.
+        byte[] legacy;
+        using (var bytes = new MemoryStream())
+        {
+            using (var gzip = new System.IO.Compression.GZipStream(bytes, System.IO.Compression.CompressionMode.Compress))
+            using (var writer = new StreamWriter(gzip)) writer.Write("<Exploration Version='1' Sequence='42' />");
+            legacy = bytes.ToArray();
+        }
+        var progress = ExplorationSave.Decode(legacy);
+        Program.Require(progress.Sequence == 42 && progress.NormalWins.SequenceEqual(new int[7]), "Invalid legacy win counts.");
+        var random = new Random(910);
+        for (int tier = 1; tier <= 7; tier++)
+        {
+            var leader = ExplorationGenerator.CreateEncounter(tier, false, random, progress.NextId)[0];
+            for (int i = 1; i <= 10; i++)
+            {
+                Program.Require(!leader.IsBoss && !progress.ConsumeBoss(leader) && !progress.BossReady(tier),
+                    "Regular battle consumed a boss or unlocked one too early.");
+                Program.Require(progress.RecordVictory(leader) == (i == 10) && progress.Wins(tier) == i,
+                    "Boss battle should unlock on the tenth normal victory.");
+            }
+            if (tier < 7) Program.Require(progress.Wins(tier + 1) == 0, "Boss progress leaked to another tier.");
+        }
+        progress = ExplorationSave.Decode(ExplorationSave.Encode(progress));
+        for (int tier = 1; tier <= 7; tier++)
+        {
+            Program.Require(progress.BossReady(tier), "Boss readiness was lost on reload or in another tier.");
+            var party = ExplorationGenerator.CreateEncounter(tier, true, random, progress.NextId);
+            var boss = party[0];
+            Program.Require(progress.BossReady(tier) && party.Count == 3 && boss.IsBoss &&
+                boss.Book.Rarity == Rarity.Unique && party.Skip(1).All(g => !g.IsBoss),
+                "Boss preparation must preserve the pending battle and generate one boss plus two escorts.");
+            foreach (var guest in party)
+            {
+                var info = guest.Book.ToGuestXml(guest.IsBoss).EquipEffect;
+                int scale = new[] { 10, 10, 10, 10, 12, 15, 20 }[tier - 1] * (guest.IsBoss ? 2 : 1);
+                Program.Require(info.Hp == (guest.Book.Hp * scale + 5) / 10 &&
+                    info.Break == (guest.Book.Break * scale + 5) / 10 && guest.Deck.Count == 9,
+                    "Wrong boss or escort stats.");
+                foreach (var page in guest.Cards)
+                {
+                    int budget = ExplorationGenerator.Budget(tier, page.Rarity, page.Cost);
+                    Program.Require(page.Budget == (guest.IsBoss ? budget * 3 / 2 : budget) && page.Spent <= page.Budget &&
+                        page.Dice.All(d => d.MinRarity <= page.Rarity) && (page.Effect == null || page.Effect.MinRarity <= page.Rarity) &&
+                        guest.Deck.Count(id => id == page.Id) <= ExplorationGenerator.CopyLimit(page.Rarity),
+                        "Invalid boss or escort budget or duplicate count.");
+                    Program.Require((tier >= 4 || page.Dice.All(d => d.Trait == DieTrait.Normal || d.Trait == DieTrait.Counter)) &&
+                        (tier >= 3 || page.Range == CardRange.Near) && (!page.IsMass || tier >= 5 && page.Rarity >= Rarity.Rare),
+                        "Boss pages bypassed danger restrictions.");
+                }
+            }
+            Program.Require(progress.ConsumeBoss(boss) && !progress.ConsumeBoss(boss), "Boss was consumed twice.");
+            progress = ExplorationSave.Decode(ExplorationSave.Encode(progress));
+            Program.Require(progress.Wins(tier) == 0 && !progress.RecordVictory(boss) && progress.Wins(tier) == 0,
+                "Boss victory or loss must leave the counter at zero.");
+            progress.Award(party, tier, false, out _, out _);
+            var reward = progress.Books.Single(x => x.Page.Id == boss.Book.Id).Page.ToXml().EquipEffect;
+            Program.Require(reward.Hp == boss.Book.Hp && reward.Break == boss.Book.Break,
+                "Boss battle modifiers leaked onto the reward.");
+            for (int i = 1; i <= 10; i++)
+            {
+                progress.RecordVictory(party[1]);
+                Program.Require(progress.BossReady(tier) == (i == 10), "Boss repeat cycle must take ten new wins.");
+            }
+        }
+    }
+
+    private static void CheckTransfers()
+    {
+        var data = new ExplorationData { Version = 1 };
+        var guest = ExplorationGenerator.CreateEncounter(7, true, new Random(117), data.NextId)[0];
+        data.Award(new[] { guest }, 7, false, out _, out _);
+        var book = data.Books.Single();
+        book.Deck.AddRange(guest.Deck);
+        var card = data.Cards.First();
+        data.Presets.Add(new DeckPreset { Name = "試験", Cards = new List<int> { card.Page.Id } });
+        bool blocked = false;
+        try { data.AfterTransfer(null, card); }
+        catch (InvalidOperationException) { blocked = true; }
+        Program.Require(blocked, "An equipped combat page could be transferred.");
+        var next = data.AfterTransfer(book, null);
+        Program.Require(next.Books.Count == 0 && next.Loose().Values.Sum() == 9 && data.Books.Count == 1 &&
+            data.Loose().Values.Sum() == 0, "Key transfer should only release its deck after committing.");
+        int count = card.Copies;
+        for (int i = 1; i <= count; i++)
+        {
+            next = next.AfterTransfer(null, next.Cards.Single(c => c.Page.Id == card.Page.Id));
+            Program.Require(next.TotalCards == 9 - i && next.Presets[0].Cards.Count == (i < count ? 1 : 0),
+                "Partial transfer lost an extra copy or corrupted a preset.");
+        }
+        Program.Require(data.TotalCards == 9 && data.Presets[0].Cards.Count == 1, "Staged transfer modified the previous save.");
+
+        CampaignCatalog.Reset();
+        var undo = CampaignCatalog.Register(null, card.Page);
+        undo();
+        Program.Require(CampaignCatalog.Empty, "Failed transfer retained a definition.");
+        CampaignCatalog.Register(book.Page, null);
+        foreach (var row in data.Cards) CampaignCatalog.Register(null, row.Page);
+        Program.Require(CampaignCatalog.Register(null, card.Page) == null, "Duplicate campaign definition.");
+        var storage = new SaveData();
+        CampaignCatalog.Save(storage);
+        CampaignCatalog.Reset();
+        CampaignCatalog.Restore(storage);
+        var key = CampaignCatalog.Books[book.Page.Id];
+        Program.Require(key.EquipEffect.Hp == book.Page.Hp && key.EquipEffect.Break == book.Page.Break &&
+            key.EquipEffect.PassiveList.Select(p => p.id).SequenceEqual(book.Page.Passives),
+            "Transferred key page changed stats or passives.");
+        foreach (var row in data.Cards)
+        {
+            var xml = CampaignCatalog.Cards[row.Page.Id];
+            Program.Require(xml.Spec.Ranged == row.Page.Range && xml.Spec.Cost == row.Page.Cost &&
+                xml.workshopName == row.Page.Name && xml.Script == (row.Page.Effect?.Script(true) ?? "") &&
+                xml.DiceBehaviourList.Select(d => d.Script).SequenceEqual(row.Page.Dice.Select(d => d.Effect?.Script(false) ?? "")),
+                "Transferred combat page changed on reload.");
+        }
+        CampaignCatalog.Restore(new SaveData());
+        Program.Require(CampaignCatalog.Empty, "Campaign definitions crossed save slots.");
+    }
+
+    private static void CheckRewards()
+    {
+        var random = new Random(51);
+        var data = new ExplorationData { Version = 1 };
+        var starter = ExplorationGenerator.Starter(random, data.NextId);
+        data.Roster.Add(new Librarian { Floor = SephirahType.Keter, Default = new KeyPage { Page = starter } });
+        var guests = Enumerable.Range(0, 5).Select(_ => ExplorationGenerator.Create(6, random, data.NextId)).ToList();
+        var rates = new[] { 1, 2, 5, 10 };
+        int expected = 6 * guests.Sum(g => g.Deck.Sum(id => rates[(int)g.Cards.Single(c => c.Id == id).Rarity]));
+        int points = data.Award(guests, 6, true, out int books, out int cards);
+        Program.Require(points == expected && books == 0 && cards == 0 && data.Books.Count == 5 && data.TotalCards == 45,
+            "Exploration victory must award full decks, including duplicate cards.");
+        data.Books[0].Deck.AddRange(guests[0].Deck);
+        data.Roster[0].Equipped = data.Books[0].Page.Id;
+        data.Presets.Add(new DeckPreset { Name = "探索", Cards = guests[0].Deck.ToList() });
+        data.PendingPoints = points;
+        var encoded = ExplorationSave.Encode(data);
+        var copy = ExplorationSave.Decode(encoded);
+        Program.Require(copy.Loose().Values.Sum() == 36 && copy.PendingPoints == expected &&
+            copy.Presets.Single().Cards.SequenceEqual(guests[0].Deck) &&
+            copy.Cards.Select(c => c.Page.Range).SequenceEqual(data.Cards.Select(c => c.Page.Range)) &&
+            copy.Roster[0].Equipped == copy.Books[0].Page.Id && encoded.SequenceEqual(ExplorationSave.Encode(copy)),
+            "Exploration load changed the deck, generated definitions, equipment or PP.");
+
+        var full = new ExplorationData { Version = 1 };
+        for (int i = 0; i < 999; i++)
+            full.Books.Add(new KeyPage { Page = ExplorationGenerator.Starter(random, full.NextId) });
+        for (int i = 0; i < 111; i++)
+        {
+            var guest = ExplorationGenerator.Create(1, random, full.NextId);
+            foreach (var group in guest.Deck.GroupBy(id => id))
+                full.Cards.Add(new CombatPage { Page = guest.Cards.Single(c => c.Id == group.Key), Copies = group.Count() });
+        }
+        var last = Enumerable.Range(0, 3).Select(_ => ExplorationGenerator.Create(7, random, full.NextId)).ToList();
+        points = full.Award(last, 7, false, out books, out cards);
+        full.Validate();
+        Program.Require(points == 0 && books == 2 && cards == 26 && full.Books.Count == 1000 && full.TotalCards == 1000,
+            "Exploration capacity or shop-disabled rewards are incorrect.");
+    }
+}

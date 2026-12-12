@@ -10,29 +10,31 @@
   try { localStorage.setItem('bepftu-docs-language', lang); } catch (_) { /* URL still works */ }
 
   const text = lang === 'ja' ? {
-    index: 'ドキュメント', search: '目次・APIを検索', empty: '一致する項目がありません。',
-    nav: '目次', skip: '本文へ', home: 'はじめに', title: 'MOD開発ガイド',
-    intro: 'Library of RuinaのコンテンツMODから、B.E.P Fairy Tech Utilの機能を使うためのリファレンスです。',
+    index: 'ドキュメント', search: '機能・操作・APIを検索', empty: '一致する項目がありません。',
+    nav: '目次', skip: '本文へ', home: 'はじめに', title: 'プレイ・MOD開発ガイド',
+    intro: 'B.E.P Fairy Tech Utilで追加される遊び方と、コンテンツMODの作り方を紹介します。',
+    play: '機能説明', playIntro: 'ページ探索バトルの始め方、合成やショップの使い方、戦闘中の操作を調べます。',
     xml: 'XML設定', api: 'C# API', xmlIntro: '独自接待の配置、追加手札、ショップの商品などをXMLで定義します。',
     apiIntro: 'ゲーム内スクリプトから使える型・メソッドと、参照する機能DLLを調べます。',
-    setup: '開発前の準備', order: '読み込み順', features: '機能の有効化', manifest: 'XMLの配置',
-    orderText: 'Device Of Hermes、B.E.P Fairy Tech Util、自分のコンテンツMODの順で読み込みます。',
+    setup: 'ゲームを始める前に', order: '読み込み順', features: '機能の有効化', manual: 'ゲーム内の解説',
+    orderText: 'Device Of Hermes、B.E.P Fairy Tech Utilの順に読み込みます。対応するコンテンツMODも使う場合は、その後に読み込みます。',
     featuresText: 'ネズミの接待をクリアした後、図書館で N キーを押して拡張メニューを開きます。「使用機能設定」で使いたい機能を選び、ゲームを再起動します。',
-    manifestText: '自分のMODの直下に、機能名と同じ BEPFTU.○○ フォルダを作ります。フォルダ名・ファイル名は各項目に記載しています。',
+    manualText: '「追加マニュアル」が有効なら、F1でマニュアルを開き「B.E.P Mods」タブから各機能の説明を読めます。',
     sample: '独自接待の記述例', sampleText: 'B.E.P Fairy Techの7接待を使った例で、入口ボタン・本による解放・接待の進行条件を確認できます。',
     viewSample: 'StoryLines.xml を見る', previous: '前の項目', next: '次の項目', pages: '項目の移動',
     missing: '項目が見つかりません', back: '目次の先頭に戻る',
     filter: 'DLL・型・メンバー名で絞り込み', noType: '該当する型がありません。'
   } : {
-    index: 'Documentation', search: 'Search topics or APIs', empty: 'No matching topics.',
-    nav: 'Contents', skip: 'Skip to content', home: 'Getting started', title: 'Mod developer guide',
-    intro: 'A reference for using B.E.P Fairy Tech Util in your own Library of Ruina content mods.',
+    index: 'Documentation', search: 'Search features, controls or APIs', empty: 'No matching topics.',
+    nav: 'Contents', skip: 'Skip to content', home: 'Getting started', title: 'Player and modding guide',
+    intro: 'Learn how to play with B.E.P Fairy Tech Util and use its features in your own content mods.',
+    play: 'Gameplay features', playIntro: 'Start a Page Exploration Battle, combine pages, visit the shop and learn the battle controls.',
     xml: 'XML configuration', api: 'C# API', xmlIntro: 'Define reception storylines, extra hands, shop products and other content in XML.',
     apiIntro: 'Look up the types and methods available to game scripts and find the feature DLL to reference.',
-    setup: 'Before you start', order: 'Load order', features: 'Enable features', manifest: 'Place your XML',
-    orderText: 'Load Device Of Hermes first, followed by B.E.P Fairy Tech Util, then your content mod.',
-    featuresText: 'After clearing the Rats’ reception, press N in the Library to open the extra menu. Open “Feature settings,” select the features your mod uses, and restart the game.',
-    manifestText: 'Create a BEPFTU.<feature> folder at the root of your content mod. Each reference topic lists the exact folder and file names.',
+    setup: 'Before you play', order: 'Load order', features: 'Enable features', manual: 'In-game help',
+    orderText: 'Load Device Of Hermes first, followed by B.E.P Fairy Tech Util. Load any compatible content mods after both.',
+    featuresText: 'After clearing the Rats’ reception, press N in the Library. Open “Feature settings”, select the features you want and restart the game.',
+    manualText: 'With Mod manuals enabled, press F1 and select the “B.E.P Mods” tab to read the guides in the game.',
     sample: 'A reception storyline in practice', sampleText: 'The seven B.E.P Fairy Tech receptions show how to place an entry button, unlock it with a book, and set progression conditions.',
     viewSample: 'View StoryLines.xml', previous: 'Previous topic', next: 'Next topic', pages: 'Topic navigation',
     missing: 'Topic not found', back: 'Return to the guide',
@@ -60,7 +62,7 @@
     return a;
   }
 
-  const groups = ['xml', 'api'].map(key => ({key, name: text[key], pages: window.BEPDocs[key + '-' + lang]}));
+  const groups = ['play', 'xml', 'api'].map(key => ({key, name: text[key], pages: window.BEPDocs[key + '-' + lang]}));
   const home = {id: 'overview', title: text.title};
   const all = [home, ...groups.flatMap(group => group.pages)];
   const pages = new Map(all.map(page => [page.id, page]));
@@ -82,7 +84,7 @@
     }
     container.append(cover, cards, element('h2', text.setup));
     const steps = element('dl', '', 'setup');
-    for (const key of ['order', 'features', 'manifest']) {
+    for (const key of ['order', 'features', 'manual']) {
       const row = element('div');
       row.append(element('dt', text[key]), element('dd', text[key + 'Text']));
       steps.append(row);
@@ -178,6 +180,17 @@
   function toggleMenu(open) {
     byId('menu-toggle').setAttribute('aria-expanded', String(open));
     byId('sidebar').classList.toggle('open', open);
+    if (open) revealTopic();
+  }
+  function revealTopic() {
+    const toc = byId('toc');
+    const active = toc.querySelector('[aria-current="page"]');
+    if (!active || !toc.clientHeight) return;
+    const room = toc.getBoundingClientRect();
+    const row = active.getBoundingClientRect();
+    if (row.top < room.top || row.bottom > room.bottom) {
+      toc.scrollTop += row.top - room.top - (room.height - row.height) / 2;
+    }
   }
   const mobile = matchMedia('(max-width: 48rem)');
   function render(focus = false) {
@@ -185,7 +198,7 @@
     const page = pages.get(selected);
     const section = groups.find(group => group.pages.some(item => item.id === selected));
     if (section) initiallyOpen.add(section.key);
-    else if (!initiallyOpen.size) initiallyOpen.add('xml');
+    else if (!initiallyOpen.size) initiallyOpen.add(groups[0].key);
     for (const code of ['ja', 'en']) {
       const url = new URL(location.href);
       url.searchParams.set('lang', code);
@@ -195,7 +208,8 @@
     renderIndex();
     toggleMenu(false);
     const trail = byId('trail');
-    trail.replaceChildren(link('#overview', text.index), element('span', '/', 'slash'), element('span', section ? section.name : text.home));
+    trail.replaceChildren(link('#overview', text.index), element('span', '/', 'slash'),
+      section && section.pages[0] !== page ? link('#' + section.pages[0].id, section.name) : element('span', section ? section.name : text.home));
     const article = byId('page');
     article.replaceChildren();
     document.title = (page ? page.title : text.missing) + ' | B.E.P Fairy Tech Util';
@@ -224,6 +238,7 @@
     }
     if (focus) byId('main').focus({preventScroll: true});
     window.scrollTo(0, 0);
+    if (!mobile.matches) revealTopic();
   }
   byId('skip').addEventListener('click', event => { event.preventDefault(); byId('main').focus(); });
   byId('menu-toggle').addEventListener('click', () => toggleMenu(!byId('sidebar').classList.contains('open')));

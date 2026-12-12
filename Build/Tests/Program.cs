@@ -46,5 +46,6 @@ internal static class Program
         DistributionChecks.Run(package, paths);
         StoryChecks.Run(package);
         SparringChecks.Run(package);
+        ExplorationChecks.Run(package);
     }
 }

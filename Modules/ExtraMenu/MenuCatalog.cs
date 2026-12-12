@@ -34,6 +34,8 @@ namespace BEPExMenu
 
         internal bool IsVisible()
         {
+            if (ExplorationServices.Active && !OpensSettings && open.Method.DeclaringType.Assembly.GetName().Name != "BEPFTU.PageExplorationBattle")
+                return false;
             try { return visible == null || visible(); }
             catch (Exception e)
             {

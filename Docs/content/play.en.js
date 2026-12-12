@@ -1,0 +1,370 @@
+// Player guides. Keep topic IDs and reading order in sync with play.ja.js.
+window.BEPDocs = window.BEPDocs || {};
+window.BEPDocs["play-en"] = [
+  {
+    id: "play-start",
+    title: "Choosing and enabling features",
+    html: `
+<p>After clearing the Rats’ reception, press <kbd>N</kbd> in the Library or select “…” below Credenza. The extra menu shows four available actions at a time. Select Next to see more.</p>
+<h2>What would you like to do?</h2>
+<dl class="setup">
+<div><dt>Collect pages</dt><dd><a href="#play-exploration">Page Exploration Battle</a><a href="#play-loot">Rewards and transfers</a></dd></div>
+<div><dt>Improve a build</dt><dd><a href="#play-shop">Shop and accessories</a><a href="#play-inscription">Combat page inscription</a><a href="#play-fusion">Key page fusion and attribution</a></dd></div>
+<div><dt>Find a challenge</dt><dd><a href="#play-chain">Inscribed receptions</a><a href="#play-raid">Raid battles</a><a href="#play-receptions">Reception list and storylines</a></dd></div>
+<div><dt>Test a team</dt><dd><a href="#play-formations">Battle formations</a><a href="#play-sparring">Floor Sparring and sharing teams</a></dd></div>
+<div><dt>Learn battle controls</dt><dd><a href="#play-hands">Extra hands</a><a href="#play-dice">Additional dice</a><a href="#play-keywords">Additional keywords</a><a href="#play-ui">Interface and tooltips</a></dd></div>
+</dl>
+<h2>Feature settings</h2>
+<ol>
+<li>Launch the game with mods. Load Device Of Hermes first, followed by B.E.P Fairy Tech Util, then any compatible content mods. Disable older standalone versions of features included in Util.</li>
+<li>Press <kbd>N</kbd> in the Library and open Feature settings. All features start enabled. Base and Extra menu stay enabled.</li>
+<li>Check the features you want and restart the game. The game also enables their prerequisites. For example, Inscribed receptions requires Page inscription and fusion.</li>
+</ol>
+<p>With Mod manuals enabled, press <kbd>F1</kbd> and select the <strong>B.E.P Mods</strong> tab. Choose a category and a topic, then use the arrows to turn the pages.</p>
+<h2>If a button is missing</h2>
+<p>Close any equipment screens or reception preparation panels and return to the Library’s main screen. During exploration, the menu only shows Feature settings and Page Exploration Battle. Choose Page Exploration Battle again to return to the campaign and access the other features.</p>
+<p>The available receptions, shop items and extra hands depend on the active content mods. Check that their required features are still enabled after changing your settings.</p>
+<h2>Moving a save</h2>
+<p>Close the game and back up both your game saves and the <code>B.E.P Fairy Tech Util</code> folder next to them. On Windows, the default location is <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code>. The game needs both parts to restore exploration inventories, formations and shop data.</p>
+`
+  },
+  {
+    id: "play-exploration",
+    title: "Page Exploration Battle",
+    html: `
+<p>Receive randomly generated guests and collect their key pages and combat decks. Start with nine basic combat pages, refit your librarians after each victory and <a href="#play-loot">move your favorite finds to the campaign</a>.</p>
+<h2>Start your first reception</h2>
+<ol>
+<li>Make sure Page Exploration Battle, Additional dice and Additional keywords are enabled in <a href="#play-start">Feature settings</a>. Press <kbd>N</kbd> in the Library and choose Page Exploration Battle.</li>
+<li>Each unlocked floor has five exploration librarians. Use the list on the right to check their equipment. Exploration has its own inventories, equipment and saved decks. Passive attribution and shop accessories are unavailable here.</li>
+<li>Open Invitation, choose Canard for your first run and select Start challenge. You need no books. Select your librarians in preparation and start the reception.</li>
+<li>After winning, check the results for your new pages. Select a librarian on the right to equip a key page and build the next deck from basic pages and your finds.</li>
+</ol>
+<p><strong>To return to the campaign</strong>, press <kbd>N</kbd> in the exploration library and choose Page Exploration Battle again. Your collection and the win count for each threat level carry over to your next visit.</p>
+<h2>Choose a threat level</h2>
+<p>Guest stats and passives vary with the threat level. The multipliers below affect guest HP and Stagger Resist during the reception. The key pages you collect retain their base stats.</p>
+<table>
+<thead><tr><th scope="col">Threat level</th><th scope="col">Regular guests</th><th scope="col">HP and Stagger Resist</th><th scope="col">What changes</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 · Canard</th><td>1–3</td><td>×1</td><td>Melee pages, normal and counter dice</td></tr>
+<tr><th scope="row">2 · Urban Myth</th><td>2–3</td><td>×1</td><td>Same range and dice as Canard</td></tr>
+<tr><th scope="row">3 · Urban Legend</th><td>3–4</td><td>×1</td><td>Ranged pages</td></tr>
+<tr><th scope="row">4 · Urban Plague</th><td>3–5</td><td>×1</td><td><a href="#play-dice">Additional dice</a>, including coins</td></tr>
+<tr><th scope="row">5 · Urban Nightmare</th><td>3–5</td><td>×1.2</td><td>Mass attacks on Limited and Objet d'art pages</td></tr>
+<tr><th scope="row">6 · Star of the City</th><td>3–5</td><td>×1.5</td><td>Limited and Objet d'art key pages have a 50% chance to start with 4 Light.</td></tr>
+<tr><th scope="row">7 · Impuritas Civitatis</th><td>3–5</td><td>×2</td><td>Same options as Star of the City, with tougher guests</td></tr>
+</tbody>
+</table>
+<h2>After ten wins at one level</h2>
+<p>Win ten regular receptions at the same level to turn its icon red and reveal <strong>BOSS</strong>. Each level keeps its own count. A loss leaves your progress intact, and you can play another level before returning to the boss.</p>
+<figure><a href="assets/play/exploration-boss.png"><img src="assets/play/exploration-boss.png" width="1600" height="900" loading="lazy" alt="The Japanese Invitation panel shows red BOSS markers for Canard and Star of the City. Star of the City is selected."></a><figcaption>At Star of the City, the two escorts have 1.5 times their base HP and Stagger Resist. The boss has three times its base values.</figcaption></figure>
+<p>The next reception at that level has one boss with an Objet d'art key page and two escorts. The boss doubles the usual HP and Stagger Resist for the level. Its combat pages have 1.5 times the usual point budget.</p>
+<p class="tip"><strong>You can back out of preparation and keep the boss available.</strong> Starting the battle resets that level’s counter. Win or lose, you need another ten regular wins to trigger the next boss.</p>
+<p>See <a href="#play-loot">Exploration rewards, sales and transfers</a> for ways to use your new pages.</p>
+`
+  },
+  {
+    id: "play-loot",
+    title: "Exploration rewards, sales and transfers",
+    html: `
+<p>Win a <a href="#play-exploration">Page Exploration Battle</a> to receive every guest’s key page and full deck, including copies they never played.</p>
+<h2>Manage your collection</h2>
+<p>Open the key page or combat page inventory in exploration. Check the selection in the confirmation dialog before choosing Yes.</p>
+<table>
+<thead><tr><th scope="col">Control</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">Hover and press <kbd>Z</kbd></th><td>Move one copy to the campaign. Equip it there or use it for <a href="#play-inscription">inscription</a> or <a href="#play-fusion">key page fusion</a>.</td></tr>
+<tr><th scope="row">Hover and press <kbd>Ctrl</kbd></th><td>Sell one copy for PP.</td></tr>
+<tr><th scope="row">Filter the list and press <kbd>Shift</kbd> + <kbd>Ctrl</kbd></th><td>Sell all eligible matches, including those off screen. Check the total number of copies and PP before confirming.</td></tr>
+</tbody>
+</table>
+<p class="tip"><strong>Transfers are one-way.</strong> Your exploration inventory loses one copy and you cannot move it back. Keep Page Exploration Battle, Additional dice and Additional keywords enabled when loading this save. Crafting also requires Page inscription and fusion.</p>
+<p>Starting key pages, basic combat pages, equipped key pages and combat pages in decks are protected. Moving or selling a key page returns its deck to the exploration inventory.</p>
+<figure><a href="assets/play/exploration-transfer.png"><img src="assets/play/exploration-transfer.png" width="1600" height="900" loading="lazy" alt="Japanese confirmation dialog after pressing Z over a key page in exploration."></a><figcaption>To bring the combat pages from that deck along, transfer them separately from the combat page list.</figcaption></figure>
+<h2>Capacity and PP</h2>
+<p>You can hold <strong>1,000 key pages and 1,000 combat pages</strong> in exploration. Equipped finds count toward the limits. Starting equipment is exempt. The results show how many excess rewards you lost. Leave space for three key pages and 27 combat pages before a boss battle to keep every reward.</p>
+<p>Each Paperback sells for 1 PP, Hardcover for 2 PP, Limited for 5 PP and Objet d'art for 10 PP. If the <a href="#play-shop">shop</a> is disabled, you receive pending sale proceeds the next time you enter exploration after enabling it.</p>
+<p>With the shop enabled you also earn PP on victory. Add up the sale value of all guests’ combat decks, including duplicates, and multiply by the threat level (1–7). At Urban Legend, decks worth 40 PP earn you 120 PP in addition to the pages.</p>
+<h2>Which pages should I keep?</h2>
+<p>Higher threat levels, Light costs and rarities allow more points for dice and abilities. A guest can carry up to three copies of a Paperback or Hardcover, two of a Limited page and one of an Objet d'art page.</p>
+<ul>
+<li><strong>Limited and above</strong> add 100 possible dice, 50 conditional abilities such as Singleton and 50 abilities with <a href="#play-keywords">Reminiscence</a>. To activate Singleton, build a deck with no duplicate combat pages.</li>
+<li><strong>Objet d'art</strong> adds another 100 dice and 50 special effects, including destroying an opposing die or reusing an attack die that hit. Each special effect can trigger once per play.</li>
+</ul>
+<p>These options depend on the combat page’s own rarity. Threat level, range and point limits still apply. Pages collected from a boss keep their rolled dice and effects.</p>
+`
+  },
+  {
+    id: "play-shop",
+    title: "Shop and Accessories",
+    html: `
+<p>Sell spare Combat Pages and accessories for PP to spend on new equipment. After clearing the Rats’ reception, press <kbd>N</kbd> in the Library and open <strong>Shop</strong>. Your available PP appears at the top right.</p>
+<h2>Earn PP by selling pages</h2>
+<p>On the Sell tab, select an unequipped Combat Page or accessory. Enter a quantity or adjust it with + and −, then select <strong>Sell for</strong> the displayed PP total at the bottom right. The shop does not accept basic pages or Key Pages. To sell a Key Page you found in exploration, use the <a href="#play-loot">exploration inventory</a> before transferring it.</p>
+<table>
+<thead><tr><th scope="col">Rarity</th><th scope="col">Paperback</th><th scope="col">Hardcover</th><th scope="col">Limited</th><th scope="col">Objet d’art</th></tr></thead>
+<tbody><tr><th scope="row">Per copy</th><td>1 PP</td><td>2 PP</td><td>5 PP</td><td>10 PP</td></tr></tbody>
+</table>
+<p>For a bulk sale, filter by name or effect, threat level, or source mod. Choose <strong>Sell all matching pages</strong> to include every matching copy, even those off screen. <strong>With no filters, this includes everything you can sell.</strong> Check the number of copies and total PP before choosing Yes.</p>
+<h2>Unlock and buy items</h2>
+<ol>
+<li>On the Buy tab, hover over an item to read its effect. More items appear as the Library progresses.</li>
+<li>Select a greyed-out item to see the required Combat Pages at the bottom. Sell one copy of each listed page in this shop to unlock the item.</li>
+<li>Select an item and choose <strong>Buy one</strong>. For example, Backstreet Grip costs 50 PP. Choose Back to close the shop and save the trades from this visit.</li>
+</ol>
+<figure><a href="assets/play/Shop.png"><img src="assets/play/Shop.png" width="1600" height="900" loading="lazy" alt="The shop’s Buy tab with the PP balance at the upper right."></a><figcaption>Check the price below each item. The example shows the Japanese interface.</figcaption></figure>
+<h2>Equip an accessory</h2>
+<p>Open a librarian’s Combat Pages and click the + at the bottom right of the deck. Choose an accessory for the equipped Key Page. Each Key Page has one accessory slot in addition to its nine Combat Pages. Click the occupied slot to swap accessories or choose <strong>Unequip</strong> to return one to your inventory.</p>
+<p>Accessories activate automatically when their conditions are met. During a reception, select a librarian or guest and hover over their accessory beside the Abnormality Pages to check its effect and conditions.</p>
+`
+  },
+  {
+    id: "play-inscription",
+    title: "Page Inscription",
+    html: `
+<p>Combine two Combat Pages into one that carries both page effects. After clearing the Rats’ reception, press <kbd>N</kbd> in the Library or click the ellipsis below Credenza. Choose <strong>Page Inscription</strong> from the extra menu.</p>
+<h2>Choose the base and material</h2>
+<ol>
+<li>On the Create tab, select the base and then the material from the list on the right. The result keeps the base’s Light cost. The material’s original cost must be no higher than the base’s.</li>
+<li>Choose how to handle the dice. To change a die, select one die from each page.</li>
+<li>Check the preview in the center and select <strong>Consume 2 pages and create</strong>. Leave the name blank to generate one automatically.</li>
+</ol>
+<table>
+<thead><tr><th scope="col">Option</th><th scope="col">Dice on the finished page</th></tr></thead>
+<tbody>
+<tr><td>Keep dice</td><td>Keep all the base dice and their effects.</td></tr>
+<tr><td>Replace die</td><td>Replace the selected base die with the material die, including its effects.</td></tr>
+<tr><td>Add effect</td><td>Add the material die’s effect to the base die. The base die keeps its type and roll range.</td></tr>
+</tbody>
+</table>
+<p>Remove the ingredients from your decks first. Basic pages and existing inscriptions are ineligible. Using the same page twice takes two copies. After the true ending, check <strong>Forbidden Page (unrestricted)</strong> to use a higher-cost material and create a Forbidden Page.</p>
+<figure><a href="assets/play/PageAppend-English.png"><img src="assets/play/PageAppend-English.png" width="1600" height="900" loading="lazy" alt="Inscription screen with the ingredients on the left and available pages on the right."></a><figcaption>Check the dice and inherited effects in the central preview before spending the pages.</figcaption></figure>
+<h2>Duplicate or delete an inscription</h2>
+<p>The Created tab holds up to 100 designs. Select <strong>Consume original pages to duplicate</strong> to spend the same two ingredients for another copy. The design stays on the list even if you have no copies left.</p>
+<p><strong>Delete this page → Confirm deletion removes every copy.</strong> This includes duplicates in your inventory, equipped decks and saved decks. Deleting a design frees one slot. You do not get the ingredients back.</p>
+`
+  },
+  {
+    id: "play-fusion",
+    title: "Key Page Fusion and Extended Attribution",
+    html: `
+<p>Fuse two Key Pages to choose which innate passives to keep and transfer one resistance. After the true ending, Extended Attribution gives you a separate allowance for extra passives alongside standard attribution.</p>
+<h2>Fuse two Key Pages</h2>
+<ol>
+<li>After clearing the Rats’ reception, press <kbd>N</kbd> in the Library and open <strong>Key Page Fusion</strong>. Choose the base on the left and a material in the center. Unequip and unlock both pages and remove any attributions involving them.</li>
+<li>For an optional legacy, select a Combat Page with a page effect on the right. The legacy adds that effect to every Combat Page the wearer uses. Select <strong>Next</strong> to continue with or without a legacy.</li>
+<li>To transfer a resistance, select one of the six slots on the left. Select it again to undo the choice. Switch between Base and Material in the center to choose the innate passives you want to keep.</li>
+<li>Check the result and its name on the right, then select <strong>Fuse</strong> and confirm.</li>
+</ol>
+<p>Standard fusion gives you <strong>30 points</strong> for passives and the legacy combined. A legacy costs twice the Combat Page’s original Light cost plus two. A 3-cost page takes 8 points, leaving 22 for passives.</p>
+<p>Standard fusion adds 10% of the material’s combined HP and Stagger Resist to the base’s HP. After the true ending, <strong>Forbidden Page (unrestricted)</strong> adds half the material’s HP and half its Stagger Resist to the matching stats instead. It also removes the point limit and lets you use <a href="#play-inscription">inscribed Combat Pages</a> for legacies.</p>
+<figure><a href="assets/play/CorePageFusion-English.png"><img src="assets/play/CorePageFusion-English.png" width="1600" height="900" loading="lazy" alt="Key Page Fusion showing the resistance choices and innate passives."></a><figcaption>The preview on the right shows the selected resistance and passive abilities.</figcaption></figure>
+<h2>Recover both Key Pages</h2>
+<p>Unequip the fused page and remove any standard or extended attributions involving it. Open <strong>Book → Key Page → Fused Pages</strong> and select it. Check both names and choose Yes to recover the base and the material. <strong>The Combat Page spent on a legacy is lost.</strong></p>
+<h2>Use Extended Attribution</h2>
+<p>Open the attribution menu on the receiving Key Page and choose <strong>Extended Attribution</strong>. Add up to four donors on the right, select up to 12 points of passives in the center, then choose Confirm. You cannot select duplicate passives or passives that conflict with one of the same type.</p>
+<p>The extra passives activate when the wearer reaches <strong>Emotion Level 3</strong> in a reception. To equip a donor again, click the × beside its name here and confirm.</p>
+`
+  },
+  {
+    id: "play-chain",
+    title: "Endless Inscriptions",
+    html: `
+<p>See how many Acts one floor can survive against guests wielding inscribed Combat Pages. This challenge costs no invitation books.</p>
+<h2>Start from the invitation map</h2>
+<ol>
+<li>Enable <strong>Inscribed receptions</strong> in the feature settings. This also enables <a href="#play-inscription">Page Inscription</a>. Restart the game if you change the settings.</li>
+<li>Once you reach Chapter 7, Impuritas Civitatis, open the invitation map. Select <strong>Endless Inscriptions</strong> to the right of the Hana Association and send the invitation. The challenge is unavailable during the Reverberation Ensemble’s first assault on the individual floors.</li>
+<li>Choose one floor and up to five librarians, then start the reception. After each win, the survivors carry their Emotion Levels into the next Act.</li>
+</ol>
+<h2>How the opposition grows</h2>
+<table>
+<thead><tr><th scope="col">Acts</th><th scope="col">Guests</th></tr></thead>
+<tbody>
+<tr><td>1–4</td><td>1</td></tr>
+<tr><td>5–9</td><td>2</td></tr>
+<tr><td>10–19</td><td>3</td></tr>
+<tr><td>20–29</td><td>4</td></tr>
+<tr><td>30 onward</td><td>5</td></tr>
+</tbody>
+</table>
+<p>In Act 1, the guest starts with 200 base HP and 100 Stagger Resist. Each stat grows by 5 per Act. Guests with Speed III appear from Act 3 onward. Their decks can include copies of your own inscriptions. You keep the originals.</p>
+<h2>Track your streak</h2>
+<p>If both sides fall in the same Act, it does not count as a win. Guests drop no books. At the end of the run, you’ll see your wins and personal best. Each new attempt starts at Act 1.</p>
+`
+  },
+  {
+    id: "play-raid",
+    title: "Raid Battles",
+    html: `
+<p>Bring up to five librarians from each of two floors into the same battle, for a team of up to ten. After clearing the Rats’ reception, press <kbd>N</kbd> in the Library and open <strong>Raid Battles</strong>. You spend no invitation books.</p>
+<figure><a href="assets/play/RaidList.png"><img src="assets/play/RaidList.png" width="1450" height="700" loading="lazy" alt="Raid list with one available battle and two locked entries."></a><figcaption>Choose a locked entry to see its prerequisites. The example shows the Japanese interface.</figcaption></figure>
+<h2>Choose the main and sub floors</h2>
+<ol>
+<li>Pick a reception from the list. If it is locked, clear the prerequisite raids listed in its row. You need two eligible floors to deploy.</li>
+<li>In the center of the preparation screen, left-click an emblem to set the main floor and right-click one to set the sub floor. Choosing the emblem assigned to the other role swaps the two.</li>
+<li>The main floor’s librarians appear in the upper row on the right, with the sub floor’s below. Select a portrait to check equipment and decks, then start the reception at the top of the screen.</li>
+</ol>
+<p>Assign Combat Pages to both teams on the main floor’s stage. If the HP bars on the right cover a back-row Speed die, hover over the bars to move them aside.</p>
+<h2>Emotion Coins and page choices</h2>
+<p>Each living librarian gains extra Emotion Coins at the start of each Scene, up to the usual cap. The raid also determines how you choose Abnormality and E.G.O pages.</p>
+<table>
+<thead><tr><th scope="col">Raid</th><th scope="col">Extra coins per librarian</th><th scope="col">When offered a page</th></tr></thead>
+<tbody>
+<tr><td>Xiao, Distorted Yan</td><td>1</td><td>Use Switch above Hide to compare the floors’ offers. Pick one page in total.</td></tr>
+<tr><td>The Black Silence</td><td>2</td><td>Pick one page from the main floor, then one from the sub floor. If only one floor has candidates, take one from that floor.</td></tr>
+</tbody>
+</table>
+<p>Both floors share the E.G.O pages you acquire. Survivors from the same two floors continue to the next Act. Winning the final Act marks the raid as Cleared on the list.</p>
+<p>Raid Battles temporarily disappears from the extra menu during the Reverberation Ensemble’s first assault on the individual floors.</p>
+`
+  },
+  {
+    id: "play-sparring",
+    title: "Floor Sparring",
+    html: `
+<p>In the Library, press <kbd>N</kbd> and open <strong>Floor Sparring</strong> to test a formation against your own librarians. Sparring costs no books and grants no rewards or reception clears.</p>
+<h2>Face one of your floors</h2>
+<ol>
+<li>Set up the opposing floor in the Library. Equip any shop accessories before opening Floor Sparring. You can inspect them during preparation.</li>
+<li>Choose the <strong>opposing floor</strong> first. The number beside each floor counts the librarians who can participate. Your opponents keep the lineup they had at the moment you chose them.</li>
+<li>In reception preparation, select your own floor and librarians, then click <strong>Begin Stageplay</strong>. You can pick the same floor to face a copy of your own team.</li>
+</ol>
+<p>Opponents have access to the Abnormality and E.G.O pages their floor has unlocked. Enable <strong>Page inscription and fusion</strong> to include fused pages and extended attributions. With <strong>Library shop</strong> enabled, equipped accessories apply to both sides. Equipment used by opponents leaves your inventory untouched.</p>
+<h2>Fight a formation shared by another player</h2>
+<ul>
+<li><strong>To share a formation,</strong> choose <strong>Export</strong>, pick a floor and review the required mods and features. Add any other mods with <strong>+</strong>, then click <strong>Save as…</strong>. Send the formation file together with the list copied to your clipboard.</li>
+<li><strong>To face a shared formation,</strong> enable the listed mods and features and restart the game. Open <strong>Floor Sparring</strong> → <strong>Import</strong> and select the file. The imported pages and equipment are available only to the opponents in that match.</li>
+</ul>
+`
+  },
+  {
+    id: "play-formations",
+    title: "Battle formations",
+    html: `
+<p>In the Library, press <kbd>N</kbd> and open <strong>Battle Formations</strong> to save a floor’s Key Pages, Combat Page decks and passive attributions together. All floors share 100 slots.</p>
+<h2>Save and load a formation</h2>
+<ol>
+<li>Select the floor on the left and check the librarians at the top. Each screen shows five slots. Use <strong>Previous</strong> and <strong>Next</strong> or <kbd>Page Up</kbd> and <kbd>Page Down</kbd> to move between screens.</li>
+<li>Enter a name in an empty slot and click <strong>Save</strong>. Names can be up to 64 characters. Leave the name blank in a new slot to use the floor name. The game asks before overwriting a formation.</li>
+<li>Select the destination floor on the left and click <strong>Load</strong> beside the saved formation. Equipment goes to librarians in roster order, even when you choose a different floor.</li>
+</ol>
+<p><strong>Save any lineup you want to keep in another slot before loading.</strong> Loading takes effect immediately and can move a Key Page from another floor. If you lack pages or a librarian’s equipment is locked, the completion message identifies the librarians whose equipment could not be changed.</p>
+<h2>Unequip several librarians at once</h2>
+<p>Choose <strong>Unequip this floor</strong> or <strong>Unequip all floors</strong> and confirm the selection. For eligible librarians, this removes attributions, empties editable decks and restores default Key Pages. Your saved formations remain available.</p>
+`
+  },
+  {
+    id: "play-receptions",
+    title: "Reception list and custom reception storylines",
+    html: `
+<p>Open <strong>Invitation</strong> in the Library to choose a reception by name. If a mod adds a custom storyline, you can also open its map from a chapter heading.</p>
+<h2>Send an invitation from the list</h2>
+<ol>
+<li>On the regular story map, press <kbd>Tab</kbd> or click the invitation icon near the upper right to open <strong>Reception List</strong>. Press <kbd>Tab</kbd> again to close it.</li>
+<li>Expand a chapter or mod name and pick a reception. Each base game chapter groups its entries under Story and General invitations.</li>
+<li>Picking a story reception selects it on the map. For a general invitation, the game finds a matching set of books in your inventory and fills the slots. Check the addressee and books before choosing <strong>Send Invitation</strong>.</li>
+</ol>
+<p>A listed reception may require books you don’t have. If the game can’t fill the slots, check the message for missing books or a problem with the combination.</p>
+<h2>Follow a custom storyline</h2>
+<p>A switch appears beside the chapter heading once you reach the required chapter and meet the mod’s conditions. These can include obtaining a particular book or clearing another reception.</p>
+<ol>
+<li>Click the switch to open the custom map. Expand a reception icon and select a stage. You can also select unlocked stages from <strong>Reception List</strong>.</li>
+<li>Use the button on the right, usually labeled <strong>Start reception</strong>, to enter preparation. Starting from a custom map costs no invitation books.</li>
+<li>Click the chapter switch to return to the regular map. You can also cancel once to close an expanded stage list and again to return.</li>
+</ol>
+<p>Each storyline tracks its own victories, even when the same reception appears elsewhere. To unlock the next stage, beat the previous one on that map and meet any additional requirements.</p>
+`
+  },
+  {
+    id: "play-ui",
+    title: "Interface and keyword descriptions",
+    html: `
+<p>Open a Combat Page’s details in the Library or hover over a page in your hand during battle. Keyword descriptions appear beside the page.</p>
+<h2>Read a page’s effects</h2>
+<ul>
+<li><strong>Interface</strong> shows keywords for special page effects added by mods.</li>
+<li><strong>Keyword description fix</strong> gathers keywords from the page and its dice, showing each entry once. On inscribed pages, you can also check effects that share a single die.</li>
+</ul>
+<p>When there are five or more entries, the descriptions form columns of four. Near a screen edge, they can move to the other side of the page or shrink to fit.</p>
+<h2>If an explanation is missing</h2>
+<p>In the Library, press <kbd>N</kbd>, open <strong>Feature settings</strong>, enable both features above and restart the game. Some entries may still be missing if the mod that adds the effect supplies no description.</p>
+`
+  },
+  {
+    id: "play-hands",
+    title: "Extra hands",
+    html: `
+<p>During a reception, click the <strong>hexagon above the E.G.O toggle</strong> to see pages stored outside your librarian’s normal hand. The button appears only when the librarian you’re viewing has at least one page in an extra hand.</p>
+<h2>Switch hands</h2>
+<ol>
+<li>Select a librarian and click the hexagon. The number at the bottom right of each icon is the number of pages in that hand. Scroll up or down to see more hands.</li>
+<li>Click an icon to open that hand. A gold outline marks the current hand. If its pages don’t all fit on screen, use the ‹ and › arrows to browse them.</li>
+<li>To return to your normal hand, open the hexagon and click the same icon again. Switching hands while aiming a page cancels the current targeting selection.</li>
+</ol>
+<figure><a href="assets/play/ExtendedHands.png"><img src="assets/play/ExtendedHands.png" width="620" height="565" loading="lazy" alt="Hexagonal hand selector with page counts above the E.G.O button."></a><figcaption>Check the number at the bottom right of each icon. All three hands in this example contain one page each.</figcaption></figure>
+<h2>Playable and waiting pages</h2>
+<p>Assign playable pages to Speed dice as usual. Cancelling an assignment returns the page to its original hand. Each hand has its own rules for playing pages, switching faces with Choice, and using Incineration.</p>
+<p>For example, with Additional keywords enabled, a page with [Reminiscence] moves to the Reminiscence hand after use. A 2 on the hand icon means two pages are waiting. The number above each page shows how many Scenes remain until it returns. While waiting, pages cannot be played, flipped or burned.</p>
+`
+  },
+  {
+    id: "play-dice",
+    title: "Additional dice",
+    html: `
+<p>Check the colors and symbols on a Combat Page before choosing a target. A sparkling gold die can beat a high roll in a clash. A purple die hits at full strength when you can make a one-sided attack.</p>
+<h2>Identify special dice</h2>
+<table>
+<thead><tr><th scope="col">Appearance</th><th scope="col">How it works</th></tr></thead>
+<tbody>
+<tr><th scope="row">Green Retained die</th><td>Win a clash or land a hit to keep this die after use. It joins the end of its owner’s dice queue the next time they clash or receive a one-sided attack this Scene. Making a one-sided attack keeps it in reserve. You lose it if it’s destroyed or the Scene ends.</td></tr>
+<tr><th scope="row">Sparkling gold Guaranteed Win die</th><td>This die wins regardless of the rolls. A Slash roll of 2 beats an ordinary attack die’s 9 and hits with 2. Mass Attacks and clashes between two Guaranteed Win dice follow the usual rules.</td></tr>
+<tr><th scope="row">Gray Linked die</th><td>Win or lose, this die passes its abilities to allied Linked dice rolled later this Scene. The original triggers still apply. Identical abilities stack, but rerolling the same die adds no extra copy.</td></tr>
+<tr><th scope="row">Purple Subtractive die</th><td>A 7 beats a 4 and hits with the difference, 3. The reduced roll is at least 1. Subtract only once against Block. A one-sided attack keeps the full 7.</td></tr>
+</tbody>
+</table>
+<h2>Read a red Coin</h2>
+<p>A Coin starts from the preceding die’s roll on the same page before buffs or Power modifiers. A missing or negative roll counts as 0. With [Base Power X], the first Coin on the page always starts at X.</p>
+<p>Heads applies the printed modifier. Tails adds zero. The Coin’s own Power applies either way. With a previous natural roll of 7 and 3 Strength, a +2 attack Coin rolls 12 on heads or 10 on tails. Changes to minimum and maximum rolls have no effect. Rerolls use the same starting value.</p>
+<p>Heads starts at 50%. Each excess Positive Emotion Coin on the user adds 4 percentage points, and each excess Negative subtracts 4, within 10–90%. When a page with at least one flip finishes, count all flips, including rerolls. Gain one Positive Emotion Coin if heads tie or win, or one Negative if tails win.</p>
+<figure><a href="assets/play/Coin.png"><img src="assets/play/Coin.png" width="345" height="277" loading="lazy" alt="A Combat Page with red Coins and gold Resonance Coins."></a><figcaption>The signed number beside a Coin applies on heads.</figcaption></figure>
+<h2>Resonance and gold Coins</h2>
+<p>The two numbers below the Emotion gauge are shared by your side. Both reset at the start of each Scene.</p>
+<ul>
+<li><strong>Yellow (Resonance)</strong> counts heads this Scene. [Resonance X] checks for at least X heads, including the current flip. Tails can trigger it if you’ve already reached X. A timing such as On Use or On Hit checks the count at that moment.</li>
+<li><strong>Red</strong> stores positive modifiers from normal Coin heads. A +3 adds 3. A −1 still adds one to yellow but leaves red unchanged. On heads, a gold Resonance Coin adds its own modifier and spends the entire red total to boost the roll. Tails saves the total for later.</li>
+</ul>
+`
+  },
+  {
+    id: "play-keywords",
+    title: "Additional keywords",
+    html: `
+<p>Look for [Choice] or [Incineration] on pages in your hand before assigning them. If the current face has both, press <kbd>Tab</kbd> to burn the page or <kbd>Shift</kbd>+<kbd>Tab</kbd> to switch faces.</p>
+<h2>Hand and deck controls</h2>
+<table>
+<thead><tr><th scope="col">Context</th><th scope="col">Controls and results</th></tr></thead>
+<tbody>
+<tr><th scope="row">Choice</th><td>During page assignment, hover over a page in hand and press <kbd>Tab</kbd> to switch to the next face’s abilities and dice. Cost changes and applied effects carry over.</td></tr>
+<tr><th scope="row">Incineration X</th><td>Select or hover over the page in hand and press <kbd>Tab</kbd> to spend X Light, discard the page and trigger its effect. Light reserved for other pages is unavailable. If you cannot pay, the page stays in hand. Playing it normally or discarding it another way won’t trigger Incineration.</td></tr>
+<tr><th scope="row">Deck building</th><td>View a page’s details and hold <kbd>Tab</kbd> to preview its alternate face or evolution. If it has both, hold <kbd>Tab</kbd> for Evolution or <kbd>Shift</kbd>+<kbd>Tab</kbd> for Choice.</td></tr>
+</tbody>
+</table>
+<p>A red frame marks a <strong>Banned</strong> page. You can equip one per deck across all titles. Remove it before equipping another. Loading a preset with two or more Banned pages leaves your current deck intact.</p>
+<h2>When does a page return?</h2>
+<ul>
+<li><strong>Reminiscence X</strong> returns the same copy to your hand X Scenes later. Play [Reminiscence 2] in Scene 1 to get it back at the start of Scene 3. The librarian’s status counts waiting pages. With Extra hands enabled, click the hexagon and open Reminiscence to see each countdown.</li>
+<li><strong>Evolution X</strong> gives you the evolved page at the start of the next Scene after you play the same copy X times. Each copy tracks uses separately. Discards and cancelled assignments don’t count. Your original deck returns after the reception.</li>
+</ul>
+<figure><a href="assets/play/Reminiscence.png"><img src="assets/play/Reminiscence.png" width="710" height="396" loading="lazy" alt="A page with Reminiscence 2 and a Japanese tooltip explaining when it returns."></a><figcaption>The number above the page shows the Scenes remaining. Use <a href="#play-hands">Extra hands</a> to inspect waiting pages.</figcaption></figure>
+<h2>Engage several opponents with Group Combat</h2>
+<p>[Group Combat X] targets your main opponent and one Speed die on each of up to X others. Select or hover over your librarian’s assigned Speed die and press <kbd>Tab</kbd> to cycle the secondary targets marked by dashed lines.</p>
+<p>Your librarian rolls each die once before the opponents roll. That result applies to the main target first, then each secondary target. When an opponent runs out of dice, further attacks against them are one-sided.</p>
+<h2>Status effects on dice</h2>
+<ul>
+<li><strong>Instant X</strong> adds one cyan Speed die for the Scene. Assign a page with a current cost of X or less. Two stacks of Instant 1 let you assign a page costing up to 2 to that single extra die.</li>
+<li><strong>Poison X</strong> lowers each offensive or defensive die’s minimum by X, down to 1. Each roll deals X damage to the user, then halves Poison, rounding down. With 5 stacks, take 5, 2 and 1 damage before Poison wears off. Speed dice are unaffected. Remaining stacks carry over to the next Scene.</li>
+</ul>
+`
+  }
+];

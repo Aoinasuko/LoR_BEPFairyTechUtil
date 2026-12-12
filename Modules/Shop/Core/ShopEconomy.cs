@@ -149,15 +149,15 @@ namespace BEPLibraryShop
             session?.State.Slots.Remove(book);
         }
 
-        internal static int SalePrice(Rarity rarity)
+        internal static int SalePrice(Rarity rarity) => BEPFTU.Base.ExplorationServices.SalePrice(rarity);
+
+        internal static void DepositExplorationPoints(int amount)
         {
-            switch (rarity)
-            {
-                case Rarity.Uncommon: return 2;
-                case Rarity.Rare: return 5;
-                case Rarity.Unique: return 10;
-                default: return 1;
-            }
+            if (session != null || busy || amount <= 0)
+                throw new InvalidOperationException("Invalid exploration settlement.");
+            var next = ShopSave.Current.Copy();
+            next.Points = checked(next.Points + amount);
+            ShopSave.Persist(next);
         }
 
         private static bool Tradable(DiceCardXmlInfo card) => card != null && !card.isError && card.optionList != null &&

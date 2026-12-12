@@ -35,8 +35,11 @@ window.BEPDocs["xml-en"] = [
 <pre><code>&lt;Feature id="PageAppendReception" dll="BEPFTU.PageAppendReception.dll"
          requires="PageAppend" jp="ページ合成連戦" en="Inscribed receptions"/&gt;</code></pre>
 <p>The root is <code>&lt;Features version="1"&gt;</code>. Each <code>Feature</code> has a unique <code>id</code> and <code>dll</code>. <code>jp</code> and <code>en</code> are display names. <code>required</code> defaults to <code>false</code>. <code>requires</code> accepts space- or comma-separated feature IDs. Base and ExtraMenu are mandatory. ExtraManual requires ExtraMenu, and PageAppendReception requires PageAppend.</p>
+<p>SimulationBattle requires ExtraMenu. <a href="#play-exploration">Page Exploration Battle</a> (PageExplorationBattle) requires ExtraMenu, ExtraDice and ExtraKeyword. See <a href="#play-start">Gameplay features</a> for in-game controls.</p>
+<h3>Exploration page generation</h3>
+<p>Open <code>BEPFTU.PageExplorationBattle/</code> in the Util distribution. The files <code>Dice.xml</code>, <code>PageEffects.xml</code> and <code>DiceEffects.xml</code> list dice, page effects and die effects respectively. Set <code>MinRarity="Rare"</code> for Limited and above, or <code>MinRarity="Unique"</code> for Objet d’art only. Changes apply to newly generated pages after restart. <a href="https://github.com/Aoinasuko/LoR_BEPFairyTechUtil/blob/main/Modules/PageExplorationBattle/Assets/BEPFTU.PageExplorationBattle/README.ja.md">See budgets and examples in Japanese ↗</a></p>
 <h3>Player settings and progress</h3>
-<p>All features are enabled on first launch. The player’s selection for the next launch is stored in <code>B.E.P Fairy Tech Util/Base/Features.xml</code> under the game’s save directory. Feature saves use <code>BattleFormation</code>, <code>PageAppend</code>, <code>Raid</code>, <code>Shop</code> and <code>Story</code>. The default Windows parent directory is <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code>.</p>
+<p>All features are enabled on first launch. The player’s selection for the next launch is stored in <code>B.E.P Fairy Tech Util/Base/Features.xml</code> under the game’s save directory. Feature saves use <code>BattleFormation</code>, <code>PageAppend</code>, <code>PageExplorationBattle</code>, <code>Raid</code>, <code>Shop</code> and <code>Story</code>. The default Windows parent directory is <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code>.</p>
 `
   },
   {

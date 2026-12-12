@@ -2,10 +2,14 @@
 
 Library of Ruina 向けの統合MODです。modid は `bep.fairytechutil`、前提MODは Device Of Hermes です。
 
-XML設定とC# APIの開発者向けドキュメントを公開しています。  
+各機能の遊び方、XML設定、C# APIを日本語と英語で紹介しています。
+
 [日本語のドキュメント](https://aoinasuko.github.io/LoR_BEPFairyTechUtil/?lang=ja) · [English documentation](https://aoinasuko.github.io/LoR_BEPFairyTechUtil/?lang=en)
 
+- [機能説明・ゲーム内の操作](https://aoinasuko.github.io/LoR_BEPFairyTechUtil/?lang=ja#play-start)
+- [ページ探索バトルの遊び方](https://aoinasuko.github.io/LoR_BEPFairyTechUtil/?lang=ja#play-exploration)
 - [導入・旧セーブの移行・使用機能設定](Package/README.ja.md)
+- [ページ探索バトルの生成設定](Modules/PageExplorationBattle/Assets/BEPFTU.PageExplorationBattle/README.ja.md)
 - [カスタム接待ストーリーラインのXMLガイド](Modules/CustomReceptionLine/Assets/Examples/CustomReceptionLine/README.ja.md)
 - [B.E.P Fairy Techの7接待を定義した例](Modules/CustomReceptionLine/Assets/Examples/CustomReceptionLine/StoryLines.xml)
 

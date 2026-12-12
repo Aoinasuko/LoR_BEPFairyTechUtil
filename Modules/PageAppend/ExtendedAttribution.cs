@@ -92,7 +92,7 @@ namespace BEPPageAppend
     internal static partial class ExtendedAttribution
     {
         private static readonly Dictionary<BookModel, AttributionDraft> Assigned = new Dictionary<BookModel, AttributionDraft>();
-        internal static bool HasData => Assigned.Count > 0;
+        internal static bool HasData => !BEPFTU.Base.ExplorationServices.Active && Assigned.Count > 0;
 
         internal static List<PassiveXmlInfo> GetPassives(BookModel target)
         {

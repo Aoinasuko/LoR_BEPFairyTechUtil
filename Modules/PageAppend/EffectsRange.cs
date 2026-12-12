@@ -58,6 +58,16 @@ namespace BEPPageAppend
             var from = source.Spec.Ranged;
             var to = result.Spec.Ranged;
             if (from == to) return;
+            // Transferred exploration scripts implement both hit callbacks and
+            // choose one from the live page's range. Translating an area donor's
+            // hit again on a melee or ranged base would apply it twice.
+            const string exploration = "BEPFTUExplorePage_";
+            if (source.Script?.StartsWith(exploration, StringComparison.Ordinal) == true)
+            {
+                if (to == CardRange.Instance && source.Script.StartsWith(exploration + "Use_", StringComparison.Ordinal))
+                    RangeEvents.GetOrCreateValue(ability).Events = RangeEvent.BattleUse;
+                return;
+            }
             var type = ability.GetType();
             var root = typeof(DiceCardSelfAbilityBase);
             var events = RangeEvent.None;

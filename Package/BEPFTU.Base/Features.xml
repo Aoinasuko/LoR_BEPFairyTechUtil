@@ -16,4 +16,5 @@
   <Feature id="Raid" dll="BEPFTU.Raid.dll" jp="レイドバトル" en="Raid battles"/>
   <Feature id="Shop" dll="BEPFTU.Shop.dll" jp="ショップ" en="Library shop"/>
   <Feature id="SimulationBattle" dll="BEPFTU.SimulationBattle.dll" requires="ExtraMenu" jp="模擬戦" en="Floor Sparring"/>
+  <Feature id="PageExplorationBattle" dll="BEPFTU.PageExplorationBattle.dll" requires="ExtraMenu,ExtraDice,ExtraKeyword" jp="ページ探索バトル" en="Page Exploration Battle"/>
 </Features>

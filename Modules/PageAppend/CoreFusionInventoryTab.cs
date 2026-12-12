@@ -26,7 +26,7 @@ namespace BEPPageAppend
         {
             get
             {
-                if (controller == null || tab == null) return false;
+                if (BEPFTU.Base.ExplorationServices.Active || controller == null || tab == null) return false;
                 var tabs = controller.CustomTabs;
                 int index = controller.GetCurrentIndex();
                 return tabs != null && index >= 0 && index < tabs.Length && tabs[index] == tab;

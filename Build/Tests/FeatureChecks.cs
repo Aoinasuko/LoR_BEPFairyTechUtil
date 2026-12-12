@@ -10,7 +10,7 @@ internal static class FeatureChecks
 {
     internal static readonly string[] Expected = {
         "Base", "ExtraMenu", "ExtraManual", "ExtraHand", "BattleFormation", "UI", "CustomReceptionLine",
-        "ReceptionList", "ExtraDice", "ExtraKeyword", "FixKeywordDesc", "PageAppend", "PageAppendReception", "Raid", "Shop", "SimulationBattle"
+        "ReceptionList", "ExtraDice", "ExtraKeyword", "FixKeywordDesc", "PageAppend", "PageAppendReception", "Raid", "Shop", "SimulationBattle", "PageExplorationBattle"
     };
 
     private static void Initialize(string manifest, string settings)
@@ -41,6 +41,10 @@ internal static class FeatureChecks
                 Program.Require(Expected.All(Features.IsActive), "A change took effect in the current session.");
                 Features.SetEnabled(feature.Id, true);
             }
+            Features.SetEnabled("ExtraDice", false);
+            Program.Require(!Features.IsEnabled("PageExplorationBattle"), "Exploration requires ExtraDice.");
+            Features.SetEnabled("PageExplorationBattle", true);
+            Program.Require(Features.IsEnabled("ExtraDice") && Features.IsEnabled("ExtraKeyword"), "Missing exploration prerequisites.");
             Features.SetEnabled("PageAppendReception", true);
             Features.SetEnabled("Shop", false);
             Features.SetEnabled("PageAppend", false);
@@ -64,6 +68,7 @@ internal static class FeatureChecks
             Program.Require(Features.IsEnabled("FixKeywordDesc") && !Features.IsEnabled("ExtraKeyword") && !Features.IsEnabled("Shop"),
                 "An existing selection should enable the new fix and preserve disabled features.");
             Program.Require(Features.IsEnabled("SimulationBattle"), "An older selection should enable sparring.");
+            Program.Require(!Features.IsEnabled("PageExplorationBattle"), "Exploration requires ExtraKeyword.");
             Features.SetEnabled("SimulationBattle", false);
             Features.SetEnabled("FixKeywordDesc", false);
             Features.SetEnabled("ExtraKeyword", true);

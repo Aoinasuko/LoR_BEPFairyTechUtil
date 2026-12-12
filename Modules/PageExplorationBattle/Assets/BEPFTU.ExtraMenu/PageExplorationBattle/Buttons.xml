@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ExMenu version="1">
+  <Button id="explore">
+    <Label><jp>ページ探索バトル</jp><en>Page Exploration Battle</en></Label>
+    <Icon>ArtWork/PageAppend.png</Icon>
+    <Action assembly="BEPFTU.PageExplorationBattle" type="BEPFTU.PageExplorationBattle.MenuActions" method="Toggle" visibleWhen="IsAvailable"/>
+  </Button>
+</ExMenu>

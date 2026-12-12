@@ -336,6 +336,16 @@ namespace BEPPageAppend
 
         internal static List<string> GetInscribedKeywords(DiceCardXmlInfo card, List<DiceBehaviour> dice)
         {
+            if (card == null || !Pages.TryGetValue(card, out _)) return null;
+            // The ordinary keyword pipeline supplies ExtraDice tooltips for
+            // copied traits. PageKeywords below adds every inscription source.
+            if (BEPKeywordSet.BattleFeatureHooks.Dice != null && (dice == null || ReferenceEquals(dice, card.DiceBehaviourList)))
+                return Singleton<BattleCardAbilityDescXmlList>.Instance.GetAbilityKeywords(card);
+            return SourceKeywords(card, dice ?? card.DiceBehaviourList);
+        }
+
+        private static List<string> SourceKeywords(DiceCardXmlInfo card, List<DiceBehaviour> dice)
+        {
             if (!Pages.TryGetValue(card, out var pages)) return null;
             var keywords = new List<string>(card.Keywords);
             var range = card.Spec.Ranged;
@@ -388,7 +398,7 @@ namespace BEPPageAppend
             [HarmonyPriority(Priority.Last)]
             private static void Postfix(DiceCardXmlInfo card, ref List<string> __result)
             {
-                var keywords = GetInscribedKeywords(card, card.DiceBehaviourList);
+                var keywords = SourceKeywords(card, card.DiceBehaviourList);
                 if (keywords != null) __result = __result.Union(keywords).ToList();
             }
         }

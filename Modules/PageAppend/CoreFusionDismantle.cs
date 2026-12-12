@@ -76,6 +76,9 @@ namespace BEPPageAppend
                 if (recipe.Forbidden) book.SetBp(recipe.OriginalBreak);
                 if (recipe.Resistance >= 0) SetResistance(book, recipe.Resistance, recipe.OriginalResistance);
                 RestoreInnatePassives(book);
+                // The donor was hidden during load. Its deserialized passive rows
+                // still lack the reserved data read by isExistGivePassive().
+                InitializePassiveReservations(material);
                 ((List<BookModel>)BookList.GetValue(inventory)).Add(material);
                 Recipes.Remove(book.instanceId);
                 restorePruned = CompositionStore.PruneHidden();

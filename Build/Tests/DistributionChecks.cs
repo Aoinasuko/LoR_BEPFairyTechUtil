@@ -24,7 +24,9 @@ internal static class DistributionChecks
         var expectedDlls = new HashSet<string>(FeatureChecks.Expected.Select(id => "BEPFTU." + id + ".dll"), StringComparer.OrdinalIgnoreCase);
         const string worker = "Features/SimulationBattle/Worker/";
         foreach (var path in new[] { worker + "PrepareWorker.exe", worker + "Cecil-LICENSE.txt", worker + "Mono.Cecil.dll",
-            "BEPFTU.ExtraMenu/SimulationBattle/Buttons.xml", "BEPFTU.ExtraManual/SimulationBattle/Manual.xml" })
+            "BEPFTU.ExtraMenu/SimulationBattle/Buttons.xml", "BEPFTU.ExtraManual/SimulationBattle/Manual.xml",
+            "BEPFTU.ExtraMenu/PageExplorationBattle/Buttons.xml", "BEPFTU.ExtraManual/PageExplorationBattle/Manual.xml",
+            "BEPFTU.PageExplorationBattle/README.ja.md" })
             CheckAsset(root, path);
         var workerCecil = Path.GetFullPath(Path.Combine(root, worker, "Mono.Cecil.dll"));
         var files = Directory.GetFiles(root, "*.dll", SearchOption.AllDirectories);
