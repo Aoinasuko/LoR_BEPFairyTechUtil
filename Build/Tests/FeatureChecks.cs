@@ -10,7 +10,7 @@ internal static class FeatureChecks
 {
     internal static readonly string[] Expected = {
         "Base", "ExtraMenu", "ExtraManual", "ExtraHand", "BattleFormation", "UI", "CustomReceptionLine",
-        "ReceptionList", "ExtraDice", "ExtraKeyword", "PageAppend", "PageAppendReception", "Raid", "Shop"
+        "ReceptionList", "ExtraDice", "ExtraKeyword", "FixKeywordDesc", "PageAppend", "PageAppendReception", "Raid", "Shop"
     };
 
     private static void Initialize(string manifest, string settings)
@@ -54,13 +54,28 @@ internal static class FeatureChecks
 
             var edited = new XmlDocument();
             edited.Load(settings);
+            // Simulate a selection saved before the keyword description fix was added.
+            var fix = edited.SelectSingleNode("/Selection/Feature[@id='FixKeywordDesc']");
+            edited.DocumentElement.RemoveChild(fix);
+            ((XmlElement)edited.SelectSingleNode("/Selection/Feature[@id='ExtraKeyword']")).SetAttribute("enabled", "false");
+            edited.Save(settings);
+            Initialize(manifest, settings);
+            Program.Require(Features.IsEnabled("FixKeywordDesc") && !Features.IsEnabled("ExtraKeyword") && !Features.IsEnabled("Shop"),
+                "An existing selection should enable the new fix and preserve disabled features.");
+            Features.SetEnabled("FixKeywordDesc", false);
+            Features.SetEnabled("ExtraKeyword", true);
+            Initialize(manifest, settings);
+            Program.Require(!Features.IsEnabled("FixKeywordDesc") && Features.IsEnabled("ExtraKeyword"),
+                "Disabling the fix should persist independently of ExtraKeyword.");
+
+            edited.Load(settings);
             foreach (var id in new[] { "Base", "ExtraMenu", "PageAppend" })
                 ((XmlElement)edited.SelectSingleNode("/Selection/Feature[@id='" + id + "']")).SetAttribute("enabled", "false");
             edited.Save(settings);
             Initialize(manifest, settings);
             Program.Require(Features.IsEnabled("Base") && Features.IsEnabled("ExtraMenu") &&
                 !Features.IsEnabled("PageAppendReception"), "Edited selections bypassed mandatory or dependency constraints.");
-            Console.WriteLine("PASS 14 feature choices, mandatory features, independent settings, dependency propagation and restart persistence.");
+            Console.WriteLine("PASS {0} feature choices, upgrades, mandatory features, independent settings, dependency propagation and restart persistence.", Expected.Length);
         }
         finally { Directory.Delete(temporary, true); }
     }

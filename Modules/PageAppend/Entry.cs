@@ -14,6 +14,7 @@ namespace BEPPageAppend
         public override void OnInitializeMod()
         {
             ModDirectory = BEPFTU.Base.ModPaths.ModRoot;
+            BEPKeywordSet.BattleFeatureHooks.InscribedKeywords = Effects.GetInscribedKeywords;
             if (!Harmony.HasAnyPatches(PatchId))
                 new Harmony(PatchId).PatchAll(typeof(Entry).Assembly);
             L10n.Initialize();

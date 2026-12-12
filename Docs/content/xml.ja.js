@@ -109,6 +109,8 @@ window.BEPDocs["xml-ja"] = [
 </tbody>
 </table>
 <p><code>Choice</code> と <code>Evolution</code> の <code>ID</code> は0以上で、元のページと異なる登録済みのページを指定します。任意の <code>Pid</code> は省略時に提供MOD、本編なら <code>@origin</code> です。焼却で独自処理を行う場合は <code>Incineration_Ability.OnIncinerate</code> で実装できます。瞬発は <code>Keyword_Utilities.AddInstantNextScene</code> で付与します。</p>
+<h3>キーワード説明が5件以上あるページ</h3>
+<p>「使用機能設定」の「キーワード説明修正」（<code>FixKeywordDesc</code>）を有効にすると、バトルページのキーワード説明を1列に4件ずつ表示します。5件目は2列目、9件目は3列目の先頭に並びます。「追加キーワード」とは独立して切り替えられ、専用のXML設定は不要です。</p>
 `
   },
   {

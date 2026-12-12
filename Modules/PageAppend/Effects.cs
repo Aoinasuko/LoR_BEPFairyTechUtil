@@ -334,8 +334,9 @@ namespace BEPPageAppend
             }
         }
 
-        private static List<string> InscribedKeywords(DiceCardXmlInfo card, IEnumerable<DiceBehaviour> dice)
+        internal static List<string> GetInscribedKeywords(DiceCardXmlInfo card, List<DiceBehaviour> dice)
         {
+            if (!Pages.TryGetValue(card, out var pages)) return null;
             var keywords = new List<string>(card.Keywords);
             var range = card.Spec.Ranged;
             if (range == CardRange.FarArea || range == CardRange.FarAreaEach)
@@ -346,7 +347,6 @@ namespace BEPPageAppend
             if (range == CardRange.Instance) keywords.Add("Instant_Keyword");
             if (card.IsExhaustOnUse()) keywords.Add("ExhaustOnUse_Keyword");
             var factory = Singleton<AssemblyManager>.Instance;
-            var pages = Sources(card);
             foreach (var script in PageKeywordScripts(card, pages))
             {
                 var ability = factory.CreateInstance_DiceCardSelfAbility(script);
@@ -388,8 +388,8 @@ namespace BEPPageAppend
             [HarmonyPriority(Priority.Last)]
             private static void Postfix(DiceCardXmlInfo card, ref List<string> __result)
             {
-                if (Pages.TryGetValue(card, out _))
-                    __result = __result.Union(InscribedKeywords(card, card.DiceBehaviourList)).ToList();
+                var keywords = GetInscribedKeywords(card, card.DiceBehaviourList);
+                if (keywords != null) __result = __result.Union(keywords).ToList();
             }
         }
 
@@ -402,8 +402,8 @@ namespace BEPPageAppend
             private static bool Prefix(KeywordListUI __instance, DiceCardXmlInfo cardInfo,
                 List<DiceBehaviour> behaviourList, bool ___isBattleHandUI)
             {
-                if (!Pages.TryGetValue(cardInfo, out _)) return true;
-                var keywords = InscribedKeywords(cardInfo, behaviourList);
+                var keywords = GetInscribedKeywords(cardInfo, behaviourList);
+                if (keywords == null) return true;
                 var slots = __instance.keywordList;
                 var text = Singleton<BattleEffectTextsXmlList>.Instance;
                 int count = 0;

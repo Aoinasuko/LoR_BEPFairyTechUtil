@@ -36,6 +36,7 @@ Windows の標準保存先は `%USERPROFILE%/AppData/LocalLow/Project Moon/Libra
 | `BattleFormation` / `UI` | 戦闘構成の保存・復元 / 共通のページ表示補助 |
 | `CustomReceptionLine` / `ReceptionList` | ストーリーラインの切り替え / 接待一覧 |
 | `ExtraDice` / `ExtraKeyword` | 追加ダイス / 追憶・進化などの追加キーワード |
+| `FixKeywordDesc` | キーワード説明修正。バトルページのキーワード説明を1列4件ずつ表示し、5件目から2列目、9件目から3列目に並べます。 |
 | `PageAppend` / `PageAppendReception` | ページ追記・コアページ合成 / 合成ページを使う敵との連戦 |
 | `Raid` / `Shop` | レイド接待 / ショップ・装備品 |
 

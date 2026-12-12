@@ -109,6 +109,8 @@ window.BEPDocs["xml-en"] = [
 </tbody>
 </table>
 <p>For <code>Choice</code> and <code>Evolution</code>, use a non-negative <code>ID</code> that resolves to a different registered page. Optional <code>Pid</code> defaults to the authoring mod. Use <code>@origin</code> for the base game. Implement <code>Incineration_Ability.OnIncinerate</code> for custom burn logic. Grant Instant in code with <code>Keyword_Utilities.AddInstantNextScene</code>.</p>
+<h3>Pages with five or more keyword descriptions</h3>
+<p>In Feature settings, enable “Keyword description fix” (<code>FixKeywordDesc</code>) to display up to four descriptions per column on Combat Pages. The fifth starts a second column and the ninth starts a third. This feature works independently of Additional keywords and requires no extra XML.</p>
 `
   },
   {

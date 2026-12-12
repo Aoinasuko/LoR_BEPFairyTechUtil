@@ -58,6 +58,9 @@
   "ExtraMenu": [
     {"name": "BEPExMenu.Entry", "declaration": "public sealed class BEPExMenu.Entry : ModInitializer", "members": ["public const string PackageId = \"bep.exmenu\"", "public override void OnInitializeMod()", "public Entry()"]}
   ],
+  "FixKeywordDesc": [
+    {"name": "BEPFTU.FixKeywordDesc.Entry", "declaration": "public sealed class BEPFTU.FixKeywordDesc.Entry : ModInitializer", "members": ["public override void OnInitializeMod()", "public Entry()"]}
+  ],
   "PageAppend": [
     {"name": "BEPPageAppend.Entry", "declaration": "public sealed class BEPPageAppend.Entry : ModInitializer", "members": ["public const string PackageId = \"bep.pageappend\"", "public static string ModDirectory { get; }", "public override void OnInitializeMod()", "public Entry()"]},
     {"name": "BEPPageAppend.ExMenuActions", "declaration": "public static class BEPPageAppend.ExMenuActions", "members": ["public static bool IsAvailable()", "public static void OpenInscription()", "public static void OpenCoreFusion()"]},

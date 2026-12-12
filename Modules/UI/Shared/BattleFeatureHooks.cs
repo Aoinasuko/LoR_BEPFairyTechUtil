@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using DeviceOfHermes;
+using LOR_DiceSystem;
 
 namespace BEPKeywordSet
 {
@@ -7,6 +9,7 @@ namespace BEPKeywordSet
     {
         internal static bool HandsEnabled;
         internal static IDiceApi Dice;
+        internal static Func<DiceCardXmlInfo, List<DiceBehaviour>, List<string>> InscribedKeywords;
         internal const string RecollectionId = "bep.keywordset:recollection";
         internal static Func<BattleDiceCardModel, bool> IsReserved = card => false;
         internal static Func<BattleUnitModel, BattleDiceCardModel, int?> Remaining = (unit, card) => null;

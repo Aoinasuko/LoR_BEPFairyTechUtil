@@ -25,7 +25,7 @@ internal static class DistributionChecks
         var files = Directory.GetFiles(root, "*.dll", SearchOption.AllDirectories);
         var shippedDlls = files.Select(Path.GetFileName).ToArray();
         Program.Require(shippedDlls.Length == expectedDlls.Count && expectedDlls.SetEquals(shippedDlls),
-            "The package must contain exactly the 14 requested feature DLLs. Found: " + string.Join(", ", shippedDlls));
+            "The package must contain exactly the expected feature DLLs. Found: " + string.Join(", ", shippedDlls));
         if (File.Exists(root + ".zip"))
         {
             string parent = Directory.GetParent(root).FullName + Path.DirectorySeparatorChar;
@@ -34,7 +34,7 @@ internal static class DistributionChecks
             {
                 var entries = archive.Entries.Where(e => e.FullName.EndsWith(".dll", StringComparison.OrdinalIgnoreCase)).ToList();
                 Program.Require(entries.Count == expectedEntries.Count && expectedEntries.SetEquals(entries.Select(e => e.FullName.Replace('\\', '/'))),
-                    "The release ZIP must contain the same 14 module DLLs in the same directories as the package.");
+                    "The release ZIP must contain the same module DLLs in the same directories as the package.");
             }
         }
         var assemblies = new Dictionary<string, Assembly>();
@@ -65,7 +65,7 @@ internal static class DistributionChecks
                     : types.Any(t => typeof(ModInitializer).IsAssignableFrom(t)),
                 "Missing module initializer for " + feature.Id);
         }
-        Console.WriteLine("PASS exactly 14 module DLLs, their initializers, optional DLL placement and references against deployed game and Hermes libraries.");
+        Console.WriteLine("PASS {0} module DLLs, their initializers, optional DLL placement and references against deployed game and Hermes libraries.", shippedDlls.Length);
         int buttons = 0, images = 0, manuals = 0;
         foreach (var feature in features.Values)
         {
