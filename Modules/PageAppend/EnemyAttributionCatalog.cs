@@ -52,6 +52,7 @@ namespace BEPPageAppend
 
         internal static List<PassiveXmlInfo> ForUnit(LorId enemy, BookModel book)
         {
+            if (ExtendedAttribution.TryGetDetached(book, out var detached)) return detached;
             var result = new List<PassiveXmlInfo>();
             if (enemy == null || enemy.IsNone() || book?.ClassInfo == null) return result;
             EnemyContentXml.EnsureLoaded();

@@ -94,8 +94,11 @@ namespace BEPPageAppend
         private static readonly Dictionary<BookModel, AttributionDraft> Assigned = new Dictionary<BookModel, AttributionDraft>();
         internal static bool HasData => Assigned.Count > 0;
 
-        internal static List<PassiveXmlInfo> GetPassives(BookModel target) =>
-            target != null && Assigned.TryGetValue(target, out var draft) ? draft.Passives.ToList() : new List<PassiveXmlInfo>();
+        internal static List<PassiveXmlInfo> GetPassives(BookModel target)
+        {
+            if (TryGetDetached(target, out var detached)) return detached;
+            return target != null && Assigned.TryGetValue(target, out var draft) ? draft.Passives.ToList() : new List<PassiveXmlInfo>();
+        }
 
         internal static List<PassiveXmlInfo> GetDisplayedPassives(BookModel book)
         {

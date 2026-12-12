@@ -23,6 +23,7 @@ namespace BEPLibraryShop
                     new Harmony(PatchId).PatchAll(typeof(Entry).Assembly);
                 AccessoryBattle.Initialize();
                 CombatPageCapacity.RaiseDefaultLimits(ItemXmlDataList.instance.GetCardList());
+                BEPFTU.Base.SparringEquipment.Current = new SparringAccessories();
                 Ready = true;
                 Debug.Log("[B.E.P LibraryShop] Loaded " + PackageId);
             }

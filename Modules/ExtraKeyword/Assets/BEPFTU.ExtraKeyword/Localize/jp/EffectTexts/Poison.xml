@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPPoison">
+      <Name>毒</Name>
+      <Desc>ダイスの最小値が{0}低下する。ダイスを振るたびに{0}ダメージを受け、毒の数値が半減する（端数切り捨て、1なら解除）。</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

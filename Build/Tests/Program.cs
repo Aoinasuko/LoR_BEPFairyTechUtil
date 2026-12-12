@@ -21,7 +21,12 @@ internal static class Program
             foreach (var folder in new[] { args[1], Path.Combine(args[2], "Assemblies"), package })
             {
                 foreach (var file in Directory.GetFiles(folder, "*.dll", SearchOption.AllDirectories))
+                {
+                    // The worker runs out of process and must not shadow Hermes dependencies.
+                    if (file.StartsWith(Path.Combine(package, "Features", "SimulationBattle", "Worker") + Path.DirectorySeparatorChar,
+                        StringComparison.OrdinalIgnoreCase)) continue;
                     paths[Path.GetFileNameWithoutExtension(file)] = file;
+                }
             }
             AppDomain.CurrentDomain.AssemblyResolve += (sender, e) =>
                 paths.TryGetValue(new AssemblyName(e.Name).Name, out var file) ? Assembly.LoadFrom(file) : null;
@@ -40,5 +45,6 @@ internal static class Program
         FeatureChecks.Run(package);
         DistributionChecks.Run(package, paths);
         StoryChecks.Run(package);
+        SparringChecks.Run(package);
     }
 }

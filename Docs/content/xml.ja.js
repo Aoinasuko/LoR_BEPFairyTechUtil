@@ -108,7 +108,8 @@ window.BEPDocs["xml-ja"] = [
 <tr><td><code>&lt;Banned/&gt;</code></td><td>禁書属性。各デッキに装着できる禁書バトルページは合計1枚です。ゲームのKeyword要素にBEPBannedを指定する方法もあります。</td></tr>
 </tbody>
 </table>
-<p><code>Choice</code> と <code>Evolution</code> の <code>ID</code> は0以上で、元のページと異なる登録済みのページを指定します。任意の <code>Pid</code> は省略時に提供MOD、本編なら <code>@origin</code> です。焼却で独自処理を行う場合は <code>Incineration_Ability.OnIncinerate</code> で実装できます。瞬発は <code>Keyword_Utilities.AddInstantNextScene</code> で付与します。</p>
+<p><code>Choice</code> と <code>Evolution</code> の <code>ID</code> は0以上で、元のページと異なる登録済みのページを指定します。任意の <code>Pid</code> は省略時に提供MOD、本編なら <code>@origin</code> です。焼却で独自処理を行う場合は <code>Incineration_Ability.OnIncinerate</code> で実装できます。</p>
+<p>瞬発は <code>Keyword_Utilities.AddInstantNextScene</code>、毒は <code>Keyword_Utilities.AddPoison</code> で付与します。ページに毒の説明を表示するには <code>&lt;Keyword&gt;BEPPoison&lt;/Keyword&gt;</code> を追加します。</p>
 <h3>キーワード説明が5件以上あるページ</h3>
 <p>「使用機能設定」の「キーワード説明修正」（<code>FixKeywordDesc</code>）を有効にすると、バトルページのキーワード説明を1列に4件ずつ表示します。5件目は2列目、9件目は3列目の先頭に並びます。「追加キーワード」とは独立して切り替えられ、専用のXML設定は不要です。</p>
 `

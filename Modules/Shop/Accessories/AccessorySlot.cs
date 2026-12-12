@@ -20,7 +20,8 @@ namespace BEPLibraryShop
         private static class Preparation
         {
             private static void Postfix(UIBattleSettingLibrarianInfoPanel __instance, UnitDataModel data, bool ___isSephirahPanel) =>
-                AccessorySlot.Bind(__instance.EquipedCardListPanel, ___isSephirahPanel ? data?.bookItem : null);
+                AccessorySlot.Bind(__instance.EquipedCardListPanel,
+                    ___isSephirahPanel || SparringAccessories.IsCopy(data?.bookItem) ? data?.bookItem : null);
         }
 
         [HarmonyPatch(typeof(UIEquipPagePreviewPanel), nameof(UIEquipPagePreviewPanel.SetData))]
@@ -52,7 +53,9 @@ namespace BEPLibraryShop
             if (list == null) return;
             var existing = list.transform.Find(NodeName);
             var slot = existing != null ? existing.GetComponent<AccessorySlot>() : null;
-            if (book == null || !Singleton<BookInventoryModel>.Instance.GetBookListAll().Contains(book))
+            bool copy = SparringAccessories.IsCopy(book);
+            if (book == null || (copy ? ShopEconomy.Equipped(book) == null :
+                !Singleton<BookInventoryModel>.Instance.GetBookListAll().Contains(book)))
             {
                 if (slot != null) slot.gameObject.SetActive(false);
                 return;

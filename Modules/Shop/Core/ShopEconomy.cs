@@ -57,8 +57,9 @@ namespace BEPLibraryShop
         internal static ShopState VisibleState => OpenTrade?.State ?? ShopSave.Current;
         internal static int Balance => VisibleState.Points;
         internal static int Available(LorId id) => VisibleState.Available(id);
-        internal static AccessoryDef Equipped(BookModel book) => book != null && ShopSave.Current.Slots.TryGetValue(book, out var id)
-            ? ShopCatalog.FindAccessory(id) : null;
+        internal static AccessoryDef Equipped(BookModel book) => book != null &&
+            (SparringAccessories.TryGet(book, out var id) || ShopSave.Current.Slots.TryGetValue(book, out id))
+                ? ShopCatalog.FindAccessory(id) : null;
 
         // Native autosaves (including saves by other mods) must see a matching native
         // inventory and PP snapshot. Keep the cart separate until the closing save.
@@ -395,6 +396,7 @@ namespace BEPLibraryShop
 
         internal static bool CanEditBook(BookModel book)
         {
+            if (SparringAccessories.IsCopy(book) || SparringAccessories.IsPreparing) return false;
             if (ShopState.BookKey(book) == null || book.ClassInfo.isError) return false;
             // Roland's special inventory page is Basic, but its basicBookOwner is
             // null. Native IsLockByBluePrimary assumes a default page for every Basic.

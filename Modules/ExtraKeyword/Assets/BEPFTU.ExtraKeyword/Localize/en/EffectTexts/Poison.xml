@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPPoison">
+      <Name>Poison</Name>
+      <Desc>Reduce the minimum roll of each die by {0}. Each time you roll a die, take {0} damage, then halve Poison (round down). At 1 stack, remove Poison after taking damage.</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

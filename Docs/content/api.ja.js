@@ -71,6 +71,7 @@ window.BEPDocs["api-ja"] = [
 <tr><td>追憶</td><td><code>ReturnCard(owner, page, turn)</code> で待機を開始し、<code>AddTurnReturnCard</code> で待ち時間を符号付きの幕数だけ調整します。<code>TryGetRecollectionRemaining</code> は1枚の残り幕数、<code>GetRecollectionPages</code> はその時点で待機中の実体一覧を返します。</td></tr>
 <tr><td>進化</td><td><code>IsEvolutionPage</code> は現在のページ面が進化の定義を持つか、<code>IsEvolvedPage</code> はその実体が進化で手札に加わったかを調べます。<code>AdvanceEvolutionInHand</code> は使用せずに進行を1回分進めます。</td></tr>
 <tr><td>焼却</td><td><code>CanIncinerate(owner, page)</code> は手札と使用可能な光を含めて判定します。進化・焼却回数は <code>Scene</code>（幕）、<code>Wave</code>（舞台）、<code>Reception</code>（接待）から期間を選び、<code>Self</code> または <code>All</code> で対象を指定します。</td></tr>
+<tr><td>毒</td><td><code>AddPoison(unit, 5)</code> で直ちに毒を5加えます。<code>GetPoison(unit)</code> は現在の数値（毒がなければ0）を返します。<code>HasPoison(unit)</code> は毒の有無、<code>HasPoisonAtLeast(unit, 3)</code> は毒が3以上かを判定します。</td></tr>
 <tr><td>その他</td><td><code>IsBannedPage</code> は禁書を判定し、<code>AddInstantNextScene</code> は次の幕の瞬発を付与します。<code>Page_Keywords</code> では択一の切り替え先、焼却コスト、基礎値、対群の追加対象数なども参照できます。</td></tr></tbody></table>
 <h3>能力スクリプトの拡張</h3>
 <p><code>Recollection_Ability</code> の派生クラスは、XMLに待ち時間の指定がない場合の <code>UnconfiguredWait</code> を上書きできます。条件付きで追憶に入る能力では、待機を開始したい時点で基底クラスの使用時処理を呼びます。有効なパッシブに <code>Recollection_IWaitModifier.AdditionalRecollectionWait(page)</code> を実装すると、この処理で設定する待ち時間を加減できます。焼却時の独自処理は <code>Incineration_Ability</code> の <code>OnIncinerate(owner, page)</code> に実装し、XMLでスクリプトを指定します。</p>
@@ -110,7 +111,7 @@ if (pages.Count &gt; 0)
   },
   {
     id: "api-index", title: "DLL別の型・メンバー一覧",
-    html: `<p>DLL名、型名の順に開くと、配布DLLにあるシグネチャを確認できます。15 DLLの公開型143件について、その型が宣言する公開メンバーと、派生クラスから利用できるprotectedメンバーを収録しています。アクセサーはプロパティ・イベントにまとめています。ゲーム本体や.NETから継承するメンバーは宣言元のライブラリを参照してください。</p>
+    html: `<p>DLL名、型名の順に開くと、配布DLLにあるシグネチャを確認できます。15 DLLの公開型144件について、その型が宣言する公開メンバーと、派生クラスから利用できるprotectedメンバーを収録しています。アクセサーはプロパティ・イベントにまとめています。ゲーム本体や.NETから継承するメンバーは宣言元のライブラリを参照してください。</p>
 <p><code>Bootstrap</code>、<code>Entry</code>、各Initializerはローダーが呼び出します。編成プリセットと <code>LibraryShopXml</code> はシリアライズ用の型、<code>ReceptionListView</code> はUnityコンポーネントです。同梱の装備品クラスには各効果の実装が入っています。一部の機能の <code>Entry.PackageId</code> はコンテンツIDの識別に使われます。Util全体のMOD IDを取得する場合は <code>BEPFTU.Base.ModPaths.PackageId</code> を使います。</p>` +
       window.BEPApiIndex("ja")
   }

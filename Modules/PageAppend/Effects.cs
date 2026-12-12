@@ -54,7 +54,7 @@ namespace BEPPageAppend
             internal DiceBehaviour Die { get { return Page.DiceBehaviourList[Index]; } }
         }
 
-        private static DiceCardXmlInfo[] Sources(DiceCardXmlInfo page)
+        internal static DiceCardXmlInfo[] Sources(DiceCardXmlInfo page)
         {
             return Pages.TryGetValue(page, out var sources) ? sources : new[] { page };
         }

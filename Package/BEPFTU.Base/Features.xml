@@ -15,4 +15,5 @@
   <Feature id="PageAppendReception" dll="BEPFTU.PageAppendReception.dll" requires="PageAppend" jp="ページ合成連戦" en="Inscribed receptions"/>
   <Feature id="Raid" dll="BEPFTU.Raid.dll" jp="レイドバトル" en="Raid battles"/>
   <Feature id="Shop" dll="BEPFTU.Shop.dll" jp="ショップ" en="Library shop"/>
+  <Feature id="SimulationBattle" dll="BEPFTU.SimulationBattle.dll" requires="ExtraMenu" jp="模擬戦" en="Floor Sparring"/>
 </Features>

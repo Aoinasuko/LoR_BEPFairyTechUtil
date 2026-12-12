@@ -10,7 +10,7 @@ namespace BEPPageAppend
     /// <summary>Exposes player inscriptions, key-page fusions and battle-only pages to other mods.</summary>
     public static class PageInscriptionApi
     {
-        private const string TemporaryPackage = Entry.PackageId + ".temporary";
+        internal const string TemporaryPackage = Entry.PackageId + ".temporary";
         private static readonly Dictionary<int, TemporaryPage> Temporary = new Dictionary<int, TemporaryPage>();
         private static int lastId;
 
@@ -82,6 +82,20 @@ namespace BEPPageAppend
             var page = Effects.CopyInscription(source);
             page.workshopID = TemporaryPackage;
             page._id = checked(++lastId);
+            Register(owner, page);
+            return page;
+        }
+
+        // A shared player recipe can use historical nested inscriptions and forbidden materials.
+        // Keep its ID and lifetime in the battle-only registry, even for hidden legacy sources.
+        internal static DiceCardXmlInfo RestoreTemporary(string owner, DiceCardXmlInfo basis, DiceCardXmlInfo material,
+            int baseDie, int materialDie, bool append, bool? forbidden, string name)
+        {
+            CheckOwner(owner);
+            var id = new LorId(TemporaryPackage, checked(++lastId));
+            var page = Effects.Compose(basis, material, id, baseDie, materialDie, append);
+            Effects.SetForbidden(page, forbidden ?? CompositionStore.RequiresForbiddenMode(basis, material));
+            if (!string.IsNullOrEmpty(name)) page.workshopName = name;
             Register(owner, page);
             return page;
         }

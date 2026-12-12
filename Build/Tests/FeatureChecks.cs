@@ -10,7 +10,7 @@ internal static class FeatureChecks
 {
     internal static readonly string[] Expected = {
         "Base", "ExtraMenu", "ExtraManual", "ExtraHand", "BattleFormation", "UI", "CustomReceptionLine",
-        "ReceptionList", "ExtraDice", "ExtraKeyword", "FixKeywordDesc", "PageAppend", "PageAppendReception", "Raid", "Shop"
+        "ReceptionList", "ExtraDice", "ExtraKeyword", "FixKeywordDesc", "PageAppend", "PageAppendReception", "Raid", "Shop", "SimulationBattle"
     };
 
     private static void Initialize(string manifest, string settings)
@@ -54,7 +54,8 @@ internal static class FeatureChecks
 
             var edited = new XmlDocument();
             edited.Load(settings);
-            // Simulate a selection saved before the keyword description fix was added.
+            // Simulate an older selection missing the two new independently selectable modules.
+            edited.DocumentElement.RemoveChild(edited.SelectSingleNode("/Selection/Feature[@id='SimulationBattle']"));
             var fix = edited.SelectSingleNode("/Selection/Feature[@id='FixKeywordDesc']");
             edited.DocumentElement.RemoveChild(fix);
             ((XmlElement)edited.SelectSingleNode("/Selection/Feature[@id='ExtraKeyword']")).SetAttribute("enabled", "false");
@@ -62,12 +63,16 @@ internal static class FeatureChecks
             Initialize(manifest, settings);
             Program.Require(Features.IsEnabled("FixKeywordDesc") && !Features.IsEnabled("ExtraKeyword") && !Features.IsEnabled("Shop"),
                 "An existing selection should enable the new fix and preserve disabled features.");
+            Program.Require(Features.IsEnabled("SimulationBattle"), "An older selection should enable sparring.");
+            Features.SetEnabled("SimulationBattle", false);
             Features.SetEnabled("FixKeywordDesc", false);
             Features.SetEnabled("ExtraKeyword", true);
             Initialize(manifest, settings);
             Program.Require(!Features.IsEnabled("FixKeywordDesc") && Features.IsEnabled("ExtraKeyword"),
                 "Disabling the fix should persist independently of ExtraKeyword.");
 
+            Program.Require(!Features.IsEnabled("SimulationBattle") && Features.IsEnabled("PageAppend") && !Features.IsEnabled("Shop"),
+                "Sparring must toggle independently of key page fusion and accessories.");
             edited.Load(settings);
             foreach (var id in new[] { "Base", "ExtraMenu", "PageAppend" })
                 ((XmlElement)edited.SelectSingleNode("/Selection/Feature[@id='" + id + "']")).SetAttribute("enabled", "false");

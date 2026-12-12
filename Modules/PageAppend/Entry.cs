@@ -18,6 +18,7 @@ namespace BEPPageAppend
             if (!Harmony.HasAnyPatches(PatchId))
                 new Harmony(PatchId).PatchAll(typeof(Entry).Assembly);
             L10n.Initialize();
+            BEPFTU.Base.SparringPages.Current = new SparringPageProvider();
             Debug.Log("[PageAppend] Loaded Page Inscription.");
         }
     }

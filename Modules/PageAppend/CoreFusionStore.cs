@@ -131,7 +131,7 @@ namespace BEPPageAppend
             }
         }
 
-        internal static void ApplyDefinition(BookModel book, CoreFusionRecipe recipe)
+        internal static void ApplyDefinition(BookModel book, CoreFusionRecipe recipe, bool detached = false)
         {
             // BookXmlInfo.Copy() returns the shared catalogue entry. Clone both affected
             // objects, retaining the base book's extended mod fields, skin, deck and IDs.
@@ -158,7 +158,8 @@ namespace BEPPageAppend
             // so enabling it again recovers its passives; only install resolved rows.
             effect.PassiveList = ResolvedInnateIds(recipe.Passives);
             if (recipe.Legend != null && !recipe.Legend.IsNone() &&
-                (!PageInscriptionApi.IsInscribed(recipe.Legend) || (recipe.Forbidden && recipe.Legend.packageId == Entry.PackageId)) &&
+                (!PageInscriptionApi.IsInscribed(recipe.Legend) || (recipe.Forbidden &&
+                    recipe.Legend.packageId == (detached ? PageInscriptionApi.TemporaryPackage : Entry.PackageId))) &&
                 CoreFusionLore.CanUse(CompositionStore.ResolveLegacySource(recipe.Legend)))
             {
                 var legacy = CoreFusionLore.PassiveId(recipe.Legend);

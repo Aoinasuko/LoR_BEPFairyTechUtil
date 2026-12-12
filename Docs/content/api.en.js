@@ -71,6 +71,7 @@ window.BEPDocs["api-en"] = [
 <tr><td>Reminiscence</td><td><code>ReturnCard(owner, page, turn)</code> starts a wait. <code>AddTurnReturnCard</code> adjusts it by a signed number of Scenes. <code>TryGetRecollectionRemaining</code> checks one physical page. <code>GetRecollectionPages</code> snapshots the waiting copies.</td></tr>
 <tr><td>Evolution</td><td><code>IsEvolutionPage</code> checks the current face. <code>IsEvolvedPage</code> checks the history of that particular copy. <code>AdvanceEvolutionInHand</code> advances it by one use.</td></tr>
 <tr><td>Incineration</td><td><code>CanIncinerate(owner, page)</code> also checks ownership/hand and available Light. For Evolution and Incineration counts, choose <code>Scene</code>, <code>Wave</code> or <code>Reception</code> and a scope of <code>Self</code> or <code>All</code>.</td></tr>
+<tr><td>Poison</td><td><code>AddPoison(unit, 5)</code> immediately adds 5 stacks of Poison. <code>GetPoison(unit)</code> returns the current stack count or 0 if absent. <code>HasPoison(unit)</code> checks for any Poison. <code>HasPoisonAtLeast(unit, 3)</code> checks for 3 or more stacks.</td></tr>
 <tr><td>Other queries</td><td><code>IsBannedPage</code> checks restrictions. <code>AddInstantNextScene</code> schedules Instant for the next Scene. <code>Page_Keywords</code> also queries Choice targets, Incineration cost, base power and Group Combat count.</td></tr></tbody></table>
 <h3>Ability hooks</h3>
 <p>A <code>Recollection_Ability</code> subclass can override <code>UnconfiguredWait</code> as a fallback for a page without an XML wait. Call the base use hook at the point where a conditional ability should start its wait. Active passives can implement <code>Recollection_IWaitModifier.AdditionalRecollectionWait(page)</code> to adjust the scripted countdown. Subclass <code>Incineration_Ability</code> and implement <code>OnIncinerate(owner, page)</code> to run an XML-selected burn effect.</p>
@@ -110,7 +111,7 @@ if (pages.Count &gt; 0)
   },
   {
     id: "api-index", title: "DLL, type and member index",
-    html: `<p>Expand an assembly, then a type, to see the signatures from the distributed DLLs. The index includes all 143 exported types across 15 assemblies, their declared public members, and protected members for subclass authors. Accessors are grouped into properties or events. Inherited game and framework members are documented by their declaring libraries.</p>
+    html: `<p>Expand an assembly, then a type, to see the signatures from the distributed DLLs. The index includes all 144 exported types across 15 assemblies, their declared public members, and protected members for subclass authors. Accessors are grouped into properties or events. Inherited game and framework members are documented by their declaring libraries.</p>
 <p><code>Bootstrap</code>, <code>Entry</code> and the initializer classes run through the loader. Formation presets and <code>LibraryShopXml</code> are serialization models. <code>ReceptionListView</code> is a Unity component. Built-in accessory classes implement the shop’s effects. The <code>PackageId</code> constants on some feature entry classes identify content IDs; use <code>BEPFTU.Base.ModPaths.PackageId</code> to identify the Util mod.</p>` +
       window.BEPApiIndex("en")
   }

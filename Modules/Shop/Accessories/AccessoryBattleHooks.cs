@@ -113,12 +113,8 @@ namespace BEPLibraryShop
 
             private static void Postfix(UnitDataModel __instance, ref int __result)
             {
-                var book = __instance.bookItem;
-                if (book == null) return;
-                var def = __instance.EnemyUnitId != LorId.None
-                    ? EnemyDeckAccessories.Find(book.ClassInfo?.DeckId) : ShopEconomy.Equipped(book);
-                if (def == null) return;
-                var effect = def.Script.Stats;
+                var effect = AccessoryBattle.Stats(__instance);
+                if (effect == null) return;
                 try
                 {
                     int bonus = effect.GetMaxHpBonus(__instance);

@@ -108,7 +108,8 @@ window.BEPDocs["xml-en"] = [
 <tr><td><code>&lt;Banned/&gt;</code></td><td>Marks a Banned page. A deck can hold one Banned combat page in total. The native Keyword element also accepts BEPBanned.</td></tr>
 </tbody>
 </table>
-<p>For <code>Choice</code> and <code>Evolution</code>, use a non-negative <code>ID</code> that resolves to a different registered page. Optional <code>Pid</code> defaults to the authoring mod. Use <code>@origin</code> for the base game. Implement <code>Incineration_Ability.OnIncinerate</code> for custom burn logic. Grant Instant in code with <code>Keyword_Utilities.AddInstantNextScene</code>.</p>
+<p>For <code>Choice</code> and <code>Evolution</code>, use a non-negative <code>ID</code> that resolves to a different registered page. Optional <code>Pid</code> defaults to the authoring mod. Use <code>@origin</code> for the base game. Implement <code>Incineration_Ability.OnIncinerate</code> for custom burn logic.</p>
+<p>Use <code>Keyword_Utilities.AddInstantNextScene</code> to grant Instant and <code>Keyword_Utilities.AddPoison</code> to apply Poison. Add <code>&lt;Keyword&gt;BEPPoison&lt;/Keyword&gt;</code> to display the Poison tooltip on the page.</p>
 <h3>Pages with five or more keyword descriptions</h3>
 <p>In Feature settings, enable “Keyword description fix” (<code>FixKeywordDesc</code>) to display up to four descriptions per column on Combat Pages. The fifth starts a second column and the ninth starts a third. This feature works independently of Additional keywords and requires no extra XML.</p>
 `

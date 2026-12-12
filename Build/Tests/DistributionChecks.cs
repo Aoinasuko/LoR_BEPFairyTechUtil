@@ -22,19 +22,25 @@ internal static class DistributionChecks
         CheckAsset(root, workshop["PreviewImage"].InnerText);
         CheckAsset(root, "ArtWork/FeatureSettings.png");
         var expectedDlls = new HashSet<string>(FeatureChecks.Expected.Select(id => "BEPFTU." + id + ".dll"), StringComparer.OrdinalIgnoreCase);
+        const string worker = "Features/SimulationBattle/Worker/";
+        foreach (var path in new[] { worker + "PrepareWorker.exe", worker + "Cecil-LICENSE.txt", worker + "Mono.Cecil.dll",
+            "BEPFTU.ExtraMenu/SimulationBattle/Buttons.xml", "BEPFTU.ExtraManual/SimulationBattle/Manual.xml" })
+            CheckAsset(root, path);
+        var workerCecil = Path.GetFullPath(Path.Combine(root, worker, "Mono.Cecil.dll"));
         var files = Directory.GetFiles(root, "*.dll", SearchOption.AllDirectories);
-        var shippedDlls = files.Select(Path.GetFileName).ToArray();
+        var shippedDlls = files.Where(path => !path.Equals(workerCecil, StringComparison.OrdinalIgnoreCase)).Select(Path.GetFileName).ToArray();
         Program.Require(shippedDlls.Length == expectedDlls.Count && expectedDlls.SetEquals(shippedDlls),
             "The package must contain exactly the expected feature DLLs. Found: " + string.Join(", ", shippedDlls));
         if (File.Exists(root + ".zip"))
         {
             string parent = Directory.GetParent(root).FullName + Path.DirectorySeparatorChar;
-            var expectedEntries = new HashSet<string>(files.Select(f => f.Substring(parent.Length).Replace('\\', '/')), StringComparer.Ordinal);
+            var expectedEntries = new HashSet<string>(Directory.GetFiles(root, "*", SearchOption.AllDirectories)
+                .Select(f => f.Substring(parent.Length).Replace('\\', '/')), StringComparer.Ordinal);
             using (var archive = ZipFile.OpenRead(root + ".zip"))
             {
-                var entries = archive.Entries.Where(e => e.FullName.EndsWith(".dll", StringComparison.OrdinalIgnoreCase)).ToList();
+                var entries = archive.Entries.Where(e => e.Name.Length != 0).ToList();
                 Program.Require(entries.Count == expectedEntries.Count && expectedEntries.SetEquals(entries.Select(e => e.FullName.Replace('\\', '/'))),
-                    "The release ZIP must contain the same module DLLs in the same directories as the package.");
+                    "The release ZIP must contain the same files in the same directories as the package.");
             }
         }
         var assemblies = new Dictionary<string, Assembly>();

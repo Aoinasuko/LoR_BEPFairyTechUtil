@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manual version="1">
+  <Category id="simulationbattle">
+    <Title><jp>模擬戦</jp><en>Floor Sparring</en></Title>
+    <Entry id="practice">
+      <Title><jp>司書同士で戦う</jp><en>Sparring with librarians</en></Title>
+      <Page>
+        <Text>
+          <jp>図書館で N →「模擬戦」を開き、相手にしたい階を選びます。人数は出撃できる司書の数です。接待準備で自分の階と司書を選び「開幕」を押します。同じ階同士でも対戦できます。
+
+相手は階を選んだ時点の編成を使います。幻想体ページや E.G.O も相手の階の開放状況に応じて取得します。本は消費せず、報酬やクリア回数の加算もありません。</jp>
+          <en>Press N in the Library and open Floor Sparring. Choose the opposing floor. The number shows how many librarians can participate. Select your own floor and librarians in reception preparation and start the battle. You can face a copy of your own floor.
+
+The opponents keep the lineup they had when you picked the floor. Their Abnormality and E.G.O pages depend on what that floor has unlocked. Sparring costs no books and grants no rewards or clears.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>「ページ追記・合成」が有効なら合成バトルページ、合成コアページ、拡張帰属を反映します。「ショップ」が有効ならアクセサリページの効果も両陣営に適用します。
+
+アクセサリは図書館で装備してから模擬戦を開いてください。模擬戦の接待準備では装備を確認できます。相手の装備が自分の所持数を減らすことはありません。</jp>
+          <en>Page inscription and fusion carries over composed Combat Pages, fused Key Pages and extended attribution. Library shop applies equipped accessories to both sides.
+
+Equip accessories in the Library before opening Floor Sparring. You can inspect them during preparation. Copies used by opponents do not use up your inventory.</en>
+        </Text>
+      </Page>
+    </Entry>
+    <Entry id="share">
+      <Title><jp>編成を共有する</jp><en>Sharing a formation</en></Title>
+      <Page>
+        <Text>
+          <jp>「エクスポート」で階を選ぶと、必要なMODと機能が表示されます。ほかのMODも必要な場合は「＋」で追加し、「保存先を選ぶ」を押します。保存した .lorformation.xml と、クリップボードにコピーされた一覧を共有してください。
+
+受け取った側は一覧のMODと機能を有効にして再起動し、「模擬戦」→「インポート」でファイルを開きます。相手の合成ページや装備はその模擬戦だけで使われます。</jp>
+          <en>Choose Export, then a floor. Review the required mods and features. Use + to add any other mods and choose Save as. Share the .lorformation.xml file and the list copied to your clipboard.
+
+To play against a shared formation, enable its required mods and features, restart the game, then select Floor Sparring → Import. Imported pages and equipment are only used for this match.</en>
+        </Text>
+      </Page>
+    </Entry>
+  </Category>
+</Manual>

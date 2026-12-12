@@ -5,10 +5,20 @@ Library of Ruina の図書館・接待・戦闘を拡張するMODです。modid 
 ## 導入と旧MODからの切り替え
 
 1. ゲームを終了して `B.E.P Fairy Tech Util.zip` をゲームの `LibraryOfRuina_Data/Mods` に展開します。`Mods/B.E.P Fairy Tech Util/StageModInfo.xml` が見える配置です。
-2. MOD使用モードで起動し、Device Of Hermes と B.E.P Fairy Tech Util を有効にし、読み込み順の先頭を Device Of Hermes にします。統合版を参照するコンテンツMODはその後ろに置きます。旧版の Ex Menu、戦闘構成保存、Keyword Set、Library Shop、ページ追記、Inscribed Receptions、Raid Battle、Reception List はMOD一覧で無効にします。各機能にコンテンツを提供するMODは引き続き有効にできます。
+2. MOD使用モードで起動し、Device Of Hermes と B.E.P Fairy Tech Util を有効にし、読み込み順の先頭を Device Of Hermes にします。統合版を参照するコンテンツMODはその後ろに置きます。旧版の Ex Menu、戦闘構成保存、Keyword Set、Library Shop、ページ追記、Inscribed Receptions、Raid Battle、Reception List、模擬戦 / Floor Sparring はMOD一覧で無効にします。各機能にコンテンツを提供するMODは引き続き有効にできます。
 3. 既存の図書館をロードします。初回は全機能が有効です。図書館で **N** または書庫の下の **…** を選び、**使用機能設定** を開きます。チェックの変更は保存され、次にゲームを起動したときに適用されます。Base と ExtraMenu は常時有効です。
 
 ページ合成連戦を有効にするとページ追記も有効になります。ページ追記を無効にすると連戦も無効になります。利用中のコンテンツMODが必要とする追加キーワード・ダイス・手札などは有効にしてください。
+
+## 模擬戦
+
+図書館で **N → 模擬戦** を開き、対戦相手の階を選びます。接待準備で自分が使う階と司書を選び、**開幕** を押します。同じ階同士でも対戦できます。相手は階を選んだ時点の編成を使います。招待用の本を消費せず、報酬や接待のクリア回数も増えません。
+
+- **ページ追記・合成** が有効なら、合成バトルページ、合成コアページ、拡張帰属を反映します。
+- **ショップ** が有効なら、敵味方ともに装備中のアクセサリページが機能します。装備は図書館で変更してください。模擬戦の準備中は閲覧専用です。
+- **エクスポート** で階を選ぶと、必要なMODと機能が表示されます。ファイル（`*.lorformation.xml`）と、保存時にクリップボードへコピーされた一覧を共有してください。受け取った側は必要なMODと機能を有効にして再起動し、**インポート** でファイルを開きます。相手のレシピと装備は模擬戦専用で、所持品には追加されません。
+
+相手AIは手札操作の効果を確認するため、ローカルのゲームから試行用のUnityプレイヤーを作成します。キャッシュは `%LOCALAPPDATA%\BEPFTU.SimulationBattle\Runtime`、ログは `%TEMP%\BEPFTU.SimulationBattle\Sessions` に置きます。試行が時間内に完了しない場合は通常のページ評価で対戦を続けます。
 
 ## 保存先と移行
 
@@ -39,6 +49,7 @@ Windows の標準保存先は `%USERPROFILE%/AppData/LocalLow/Project Moon/Libra
 | `FixKeywordDesc` | キーワード説明修正。バトルページのキーワード説明を1列4件ずつ表示し、5件目から2列目、9件目から3列目に並べます。 |
 | `PageAppend` / `PageAppendReception` | ページ追記・コアページ合成 / 合成ページを使う敵との連戦 |
 | `Raid` / `Shop` | レイド接待 / ショップ・装備品 |
+| `SimulationBattle` | 司書同士の模擬戦と編成の共有 |
 
 Base は `Assemblies/HermesAssemblies`、各機能は `Features/<id>/<dll>` に配置します。Hermes が Base を起動すると、Base が有効な機能をゲームのスクリプト登録処理へ渡します。外部MODの開発時は使用する機能の `BEPFTU.*.dll` を直接参照し、ゲーム側でもその機能を有効にしてください。例えば `BEPKeywordSet.Keyword_Utilities` の宣言元は `BEPFTU.ExtraKeyword.dll` です。旧MODを参照していた外部DLLは、参照先を更新して再ビルドします。
 

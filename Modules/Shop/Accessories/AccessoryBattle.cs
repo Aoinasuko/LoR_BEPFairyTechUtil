@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using DeviceOfHermes;
 using HarmonyLib;
@@ -53,13 +54,51 @@ namespace BEPLibraryShop
             initialized = true;
         }
 
-        internal static AccessoryDef Equipped(BattleUnitModel unit)
+        internal static AccessoryDef Equipped(BattleUnitModel unit) =>
+            Resolve(unit?.UnitData?.unitData?.bookItem, unit?.faction == Faction.Enemy);
+
+        private static AccessoryDef Resolve(BookModel book, bool enemy)
         {
-            var book = unit?.UnitData?.unitData?.bookItem;
             if (book == null) return null;
-            return unit.faction == Faction.Enemy
+            return enemy && !SparringAccessories.IsCopy(book)
                 ? EnemyDeckAccessories.Find(book.ClassInfo?.DeckId)
                 : ShopEconomy.Equipped(book);
+        }
+
+        // The hand trial process only needs the pure stat scripts. Loading the save or
+        // rebuilding accessory catalogs there would touch unrelated inventory and mods.
+        private static ConditionalWeakTable<BookModel, AccessoryEffect> TrialStats = null;
+
+        internal static IEnumerable<(FieldInfo Field, object Value)> TrialState()
+        {
+            var result = new ConditionalWeakTable<BookModel, AccessoryEffect>();
+            foreach (var unit in BattleObjectManager.instance.GetList())
+            {
+                var book = unit?.UnitData?.unitData?.bookItem;
+                if (book == null || result.TryGetValue(book, out _)) continue;
+                var stats = Equipped(unit)?.Script.Stats;
+                if (stats != null) result.Add(book, stats);
+            }
+            const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Static;
+            yield return (typeof(AccessoryBattle).GetField(nameof(Active), flags), Active);
+            yield return (typeof(AccessoryBattle).GetField(nameof(TrialStats), flags), result);
+        }
+
+        internal static AccessoryEffect Stats(UnitDataModel wearer)
+        {
+            var book = wearer.bookItem;
+            if (book == null) return null;
+            if (TrialStats != null)
+                return TrialStats.TryGetValue(book, out var stats) ? stats : null;
+            return Resolve(book, wearer.EnemyUnitId != LorId.None)?.Script.Stats;
+        }
+
+        // Sparring can bypass the normal game-over cleanup when the player leaves.
+        internal static void EndSparring()
+        {
+            if (waveStage?.ClassInfo?.workshopID != SparringAccessories.StagePackage) return;
+            Receivers.Remove(waveStage);
+            ClearWave();
         }
 
         private static void ClearWave()

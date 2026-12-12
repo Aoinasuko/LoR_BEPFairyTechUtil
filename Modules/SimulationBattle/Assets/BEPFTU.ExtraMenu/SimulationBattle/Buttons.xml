@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ExMenu version="1">
+  <Button id="sparring">
+    <Label><jp>模擬戦</jp><en>Floor Sparring</en></Label>
+    <Icon>ArtWork/FloorSparring.png</Icon>
+    <Action assembly="BEPFTU.SimulationBattle" type="BEPFTU.SimulationBattle.MenuActions" method="Open" visibleWhen="IsAvailable" />
+  </Button>
+</ExMenu>

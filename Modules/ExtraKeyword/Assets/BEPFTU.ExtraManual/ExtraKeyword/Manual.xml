@@ -91,5 +91,17 @@ Two stacks of Instant 1 give Instant 2, so that one extra die accepts pages cost
         <Image>Resource/BuffIcons/BEPInstant.png</Image>
       </Page>
     </Entry>
+    <Entry id="poison">
+      <Title><jp>毒</jp><en>Poison</en></Title>
+      <Page>
+        <Text>
+          <jp>［毒 X］の状態で攻撃ダイスか守備ダイスを振るたびに、そのダイスの最小値がX低下し（下限1）、自分がXダメージを受けます。その後、毒の数値が半分になります（端数切り捨て）。
+例えば毒5なら、5 → 2 → 1 → 解除と変化し、合計8ダメージを受けます。速度ダイスには影響せず、残った毒は次の幕に持ち越します。</jp>
+          <en>With Poison X, each offensive or defensive die you roll has its minimum reduced by X, down to 1. You take X damage, then halve your Poison stacks, rounding down.
+Starting with 5 stacks, you take 5, 2 and 1 damage over three rolls. Poison then wears off. Any stacks left at the end of a Scene carry over. Speed dice are unaffected.</en>
+        </Text>
+        <Image>Resource/BuffIcons/BEPPoison.png</Image>
+      </Page>
+    </Entry>
   </Category>
 </Manual>
