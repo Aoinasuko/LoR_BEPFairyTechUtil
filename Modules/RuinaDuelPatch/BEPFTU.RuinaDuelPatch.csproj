@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <Reference Include="$(GameManaged)\Facepunch.Steamworks.Win64.dll" Private="false" />
+  </ItemGroup>
+</Project>

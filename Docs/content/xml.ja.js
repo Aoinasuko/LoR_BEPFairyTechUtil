@@ -35,6 +35,7 @@ window.BEPDocs["xml-ja"] = [
 <pre><code>&lt;Feature id="PageAppendReception" dll="BEPFTU.PageAppendReception.dll"
          requires="PageAppend" jp="ページ合成連戦" en="Inscribed receptions"/&gt;</code></pre>
 <p>ルートは <code>&lt;Features version="1"&gt;</code>。各 <code>Feature</code> の <code>id</code> と <code>dll</code> は一意で、<code>jp</code> と <code>en</code> は設定画面の表示名です。<code>required</code> は既定で <code>false</code>。<code>requires</code> は空白またはカンマ区切りの機能IDです。Base・ExtraMenuは必須で、ExtraManualはExtraMenuに、PageAppendReceptionはPageAppendに依存します。</p>
+<p><code>RuinaDuelPatch</code> は2つの任意属性を使います。<code>hidden="true"</code> は設定画面に項目を表示せず、ユーザーごとの選択も保存しません。<code>requiresMod="RuinaDuel"</code> は、Workshopの固有IDが <code>RuinaDuel</code> と大文字・小文字まで一致するMODが有効な場合に限り、この機能を読み込みます。</p>
 <p>SimulationBattleはExtraMenuに依存します。<a href="#play-exploration">ページ探索バトル</a>（PageExplorationBattle）にはExtraMenu、ExtraDice、ExtraKeywordが必要です。プレイ中の操作は<a href="#play-start">機能説明</a>を参照してください。</p>
 <h3>探索用の生成設定</h3>
 <p>統合MOD内の <code>BEPFTU.PageExplorationBattle/</code> にある <code>Dice.xml</code>、<code>PageEffects.xml</code>、<code>DiceEffects.xml</code> は、それぞれダイス、ページ効果、ダイス効果の候補です。<code>MinRarity="Rare"</code> は限定以上、<code>MinRarity="Unique"</code> は芸術限定です。設定を変更して再起動すると、新しく生成するページに反映されます。<a href="https://github.com/Aoinasuko/LoR_BEPFairyTechUtil/blob/main/Modules/PageExplorationBattle/Assets/BEPFTU.PageExplorationBattle/README.ja.md">生成ポイントと効果の設定例を見る ↗</a></p>
@@ -51,7 +52,7 @@ window.BEPDocs["xml-ja"] = [
 <p><code>All</code> を省略すると、自分に作用する効果のみ指定できます。<code>All="true"</code> なら支援は味方全員、弱体化は敵全員が対象です。焼却には <code>Then</code>、<code>Special</code>、<code>Condition</code>、<code>Recollection</code> を併記できません。</p>
 <p>標準の焼却効果は通常効果より必要ポイントが低めです。自分に作用する50種は全レアリティ共通で、全体効果は限定以上に30種、芸術専用に20種あります。</p>
 <h3>ユーザー設定と進行記録</h3>
-<p>初回は全機能が有効です。プレイヤーが変更した次回起動時の選択はゲームの保存先 <code>B.E.P Fairy Tech Util/Base/Features.xml</code> に記録されます。機能別のセーブは <code>BattleFormation</code>、<code>PageAppend</code>、<code>PageExplorationBattle</code>、<code>Raid</code>、<code>Shop</code>、<code>Story</code> に保存されます。Windowsの標準の親フォルダは <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code> です。</p>
+<p>初回は設定画面の全項目が有効です。プレイヤーが変更した次回起動時の選択はゲームの保存先 <code>B.E.P Fairy Tech Util/Base/Features.xml</code> に記録されます。機能別のセーブは <code>BattleFormation</code>、<code>PageAppend</code>、<code>PageExplorationBattle</code>、<code>Raid</code>、<code>Shop</code>、<code>Story</code> に保存されます。Windowsの標準の親フォルダは <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code> です。</p>
 `
   },
   {

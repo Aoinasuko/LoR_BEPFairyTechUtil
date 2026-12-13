@@ -12,6 +12,8 @@ namespace BEPFTU.Base
         public string Id { get; internal set; }
         public string Dll { get; internal set; }
         public bool Required { get; internal set; }
+        public bool Hidden { get; internal set; }
+        public string RequiresMod { get; internal set; }
         public string Japanese { get; internal set; }
         public string English { get; internal set; }
         internal string[] Dependencies { get; set; }
@@ -24,6 +26,7 @@ namespace BEPFTU.Base
         private static readonly HashSet<string> active = new HashSet<string>(StringComparer.Ordinal);
         private static string settingsFile;
         public static IEnumerable<Feature> All => catalog.AsReadOnly();
+        public static IEnumerable<Feature> Visible => catalog.Where(f => !f.Hidden);
         public static IEnumerable<string> Active => catalog.Where(f => active.Contains(f.Id)).Select(f => f.Id);
         public static bool IsActive(string id) => active.Contains(id);
         public static bool IsEnabled(string id) => selected.Contains(id);
@@ -48,6 +51,8 @@ namespace BEPFTU.Base
                 Dll = ModPaths.FileName(x.GetAttribute("dll")),
                 Japanese = x.GetAttribute("jp"), English = x.GetAttribute("en"),
                 Required = x.HasAttribute("required") && XmlConvert.ToBoolean(x.GetAttribute("required")),
+                Hidden = x.HasAttribute("hidden") && XmlConvert.ToBoolean(x.GetAttribute("hidden")),
+                RequiresMod = x.GetAttribute("requiresMod").Trim(),
                 Dependencies = x.GetAttribute("requires").Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries)
             }).ToList();
             var byId = catalog.ToDictionary(f => f.Id);
@@ -75,6 +80,8 @@ namespace BEPFTU.Base
                     }
                 }
             }
+            // Automatic modules are controlled by the manifest, even with a stale selection file.
+            selected.UnionWith(catalog.Where(f => f.Hidden).Select(f => f.Id));
             // If an edited setting disables a prerequisite, skip its dependents as well.
             foreach (var f in order)
                 if (f.Dependencies.Any(d => !selected.Contains(d))) selected.Remove(f.Id);
@@ -92,7 +99,23 @@ namespace BEPFTU.Base
             return result;
         }
 
-        internal static IEnumerable<Feature> LoadOrder { get; private set; }
+        private static IEnumerable<Feature> LoadOrder { get; set; }
+
+        // Hermes runs before other mods' initializers. Match the activated package IDs
+        // before loading any DLLs, leaving next launch's preferences independent.
+        internal static IEnumerable<Feature> ForLoading(IEnumerable<string> activatedMods)
+        {
+            var mods = new HashSet<string>(activatedMods, StringComparer.Ordinal);
+            var available = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var feature in LoadOrder)
+            {
+                if (!IsEnabled(feature.Id) ||
+                    (feature.RequiresMod.Length != 0 && !mods.Contains(feature.RequiresMod)) ||
+                    !feature.Dependencies.All(available.Contains)) continue;
+                available.Add(feature.Id);
+                if (feature.Id != "Base") yield return feature;
+            }
+        }
 
         private static void Visit(Feature f, Dictionary<string, Feature> byId, HashSet<string> seen,
             HashSet<string> visiting, List<Feature> order)
@@ -115,7 +138,7 @@ namespace BEPFTU.Base
         public static void SetEnabled(string id, bool enabled)
         {
             var feature = catalog.First(f => f.Id == id);
-            if (feature.Required || IsEnabled(id) == enabled) return;
+            if (feature.Required || feature.Hidden || IsEnabled(id) == enabled) return;
             var next = new HashSet<string>(selected);
             if (enabled) Enable(feature, next);
             else
@@ -133,7 +156,7 @@ namespace BEPFTU.Base
                 {
                     writer.WriteStartElement("Selection");
                     writer.WriteAttributeString("version", "1");
-                    foreach (var f in catalog)
+                    foreach (var f in Visible)
                     {
                         writer.WriteStartElement("Feature");
                         writer.WriteAttributeString("id", f.Id);

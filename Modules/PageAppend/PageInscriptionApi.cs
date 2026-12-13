@@ -89,13 +89,15 @@ namespace BEPPageAppend
         // A shared player recipe can use historical nested inscriptions and forbidden materials.
         // Keep its ID and lifetime in the battle-only registry, even for hidden legacy sources.
         internal static DiceCardXmlInfo RestoreTemporary(string owner, DiceCardXmlInfo basis, DiceCardXmlInfo material,
-            int baseDie, int materialDie, bool append, bool? forbidden, string name)
+            int baseDie, int materialDie, bool append, bool? forbidden, string name, int? temporaryId, int? nameSlot)
         {
             CheckOwner(owner);
-            var id = new LorId(TemporaryPackage, checked(++lastId));
+            // RuinaDuel needs matching IDs on both clients before Compose derives choice faces.
+            var id = new LorId(TemporaryPackage, temporaryId ?? checked(++lastId));
             var page = Effects.Compose(basis, material, id, baseDie, materialDie, append);
             Effects.SetForbidden(page, forbidden ?? CompositionStore.RequiresForbiddenMode(basis, material));
             if (!string.IsNullOrEmpty(name)) page.workshopName = name;
+            else if (nameSlot.HasValue) page.workshopName = Effects.AutomaticName(basis, nameSlot.Value);
             Register(owner, page);
             return page;
         }

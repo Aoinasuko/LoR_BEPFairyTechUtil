@@ -132,7 +132,7 @@ namespace BEPExMenu
                 Destroy(controls.gameObject);
             }
             controls = Box(transform, "Buttons", 0, 0, 960, 640);
-            var features = settings ? Features.All.ToList() : null;
+            var features = settings ? Features.Visible.ToList() : null;
             int total = settings ? features.Count : buttons.Count;
             int pages = Mathf.Max(1, (total + PageSize - 1) / PageSize);
             string title = ExText.Get(settings ? "FeatureSettings" : "Title");

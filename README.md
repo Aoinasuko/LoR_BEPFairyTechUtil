@@ -2,6 +2,8 @@
 
 Library of Ruina 向けの統合MODです。modid は `bep.fairytechutil`、前提MODは Device Of Hermes です。
 
+RuinaDuel（Workshop ID `3777948888`）を有効にすると、`BEPFTU.RuinaDuelPatch` が自動で読み込まれます。独立パッチの導入や「使用機能設定」での操作は不要です。対戦する双方で同じ版のUtilと有効な機能を揃えてください。
+
 各機能の遊び方、XML設定、C# APIを日本語と英語で紹介しています。
 
 [日本語のドキュメント](https://aoinasuko.github.io/LoR_BEPFairyTechUtil/?lang=ja) · [English documentation](https://aoinasuko.github.io/LoR_BEPFairyTechUtil/?lang=en)
@@ -27,6 +29,12 @@ Windows、.NET SDK、.NET Framework 4.8 の参照アセンブリ、ゲーム本�
 
 ```powershell
 dotnet run --project Build/Tests/PackageChecks.csproj -c Release
+```
+
+RuinaDuel を導入した環境では、配布版のビルド後に対戦連携のテストも実行できます。別の場所に導入した場合は `-p:DuelPath=...` で RuinaDuel のMODフォルダーを指定します。
+
+```powershell
+dotnet build Build/RuinaDuelTests -c Release -t:Check
 ```
 
 <details>

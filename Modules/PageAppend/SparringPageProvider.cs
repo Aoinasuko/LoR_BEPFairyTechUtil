@@ -15,9 +15,11 @@ namespace BEPPageAppend
         internal override SaveData ExportRecipes() => CompositionStore.ExportRecipes();
         internal override DiceCardXmlInfo[] Sources(DiceCardXmlInfo page) => Effects.Sources(page);
         internal override DiceCardXmlInfo Compose(string owner, DiceCardXmlInfo basis, DiceCardXmlInfo material,
-            int baseDie, int materialDie, bool append, bool? forbidden, string name) =>
-            PageInscriptionApi.RestoreTemporary(owner, basis, material, baseDie, materialDie, append, forbidden, name);
+            int baseDie, int materialDie, bool append, bool? forbidden, string name, int? temporaryId, int? nameSlot) =>
+            PageInscriptionApi.RestoreTemporary(owner, basis, material, baseDie, materialDie, append, forbidden, name,
+                temporaryId, nameSlot);
         internal override void ClearTemporary(string owner) => PageInscriptionApi.ClearTemporary(owner);
+        internal override BookXmlInfo OriginalBook(BookXmlInfo book) => CoreFusionStore.OriginalBook(book);
 
         internal override SparringFusion GetFusion(BookModel book)
         {

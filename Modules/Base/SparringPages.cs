@@ -5,6 +5,7 @@ using GameSave;
 using LOR_DiceSystem;
 
 [assembly: InternalsVisibleTo("BEPFTU.SimulationBattle")]
+[assembly: InternalsVisibleTo("BEPFTU.RuinaDuelPatch")]
 
 namespace BEPFTU.Base
 {
@@ -29,9 +30,11 @@ namespace BEPFTU.Base
         internal abstract SaveData ExportRecipes();
         internal abstract DiceCardXmlInfo[] Sources(DiceCardXmlInfo page);
         internal abstract DiceCardXmlInfo Compose(string owner, DiceCardXmlInfo basis, DiceCardXmlInfo material,
-            int baseDie, int materialDie, bool append, bool? forbidden, string name);
+            int baseDie, int materialDie, bool append, bool? forbidden, string name,
+            int? temporaryId = null, int? nameSlot = null);
         internal abstract void ClearTemporary(string owner);
 
+        internal abstract BookXmlInfo OriginalBook(BookXmlInfo book);
         internal abstract SparringFusion GetFusion(BookModel book);
         internal abstract void ApplyFusion(BookModel book, SparringFusion fusion);
         internal abstract IEnumerable<(BookModel Book, List<PassiveXmlInfo> Skills)> GetDonors(BookModel book);

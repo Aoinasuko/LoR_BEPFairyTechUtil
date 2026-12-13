@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Optional integration tests. Run after Build.ps1 with RuinaDuel installed. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <PlatformTarget>x64</PlatformTarget>
+    <!-- Use the module's friend access to Base. This executable stays under Build. -->
+    <AssemblyName>BEPFTU.RuinaDuelPatch</AssemblyName>
+    <RootNamespace>BEPFTU.RuinaDuelPatch</RootNamespace>
+    <PackagePath Condition="'$(PackagePath)' == ''">$(MSBuildThisFileDirectory)..\..\dist\B.E.P Fairy Tech Util</PackagePath>
+    <DuelPath Condition="'$(DuelPath)' == ''">$(GamePath)\..\..\workshop\content\1256670\3777948888</DuelPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BEPFTU.Base" HintPath="$(PackagePath)\Assemblies\HermesAssemblies\BEPFTU.Base.dll" Private="false" />
+    <Reference Include="$(GameManaged)\Facepunch.Steamworks.Win64.dll" Private="false" />
+    <Compile Include="..\..\Modules\RuinaDuelPatch\*.cs" Link="Module\%(Filename)%(Extension)" />
+  </ItemGroup>
+  <Target Name="Check" DependsOnTargets="Build">
+    <Error Condition="!Exists('$(DuelPath)\Assemblies\RuinaDuel.dll')" Text="Install RuinaDuel or set DuelPath to its mod folder." />
+    <Exec Command="&quot;$(TargetPath)&quot; &quot;$(PackagePath)&quot; &quot;$(GameManaged)&quot; &quot;$(HermesPath)\Assemblies&quot; &quot;$(DuelPath)\Assemblies&quot; &quot;$(TestName)&quot;" />
+  </Target>
+</Project>

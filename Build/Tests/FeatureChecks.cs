@@ -10,13 +10,50 @@ internal static class FeatureChecks
 {
     internal static readonly string[] Expected = {
         "Base", "ExtraMenu", "ExtraManual", "ExtraHand", "BattleFormation", "UI", "CustomReceptionLine",
-        "ReceptionList", "ExtraDice", "ExtraKeyword", "FixKeywordDesc", "PageAppend", "PageAppendReception", "Raid", "Shop", "SimulationBattle", "PageExplorationBattle"
+        "ReceptionList", "ExtraDice", "ExtraKeyword", "FixKeywordDesc", "PageAppend", "PageAppendReception", "Raid", "Shop", "SimulationBattle", "PageExplorationBattle",
+        "RuinaDuelPatch"
     };
 
     private static void Initialize(string manifest, string settings)
     {
         typeof(Features).GetMethod("Initialize", BindingFlags.NonPublic | BindingFlags.Static)
             .Invoke(null, new object[] { manifest, settings });
+    }
+
+    private static string[] ForLoading(params string[] mods)
+    {
+        var method = typeof(Features).GetMethod("ForLoading", BindingFlags.NonPublic | BindingFlags.Static);
+        return ((IEnumerable<Feature>)method.Invoke(null, new object[] { mods })).Select(f => f.Id).ToArray();
+    }
+
+    private static void CheckAutomaticLoading(string manifest, string settings)
+    {
+        // The compiler cannot check the selection field used before ModContentInfo.activated is populated.
+        var preloader = typeof(DeviceOfHermes.Boot.HermesInitializer).Assembly.GetType("DeviceOfHermes.Boot.HermesPreloader");
+        var selection = preloader?.GetField("ActiveMods", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+        Program.Require(selection != null && typeof(IEnumerable<Mod.ModContentInfo>).IsAssignableFrom(selection.FieldType),
+            "The installed Hermes version does not expose the startup mod selection expected by the loader.");
+        const string patch = "RuinaDuelPatch";
+        var automatic = Features.All.Single(f => f.Id == patch);
+        Program.Require(automatic.Hidden && automatic.RequiresMod == "RuinaDuel" &&
+            Features.Visible.Select(f => f.Id).SequenceEqual(Expected.Where(id => id != patch)),
+            "Duel integration must leave all existing menu entries and their order unchanged.");
+        var normal = Expected.Where(id => id != "Base" && id != patch);
+        Program.Require(ForLoading().SequenceEqual(normal) &&
+            ForLoading("3777948888", "ruinaduel", "RuinaDuelAddon").SequenceEqual(normal),
+            "Unrelated or inactive mods must not load duel integration.");
+        Program.Require(ForLoading("RuinaDuel").SequenceEqual(Expected.Where(id => id != "Base")),
+            "Missing automatic duel integration.");
+        Features.SetEnabled(patch, false);
+        Program.Require(!File.Exists(settings), "A hidden module was manually toggled.");
+        File.WriteAllText(settings, "<Selection version='1'><Feature id='RuinaDuelPatch' enabled='false'/></Selection>");
+        Initialize(manifest, settings);
+        Program.Require(ForLoading("RuinaDuel").Contains(patch), "A stale selection disabled automatic integration.");
+        Features.SetEnabled("Shop", false);
+        Program.Require(!File.ReadAllText(settings).Contains(patch) && ForLoading("RuinaDuel").Contains(patch) &&
+            !ForLoading("RuinaDuel").Contains("Shop"), "The automatic feature leaked into user preferences.");
+        Features.SetEnabled("Shop", true);
+        Console.WriteLine("PASS automatic loading by activated mod ID and hidden feature settings.");
     }
 
     internal static void Run(string package)
@@ -31,10 +68,11 @@ internal static class FeatureChecks
             Program.Require(new HashSet<string>(Features.All.Where(f => f.Required).Select(f => f.Id)).SetEquals(new[] { "Base", "ExtraMenu" }),
                 "Base and ExtraMenu must be mandatory.");
             Program.Require(Expected.All(Features.IsEnabled), "New installs should enable all features.");
+            CheckAutomaticLoading(manifest, settings);
             var loaded = typeof(Features).GetMethod("Loaded", BindingFlags.NonPublic | BindingFlags.Static);
             foreach (var feature in Expected) loaded.Invoke(null, new object[] { feature });
 
-            foreach (var feature in Features.All)
+            foreach (var feature in Features.Visible)
             {
                 Features.SetEnabled(feature.Id, false);
                 Program.Require(Features.IsEnabled(feature.Id) == feature.Required, "Wrong disabled state for " + feature.Id);
@@ -85,7 +123,7 @@ internal static class FeatureChecks
             Initialize(manifest, settings);
             Program.Require(Features.IsEnabled("Base") && Features.IsEnabled("ExtraMenu") &&
                 !Features.IsEnabled("PageAppendReception"), "Edited selections bypassed mandatory or dependency constraints.");
-            Console.WriteLine("PASS {0} feature choices, upgrades, mandatory features, independent settings, dependency propagation and restart persistence.", Expected.Length);
+            Console.WriteLine("PASS {0} feature choices, upgrades, mandatory features, independent settings, dependency propagation and restart persistence.", Features.Visible.Count());
         }
         finally { Directory.Delete(temporary, true); }
     }

@@ -28,8 +28,9 @@ namespace BEPFTU.Base
                 list.Add(typeof(Bootstrap).Assembly);
                 var assemblies = new Dictionary<string, Assembly>();
                 Features.Loaded("Base");
+                var loadOrder = Features.ForLoading(SelectedModIds()).ToList();
                 // Materialize only enabled files before registration, so peer types resolve regardless of XML display order.
-                foreach (var f in Features.LoadOrder.Where(f => f.Id != "Base" && Features.IsEnabled(f.Id)))
+                foreach (var f in loadOrder)
                 {
                     try
                     {
@@ -40,7 +41,7 @@ namespace BEPFTU.Base
                     }
                     catch (Exception e) { Report(f.Id, e); }
                 }
-                foreach (var f in Features.LoadOrder.Where(f => f.Id != "Base" && assemblies.ContainsKey(f.Id)))
+                foreach (var f in loadOrder.Where(f => assemblies.ContainsKey(f.Id)))
                 {
                     try
                     {
@@ -63,6 +64,24 @@ namespace BEPFTU.Base
                 Debug.Log("[BEPFTU] Registered: " + string.Join(", ", Features.Active));
             }
             catch (Exception e) { Report("Base", e); }
+        }
+
+        private static IEnumerable<string> SelectedModIds()
+        {
+            // SetActiveContents clears ModContentInfo.activated and then loads mods one by one.
+            // When Hermes runs first, only its preloader has the complete current selection.
+            var preloader = typeof(HermesInitializer).Assembly.GetType("DeviceOfHermes.Boot.HermesPreloader");
+            var field = preloader?.GetField("ActiveMods", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+            if (!(field?.GetValue(null) is IEnumerable<ModContentInfo> mods))
+            {
+                Debug.LogWarning("[BEPFTU] Hermes mod selection unavailable. Skipping mod-dependent features.");
+                yield break;
+            }
+            foreach (var mod in mods)
+            {
+                var id = mod?.invInfo?.workshopInfo?.uniqueId;
+                if (!string.IsNullOrEmpty(id)) yield return id;
+            }
         }
 
         private static void Report(string id, Exception error)

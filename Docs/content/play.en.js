@@ -17,9 +17,10 @@ window.BEPDocs["play-en"] = [
 <h2>Feature settings</h2>
 <ol>
 <li>Launch the game with mods. Load Device Of Hermes first, followed by B.E.P Fairy Tech Util, then any compatible content mods. Disable older standalone versions of features included in Util.</li>
-<li>Press <kbd>N</kbd> in the Library and open Feature settings. All features start enabled. Base and Extra menu stay enabled.</li>
+<li>Press <kbd>N</kbd> in the Library and open Feature settings. All listed features start enabled. Base and Extra menu stay enabled.</li>
 <li>Check the features you want and restart the game. The game also enables their prerequisites. For example, Inscribed receptions requires Page inscription and fusion.</li>
 </ol>
+<p><strong>For RuinaDuel matches</strong>, both players should use the same Util version and enable the same features. Enabling RuinaDuel automatically loads the bundled patch. It has no settings entry and requires no separate installation.</p>
 <p>With Mod manuals enabled, press <kbd>F1</kbd> and select the <strong>B.E.P Mods</strong> tab. Choose a category and a topic, then use the arrows to turn the pages.</p>
 <h2>If a button is missing</h2>
 <p>Close any equipment screens or reception preparation panels and return to the Library’s main screen. During exploration, the menu only shows Feature settings and Page Exploration Battle. Choose Page Exploration Battle again to return to the campaign and access the other features.</p>

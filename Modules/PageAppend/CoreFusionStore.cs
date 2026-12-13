@@ -167,7 +167,7 @@ namespace BEPPageAppend
             }
             effect._PassiveList = effect.PassiveList.Select(id =>
                 new LorIdXml(id.IsBasic() ? "@origin" : id.packageId, id.id)).ToList();
-            var original = OriginalDefinitions.TryGetValue(source, out var unfused) ? unfused : source;
+            var original = OriginalBook(source);
             // Vanilla treats this as the combined count of inherent and attribution rows.
             // Additional selected passives must not consume the basis's attribution slots.
             int originalSlots = original.SuccessionPossibleNumber;
@@ -180,6 +180,9 @@ namespace BEPPageAppend
             if (recipe.Forbidden) book.SetBp(recipe.Break);
             if (recipe.Resistance >= 0) SetResistance(book, recipe.Resistance, recipe.ResistValue);
         }
+
+        internal static BookXmlInfo OriginalBook(BookXmlInfo source) =>
+            OriginalDefinitions.TryGetValue(source, out var unfused) ? unfused : source;
 
         private static readonly BehaviourDetail[] DamageTypes =
             { BehaviourDetail.Slash, BehaviourDetail.Penetrate, BehaviourDetail.Hit };

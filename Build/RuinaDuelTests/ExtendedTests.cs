@@ -1,0 +1,217 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection.Emit;
+using System.Runtime.Serialization;
+using HarmonyLib;
+using LOR_DiceSystem;
+using Steamworks;
+
+namespace BEPFTU.RuinaDuelPatch
+{
+    internal static class ExtendedTests
+    {
+        private static DiceCardXmlInfo Page() => new DiceCardXmlInfo
+        {
+            _id = 81,
+            DiceBehaviourList = { new DiceBehaviour(), new DiceBehaviour { Type = BehaviourType.Atk },
+                                  new DiceBehaviour(), new DiceBehaviour() }
+        };
+
+        private static byte[] Write(DiceCardXmlInfo page)
+        {
+            using (var stream = new MemoryStream())
+            using (var writer = new BinaryWriter(stream))
+            {
+                ExtendedDice.WriteTrailer(writer, page, 0);
+                return stream.ToArray();
+            }
+        }
+
+        private static DiceCardXmlInfo Read(byte[] data)
+        {
+            var page = Page();
+            using (var reader = new BinaryReader(new MemoryStream(data)))
+                ExtendedDice.ReadTrailer(reader, 0, page);
+            return page;
+        }
+
+        private static string Signature(DiceCardXmlInfo page)
+        {
+            string result = "plain";
+            ExtendedDice.Sign(page, ref result);
+            return result;
+        }
+
+        private static void Reject(byte[] data)
+        {
+            try { Read(data); }
+            catch (InvalidDataException) { return; }
+            catch (EndOfStreamException) { return; }
+            throw new Exception("Accepted malformed ExtraDice data.");
+        }
+
+        private static bool OfflineHost(BattleUnitModel u, ref bool __result)
+        {
+            __result = u.faction == Faction.Enemy;
+            return false;
+        }
+
+        private static void CheckCoin(BattleUnitModel unit)
+        {
+            const string rng = "RuinaDuel.Battle.RngSync";
+            var current = Bridge.Bind<Func<BattleUnitModel>>(rng, "get_CurrentContextUnit");
+            var enabled = AccessTools.Field(Bridge.Type("RuinaDuel.TestMode"), "Enabled");
+            var die = new BattleDiceBehavior
+            {
+                behaviourInCard = new DiceBehaviour(),
+                card = new BattlePlayingCardDataInUnitModel { owner = unit }
+            };
+            Bridge.Bind<Action<DiceBehaviour, int, bool>>("BEPKeywordSet.Coin_Die", "SetDefinition")
+                (die.behaviourInCard, -11, true);
+            // SteamLobby.IsHost needs Unity's native frame clock, even on a CLR test runner.
+            var offline = new Harmony("BEPFTU.RuinaDuelPatch.Tests");
+            offline.Patch(Bridge.Method("RuinaDuel.Battle.TurnSync", "IsHostSideUnit"),
+                prefix: new HarmonyMethod(typeof(ExtendedTests), nameof(OfflineHost)));
+            try
+            {
+                enabled.SetValue(null, true);
+                Bridge.Bind<Action<int>>(rng, "Begin")(431);
+                ExtendedDice.EnterCoin(die, out bool entered);
+                if (!entered || current() != unit) throw new Exception("Coin roll has no unit context.");
+                ExtendedDice.EnterCoin(die, out bool nested);
+                if (nested) throw new Exception("Duplicate RNG scope.");
+                Bridge.Bind<Func<int, int, int>>("RuinaDuel.Battle.RngShims", "RandomRangeInclusive")(1, 100);
+                ExtendedDice.ExitCoin(entered);
+                int Count(string name) => (int)AccessTools.Field(Bridge.Type(rng), name).GetValue(null);
+                if (current() != null || Count("CountMain") != 0 || Count("CountHost") + Count("CountGuest") != 1)
+                    throw new Exception("Coin RNG stream mismatch.");
+            }
+            finally
+            {
+                Bridge.Bind<Action>(rng, "End")();
+                enabled.SetValue(null, false);
+                offline.UnpatchSelf();
+            }
+        }
+
+        // Exercise the real RuinaDuel dispatcher and parking queue. The only
+        // callbacks replaced here are the final in-game burn and flip effects.
+        internal static void CheckDelivery()
+        {
+            const string transport = "RuinaDuel.Net.P2PTransport";
+            if (Bridge.Bind<Func<byte, bool>>(transport, "IsSupersedeType")(Extended.Message))
+                throw new Exception("Keyword actions need ordered delivery.");
+            var dispatch = Bridge.Bind<Action<SteamId, byte, byte[]>>(transport, "Dispatch");
+            var pump = Bridge.Bind<Action>("RuinaDuel.Battle.TurnSync", "PumpPending");
+            var inHand = Bridge.Bind<Func<BattleUnitModel, BattleDiceCardModel, bool>>(
+                "BEPKeywordSet.Incineration_Runtime", "InHand");
+            var session = Bridge.Type("RuinaDuel.Battle.DuelSession");
+            var active = AccessTools.Field(session, "IsActive");
+            var battle = AccessTools.Field(session, "InBattle");
+            var round = AccessTools.Field(session, "RoundIndex");
+            var flip = AccessTools.Field(typeof(Extended), "flip");
+            var discard = AccessTools.Field(typeof(Extended), "discard");
+            var realFlip = flip.GetValue(null);
+            var realDiscard = discard.GetValue(null);
+            var stage = AccessTools.Field(typeof(Singleton<StageController>), "_instance");
+            var saved = stage.GetValue(null);
+            var logging = UnityEngine.Debug.unityLogger.logEnabled;
+            var owner = (BattleUnitModel)FormatterServices.GetUninitializedObject(typeof(BattleUnitModel));
+            owner.index = 3;
+            owner.faction = Faction.Enemy;
+            owner.allyCardDetail = new BattleAllyCardDetail(owner);
+            var hand = new List<BattleDiceCardModel>();
+            var xml = new DiceCardXmlInfo { workshopID = "bep.pageappend.temporary", _id = 1500000042 };
+            for (int i = 0; i < 2; i++)
+            {
+                var card = (BattleDiceCardModel)FormatterServices.GetUninitializedObject(typeof(BattleDiceCardModel));
+                AccessTools.Field(typeof(BattleDiceCardModel), "_xmlData").SetValue(card, xml);
+                hand.Add(card);
+            }
+            AccessTools.Field(typeof(BattleAllyCardDetail), "_cardInHand").SetValue(owner.allyCardDetail, hand);
+            try
+            {
+                UnityEngine.Debug.unityLogger.logEnabled = false;
+                var fake = (StageController)FormatterServices.GetUninitializedObject(typeof(StageController));
+                AccessTools.Field(typeof(StageController), "_phase").SetValue(fake, StageController.StagePhase.ApplyLibrarianCardPhase);
+                stage.SetValue(null, fake);
+                BattleObjectManager.instance.GetList().Add(owner);
+                active.SetValue(null, true);
+                battle.SetValue(null, true);
+                round.SetValue(null, 5);
+                string seen = "";
+                flip.SetValue(null, (Func<BattleDiceCardModel, bool>)(card =>
+                {
+                    seen += "flip" + hand.IndexOf(card);
+                    return true;
+                }));
+                discard.SetValue(null, (Func<BattleUnitModel, BattleDiceCardModel, bool>)((unit, card) =>
+                {
+                    if (inHand(unit, card)) seen += "burn" + hand.IndexOf(card);
+                    return true;
+                }));
+                var first = Extended.Encode(Extended.Input.Flip, owner, 1, xml.id, null);
+                var second = Extended.Encode(Extended.Input.Incinerate, owner, 0, xml.id, null);
+                round.SetValue(null, 4);
+                dispatch(default, Extended.Message, first);
+                dispatch(default, Extended.Message, second);
+                pump();
+                if (seen != "") throw new Exception("A future-round action ran early.");
+                round.SetValue(null, 5);
+                pump();
+                pump();
+                if (seen != "flip1burn0" || inHand(owner, hand[0]))
+                    throw new Exception("Invalid mirrored hand or replay: " + seen);
+                CheckCoin(owner);
+            }
+            finally
+            {
+                flip.SetValue(null, realFlip);
+                discard.SetValue(null, realDiscard);
+                BattleObjectManager.instance.GetList().Remove(owner);
+                active.SetValue(null, false);
+                battle.SetValue(null, false);
+                round.SetValue(null, 0);
+                stage.SetValue(null, saved);
+                UnityEngine.Debug.unityLogger.logEnabled = logging;
+            }
+        }
+
+        internal static void Run()
+        {
+            ExtendedDice.Bind();
+            var source = Page();
+            if (Write(source).Length != 0 || Signature(source) != "plain")
+                throw new Exception("Unexpected metadata on a standard page.");
+            var die = source.DiceBehaviourList[1];
+            foreach (string kind in new[] { "Retained", "Guaranteed", "Subtractive", "Linked" })
+                Bridge.Method("BEPKeywordSet." + kind + "_Die", "Mark").Invoke(null, new[] { die });
+            var coin = Bridge.Bind<Action<DiceBehaviour, int, bool>>("BEPKeywordSet.Coin_Die", "SetDefinition");
+            coin(die, -17, true);
+            coin(source.DiceBehaviourList[2], 0, false);
+            Bridge.Method("BEPKeywordSet.DiceUtilities", "MarkNonStandardDie").Invoke(null,
+                new[] { source.DiceBehaviourList[3] });
+            var data = Write(source);
+            var copy = Read(data);
+            if (!Write(copy).SequenceEqual(data) || Signature(copy) == "plain" || Signature(copy) != Signature(source))
+                throw new Exception("ExtraDice definition or signature mismatch.");
+            if (data[6] != 0 || data[7] != 63 || BitConverter.ToInt32(data, 8) != -17 ||
+                data[12] != 16 || BitConverter.ToInt32(data, 13) != 0 || data[17] != 64)
+                throw new Exception("Wrong ExtraDice flags or coin values.");
+            coin(die, 17, false);
+            if (Signature(source) == Signature(copy)) throw new Exception("Coin mutation invisible to StateHash.");
+            Reject(data.Take(9).ToArray());
+            Reject(data.Concat(new byte[] { 0 }).ToArray());
+            data[7] = 32; // Resonance without a coin
+            Reject(data);
+            data[4] = 5; // Inconsistent die count
+            Reject(data);
+            var range = AccessTools.Method(typeof(RandomUtil), "Range", new[] { typeof(int), typeof(int) });
+            var call = ExtendedDice.SyncCoin(new[] { new CodeInstruction(OpCodes.Call, range) }).Single();
+            if (!call.Calls(Bridge.Method("RuinaDuel.Battle.RngShims", "RandomRangeInclusive")))
+                throw new Exception("Coin did not use the duel's synchronized RNG.");
+        }
+    }
+}
