@@ -28,6 +28,24 @@ Guests have 1.2× HP and Stagger Resist at Urban Nightmare, 1.5× at Star of the
       </Page>
       <Page>
         <Text>
+          <jp>初期装備と都市怪談までのコアページは近距離専用です。都市伝説からは近遠両用の「遠距離」と「遠距離専用」も登場します。ゲストもその射程に合うデッキを使います。
+
+「遠距離専用」には初期デッキの近距離ページを入れられません。広域ページはどのコアページでも使えます。
+
+初期装備を含め、新しいコアページの基本速度ダイスは1個です。都市伝説の限定以上と都市疾病以降の全レアリティには「速度」が付くことがあります。都市悪夢からは「速度2」「速度3」も候補に加わります。速度系パッシブは最大1つです。
+
+すでに入手したコアページの性能は変わりません。</jp>
+          <en>Starter key pages and those found at Canard and Urban Myth are melee-only. Urban Legend adds Ranged, which allows both melee and ranged pages, and Ranged Only. Guests follow the same deck rules.
+
+Ranged Only excludes your basic melee pages. Any key page can use mass attacks.
+
+New key pages, including starter gear, have one base Speed die. Speed can appear on Limited and Objet d'art key pages at Urban Legend and all rarities from Urban Plague onward. Speed II and Speed III join the pool at Urban Nightmare. Each key page can have at most one Speed passive.
+
+Key pages you already own remain unchanged.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
           <jp>接待に勝利すると、ゲストのコアページとデッキのバトルページを獲得します。ショップが有効なら、ゲスト全員のデッキの売却額に危険度（1～7）を掛けたPPも獲得します。
 
 所持上限はそれぞれ1,000枚です。装備中のページも含みます。上限を超えた分は獲得できません。

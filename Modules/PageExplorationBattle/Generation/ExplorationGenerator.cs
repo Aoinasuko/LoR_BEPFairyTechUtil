@@ -110,12 +110,36 @@ namespace BEPFTU.PageExplorationBattle
             }
         }
 
-        private static CardRange PickRange(int danger, Rarity rank, int cost, Random random)
+        private static EquipRangeType PickBookRange(int danger, Random random)
         {
-            if (danger < 3) return CardRange.Near;
-            if (danger >= 5 && rank >= Rarity.Rare && random.Next(100) < 5 * (cost + 1))
+            if (danger < 3) return EquipRangeType.Melee;
+            // 10% ranged + half of 30% hybrid keeps the former 25% ranged share.
+            int roll = random.Next(10);
+            if (roll == 0) return EquipRangeType.Range;
+            return roll < 4 ? EquipRangeType.Hybrid : EquipRangeType.Melee;
+        }
+
+        private static CardRange PickRange(GeneratedBook book, Rarity rank, int cost, Random random)
+        {
+            // Both specializations may equip mass attacks under Ruina's deck rules.
+            if (book.Danger >= 5 && rank >= Rarity.Rare && random.Next(100) < 5 * (cost + 1))
                 return random.Next(2) == 0 ? CardRange.FarArea : CardRange.FarAreaEach;
-            return random.Next(4) == 0 ? CardRange.Far : CardRange.Near;
+            if (book.RangeType == EquipRangeType.Range) return CardRange.Far;
+            return book.RangeType == EquipRangeType.Hybrid && random.Next(2) == 0 ? CardRange.Far : CardRange.Near;
+        }
+
+        private static SpeedSkill PickSpeed(int danger, Rarity rarity, Random random)
+        {
+            if (danger < 3 || (danger == 3 && rarity < Rarity.Rare)) return SpeedSkill.None;
+            int roll = random.Next(100);
+            switch (danger)
+            {
+                case 3: return roll < 50 ? SpeedSkill.Speed : SpeedSkill.None;
+                case 4: return roll < 75 ? SpeedSkill.Speed : SpeedSkill.None;
+                case 5: return roll < 80 ? SpeedSkill.Speed : roll < 90 ? SpeedSkill.Speed2 : SpeedSkill.Speed3;
+                case 6: return roll < 50 ? SpeedSkill.Speed : roll < 70 ? SpeedSkill.Speed2 : SpeedSkill.Speed3;
+                default: return roll < 20 ? SpeedSkill.Speed : roll < 60 ? SpeedSkill.Speed2 : SpeedSkill.Speed3;
+            }
         }
 
         internal static int CopyLimit(Rarity rarity) => rarity == Rarity.Unique ? 1 : rarity == Rarity.Rare ? 2 : 3;
@@ -146,7 +170,8 @@ namespace BEPFTU.PageExplorationBattle
         internal static GeneratedBook Starter(Random random, Func<int> nextId) => new GeneratedBook
         {
             Id = nextId(), Name = "探索司書・" + Pick(random, Names), Rarity = Rarity.Common, Danger = 1,
-            Skin = Pick(random, Skins[0]), Hp = 52, Break = 26, SpeedMin = 2, SpeedMax = 5, SpeedDice = 1, Light = 3,
+            Skin = Pick(random, Skins[0]), Hp = 52, Break = 26, SpeedMin = 2, SpeedMax = 5, Light = 3,
+            RangeType = EquipRangeType.Melee,
             Slash = AtkResist.Normal, Pierce = AtkResist.Normal, Blunt = AtkResist.Normal,
             SlashBreak = AtkResist.Normal, PierceBreak = AtkResist.Normal, BluntBreak = AtkResist.Normal,
             Passives = ExplorationPassives.Select(random, 1, 1)
@@ -176,7 +201,7 @@ namespace BEPFTU.PageExplorationBattle
                 Hp = 31 + 9 * danger + random.Next(-4, 5) + (int)rarity * 2,
                 Break = 15 + 5 * danger + random.Next(-2, 3) + (int)rarity,
                 SpeedMin = 1 + danger / 3, SpeedMax = 3 + (danger + 1) / 2 + random.Next(2),
-                SpeedDice = danger >= 4 || (danger == 3 && rarity >= Rarity.Rare) ? 2 : 1,
+                SpeedPassive = PickSpeed(danger, rarity, random), RangeType = PickBookRange(danger, random),
                 Light = danger >= 6 && rarity >= Rarity.Rare && random.Next(2) == 0 ? 4 : 3,
                 Slash = health[0], Pierce = health[1], Blunt = health[2],
                 SlashBreak = stagger[0], PierceBreak = stagger[1], BluntBreak = stagger[2],
@@ -218,7 +243,7 @@ namespace BEPFTU.PageExplorationBattle
                 int cost = guest.Cards.Count < 4 ? guest.Cards.Count : random.Next(1, 3);
                 // Once the deck has a duplicate, Singleton can no longer activate.
                 // Conversely, finish a Singleton deck with distinct prints only.
-                var page = MakeCard(nextId(), cost, danger, random, boss, guest.Cards.Count == guest.Deck.Count);
+                var page = MakeCard(nextId(), cost, guest.Book, random, boss, guest.Cards.Count == guest.Deck.Count);
                 if (page.Effect?.Condition == EffectCondition.Singleton) singleton = true;
                 guest.Cards.Add(page);
                 guest.Deck.Add(page.Id);
@@ -237,8 +262,9 @@ namespace BEPFTU.PageExplorationBattle
                 form == 1 ? Pick(random, Crews) + "の" : Pick(random, Styles) + "っぽい") + Pick(random, Moves);
         }
 
-        private static GeneratedCard MakeCard(int id, int cost, int danger, Random random, bool boss, bool allowSingleton)
+        private static GeneratedCard MakeCard(int id, int cost, GeneratedBook book, Random random, bool boss, bool allowSingleton)
         {
+            int danger = book.Danger;
             var rank = Rank(random, danger);
             int budget = Budget(danger, rank, cost);
             int maxRoll = 2 + 2 * danger + cost + (rank >= Rarity.Rare ? 1 : 0);
@@ -252,7 +278,7 @@ namespace BEPFTU.PageExplorationBattle
             var page = new GeneratedCard
             {
                 Id = id, Cost = cost, Name = PageName(random), Rarity = rank, Danger = danger,
-                Range = PickRange(danger, rank, cost, random),
+                Range = PickRange(book, rank, cost, random),
                 Artwork = Pick(random, Art[danger - 1]) + random.Next(1, 7),
                 Budget = budget
             };

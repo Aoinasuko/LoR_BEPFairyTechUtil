@@ -36,13 +36,14 @@ internal static class ExplorationChecks
                 prefix: new HarmonyMethod(typeof(ExplorationChecks), nameof(SkipGift)));
             CheckTables(directory);
             CheckRarityTables(directory);
+            CheckKeyPages();
             CheckGeneration();
             CheckRewards();
             CheckBossBattles();
             CheckTransfers();
         }
         finally { harmony.UnpatchSelf(); }
-        Console.WriteLine("PASS exploration tables, 750 page and 300 die effects, weights, rarity gates, paired effects, Incineration, Singleton, Recollection, unique effects, 7 danger levels, boss cycles, copy limits, budgets, transfers, independent saves, PP and capacities.");
+        Console.WriteLine("PASS exploration tables, 750 page and 300 die effects, weights, rarity gates, paired effects, Incineration, Singleton, Recollection, unique effects, 7 danger levels, native Speed passives, equipped ranges, boss cycles, copy limits, budgets, transfers, independent saves, PP and capacities.");
     }
 
     private static bool ShowWarning(object __0) => throw new InvalidOperationException(__0.ToString());
@@ -352,6 +353,54 @@ internal static class ExplorationChecks
         }
     }
 
+    private static void CheckKeyPages()
+    {
+        var data = new ExplorationData { Version = 1 };
+        var starter = ExplorationGenerator.Starter(new Random(32), data.NextId);
+        Program.Require(starter.SpeedDice == 1 && starter.SpeedPassive == SpeedSkill.None &&
+            starter.ToXml().RangeType == EquipRangeType.Melee, "Wrong starting key page.");
+
+        // An older print contains a base speed count but neither of the new attributes.
+        var format = new XmlSerializer(typeof(GeneratedBook));
+        using (var old = new StringReader("<GeneratedBook SpeedDice='2' Danger='7'><Passive>46</Passive></GeneratedBook>"))
+        {
+            var legacy = ((GeneratedBook)format.Deserialize(old)).ToXml();
+            Program.Require(legacy.speedDiceNumber == 2 && legacy.RangeType == EquipRangeType.Hybrid &&
+                legacy.EquipEffect.PassiveList.Single() == new LorId(ExplorationGenerator.PackageId, 46),
+                "An old key page gained another Speed effect or lost its Hybrid range.");
+        }
+
+        var owner = new BattleUnitModel(1);
+        ExplorationBehaviorChecks.InitializeUnit(owner);
+        foreach (var skill in new[] { SpeedSkill.Speed, SpeedSkill.Speed2, SpeedSkill.Speed3 })
+        foreach (var range in new[] { EquipRangeType.Melee, EquipRangeType.Hybrid, EquipRangeType.Range })
+            data.Books.Add(new KeyPage { Page = new GeneratedBook { Id = data.NextId(), Danger = 7,
+                SpeedPassive = skill, RangeType = range, Passives = { 1 } } });
+        var loaded = ExplorationSave.Decode(ExplorationSave.Encode(data));
+        foreach (var saved in loaded.Books)
+        {
+            var original = data.Books.Single(b => b.Page.Id == saved.Page.Id).Page;
+            var book = saved.Page.ToGuestXml();
+            var ids = book.EquipEffect.PassiveList;
+            Program.Require(book.speedDiceNumber == 1 && book.RangeType == original.RangeType &&
+                ids.SequenceEqual(new[] { new LorId(ExplorationGenerator.PackageId, 1), new LorId((int)original.SpeedPassive) }) &&
+                ids.SequenceEqual(book.EquipEffect._PassiveList.Select(p => LorId.MakeLorId(p, book.workshopID))),
+                "Guest or saved key page lost a passive, its namespace or its range.");
+            var type = typeof(PassiveAbilityBase).Assembly.GetType("PassiveAbility_" + ids.Last().id, true);
+            var ability = (PassiveAbilityBase)Activator.CreateInstance(type);
+            ability.Init(owner);
+            owner.emotionDetail.SetEmotionLevel(2);
+            int early = ability.SpeedDiceNumAdder();
+            owner.emotionDetail.SetEmotionLevel(3);
+            Program.Require(early == (original.SpeedPassive == SpeedSkill.Speed2 ? 2 : 1) &&
+                ability.SpeedDiceNumAdder() == (original.SpeedPassive == SpeedSkill.Speed ? 1 : 2),
+                "Incorrect native Speed bonus for " + original.SpeedPassive);
+        }
+    }
+
+    private static bool CanEquip(EquipRangeType range, CardRange card) =>
+        !(range == EquipRangeType.Melee && card == CardRange.Far || range == EquipRangeType.Range && card == CardRange.Near);
+
     private static void CheckGeneration()
     {
         var random = new Random(3245);
@@ -361,6 +410,8 @@ internal static class ExplorationChecks
         var traits = new HashSet<DieTrait>();
         var limits = new[] { 3, 3, 2, 1 };
         var ranges = new HashSet<(int, CardRange)>();
+        var bookRanges = new HashSet<(int, EquipRangeType)>();
+        var speedSkills = new HashSet<(int, SpeedSkill)>();
         var counters = new HashSet<int>();
         var special = new HashSet<int>();
         var thresholds = new HashSet<(Rarity, Rarity)>();
@@ -373,7 +424,8 @@ internal static class ExplorationChecks
         {
             Program.Require(ExplorationGenerator.GuestCount(danger) == sizes[danger - 1], "Incorrect guest count range.");
             var enemy = ExplorationGenerator.Create(danger, random, () => ++sequence);
-            var guest = enemy.Book.ToGuestXml().EquipEffect;
+            var battleBook = enemy.Book.ToGuestXml();
+            var guest = battleBook.EquipEffect;
             var book = enemy.Book.ToXml();
             var original = book.EquipEffect;
             initialLight.Add((danger, book.Rarity, original.StartPlayPoint));
@@ -383,7 +435,16 @@ internal static class ExplorationChecks
                 original.StartPlayPoint == guest.StartPlayPoint && original.MaxPlayPoint == original.StartPlayPoint &&
                 (original.StartPlayPoint == 3 || (danger >= 6 && book.Rarity >= Rarity.Rare && original.StartPlayPoint == 4)),
                 "Incorrect guest bonus, base stats or initial Light.");
-            Program.Require(ids.Add(book.id.id) && book.RangeType == EquipRangeType.Hybrid &&
+            var speed = enemy.Book.SpeedPassive;
+            bookRanges.Add((danger, book.RangeType));
+            speedSkills.Add((danger, speed));
+            Program.Require(battleBook.RangeType == book.RangeType && book.speedDiceNumber == 1 && battleBook.speedDiceNumber == 1 &&
+                guest.PassiveList.SequenceEqual(original.PassiveList) &&
+                original.PassiveList.Count(id => id.IsBasic()) == (speed == SpeedSkill.None ? 0 : 1) &&
+                (speed == SpeedSkill.None || original.PassiveList.Contains(new LorId((int)speed))) &&
+                (danger != 3 || book.Rarity >= Rarity.Rare || speed == SpeedSkill.None),
+                "Invalid Speed roll, range or encounter-only passive.");
+            Program.Require(ids.Add(book.id.id) &&
                 book.Chapter == danger && book.EquipEffect.Hp > 0 &&
                 book.EquipEffect.Break > 0 && !string.IsNullOrWhiteSpace(book.Name), "Invalid exploration key page.");
             skills.UnionWith(enemy.Book.Passives);
@@ -413,7 +474,8 @@ internal static class ExplorationChecks
                     }
                 }
                 ranges.Add((danger, xml.Spec.Ranged));
-                Program.Require(xml.Spec.Ranged == page.Range && (page.Effect == null || page.Effect.FitsRange(page.Range)),
+                Program.Require(CanEquip(book.RangeType, page.Range) && xml.Spec.Ranged == page.Range &&
+                    (page.Effect == null || page.Effect.FitsRange(page.Range)),
                     "Invalid exploration range or page effect.");
                 if (page.IsMass)
                     Program.Require(danger >= 5 && page.Rarity >= Rarity.Rare && xml.Spec.affection == CardAffection.Team &&
@@ -450,9 +512,18 @@ internal static class ExplorationChecks
             Program.Require(initialLight.Contains((tier, rarity, 3)) && initialLight.Contains((tier, rarity, 4)),
                 "Both 3 and 4 Light should be available for high-rarity key pages at threat " + tier);
         for (int i = 1; i <= 7; i++)
+        {
+            Program.Require(bookRanges.Contains((i, EquipRangeType.Melee)) &&
+                bookRanges.Contains((i, EquipRangeType.Hybrid)) == (i >= 3) &&
+                bookRanges.Contains((i, EquipRangeType.Range)) == (i >= 3) &&
+                speedSkills.Contains((i, SpeedSkill.None)) == (i < 5) &&
+                speedSkills.Contains((i, SpeedSkill.Speed)) == (i >= 3) &&
+                speedSkills.Contains((i, SpeedSkill.Speed2)) == (i >= 5) &&
+                speedSkills.Contains((i, SpeedSkill.Speed3)) == (i >= 5), "Incorrect key page pool for threat " + i);
             Program.Require(ranges.Contains((i, CardRange.Near)) && ranges.Contains((i, CardRange.Far)) == (i >= 3) &&
                 ranges.Contains((i, CardRange.FarArea)) == (i >= 5) && ranges.Contains((i, CardRange.FarAreaEach)) == (i >= 5),
                 "Incorrect range availability for threat " + i);
+        }
     }
 
     // Sampling checks the intersection of the budget, range, trait, placement
@@ -470,7 +541,7 @@ internal static class ExplorationChecks
                 ExplorationGenerator.Create(tier, random, () => ++id);
             foreach (var page in guest.Cards)
             {
-                Program.Require(page.Spent <= page.Budget && page.Dice.Any(d => d.Attack) &&
+                Program.Require(CanEquip(guest.Book.RangeType, page.Range) && page.Spent <= page.Budget && page.Dice.Any(d => d.Attack) &&
                     (page.Effect == null || page.Effect.MinRarity <= page.Rarity) &&
                     page.Dice.All(d => d.MinRarity <= page.Rarity), "Illegal generated roll.");
                 if (page.Effect != null) pages.Add(page.Effect.Script(true));
@@ -588,8 +659,9 @@ internal static class ExplorationChecks
         CampaignCatalog.Restore(storage);
         var key = CampaignCatalog.Books[book.Page.Id];
         Program.Require(key.EquipEffect.Hp == book.Page.Hp && key.EquipEffect.Break == book.Page.Break &&
-            key.EquipEffect.PassiveList.Select(p => p.id).SequenceEqual(book.Page.Passives),
-            "Transferred key page changed stats or passives.");
+            key.RangeType == book.Page.RangeType && key.speedDiceNumber == 1 &&
+            key.EquipEffect.PassiveList.SequenceEqual(book.Page.ToXml().EquipEffect.PassiveList),
+            "Transferred key page changed stats, range or passives.");
         foreach (var row in data.Cards)
         {
             var xml = CampaignCatalog.Cards[row.Page.Id];

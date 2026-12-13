@@ -56,6 +56,10 @@ window.BEPDocs["play-en"] = [
 <tr><th scope="row">7 · Impuritas Civitatis</th><td>3–5</td><td>×2</td><td>Same options as Star of the City, with tougher guests</td></tr>
 </tbody>
 </table>
+<h2>Build a deck around your key page</h2>
+<p>Starter key pages and those found at Canard and Urban Myth are melee-only. From Urban Legend onward, you can also find <strong>Ranged</strong> key pages that allow both melee and ranged combat pages, and <strong>Ranged Only</strong> key pages. Guests build their decks around the same restrictions.</p>
+<p class="tip"><strong>Ranged Only excludes the basic melee pages in your starter deck.</strong> If you’re short on ranged pages, choose Ranged to mix both types. Any key page can use mass attacks.</p>
+<p>New key pages, including starter gear, have one base Speed die. Limited and Objet d'art key pages at Urban Legend and all rarities from Urban Plague onward can gain one Speed passive. Speed adds one die. Urban Nightmare unlocks two more possibilities. Speed II adds two dice, and Speed III adds one die plus another at Emotion Level 3. Key pages you already own keep their original stats and abilities.</p>
 <h2>Use paired effects and Incineration</h2>
 <p>Exploration has 750 possible page effects. Limited pages unlock 100 pairs of effects that share a trigger, such as drawing one page and restoring 1 Light on use. Objet d'art adds another 100 pairs.</p>
 <p>[Combat Start] triggers before the page takes its turn. The Shield from Device Of Hermes absorbs damage only for the current Scene. Clash Power Up boosts clashes in the next Scene.</p>

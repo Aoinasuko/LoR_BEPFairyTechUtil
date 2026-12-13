@@ -17,6 +17,9 @@ namespace BEPFTU.PageExplorationBattle
         public List<int> Deck = new List<int>();
     }
 
+    // These IDs belong to the base game, separate from the exploration passive pool.
+    public enum SpeedSkill { None, Speed = 10001, Speed2 = 10004, Speed3 = 10008 }
+
     public sealed class GeneratedBook
     {
         [XmlAttribute] public int Id;
@@ -28,7 +31,10 @@ namespace BEPFTU.PageExplorationBattle
         [XmlAttribute] public int Break;
         [XmlAttribute] public int SpeedMin;
         [XmlAttribute] public int SpeedMax;
-        [XmlAttribute] public int SpeedDice;
+        // Older prints already saved their full base count and were all Hybrid.
+        [XmlAttribute] public int SpeedDice = 1;
+        [XmlAttribute, DefaultValue(SpeedSkill.None)] public SpeedSkill SpeedPassive;
+        [XmlAttribute, DefaultValue(EquipRangeType.Hybrid)] public EquipRangeType RangeType = EquipRangeType.Hybrid;
         [XmlAttribute] public int Light;
         [XmlAttribute] public AtkResist Slash;
         [XmlAttribute] public AtkResist Pierce;
@@ -49,20 +55,26 @@ namespace BEPFTU.PageExplorationBattle
             return info;
         }
 
-        public BookXmlInfo ToXml() => new BookXmlInfo
+        public BookXmlInfo ToXml()
         {
-            workshopID = ExplorationGenerator.PackageId, _id = Id, InnerName = Name + "のページ",
-            CharacterSkin = { Skin }, RandomFace = true, Chapter = Danger, Rarity = Rarity, RangeType = EquipRangeType.Hybrid,
-            _bookIcon = Danger == 7 ? "HanaAssociation" : "Chapter" + Danger, speedDiceNumber = SpeedDice,
-            EquipEffect = new BookEquipEffect
+            var skills = Passives.ConvertAll(id => new LorId(ExplorationGenerator.PackageId, id));
+            if (SpeedPassive != SpeedSkill.None) skills.Add(new LorId((int)SpeedPassive));
+            return new BookXmlInfo
             {
-                Hp = Hp, Break = Break, SpeedMin = SpeedMin, Speed = SpeedMax,
-                StartPlayPoint = Light, MaxPlayPoint = Light,
-                SResist = Slash, PResist = Pierce, HResist = Blunt,
-                SBResist = SlashBreak, PBResist = PierceBreak, HBResist = BluntBreak,
-                PassiveList = Passives.Select(id => new LorId(ExplorationGenerator.PackageId, id)).ToList()
-            }
-        };
+                workshopID = ExplorationGenerator.PackageId, _id = Id, InnerName = Name + "のページ",
+                CharacterSkin = { Skin }, RandomFace = true, Chapter = Danger, Rarity = Rarity, RangeType = RangeType,
+                _bookIcon = Danger == 7 ? "HanaAssociation" : "Chapter" + Danger, speedDiceNumber = SpeedDice,
+                EquipEffect = new BookEquipEffect
+                {
+                    Hp = Hp, Break = Break, SpeedMin = SpeedMin, Speed = SpeedMax,
+                    StartPlayPoint = Light, MaxPlayPoint = Light,
+                    SResist = Slash, PResist = Pierce, HResist = Blunt,
+                    SBResist = SlashBreak, PBResist = PierceBreak, HBResist = BluntBreak,
+                    PassiveList = skills,
+                    _PassiveList = skills.ConvertAll(id => new LorIdXml(id.IsBasic() ? "@origin" : id.packageId, id.id))
+                }
+            };
+        }
     }
 
     public sealed class GeneratedCard
