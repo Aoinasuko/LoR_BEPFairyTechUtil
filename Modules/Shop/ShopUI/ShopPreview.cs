@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -108,9 +107,7 @@ namespace BEPLibraryShop
         {
             area.gameObject.SetActive(false);
             var panel = Object.Instantiate(keyDetails, area, false);
-            // A previously inspected library book may already have Hermes' interactive tag widget.
-            var inheritedTag = panel.transform.Find("[Rect]Content/[DoH]BookTag");
-            if (inheritedTag) inheritedTag.gameObject.SetActive(false);
+            BEPFTU.Base.DetachedBookPreview.Mark(panel);
             area.gameObject.SetActive(true);
             panel.gameObject.SetActive(true);
             panel.Initialized();
@@ -120,25 +117,6 @@ namespace BEPLibraryShop
             var root = (RectTransform)panel.transform;
             var background = (RectTransform)root.Find("[Rect]Content/[Rect]Frame/[Image]BlackBg");
             Fit(area, root, background, null);
-        }
-
-        // Hermes caches one tag widget for the real library panel. A disposable tooltip
-        // must never become the owner of that widget or update the real panel's tags.
-        [HarmonyPatch]
-        private static class LibraryBookTags
-        {
-            private static readonly MethodBase UpdateTags = AccessTools.Method(
-                AccessTools.TypeByName("DeviceOfHermes.UI.BookTagUI+PatchOnSetData"), "Finalizer");
-
-            private static bool Prepare() => UpdateTags != null;
-            private static MethodBase TargetMethod() => UpdateTags;
-
-            private static bool Prefix(Exception __0, UIEquipPagePreviewPanel __1, ref Exception __result)
-            {
-                if (!ShopWindow.IsOpen || !__1.GetComponentInParent<PreviewMaterials>()) return true;
-                __result = __0;
-                return false;
-            }
         }
 
         private static void BookFace(RectTransform area, BookModel book)

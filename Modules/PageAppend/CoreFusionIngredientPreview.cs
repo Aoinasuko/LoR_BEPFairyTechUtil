@@ -62,6 +62,7 @@ namespace BEPPageAppend
             {
                 var inventory = (UIEquipPageInventoryPanel)controller.GetUIPanel(UIPanelType.ItemList);
                 keyDetail = ExtendedAttributionDetails.CloneIngredientPreview(inventory.EquipPagePreviewPanel, ingredientPreview);
+                BEPFTU.Base.DetachedBookPreview.Mark(keyDetail);
                 keyDetail.name = "Key page detail";
                 keyDetail.Initialized();
                 keyDetail.enabled = false; // The source panel polls the controller's right stick every frame.

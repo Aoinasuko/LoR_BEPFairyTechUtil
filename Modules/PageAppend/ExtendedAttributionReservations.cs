@@ -12,9 +12,9 @@ namespace BEPPageAppend
         private static class NormalDonorList
         {
             [HarmonyPriority(Priority.Last)]
-            private static void Postfix(List<BookModel> __result)
+            private static void Postfix(ref List<BookModel> __result)
             {
-                if (HasData) __result.RemoveAll(b => Assigned.ContainsKey(b) || Recipient(b) != null);
+                if (HasData) __result = __result.FindAll(b => !Assigned.ContainsKey(b) && Recipient(b) == null);
             }
         }
 
@@ -60,9 +60,9 @@ namespace BEPPageAppend
         private static class EquipList
         {
             [HarmonyPriority(Priority.Last)]
-            private static void Postfix(List<BookModel> __result)
+            private static void Postfix(ref List<BookModel> __result)
             {
-                if (HasData) __result.RemoveAll(b => Recipient(b) != null);
+                if (HasData) __result = __result.FindAll(b => Recipient(b) == null);
             }
         }
 

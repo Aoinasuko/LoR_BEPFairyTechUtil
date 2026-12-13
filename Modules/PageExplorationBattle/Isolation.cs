@@ -45,14 +45,16 @@ namespace BEPFTU.PageExplorationBattle
                     AccessTools.Method(typeof(NativeAppearance), nameof(UsesWorkshopSkin)));
         }
 
-        [HarmonyPatch(typeof(InventoryModel), nameof(InventoryModel.GetCardList))]
+        // Patching GetCardList at startup can make Mono inline GetBasicCardList
+        // before other mods patch it. Filter only the copy sent to the inventory UI.
+        [HarmonyPatch(typeof(UIInvenCardListScroll), nameof(UIInvenCardListScroll.SetData))]
         private static class VisibleCards
         {
             [HarmonyPriority(Priority.Last)]
-            private static void Postfix(ref List<DiceCardItemModel> __result)
+            private static void Prefix(ref List<DiceCardItemModel> cards)
             {
                 if (!Exploration.Active) return;
-                __result = __result.FindAll(row => LibrarySession.IsBasic(row.ClassInfo) ||
+                cards = cards.FindAll(row => LibrarySession.IsBasic(row.ClassInfo) ||
                     LibrarySession.IsGenerated(row.GetID()) && Exploration.Session.CardXml.ContainsKey(row.GetID().id));
             }
         }

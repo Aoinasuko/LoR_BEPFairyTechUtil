@@ -41,6 +41,7 @@ internal static class ExplorationChecks
             CheckRewards();
             CheckBossBattles();
             CheckTransfers();
+            CheckInventory(harmony);
         }
         finally { harmony.UnpatchSelf(); }
         Console.WriteLine("PASS exploration tables, 750 page and 300 die effects, weights, rarity gates, paired effects, Incineration, Singleton, Recollection, unique effects, 7 danger levels, native Speed passives, equipped ranges, boss cycles, copy limits, budgets, transfers, independent saves, PP and capacities.");
@@ -48,6 +49,67 @@ internal static class ExplorationChecks
 
     private static bool ShowWarning(object __0) => throw new InvalidOperationException(__0.ToString());
     private static bool SkipGift() => false;
+
+    private static List<DiceCardItemModel> visibleCards;
+
+    // Stand in for a mod that supplies unlimited pages after Util has initialized.
+    private static bool SupplyBasicCards(ref List<DiceCardXmlInfo> __result)
+    {
+        __result = new List<DiceCardXmlInfo> {
+            new DiceCardXmlInfo(new LorId(101)), new DiceCardXmlInfo(new LorId("test.supplement", 101))
+        };
+        foreach (var card in __result) card.optionList.Add(CardOption.Basic);
+        return false;
+    }
+
+    private static bool CaptureCards(List<DiceCardItemModel> cards)
+    {
+        visibleCards = cards;
+        return false; // Stop before Unity renders the scroll view.
+    }
+
+    private static void CheckInventory(Harmony harmony)
+    {
+        harmony.CreateClassProcessor(AccessTools.Inner(typeof(Isolation), "VisibleCards")).Patch();
+        // Mono can inline the basic-page getter when its caller is patched early.
+        Program.Require(!harmony.GetPatchedMethods().Contains(AccessTools.Method(typeof(InventoryModel),
+            nameof(InventoryModel.GetCardList))), "Exploration patched the shared card inventory.");
+        harmony.Patch(AccessTools.Method(typeof(ItemXmlDataList), nameof(ItemXmlDataList.GetBasicCardList)),
+            prefix: new HarmonyMethod(typeof(ExplorationChecks), nameof(SupplyBasicCards)));
+        harmony.Patch(AccessTools.Method(typeof(UI.UIInvenCardListScroll), nameof(UI.UIInvenCardListScroll.SetData)),
+            prefix: new HarmonyMethod(typeof(ExplorationChecks), nameof(CaptureCards)) { priority = -200 });
+        CheckInventoryVisibility();
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void CheckInventoryVisibility()
+    {
+        var inventory = new InventoryModel();
+        inventory.Init();
+        var rows = inventory.GetCardList();
+        var panel = (UI.UIInvenCardListScroll)System.Runtime.Serialization.FormatterServices
+            .GetUninitializedObject(typeof(UI.UIInvenCardListScroll));
+        var active = AccessTools.Property(typeof(BEPFTU.Base.ExplorationServices), "Active");
+        try
+        {
+            foreach (bool exploring in new[] { false, true, false })
+            {
+                active.SetValue(null, exploring);
+                visibleCards = null;
+                panel.SetData(rows, null);
+                Program.Require(rows.Count == 2 && rows.All(c => c.num == 99) &&
+                    rows.Any(c => c.GetID() == new LorId("test.supplement", 101)), "Basic inventory changed.");
+                Program.Require(exploring ? visibleCards.Single().GetID() == new LorId(101) :
+                    ReferenceEquals(rows, visibleCards), "Exploration leaked into the library's battle page list.");
+            }
+        }
+        finally
+        {
+            active.SetValue(null, false);
+            visibleCards = null;
+        }
+        Console.WriteLine("PASS late mod basic pages and exploration inventory isolation.");
+    }
 
     private static T[] Read<T>(string directory, string file, string root)
     {

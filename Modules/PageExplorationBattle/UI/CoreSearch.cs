@@ -104,12 +104,13 @@ namespace BEPFTU.PageExplorationBattle
             return label;
         }
 
-        [HarmonyPatch(typeof(UIEquipPageScrollList), "FilterBookModels")]
+        [HarmonyPatch(typeof(UIEquipPageScrollList), nameof(UIEquipPageScrollList.SetData))]
         private static class Search
         {
-            private static void Postfix(ref List<BookModel> __result)
+            [HarmonyPriority(Priority.Last)]
+            private static void Prefix(ref List<BookModel> books)
             {
-                if (Exploration.Active && IsFiltered) __result = __result.FindAll(Matches);
+                if (Exploration.Active && IsFiltered) books = books.FindAll(Matches);
             }
         }
 

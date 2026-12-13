@@ -61,6 +61,8 @@ namespace BEPFTU.Base
                     catch (Exception e) { Report(f.Id, e); }
                 }
                 TextModel.OnLoadLocalize += LoadText;
+                if (Features.IsActive("Shop") || Features.IsActive("PageAppend"))
+                    DetachedBookPreview.Install();
                 Debug.Log("[BEPFTU] Registered: " + string.Join(", ", Features.Active));
             }
             catch (Exception e) { Report("Base", e); }

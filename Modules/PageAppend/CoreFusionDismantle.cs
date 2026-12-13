@@ -6,9 +6,8 @@ namespace BEPPageAppend
 {
     internal static partial class CoreFusionStore
     {
-        internal static List<BookModel> FusedBooks() => Singleton<BookInventoryModel>.Instance.GetBookList_equip()
-            .Where(b => b?.ClassInfo != null && Recipes.TryGetValue(b.instanceId, out var recipe) && b.BookId == recipe.Basis)
-            .ToList();
+        internal static bool HasFusionRecipe(BookModel book) => book?.ClassInfo != null &&
+            Recipes.TryGetValue(book.instanceId, out var recipe) && book.BookId == recipe.Basis;
 
         // Keep the native ownership count and the actual book, including every deck.
         // Only remove it from the list used for equipping, feeding and attribution.

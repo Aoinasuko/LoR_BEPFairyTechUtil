@@ -36,7 +36,7 @@ namespace BEPPageAppend
         private void Setup(UIEquipPageScrollList owner)
         {
             list = owner;
-            controller = TabController(SortPanel(list));
+            controller = TabController(GetComponent<UIBookListSortPanel>());
             var previous = controller.CustomTabs.Last();
             tab = Instantiate(previous, previous.transform.parent, false);
             tab.name = "BEP Fused Key Pages";
@@ -68,7 +68,8 @@ namespace BEPPageAppend
 
         private static bool IsFusionSlot(UIInvenEquipPageSlot slot, out CoreFusionInventoryTab view)
         {
-            view = slot.GetEquipPageInventoryPanel()?.EquipPageScrollListPanel.GetComponent<CoreFusionInventoryTab>();
+            var owner = slot.GetEquipPageInventoryPanel()?.EquipPageScrollListPanel;
+            view = owner == null ? null : SortPanel(owner).GetComponent<CoreFusionInventoryTab>();
             return view != null && view.Selected;
         }
 
@@ -107,26 +108,33 @@ namespace BEPPageAppend
         private static class AddTab
         {
             [HarmonyPriority(Priority.Last)]
-            private static void Prefix(UIEquipPageScrollList __instance)
+            private static void Prefix(UIEquipPageScrollList __instance, UIBookListSortPanel ___bookSortFilter)
             {
-                if (__instance.GetComponent<CoreFusionInventoryTab>() == null)
-                    __instance.gameObject.AddComponent<CoreFusionInventoryTab>().Setup(__instance);
+                if (___bookSortFilter.GetComponent<CoreFusionInventoryTab>() == null)
+                    ___bookSortFilter.gameObject.AddComponent<CoreFusionInventoryTab>().Setup(__instance);
             }
         }
 
-        [HarmonyPatch(typeof(UIEquipPageScrollList), "FilterBookModels")]
+        // The game treats an unknown tab index as an empty list. Our tab supplies
+        // its own subset, then uses the native All path for grades and other filters.
+        [HarmonyPatch(typeof(UIBookListSortPanel), nameof(UIBookListSortPanel.CheckBookListFilter))]
+        private static class FusionTabState
+        {
+            private static void Postfix(UIBookListSortPanel __instance, ref BookFilterState __result)
+            {
+                var view = __instance.GetComponent<CoreFusionInventoryTab>();
+                if (view != null && view.Selected) __result = BookFilterState.All;
+            }
+        }
+
+        [HarmonyPatch(typeof(UIEquipPageScrollList), nameof(UIEquipPageScrollList.SetData))]
         private static class Filter
         {
             [HarmonyPriority(Priority.Last)]
-            private static bool Prefix(UIEquipPageScrollList __instance, UIStoryGradeFilter ___GradeFilter,
-                ref List<BookModel> __result)
+            private static void Prefix(UIBookListSortPanel ___bookSortFilter, ref List<BookModel> books)
             {
-                var view = __instance.GetComponent<CoreFusionInventoryTab>();
-                if (view == null || !view.Selected) return true;
-                var grades = ___GradeFilter.GetStoryGradeFilter();
-                __result = CoreFusionStore.FusedBooks()
-                    .Where(book => grades.Count == 0 || grades.Contains((Grade)book.ClassInfo.Chapter)).ToList();
-                return false;
+                var view = ___bookSortFilter.GetComponent<CoreFusionInventoryTab>();
+                if (view != null && view.Selected) books = books.FindAll(CoreFusionStore.HasFusionRecipe);
             }
         }
 
