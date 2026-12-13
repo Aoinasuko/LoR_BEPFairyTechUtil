@@ -1,0 +1,18 @@
+    // Set each adjacent Anim_*.png or .jpg file to Embedded Resource in the mod project.
+    private static byte[] ImageBytes(string data)
+    {
+        if (!data.StartsWith("@", StringComparison.Ordinal)) return Convert.FromBase64String(data);
+        string file = data.Substring(1);
+        var assembly = System.Reflection.Assembly.GetExecutingAssembly();
+        foreach (string name in assembly.GetManifestResourceNames())
+        {
+            if (name != file && !name.EndsWith("." + file, StringComparison.Ordinal)) continue;
+            using (var stream = assembly.GetManifestResourceStream(name))
+            using (var buffer = new System.IO.MemoryStream())
+            {
+                stream.CopyTo(buffer);
+                return buffer.ToArray();
+            }
+        }
+        throw new System.IO.FileNotFoundException("Missing embedded resource " + file);
+    }

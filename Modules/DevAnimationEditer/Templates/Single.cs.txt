@@ -1,0 +1,150 @@
+    public override List<RencounterManager.MovingAction> GetMovingAction(
+        ref RencounterManager.ActionAfterBehaviour self, ref RencounterManager.ActionAfterBehaviour opponent)
+    {
+        if (self.result != Result.Win || self.data.actionType != ActionType.Atk)
+            return base.GetMovingAction(ref self, ref opponent);
+
+        var moves = BuildMoves();
+        if (!moves.Exists(move => move.callAtkEffectEvent))
+        {
+            // Ruina skips the die callbacks when there is no native effect.
+            var attacker = self.behaviourResultData;
+            var defender = opponent.behaviourResultData;
+            self.startMoveRoutineEvent += () =>
+            {
+                attacker?.printAtkEffectEvent?.Invoke();
+                defender?.printAtkEffectEvent?.Invoke();
+            };
+        }
+
+        // Both lists advance together. Leave scripted defenses alone unless
+        // the attack explicitly supplies the reaction distance.
+        int hit = moves.FindIndex(m => m.damagedEffectTiming != EffectTiming.NONE);
+        float knockback = hit < 0 ? -1f : Steps[hit].Knockback;
+        if (hit >= 0 && opponent.infoList.Count == 0 && (knockback >= 0f ||
+            string.IsNullOrEmpty(opponent.behaviourResultData?.behaviourRawData?.ActionScript)))
+        {
+            // A final POST hit can have one more defender motion than attacker motions.
+            int impact = hit + (moves[hit].damagedEffectTiming == EffectTiming.POST ? 1 : 0);
+            if (impact > 0 || knockback >= 0f)
+            {
+                for (int i = 0; i < impact; i++)
+                    opponent.infoList.Add(new RencounterManager.MovingAction(ActionDetail.Default, CharMoveState.Stop, delay: 0f));
+                if (knockback >= 0f) opponent.infoList.Add(Reaction(self.view, opponent.view, knockback));
+                else opponent.infoList.AddRange(base.GetMovingAction(ref opponent, ref self));
+                for (int i = 0; i < opponent.infoList.Count; i++)
+                    opponent.infoList[i].callAtkEffectEvent = i < moves.Count && moves[i].callAtkEffectEvent;
+            }
+        }
+        if (Array.Exists(Steps, s => !string.IsNullOrEmpty(s.Image) || !string.IsNullOrEmpty(s.Sound)))
+            SinglePlayer.Attach(ref self, opponent.view, moves);
+        return moves;
+    }
+
+    private static RencounterManager.MovingAction Reaction(BattleUnitView actor, BattleUnitView defender, float distance)
+    {
+        var move = new RencounterManager.MovingAction(ActionDetail.Damaged, CharMoveState.Stop);
+        if (distance <= 0f) return move;
+        move.moveState = CharMoveState.Custom;
+        Recoil recoil = null;
+        move.SetCustomMoving((dt, elapsed) =>
+        {
+            if (actor == null || defender == null || actor.model == null) return true;
+            if (recoil == null) recoil = new Recoil(actor, defender, distance);
+            return recoil.Advance(elapsed + dt);
+        });
+        return move;
+    }
+
+    private static List<RencounterManager.MovingAction> BuildMoves()
+    {
+        var moves = new List<RencounterManager.MovingAction>(Steps.Length);
+        bool eventSent = false;
+        foreach (var step in Steps)
+        {
+            var move = new RencounterManager.MovingAction(step.Pose, step.Move, step.Distance,
+                step.Turn, step.Duration, step.Speed);
+            move.customEffectRes = step.Effect;
+            if (step.Move == CharMoveState.TeleportFront || step.Move == CharMoveState.TeleportBack)
+                move.dstDistance = step.Distance;
+            move.SetEffectTiming(step.VisualTiming, step.Timing, step.Timing);
+            move.callAtkEffectEvent = !eventSent && step.VisualTiming != EffectTiming.NONE;
+            eventSent |= move.callAtkEffectEvent;
+            moves.Add(move);
+        }
+        return moves;
+    }
+
+    private sealed class SinglePlayer : MonoBehaviour
+    {
+        private readonly ImageLayer images = new ImageLayer();
+        private BattleUnitView attacker;
+        private BattleUnitView[] targets;
+        private List<RencounterManager.MovingAction> remaining;
+        private RencounterManager.MovingAction[] timeline;
+        private int entered = -1;
+        private float clock, lastStart;
+
+        public static void Attach(ref RencounterManager.ActionAfterBehaviour self, BattleUnitView opponent,
+            List<RencounterManager.MovingAction> moves)
+        {
+            var actor = self.view;
+            var timeline = moves.ToArray();
+            SinglePlayer player = null;
+            self.startMoveRoutineEvent += () =>
+            {
+                player = new GameObject("Dice attack playback").AddComponent<SinglePlayer>();
+                player.attacker = actor;
+                player.targets = new[] { opponent };
+                player.remaining = moves;
+                player.timeline = timeline;
+            };
+            self.endMoveRoutineEvent += () =>
+            {
+                if (player != null) Destroy(player.gameObject);
+            };
+        }
+
+        private void LateUpdate()
+        {
+            var encounter = SingletonBehavior<RencounterManager>.Instance;
+            if (attacker == null || attacker.model == null || encounter == null ||
+                !encounter.IsRunning || remaining.Count == 0)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            // Only start after Ruina's pre-action events and any pause have finished.
+            var motion = remaining[0];
+            int index = Array.IndexOf(timeline, motion);
+            if (index < 0 || (entered < 0 && motion.elapsed <= 0f)) return;
+            if (entered >= 0) clock += Time.deltaTime;
+            if (entered < 0) Enter(index, clock);
+
+            // Ruina yields an extra frame between motions. Time consecutive stationary
+            // bursts continuously so those extra frames do not accumulate as drift.
+            // Moving steps and images tied to a pose stay on the native motion clock.
+            while (entered + 1 < Steps.Length && IsBurst(Steps[entered]) && IsBurst(Steps[entered + 1]))
+            {
+                float due = lastStart + Mathf.Max(.025f, Steps[entered].Duration);
+                if (due > clock + .00001f) break;
+                Enter(entered + 1, due);
+            }
+            if (motion.elapsed > 0f && entered < index && !(IsBurst(Steps[entered]) && IsBurst(Steps[index])))
+                Enter(index, clock);
+            images.Draw(motion.elapsed > 0f ? Steps[index] : null,
+                motion.delay > 0f ? motion.elapsed / motion.delay : 1f, clock, attacker);
+        }
+
+        private static bool IsBurst(Step step) => step.Move == CharMoveState.Stop &&
+            (step.Hold + step.Fade > 0f || (string.IsNullOrEmpty(step.Image) && !string.IsNullOrEmpty(step.Sound)));
+
+        private void Enter(int index, float time)
+        {
+            entered = index;
+            lastStart = time;
+            images.Enter(Steps[entered], time, attacker, targets);
+        }
+
+        private void OnDestroy() { images.Dispose(); }
+    }

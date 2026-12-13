@@ -17,5 +17,6 @@
   <Feature id="Shop" dll="BEPFTU.Shop.dll" jp="ショップ" en="Library shop"/>
   <Feature id="SimulationBattle" dll="BEPFTU.SimulationBattle.dll" requires="ExtraMenu" jp="模擬戦" en="Floor Sparring"/>
   <Feature id="PageExplorationBattle" dll="BEPFTU.PageExplorationBattle.dll" requires="ExtraMenu,ExtraDice,ExtraKeyword" jp="ページ探索バトル" en="Page Exploration Battle"/>
+  <Feature id="DevAnimationEditer" dll="BEPFTU.DevAnimationEditer.dll" requires="ExtraMenu" defaultEnabled="false" jp="ダイス攻撃アニメーション編集" en="Dice attack animation editor"/>
   <Feature id="RuinaDuelPatch" dll="BEPFTU.RuinaDuelPatch.dll" hidden="true" requiresMod="RuinaDuel" jp="RuinaDuel 連携" en="RuinaDuel compatibility"/>
 </Features>

@@ -1,0 +1,28 @@
+    // Supply an unused ID in your mod's package and your artwork key.
+    // Register the returned page with your mod's other combat pages.
+    public static DiceCardXmlInfo CreatePage(LorId id, string name, string artwork,
+        int cost = 1, int min = 4, int max = 7, BehaviourDetail detail = BehaviourDetail.Penetrate)
+    {
+        if (id == null || id.IsNone() || string.IsNullOrWhiteSpace(id.packageId))
+            throw new ArgumentException("Expected a mod package and a nonnegative page ID.", nameof(id));
+        if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException("Missing page name.", nameof(name));
+        if (cost < 0) throw new ArgumentOutOfRangeException(nameof(cost));
+        if (min < 0) throw new ArgumentOutOfRangeException(nameof(min));
+        if (max < min) throw new ArgumentOutOfRangeException(nameof(max));
+        if (detail != BehaviourDetail.Slash && detail != BehaviourDetail.Penetrate && detail != BehaviourDetail.Hit)
+            throw new ArgumentOutOfRangeException(nameof(detail));
+
+        var page = new DiceCardXmlInfo(id)
+        {
+            workshopName = name, Artwork = artwork ?? "", Rarity = Rarity.Common, Chapter = 1,
+            Spec = new DiceCardSpec { Ranged = CardRange.Far, affection = CardAffection.One, Cost = cost }
+        };
+        page.DiceBehaviourList.Add(new DiceBehaviour
+        {
+            Type = BehaviourType.Atk, Detail = detail, Min = min, Dice = max,
+            MotionDetail = MotionDetail.F, ActionScript = "$id",
+            EffectRes = detail == BehaviourDetail.Slash ? "Basic_J" :
+                detail == BehaviourDetail.Hit ? "Basic_H" : "Basic_Z"
+        });
+        return page;
+    }

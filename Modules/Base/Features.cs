@@ -12,6 +12,7 @@ namespace BEPFTU.Base
         public string Id { get; internal set; }
         public string Dll { get; internal set; }
         public bool Required { get; internal set; }
+        public bool DefaultEnabled { get; internal set; }
         public bool Hidden { get; internal set; }
         public string RequiresMod { get; internal set; }
         public string Japanese { get; internal set; }
@@ -51,6 +52,7 @@ namespace BEPFTU.Base
                 Dll = ModPaths.FileName(x.GetAttribute("dll")),
                 Japanese = x.GetAttribute("jp"), English = x.GetAttribute("en"),
                 Required = x.HasAttribute("required") && XmlConvert.ToBoolean(x.GetAttribute("required")),
+                DefaultEnabled = !x.HasAttribute("defaultEnabled") || XmlConvert.ToBoolean(x.GetAttribute("defaultEnabled")),
                 Hidden = x.HasAttribute("hidden") && XmlConvert.ToBoolean(x.GetAttribute("hidden")),
                 RequiresMod = x.GetAttribute("requiresMod").Trim(),
                 Dependencies = x.GetAttribute("requires").Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries)
@@ -66,36 +68,43 @@ namespace BEPFTU.Base
             foreach (var f in catalog) Visit(f, byId, seen, visiting, order);
             LoadOrder = order;
             settingsFile = settings;
-            selected = new HashSet<string>(byId.Keys);
+            var choices = new Dictionary<string, bool>();
             if (File.Exists(settings))
             {
-                try { selected = ReadSettings(settings); }
+                try { choices = ReadSettings(settings); }
                 catch (Exception error)
                 {
                     Debug.LogWarning("[BEPFTU] " + settings + ": " + error.Message);
                     if (File.Exists(settings + ".bak"))
                     {
-                        try { selected = ReadSettings(settings + ".bak"); }
+                        try { choices = ReadSettings(settings + ".bak"); }
                         catch (Exception backupError) { Debug.LogWarning("[BEPFTU] " + settings + ".bak: " + backupError.Message); }
                     }
                 }
             }
-            // Automatic modules are controlled by the manifest, even with a stale selection file.
-            selected.UnionWith(catalog.Where(f => f.Hidden).Select(f => f.Id));
+            // Older selections have no entry for newly installed features. Hidden modules
+            // are always controlled by the manifest, even with a stale selection file.
+            selected = new HashSet<string>(catalog.Where(f => f.Hidden ||
+                (choices.TryGetValue(f.Id, out var enabled) ? enabled : f.DefaultEnabled)).Select(f => f.Id));
             // If an edited setting disables a prerequisite, skip its dependents as well.
             foreach (var f in order)
                 if (f.Dependencies.Any(d => !selected.Contains(d))) selected.Remove(f.Id);
             foreach (var f in catalog.Where(x => x.Required)) Enable(f, selected);
         }
 
-        private static HashSet<string> ReadSettings(string path)
+        private static Dictionary<string, bool> ReadSettings(string path)
         {
             var root = ReadXml(path);
             if (root?.Name != "Selection" || root.GetAttribute("version") != "1")
                 throw new InvalidDataException("Invalid selection file: " + path);
-            var result = new HashSet<string>(catalog.Select(f => f.Id));
+            var result = new Dictionary<string, bool>();
             foreach (var item in root.SelectNodes("Feature").Cast<XmlElement>())
-                if (!XmlConvert.ToBoolean(item.GetAttribute("enabled"))) result.Remove(item.GetAttribute("id"));
+            {
+                string id = item.GetAttribute("id");
+                bool enabled = XmlConvert.ToBoolean(item.GetAttribute("enabled"));
+                // Preserve the existing rule that a disabled entry wins over a duplicate.
+                if (!enabled || !result.ContainsKey(id)) result[id] = enabled;
+            }
             return result;
         }
 

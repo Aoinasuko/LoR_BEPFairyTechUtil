@@ -1,0 +1,32 @@
+    // Native knockback clamps its power and rounds the destination to map cells.
+    // Interpolate a world-space distance instead, starting at the actual impact.
+    private sealed class Recoil
+    {
+        private readonly BattleUnitView defender;
+        private readonly Vector3 start, delta;
+        private Vector3 last;
+
+        public Recoil(BattleUnitView actor, BattleUnitView defender, float distance)
+        {
+            this.defender = defender;
+            start = last = defender.WorldPosition;
+            var away = start - actor.WorldPosition;
+            away.y = 0f;
+            if (away.sqrMagnitude < .0001f)
+                away = actor.model.direction == Direction.LEFT ? Vector3.left : Vector3.right;
+            delta = away.normalized * distance;
+        }
+
+        public bool Advance(float elapsed)
+        {
+            // Stop at walls or if another effect takes control of the victim.
+            if (defender == null || defender.WorldPosition != last) return true;
+            float t = Mathf.Clamp01(elapsed / .24f);
+            var next = start + delta * (1f - (1f - t) * (1f - t));
+            var map = SingletonBehavior<HexagonalMapManager>.Instance;
+            if (map != null && map.IsWall(next) != HexagonalMapManager.WallDirection.NONE) return true;
+            defender.WorldPosition = next;
+            last = defender.WorldPosition;
+            return t >= 1f;
+        }
+    }

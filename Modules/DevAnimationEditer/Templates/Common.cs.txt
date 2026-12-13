@@ -1,0 +1,203 @@
+    private struct Key
+    {
+        public readonly float X, Y, Scale, Angle, Opacity;
+
+        public Key(float x, float y, float scale, float angle, float opacity)
+        {
+            X = x; Y = y; Scale = scale; Angle = angle; Opacity = opacity;
+        }
+    }
+
+    internal enum FadeMode { Uniform, Wipe, Particles }
+
+    private sealed class Step
+    {
+        public readonly ActionDetail Pose;
+        public readonly CharMoveState Move;
+        public readonly float Distance, Speed, Duration;
+        public readonly bool Turn, OnTarget, Follow, Projectile;
+        public readonly EffectTiming Timing, VisualTiming;
+        public readonly string Effect, Image, Sound;
+        public readonly Key From, To;
+        public readonly float Red, Green, Blue, AngleMin, AngleMax, Hold, Fade, PitchMin, PitchMax, Knockback;
+        public readonly FadeMode FadeMode;
+        public readonly float FadeAngle, EdgeRed, EdgeGreen, EdgeBlue, ParticleSize, ParticleSpeed;
+
+        public Step(ActionDetail pose, CharMoveState move, float distance, float speed, float duration,
+            bool turn, EffectTiming timing, EffectTiming visualTiming, string effect, string image,
+            bool onTarget, Key from, Key to, bool follow, float red, float green, float blue,
+            float angleMin, float angleMax, float hold, float fade, string sound, float pitchMin, float pitchMax,
+            float knockback, bool projectile, FadeMode fadeMode, float fadeAngle,
+            float edgeRed, float edgeGreen, float edgeBlue, float particleSize, float particleSpeed)
+        {
+            Pose = pose; Move = move; Distance = distance; Speed = speed; Duration = duration;
+            Turn = turn; Timing = timing; VisualTiming = visualTiming; Effect = effect;
+            Image = image; OnTarget = onTarget; From = from; To = to;
+            Follow = follow; Red = red; Green = green; Blue = blue;
+            AngleMin = angleMin; AngleMax = angleMax; Hold = hold; Fade = fade;
+            Sound = sound; PitchMin = pitchMin; PitchMax = pitchMax;
+            Knockback = knockback; Projectile = projectile;
+            FadeMode = fadeMode; FadeAngle = fadeAngle;
+            EdgeRed = edgeRed; EdgeGreen = edgeGreen; EdgeBlue = edgeBlue;
+            ParticleSize = particleSize; ParticleSpeed = particleSpeed;
+        }
+
+        public Key Sample(float t, float age)
+        {
+            if (Hold + Fade > 0f) t = age / (Hold + Fade);
+            float alpha = Mathf.Lerp(From.Opacity, To.Opacity, t);
+            if (FadeMode == FadeMode.Uniform && Fade > 0f)
+                alpha *= Mathf.Clamp01((Hold + Fade - age) / Fade);
+            return new Key(Mathf.Lerp(From.X, To.X, t), Mathf.Lerp(From.Y, To.Y, t),
+                Mathf.Lerp(From.Scale, To.Scale, t), Mathf.Lerp(From.Angle, To.Angle, t), alpha);
+        }
+    }
+
+    // Decode an image once per attack and share it between all its targets.
+    private sealed class ImageLayer : IDisposable
+    {
+        private sealed class Instance
+        {
+            public Step Step;
+            public ImageDissolve Display;
+            public Texture2D Mask;
+            public BattleUnitView Anchor;
+            public Vector3 Center, Origin;
+            public Quaternion OffsetPlane;
+            public float Start, Angle, Facing, Height;
+
+            public void Capture(BattleUnitView actor, Quaternion plane)
+            {
+                Facing = actor.model.direction == Direction.LEFT ? -1f : 1f;
+                Center = Anchor.atkEffectRoot.position;
+                OffsetPlane = plane;
+                Height = 2f * Vector3.Distance(Center, Anchor.WorldPosition);
+            }
+        }
+
+        private readonly List<Instance> active = new List<Instance>();
+        private readonly Stack<ImageDissolve> unused = new Stack<ImageDissolve>();
+        private readonly Dictionary<string, Texture2D> masks =
+            new Dictionary<string, Texture2D>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, Sprite> sprites =
+            new Dictionary<string, Sprite>(StringComparer.OrdinalIgnoreCase);
+        // Cosmetic variation must not advance the game's random number stream.
+        private static readonly System.Random random = new System.Random(Guid.NewGuid().GetHashCode());
+        private static float Roll(float min, float max) =>
+            min == max ? min : min + (max - min) * (float)random.NextDouble();
+
+        private static Quaternion CameraPlane()
+        {
+            var cameras = SingletonBehavior<BattleCamManager>.Instance;
+            var camera = cameras != null && cameras.EffectCam != null ? cameras.EffectCam : Camera.main;
+            return camera != null ? camera.transform.rotation : Quaternion.identity;
+        }
+
+        private Sprite Load(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return null;
+            if (sprites.TryGetValue(name, out var sprite)) return sprite;
+            if (!Images.TryGetValue(name, out var data)) return null;
+            var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            try
+            {
+                bool readable = Array.Exists(Steps, s => s.FadeMode != FadeMode.Uniform && s.Fade > 0 &&
+                    string.Equals(name, s.Image, StringComparison.OrdinalIgnoreCase));
+                if (ImageConversion.LoadImage(texture, ImageBytes(data), !readable))
+                {
+                    texture.wrapMode = TextureWrapMode.Clamp;
+                    if (readable)
+                    {
+                        masks[name] = ImageDissolve.CreateMask(texture);
+                        texture.Apply(false, true);
+                    }
+                    sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height),
+                        new Vector2(.5f, .5f), 100f, 0, SpriteMeshType.FullRect);
+                }
+            }
+            catch (Exception e) { Debug.LogWarning(name + ": " + e.Message); }
+            finally { if (sprite == null) UnityEngine.Object.Destroy(texture); }
+            return sprites[name] = sprite;
+        }
+
+        public void Enter(Step step, float start, BattleUnitView attacker, IList<BattleUnitView> targets)
+        {
+            if (!string.IsNullOrEmpty(step.Sound))
+                VanillaSounds.Play(step.Sound, Roll(step.PitchMin, step.PitchMax));
+            var sprite = Load(step.Image);
+            if (sprite == null || attacker == null || attacker.model == null) return;
+            masks.TryGetValue(step.Image, out var mask);
+            float angle = Roll(step.AngleMin, step.AngleMax);
+            var plane = CameraPlane();
+            int count = step.OnTarget ? targets.Count : 1;
+            for (int i = 0; i < count; ++i)
+            {
+                var anchor = step.OnTarget ? targets[i] : attacker;
+                if (anchor == null || anchor.atkEffectRoot == null) continue;
+                var display = unused.Count > 0 ? unused.Pop() :
+                    new ImageDissolve(new GameObject("Dice attack image") { layer = LayerMask.NameToLayer("Effect") });
+                var renderer = display.Image;
+                renderer.sortingOrder = 12 + Array.IndexOf(Steps, step);
+                renderer.sprite = sprite;
+                var item = new Instance { Step = step, Display = display, Mask = mask, Anchor = anchor, Start = start, Angle = angle };
+                item.Capture(attacker, plane);
+                item.Origin = attacker.atkEffectRoot != null ? attacker.atkEffectRoot.position : attacker.WorldPosition;
+                active.Add(item);
+            }
+        }
+
+        public void Draw(Step current, float progress, float time, BattleUnitView attacker)
+        {
+            if (active.Count == 0) return;
+            var plane = CameraPlane();
+            for (int i = active.Count - 1; i >= 0; --i)
+            {
+                var item = active[i];
+                var step = item.Step;
+                var image = item.Display.Image;
+                float age = time - item.Start;
+                float lifetime = step.Hold + step.Fade;
+                if (lifetime > 0f ? age >= lifetime : step != current)
+                {
+                    item.Display.Hide();
+                    unused.Push(item.Display);
+                    active.RemoveAt(i);
+                    continue;
+                }
+                if (step.Follow && item.Anchor != null && item.Anchor.atkEffectRoot != null)
+                    item.Capture(attacker, plane);
+                var key = step.Sample(progress, age);
+                var rotation = plane * Quaternion.Euler(0f, 0f, item.Facing * (key.Angle + item.Angle));
+                var offset = item.OffsetPlane * new Vector3(item.Facing * key.X, key.Y, 0f);
+                var size = image.sprite.bounds.size;
+                float scale = item.Height * key.Scale / Mathf.Max(size.x, size.y);
+                var center = step.Projectile ? Vector3.Lerp(item.Origin, item.Center,
+                    lifetime > 0f ? age / lifetime : progress) : item.Center;
+                image.transform.SetPositionAndRotation(center + offset * item.Height, rotation);
+                image.transform.localScale = new Vector3(scale, scale, 1f);
+                image.flipX = item.Facing < 0f;
+                image.color = new Color(step.Red, step.Green, step.Blue, key.Opacity);
+                item.Display.Draw(item.Mask, step.FadeMode, age - step.Hold, step.Fade, step.FadeAngle,
+                    new Color(step.EdgeRed, step.EdgeGreen, step.EdgeBlue),
+                    step.ParticleSize, step.ParticleSpeed);
+            }
+        }
+
+        public void Dispose()
+        {
+            foreach (var item in active) unused.Push(item.Display);
+            active.Clear();
+            foreach (var display in unused) display.Dispose();
+            unused.Clear();
+            foreach (var sprite in sprites.Values)
+            {
+                if (sprite == null) continue;
+                UnityEngine.Object.Destroy(sprite.texture);
+                UnityEngine.Object.Destroy(sprite);
+            }
+            sprites.Clear();
+            foreach (var mask in masks.Values)
+                if (mask != null) UnityEngine.Object.Destroy(mask);
+            masks.Clear();
+        }
+    }

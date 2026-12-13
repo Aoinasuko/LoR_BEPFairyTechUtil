@@ -5,7 +5,10 @@
     <RunArguments>"$(PackagePath)" "$(GameManaged)" "$(HermesPath)"</RunArguments>
   </PropertyGroup>
   <ItemGroup>
+    <AssemblyMetadata Include="CscPath" Value="$(RoslynTargetsPath)\bincore\csc.dll" Condition="'$(MSBuildRuntimeType)' == 'Core'" />
+    <AssemblyMetadata Include="CscPath" Value="$(RoslynTargetsPath)\csc.exe" Condition="'$(MSBuildRuntimeType)' != 'Core'" />
     <Reference Include="BEPFTU.Base" HintPath="$(PackagePath)\Assemblies\HermesAssemblies\BEPFTU.Base.dll" Private="false" />
+    <Reference Include="BEPFTU.DevAnimationEditer" HintPath="$(PackagePath)\Features\DevAnimationEditer\BEPFTU.DevAnimationEditer.dll" Private="false" />
     <Reference Include="BEPFTU.PageExplorationBattle" HintPath="$(PackagePath)\Features\PageExplorationBattle\BEPFTU.PageExplorationBattle.dll" Private="false" />
     <Reference Include="BEPFTU.ExtraKeyword" HintPath="$(PackagePath)\Features\ExtraKeyword\BEPFTU.ExtraKeyword.dll" Private="false" />
     <Reference Include="System.IO.Compression;System.IO.Compression.FileSystem" />

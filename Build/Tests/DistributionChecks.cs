@@ -26,6 +26,7 @@ internal static class DistributionChecks
         foreach (var path in new[] { worker + "PrepareWorker.exe", worker + "Cecil-LICENSE.txt", worker + "Mono.Cecil.dll",
             "BEPFTU.ExtraMenu/SimulationBattle/Buttons.xml", "BEPFTU.ExtraManual/SimulationBattle/Manual.xml",
             "BEPFTU.ExtraMenu/PageExplorationBattle/Buttons.xml", "BEPFTU.ExtraManual/PageExplorationBattle/Manual.xml",
+            "BEPFTU.ExtraMenu/DevAnimationEditer/Buttons.xml", "BEPFTU.ExtraManual/DevAnimationEditer/Manual.xml",
             "BEPFTU.PageExplorationBattle/README.ja.md" })
             CheckAsset(root, path);
         var workerCecil = Path.GetFullPath(Path.Combine(root, worker, "Mono.Cecil.dll"));

@@ -8,10 +8,12 @@ using BEPFTU.Base;
 
 internal static class FeatureChecks
 {
+    private const string Editor = "DevAnimationEditer";
+
     internal static readonly string[] Expected = {
         "Base", "ExtraMenu", "ExtraManual", "ExtraHand", "BattleFormation", "UI", "CustomReceptionLine",
         "ReceptionList", "ExtraDice", "ExtraKeyword", "FixKeywordDesc", "PageAppend", "PageAppendReception", "Raid", "Shop", "SimulationBattle", "PageExplorationBattle",
-        "RuinaDuelPatch"
+        Editor, "RuinaDuelPatch"
     };
 
     private static void Initialize(string manifest, string settings)
@@ -38,11 +40,11 @@ internal static class FeatureChecks
         Program.Require(automatic.Hidden && automatic.RequiresMod == "RuinaDuel" &&
             Features.Visible.Select(f => f.Id).SequenceEqual(Expected.Where(id => id != patch)),
             "Duel integration must leave all existing menu entries and their order unchanged.");
-        var normal = Expected.Where(id => id != "Base" && id != patch);
+        var normal = Expected.Where(id => id != "Base" && id != patch && id != Editor);
         Program.Require(ForLoading().SequenceEqual(normal) &&
             ForLoading("3777948888", "ruinaduel", "RuinaDuelAddon").SequenceEqual(normal),
             "Unrelated or inactive mods must not load duel integration.");
-        Program.Require(ForLoading("RuinaDuel").SequenceEqual(Expected.Where(id => id != "Base")),
+        Program.Require(ForLoading("RuinaDuel").SequenceEqual(normal.Concat(new[] { patch })),
             "Missing automatic duel integration.");
         Features.SetEnabled(patch, false);
         Program.Require(!File.Exists(settings), "A hidden module was manually toggled.");
@@ -67,8 +69,20 @@ internal static class FeatureChecks
             Program.Require(new HashSet<string>(Features.All.Select(f => f.Id)).SetEquals(Expected), "Unexpected feature catalog.");
             Program.Require(new HashSet<string>(Features.All.Where(f => f.Required).Select(f => f.Id)).SetEquals(new[] { "Base", "ExtraMenu" }),
                 "Base and ExtraMenu must be mandatory.");
-            Program.Require(Expected.All(Features.IsEnabled), "New installs should enable all features.");
+            Program.Require(Expected.All(id => Features.IsEnabled(id) == (id != Editor)),
+                "Only the animation editor should be off by default.");
             CheckAutomaticLoading(manifest, settings);
+            Initialize(manifest, settings);
+            Program.Require(!Features.IsEnabled(Editor) && !ForLoading().Contains(Editor),
+                "Changing another preference enabled the editor.");
+            Features.SetEnabled(Editor, true);
+            Program.Require(!Features.IsActive(Editor), "The editor loaded in the current session.");
+            Initialize(manifest, settings);
+            Program.Require(ForLoading().Contains(Editor), "The editor was not loaded after opting in and restarting.");
+            Features.SetEnabled(Editor, false);
+            Initialize(manifest, settings);
+            Program.Require(!ForLoading().Contains(Editor), "The editor loaded after opting out and restarting.");
+            Features.SetEnabled(Editor, true);
             var loaded = typeof(Features).GetMethod("Loaded", BindingFlags.NonPublic | BindingFlags.Static);
             foreach (var feature in Expected) loaded.Invoke(null, new object[] { feature });
 
@@ -96,7 +110,8 @@ internal static class FeatureChecks
 
             var edited = new XmlDocument();
             edited.Load(settings);
-            // Simulate an older selection missing the two new independently selectable modules.
+            // Simulate an older selection missing both default-on and default-off modules.
+            edited.DocumentElement.RemoveChild(edited.SelectSingleNode("/Selection/Feature[@id='DevAnimationEditer']"));
             edited.DocumentElement.RemoveChild(edited.SelectSingleNode("/Selection/Feature[@id='SimulationBattle']"));
             var fix = edited.SelectSingleNode("/Selection/Feature[@id='FixKeywordDesc']");
             edited.DocumentElement.RemoveChild(fix);
@@ -106,6 +121,8 @@ internal static class FeatureChecks
             Program.Require(Features.IsEnabled("FixKeywordDesc") && !Features.IsEnabled("ExtraKeyword") && !Features.IsEnabled("Shop"),
                 "An existing selection should enable the new fix and preserve disabled features.");
             Program.Require(Features.IsEnabled("SimulationBattle"), "An older selection should enable sparring.");
+            Program.Require(!Features.IsEnabled(Editor) && !ForLoading().Contains(Editor),
+                "An older selection should leave the editor off.");
             Program.Require(!Features.IsEnabled("PageExplorationBattle"), "Exploration requires ExtraKeyword.");
             Features.SetEnabled("SimulationBattle", false);
             Features.SetEnabled("FixKeywordDesc", false);

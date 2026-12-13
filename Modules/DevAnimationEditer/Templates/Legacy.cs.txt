@@ -1,0 +1,27 @@
+// LoR dice animation - $kind
+// Behaviour ActionScript="$id"$range
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using LOR_DiceSystem;
+
+public sealed class BehaviourAction_$id : BehaviourActionBase
+{
+    // Pose, movement, distance, speed, seconds, turn, impact, visual, effect, image, on target, from, to
+    // Key(x, y, scale, angle, opacity)
+    private static readonly Step[] Steps = new Step[]
+    {
+$steps
+    };
+
+$player
+
+$common
+
+    private static readonly Dictionary<string, string> Images = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+    {
+$images
+    };
+
+$decoder
+}

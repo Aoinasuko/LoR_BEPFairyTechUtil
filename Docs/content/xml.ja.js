@@ -21,7 +21,7 @@ window.BEPDocs["xml-ja"] = [
 <tr><td><code>BEPFTU.Shop/Accessories.xml</code></td><td>装備品と効果スクリプト</td></tr>
 </tbody>
 </table>
-<p>ページのキーワードとダイス属性は、ゲームに登録するバトルページXMLに記入します。敵デッキの装備品もデッキXMLに記入します。旧MOD専用の設定フォルダを使っている場合は上記の配置に移してください。</p>
+<p>ページのキーワードとダイス属性、<a href="#xml-animation">攻撃ダイスの演出を指定するActionScript</a> は、ゲームに登録するバトルページXMLに記入します。敵デッキの装備品もデッキXMLに記入します。旧MOD専用の設定フォルダを使っている場合は上記の配置に移してください。</p>
 <h3>ゲームで読み込む</h3>
 <p>Device Of Hermes、B.E.P Fairy Tech Util（<code>bep.fairytechutil</code>）、コンテンツMODの順に有効化します。図書館で <kbd>N</kbd> →「使用機能設定」を開き、利用する機能を選んでゲームを再起動します。綴りと大文字小文字を保ち、例のID・画像・スクリプトは自分のMODに実在するものに置き換えてください。</p>
 `
@@ -52,7 +52,8 @@ window.BEPDocs["xml-ja"] = [
 <p><code>All</code> を省略すると、自分に作用する効果のみ指定できます。<code>All="true"</code> なら支援は味方全員、弱体化は敵全員が対象です。焼却には <code>Then</code>、<code>Special</code>、<code>Condition</code>、<code>Recollection</code> を併記できません。</p>
 <p>標準の焼却効果は通常効果より必要ポイントが低めです。自分に作用する50種は全レアリティ共通で、全体効果は限定以上に30種、芸術専用に20種あります。</p>
 <h3>ユーザー設定と進行記録</h3>
-<p>初回は設定画面の全項目が有効です。プレイヤーが変更した次回起動時の選択はゲームの保存先 <code>B.E.P Fairy Tech Util/Base/Features.xml</code> に記録されます。機能別のセーブは <code>BattleFormation</code>、<code>PageAppend</code>、<code>PageExplorationBattle</code>、<code>Raid</code>、<code>Shop</code>、<code>Story</code> に保存されます。Windowsの標準の親フォルダは <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code> です。</p>
+<p>全19モジュールのうち、設定画面には18項目が並びます。初回は <code>DevAnimationEditer</code> だけが <code>defaultEnabled="false"</code> でオフです。この属性を省くと既定はオンです。旧版の設定に項目がない場合も既定値を使います。</p>
+<p>プレイヤーが変更した次回起動時の選択はゲームの保存先 <code>B.E.P Fairy Tech Util/Base/Features.xml</code> に記録されます。機能別のセーブは <code>BattleFormation</code>、<code>PageAppend</code>、<code>PageExplorationBattle</code>、<code>Raid</code>、<code>Shop</code>、<code>Story</code> に保存されます。Windowsの標準の親フォルダは <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code> です。</p>
 `
   },
   {
@@ -152,6 +153,44 @@ window.BEPDocs["xml-ja"] = [
 </tbody>
 </table>
 <p>真偽属性は小文字の <code>true</code> で指定します。<code>BasePower Value</code> は整数で、ページで最初に振るコインの基準値を上書きします。</p>
+`
+  },
+  {
+    id: "xml-animation",
+    title: "攻撃ダイスにアニメーションを指定する",
+    html: `
+<h2>出力したC#をビルドする</h2>
+<ol>
+<li><a href="#play-animation">ダイス攻撃アニメーション編集</a>で「C#出力」を選びます。例えば広域・合算の攻撃を <code>MyMod_Wave.cs</code> として出力すると、<code>BehaviourAction_MyMod_Wave</code> クラスが生成され、<code>ActionScript="MyMod_Wave"</code> がクリップボードにコピーされます。拡張子を除くファイル名は半角英数字と <code>_</code> で1～96文字です。他のMODと重複しないようにMOD名を含めましょう。</li>
+<li>生成された <code>.cs</code> を自分のMODのC#プロジェクトに追加します。画像は合計1 MiBまでBase64でソースに埋め込まれます。同じフォルダに <code>Anim_*.png</code> や <code>Anim_*.jpg</code> が出力された場合は、ファイル名を変えずにプロジェクトに追加し、ビルドアクションを「埋め込まれたリソース」（<code>EmbeddedResource</code>）にします。</li>
+<li>ゲームの <code>LibraryOfRuina_Data/Managed</code> にある <code>Assembly-CSharp.dll</code>、<code>UnityEngine.CoreModule.dll</code>、<code>UnityEngine.ImageConversionModule.dll</code>、<code>UnityEngine.AudioModule.dll</code> を参照します。プロジェクトをビルドし、DLLを自分のMODの <code>Assemblies</code> に配置します。生成した演出の再生にUtilとDevice Of Hermesは不要です。</li>
+</ol>
+<p>画像の追従、色補正、角度、表示時間、消え方、効果音のピッチ設定はC#に含まれます。消去の方向や境界色、粒の大きさと速さも保存されます。バニラの効果音はゲーム内の音源を参照するため、音声ファイルの同梱は不要です。前の版の <code>.cs</code> を開いて保存し直した場合も、ビルド時に <code>UnityEngine.AudioModule.dll</code> を参照してください。</p>
+<h2>バトルページの射程とダイスを設定する</h2>
+<p>自分のバトルページXMLで、既存の <code>Spec</code> の <code>Range</code> を編集時の種類に合わせ、<code>BehaviourList</code> 内の対象ダイスにコピーした <code>ActionScript</code> を指定します。大文字・小文字をファイル名と一致させます。次の例は広域・合算のページの一部です。</p>
+<pre><code>&lt;Spec Range="FarArea" Cost="3"/&gt;
+&lt;BehaviourList&gt;
+  &lt;Behaviour Min="8" Dice="14" Type="Atk" Detail="Slash" Motion="J"
+             ActionScript="MyMod_Wave"/&gt;
+&lt;/BehaviourList&gt;</code></pre>
+<table>
+<thead><tr><th scope="col">種類</th><th scope="col">Specの属性</th><th scope="col">演出を設定するダイス</th></tr></thead>
+<tbody>
+<tr><td>単体攻撃</td><td><code>Range="Near"</code></td><td>近距離の攻撃ダイス。勝利時に再生します。</td></tr>
+<tr><td>遠距離攻撃</td><td><code>Range="Far"</code></td><td>遠距離の攻撃ダイス。射撃姿勢は <code>Motion="F"</code> です。勝利時に再生します。</td></tr>
+<tr><td>広域・合算</td><td><code>Range="FarArea"</code></td><td>合算判定に使う攻撃ダイス</td></tr>
+<tr><td>広域・個別</td><td><code>Range="FarAreaEach"</code></td><td>個別判定する攻撃ダイスごとに設定できます。</td></tr>
+</tbody>
+</table>
+<p>例えば「蒼の連斬」を <code>AzureFlurry.cs</code> として出力した場合は、近距離ページの攻撃ダイス1個に <code>ActionScript="AzureFlurry"</code> を指定します。5回の斬撃はこのダイス1個の演出です。</p>
+<h2>遠距離ページをC#で新規作成する</h2>
+<p>「遠距離攻撃」で出力したクラスには <code>CreatePage</code> も含まれます。「蒼の光条」を <code>AzureRay.cs</code> として出力した例です。パッケージID、未使用のページ番号、ページ名、アートワーク名を自分のMODに合わせます。</p>
+<pre><code>var page = BehaviourAction_AzureRay.CreatePage(
+    new LorId("my.mod", 101), "蒼の光条", "AzureRayArt");
+ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
+    new System.Collections.Generic.List&lt;LOR_DiceSystem.DiceCardXmlInfo&gt; { page });</code></pre>
+<p>既定はコスト1、貫通4～7の攻撃ダイス1個です。引数 <code>cost</code>、<code>min</code>、<code>max</code>、<code>detail</code> で変更できます。ゲームのページ一覧の初期化後に一度登録してください。既にMODで一括登録している場合は、その一覧に <code>page</code> を加えます。ページの入手方法は別途設定します。</p>
+<p>ゲームを再起動して接待で確認します。編集し直した場合は、C#と画像を更新し、自分のMODを再ビルドしてください。</p>
 `
   },
   {

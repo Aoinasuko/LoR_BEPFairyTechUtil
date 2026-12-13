@@ -13,11 +13,12 @@ window.BEPDocs["play-en"] = [
 <div><dt>Find a challenge</dt><dd><a href="#play-chain">Inscribed receptions</a><a href="#play-raid">Raid battles</a><a href="#play-receptions">Reception list and storylines</a></dd></div>
 <div><dt>Test a team</dt><dd><a href="#play-formations">Battle formations</a><a href="#play-sparring">Floor Sparring and sharing teams</a></dd></div>
 <div><dt>Learn battle controls</dt><dd><a href="#play-hands">Extra hands</a><a href="#play-dice">Additional dice</a><a href="#play-keywords">Additional keywords</a><a href="#play-ui">Interface and tooltips</a></dd></div>
+<div><dt>Create an attack for a mod</dt><dd><a href="#play-animation">Dice attack animation editor</a><a href="#xml-animation">Assign an animation to a die</a></dd></div>
 </dl>
 <h2>Feature settings</h2>
 <ol>
 <li>Launch the game with mods. Load Device Of Hermes first, followed by B.E.P Fairy Tech Util, then any compatible content mods. Disable older standalone versions of features included in Util.</li>
-<li>Press <kbd>N</kbd> in the Library and open Feature settings. All listed features start enabled. Base and Extra menu stay enabled.</li>
+<li>Press <kbd>N</kbd> in the Library and open Feature settings. Only the Dice attack animation editor starts disabled. Base and Extra menu stay enabled.</li>
 <li>Check the features you want and restart the game. The game also enables their prerequisites. For example, Inscribed receptions requires Page inscription and fusion.</li>
 </ol>
 <p><strong>For RuinaDuel matches</strong>, both players should use the same Util version and enable the same features. Enabling RuinaDuel automatically loads the bundled patch. It has no settings entry and requires no separate installation.</p>
@@ -344,6 +345,55 @@ window.BEPDocs["play-en"] = [
 <li><strong>Yellow (Resonance)</strong> counts heads this Scene. [Resonance X] checks for at least X heads, including the current flip. Tails can trigger it if you’ve already reached X. A timing such as On Use or On Hit checks the count at that moment.</li>
 <li><strong>Red</strong> stores positive modifiers from normal Coin heads. A +3 adds 3. A −1 still adds one to yellow but leaves red unchanged. On heads, a gold Resonance Coin adds its own modifier and spends the entire red total to boost the roll. Tails saves the total for later.</li>
 </ul>
+`
+  },
+  {
+    id: "play-animation",
+    title: "Dice attack animation editor",
+    html: `
+<p>The editor starts disabled. Press <kbd>N</kbd> in the Library, open <strong>Feature settings</strong> and enable <strong>Dice attack animation editor</strong>. Restart the game, press <kbd>N</kbd> again and choose the editor.</p>
+<p>On Windows, the editor opens in a separate window. The game shows its own character sprites on the Floor of General Works (Keter). Choose <strong>Show editor</strong> in the top right of the game to bring the controls back to the front. To close both views, choose <strong>Close</strong> in the game or × in the editor.</p>
+<h2>Create and preview an attack</h2>
+<ol>
+<li>Start with <strong>New</strong> or choose <strong>Examples</strong> to try Golden Arc, Azure Flurry, Azure Ray, Starfall or Fade comparison. To adapt a base game attack, choose <strong>Vanilla</strong>.</li>
+<li>Use the button at the top left to choose <strong>Single target</strong>, <strong>Ranged</strong>, <strong>Mass · Summation</strong> or <strong>Mass · Individual</strong>. Select a step on the left. Adjust its pose, movement and duration under <strong>Motion</strong>. You can add, copy or delete steps. Use <strong>Move up</strong> and <strong>Move down</strong> to reorder them.</li>
+<li>On the <strong>Impact</strong> tab, set one hit at the start or end of a step. You can time an effect separately with <strong>Trigger</strong>. Each animation can have up to 64 steps and last up to 60 seconds. For mass attacks, allow up to 4.9 seconds before impact and 14.9 seconds after it.</li>
+<li>Use <strong>Image</strong>, <strong>Style</strong>, <strong>Fade</strong> and <strong>Sound</strong> to customize each step. Hold <kbd>Shift</kbd> while pressing + or − to multiply the adjustment by ten.</li>
+<li>Use <strong>Play</strong> and <strong>Pause</strong> below the game preview or press <kbd>Space</kbd>. <strong>Stop</strong> returns the characters to their ready stance at the beginning. Drag the time bar, toggle looping or change the speed between 1×, 0.5× and 0.25×.</li>
+<li>Choose <strong>Save</strong> and name the file, for example <code>MyMod_Slash.cs</code>. <strong>Export C#</strong> saves a new copy and puts the <a href="#xml-animation">attribute for your attack die</a> on the clipboard. <strong>Open</strong> also accepts <code>.cs</code> files from the previous version. Keep the source and image files together with their original names and contents.</li>
+</ol>
+<p>The preview shows one successful die hitting one target for a melee or ranged attack or three for a mass attack. It supports basic effects such as <code>Dawn_H</code>. Check scripted effects and exact travel distances in a reception.</p>
+<h2>Ranged attacks and knockback</h2>
+<p>Choose <strong>Examples</strong> → <strong>Ranged　Azure Ray</strong>. In the top right of the game, use <strong>Distance</strong> to preview the shot from 7, 14, 28 or 42 world units away. The defaults are 28 for ranged, 7 for melee and 14 for mass attacks. This affects only the preview. In a reception, the positions of both units determine the distance.</p>
+<p>Under <strong>Image</strong>, set <strong>Anchor</strong> to <strong>Attacker → Target</strong> to move the image between them over its lifetime. <strong>Follow actor</strong> tracks a moving target. <strong>Lock at spawn</strong> aims at the target’s initial position. Azure Ray charges for 0.4 seconds, travels for 0.5 seconds and hits at the start of step three.</p>
+<p>On the impact step, choose <strong>Game default</strong> or <strong>Fixed distance</strong> under <strong>Impact</strong> → <strong>Knockback</strong>. Set 0 to disable pushback or increase the distance in steps of 0.5 up to 30. Choose <strong>Show recoil</strong> to see the final position. Mass attacks push only targets that take damage. Walls can stop a target early.</p>
+<h2>Position an image and add sound</h2>
+<ul>
+<li>Choose <strong>Image</strong> → <strong>Import</strong> for a PNG or JPEG. Anchor it to <strong>Attacker</strong> to show it once or <strong>Target</strong> to show it on each victim. <strong>Follow actor</strong> moves the anchor with the character. <strong>Lock at spawn</strong> keeps the original anchor.</li>
+<li>Use <strong>Start</strong> and <strong>End</strong> to set X, Y, size, angle and opacity. One image unit equals 4.5 world units on Keter. Positive X points forward from the attacker and positive Y points up. For a stationary image, lock the attacker or target anchor and match the start and end values.</li>
+<li>Under <strong>Style</strong>, red, green and blue multiply the original color. Set all three to 1 to restore it. Each step adds one random offset between <strong>Min offset °</strong> and <strong>Max offset °</strong> to both angles. Set both offsets to 0 for no variation.</li>
+<li>Choose <strong>Sound</strong> → <strong>Vanilla sounds</strong> to search 638 effects by name. Check the result with <strong>Listen</strong>. A sound plays once at the start of its step. Set a pitch between 0.1 and 3, with 1 for the original pitch. Equal limits give a fixed pitch. Different limits give a random pitch in that range each time.</li>
+</ul>
+<h2>Choose how an image disappears</h2>
+<p>Choose <strong>Examples</strong> → <strong>Single target　Fade comparison</strong> and press <strong>Play</strong> to see Uniform, Wipe and Particles in sequence. At 0°, the wipe moves from the original image’s top edge to its bottom edge and the particles drift toward the top edge.</p>
+<p>Select a step with an image and open <strong>Fade</strong> to preview the image midway through the fade. <strong>Hold (s)</strong> controls when the fade starts. <strong>Fade out (s)</strong> controls how long it takes, up to 5 seconds. A shorter time gives a faster fade. Set it to 0 for an instant cut. Set both times to 0 to display the image for the duration of the step. The <strong>Style</strong> tab shares these two settings.</p>
+<ul>
+<li><strong>Uniform</strong> fades the entire image evenly. This is the default for new steps and C# files from older versions.</li>
+<li><strong>Wipe</strong> erases the image behind a glowing edge in the color you choose.</li>
+<li><strong>Particles</strong> releases flecks of light from the edge in the opposite direction to the wipe.</li>
+</ul>
+<p><strong>In image (°)</strong> follows the original image. Choose 0° for top to bottom, 90° for left to right, 180° for bottom to top or 270° for right to left. Both the wipe and the particles rotate and flip with the image. Transparent pixels show no edge and emit no particles. Under <strong>Edge color</strong>, set each channel from 0 to 1. The defaults are red 1, green 0.7 and blue 0.2.</p>
+<p>Particle <strong>Size (%)</strong> ranges from 0.5% to 20% of the image’s longer side and defaults to 2.5%. <strong>Speed (%/s)</strong> ranges from 0 to 500 and defaults to 60. At 100, particles travel at the rate of one image length per second.</p>
+<p>Switching to Wipe or Particles with a fade time of 0 sets a fade of up to 0.25 seconds. If the hold and fade times together exceed the step duration, the image can overlap later steps. Allow time for the last image to disappear before the attack ends.</p>
+<h2>Try Azure Flurry</h2>
+<p>Choose <strong>Examples</strong> → <strong>Single target　Azure Flurry</strong> and press <strong>Play</strong> in the game. Five blue slashes appear on the target at 0.3-second intervals. Each uses a white image tinted with red 0.15, green 0.65 and blue 1. It stays in place for 0.5 seconds, then fades over 0.25 seconds. Each strike adds a random angle from −85° to 85° and plays <code>MotionSound/Sword_Hori</code> at a random pitch from 0.85 to 1.15.</p>
+<p>The first four steps last 0.3 seconds each. The last lasts 0.75 seconds, giving 1.95 seconds total. The die hits once, as the fifth strike starts, and pushes the target back 4.5 world units.</p>
+<p>To change only the last slash, choose <strong>Fade</strong> → <strong>Particles</strong> on step five. Set <strong>In image (°)</strong> to 90 and play at 0.25×. The wipe moves from the original image’s left edge to its right edge. The particles drift toward its left edge, following the length of the slash at any angle.</p>
+<h2>Copy an attack from Vanilla</h2>
+<p>With the selector open, type a page name, ID or ActionScript to filter the list. Use the mouse wheel or <kbd>Page Up</kbd> / <kbd>Page Down</kbd> to change pages. For example, search for <code>403002</code> or <code>dawnAction</code> and select the third die (#3) of Flash of Sunup. You can edit its half-second dash without changing the original page or animation.</p>
+<p>Imports cover ordinary melee and ranged attacks and 44 special scripts. Search for <code>[Far]</code> to see ranged attacks. For special scripts, the editor imports the attacker’s moves for a maximum roll that wins against a melee opponent.</p>
+<p>Search for <code>[FarArea]</code> for Summation or <code>[FarAreaEach]</code> for Individual. The editor keeps the mass attack type, the die’s basic pose and its effect. The starting sequence has a one-second windup and half a second of recovery.</p>
+<p>Entries marked <code>[Motion]</code> provide only the basic pose and effect. Custom target reactions, scripted mass attack sequences and battle callbacks are excluded.</p>
 `
   },
   {

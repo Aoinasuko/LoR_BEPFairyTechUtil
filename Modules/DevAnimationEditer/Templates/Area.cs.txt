@@ -1,0 +1,251 @@
+    public override FarAreaEffect SetFarAreaAtkEffect(BattleUnitModel self)
+    {
+        var host = new GameObject("Mass attack playback");
+        var scene = SingletonBehavior<BattleSceneRoot>.Instance;
+        if (scene != null) host.transform.SetParent(scene.transform, false);
+        var player = host.AddComponent<AreaPlayer>();
+        player.Init(self);
+        return player;
+    }
+
+    // One instance per die. The game's manager compares rolls, deals damage,
+    // destroys defeated dice and handles successful defenses for both ranges.
+    private sealed class AreaPlayer : FarAreaEffect
+    {
+        private readonly ImageLayer images = new ImageLayer();
+        private readonly List<BattleUnitView> targets = new List<BattleUnitView>();
+        private readonly List<Recoil> recoils = new List<Recoil>();
+        private BattleFarAreaPlayManager manager;
+        private List<BattleFarAreaPlayManager.VictimInfo> victims;
+        private BattleDiceBehavior die;
+        private BattleUnitView actor;
+        private Vector3 origin, lastPosition, destination, start, target;
+        private Direction originalDirection, lastDirection;
+        private ActionDetail originalPose, lastPose;
+        private int index;
+        private float elapsed, stepStart, recoilTime;
+        private bool entered, resolved;
+
+        // Temporarily release the built-in one-second minimum for short windups.
+        // The public setter has no matching getters. Keep the game's defaults
+        // if this version of Ruina does not expose the stored delays.
+        private const System.Reflection.BindingFlags PrivateFields =
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+        private static readonly System.Reflection.FieldInfo PreDelay =
+            typeof(BattleFarAreaPlayManager).GetField("_actionPreDelay", PrivateFields);
+        private static readonly System.Reflection.FieldInfo PostDelay =
+            typeof(BattleFarAreaPlayManager).GetField("_actionPostDelay", PrivateFields);
+        private static readonly System.Reflection.FieldInfo ActiveEffect =
+            typeof(BattleFarAreaPlayManager).GetField("_attackerEffect", PrivateFields);
+        private float savedDelay;
+
+        public override void Init(BattleUnitModel self, params object[] args)
+        {
+            base.Init(self, args);
+            isRunning = true;
+            try
+            {
+                manager = Singleton<BattleFarAreaPlayManager>.Instance;
+                victims = manager.victims;
+                die = self.currentDiceAction.currentBehavior;
+                actor = self.view;
+                origin = lastPosition = actor.WorldPosition;
+                originalDirection = lastDirection = self.direction;
+                originalPose = lastPose = actor.charAppearance.GetCurrentMotionDetail();
+                foreach (var victim in victims)
+                {
+                    var unit = victim.unitModel;
+                    if (unit != null && unit.view != null && !unit.IsDead() && !unit.IsExtinction()
+                        && !targets.Contains(unit.view)) targets.Add(unit.view);
+                }
+                var primary = self.currentDiceAction.target?.view;
+                if (!targets.Contains(primary)) primary = targets.Count > 0 ? targets[0] : actor;
+                target = primary.WorldPosition;
+                if (PreDelay?.GetValue(manager) is float pre && pre > 0f &&
+                    PostDelay?.GetValue(manager) is float post)
+                {
+                    savedDelay = pre;
+                    manager.SetActionDelay(0f, post);
+                }
+                Advance(0f);
+            }
+            catch (Exception error) { Debug.LogException(error); Finish(); }
+        }
+
+        private bool SameAttack()
+        {
+            return manager != null && manager.isRunning && manager.attacker == _self &&
+                ReferenceEquals(manager.victims, victims);
+        }
+
+        private void RestoreDelay()
+        {
+            if (savedDelay > 0f && SameAttack() && (float)PreDelay.GetValue(manager) == 0f &&
+                (_self.currentDiceAction?.currentBehavior == die || ReferenceEquals(ActiveEffect?.GetValue(manager), this)))
+                manager.SetActionDelay(savedDelay, (float)PostDelay.GetValue(manager));
+            savedDelay = 0f;
+        }
+
+        public override void GiveDamageFromManager(List<BattleUnitModel> damagedUnitList)
+        {
+            // A successful defense against every target still completes the impact.
+            if (resolved || _isDoneEffect) return;
+            resolved = true;
+            isRunning = false;
+            RestoreDelay();
+
+            // Both area modes supply the final list after resolving all defenses.
+            // The unique views captured at Init prevent duplicate reactions.
+            var hit = Array.Find(Steps, step => step.Timing != EffectTiming.NONE);
+            if (hit == null || hit.Knockback <= 0f || damagedUnitList == null || actor == null || actor.model == null) return;
+            foreach (var view in targets)
+            {
+                if (view == null || view == actor || view.model == null || !damagedUnitList.Contains(view.model)) continue;
+                recoils.Add(new Recoil(actor, view, hit.Knockback));
+            }
+        }
+
+        protected override void Update()
+        {
+            if (_isDoneEffect) return;
+            try
+            {
+                if (!SameAttack() || _self.currentDiceAction?.currentBehavior != die ||
+                    Singleton<StageController>.Instance.Phase != StageController.StagePhase.ExecuteFarAreaPlay
+                    || actor == null || _self.view != actor || actor.charAppearance == null || _self.IsDead()
+                    || _self.IsExtinction() || _self.IsBreakLifeZero() || _self.IsKnockout())
+                {
+                    Finish();
+                    return;
+                }
+                if (recoils.Count > 0)
+                {
+                    recoilTime += Time.deltaTime;
+                    for (int i = recoils.Count - 1; i >= 0; i--)
+                        if (recoils[i].Advance(recoilTime)) recoils.RemoveAt(i);
+                }
+                if (index < Steps.Length && (isRunning || resolved)) Advance(Time.deltaTime);
+                // A final POST impact can outlast the last image and actor motion.
+                if (index == Steps.Length && resolved && recoils.Count == 0) Finish();
+            }
+            catch (Exception error) { Debug.LogException(error); Finish(); }
+        }
+
+        private void Advance(float dt)
+        {
+            while (index < Steps.Length)
+            {
+                var step = Steps[index];
+                if (!entered)
+                {
+                    entered = true;
+                    elapsed = 0f;
+                    actor.charAppearance.ChangeMotion(lastPose = step.Pose);
+                    start = actor.WorldPosition;
+                    destination = Destination(step);
+                    Draw(step, 0f, true);
+                    AtBoundary(step, EffectTiming.PRE);
+                    if (dt <= 0f || (!isRunning && !resolved)) return;
+                }
+
+                float duration = Mathf.Max(.025f, step.Duration);
+                elapsed += dt;
+                Draw(step, Mathf.Clamp01(elapsed / duration));
+                if (elapsed < duration) return;
+                dt = elapsed - duration;
+                stepStart += duration;
+                ++index;
+                if (index == Steps.Length) images.Dispose();
+                entered = false;
+                AtBoundary(step, EffectTiming.POST);
+                if (!isRunning && !resolved) return;
+            }
+        }
+
+        private void AtBoundary(Step step, EffectTiming timing)
+        {
+            // Returning control here lets the manager resolve the hit exactly once.
+            if (step.Timing == timing) isRunning = false;
+            if (step.VisualTiming != timing) return;
+            string resource = string.IsNullOrEmpty(step.Effect) ? die.behaviourInCard.EffectRes : step.Effect;
+            if (string.IsNullOrEmpty(resource) || resource == "None") return;
+            var effects = SingletonBehavior<DiceEffectManager>.Instance;
+            foreach (var defender in targets)
+            {
+                if (defender == null) continue;
+                var effect = effects.CreateBehaviourEffect(resource, 1f, actor, defender);
+                if (effect != null) effect.SetLayer("Effect");
+            }
+        }
+
+        private Vector3 Destination(Step step)
+        {
+            var delta = target - start;
+            var toward = delta.sqrMagnitude > .0001f ? delta.normalized :
+                (_self.direction == Direction.LEFT ? Vector3.left : Vector3.right);
+            switch (step.Move)
+            {
+                case CharMoveState.MoveForward: return start + toward * step.Distance;
+                case CharMoveState.MoveBack: return start - toward * step.Distance;
+                case CharMoveState.MoveRight: return start + Vector3.right * step.Distance;
+                case CharMoveState.MoveLeft: return start + Vector3.left * step.Distance;
+                case CharMoveState.MoveOpponent: return target;
+                case CharMoveState.MoveOpponent_Near: return target - Vector3.ClampMagnitude(delta, 2f);
+                case CharMoveState.MoveOpponent_Near2: return target - Vector3.ClampMagnitude(delta, 7f);
+                case CharMoveState.TeleportFront:
+                case CharMoveState.TeleportBack:
+                    float sign = step.Move == CharMoveState.TeleportFront ? -1f : 1f;
+                    return target + toward * (sign * Mathf.Clamp(step.Distance * .5f, .2f, 3f) * 7f);
+                default: return start;
+            }
+        }
+
+        private void Draw(Step step, float t, bool first = false)
+        {
+            bool teleport = step.Move == CharMoveState.TeleportFront || step.Move == CharMoveState.TeleportBack;
+            float fraction = teleport ? 1f : 1f - Mathf.Pow(1f - t, 2f * step.Speed);
+            var next = Vector3.Lerp(start, destination, fraction);
+            var map = SingletonBehavior<HexagonalMapManager>.Instance;
+            if (actor.WorldPosition == lastPosition && next != lastPosition &&
+                (map == null || map.IsWall(next) == HexagonalMapManager.WallDirection.NONE))
+            {
+                actor.WorldPosition = next;
+                lastPosition = actor.WorldPosition;
+            }
+            if (step.Turn && (teleport || t >= 1f))
+            {
+                _self.UpdateDirection(target);
+                lastDirection = _self.direction;
+            }
+            if (first) images.Enter(step, stepStart, actor, targets);
+            images.Draw(step, t, stepStart + t * Mathf.Max(.025f, step.Duration), actor);
+        }
+
+        private void Finish()
+        {
+            if (_isDoneEffect) return;
+            _isDoneEffect = true;
+            isRunning = false;
+            try
+            {
+                RestoreDelay();
+                if (actor == null || _self.view != actor) return;
+                if (actor.WorldPosition == lastPosition) actor.WorldPosition = origin;
+                if (_self.direction == lastDirection) _self.direction = originalDirection;
+                if (actor.charAppearance != null && !_self.IsDead() && !_self.IsExtinction()
+                    && actor.charAppearance.GetCurrentMotionDetail() == lastPose)
+                    actor.charAppearance.ChangeMotion(originalPose);
+            }
+            finally
+            {
+                if (index < Steps.Length) images.Dispose();
+                Destroy(gameObject);
+            }
+        }
+
+        protected override void OnDisable()
+        {
+            base.OnDisable();
+            Finish();
+        }
+    }

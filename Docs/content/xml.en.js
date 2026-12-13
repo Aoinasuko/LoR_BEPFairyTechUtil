@@ -21,7 +21,7 @@ window.BEPDocs["xml-en"] = [
 <tr><td><code>BEPFTU.Shop/Accessories.xml</code></td><td>Accessories and their effect scripts</td></tr>
 </tbody>
 </table>
-<p>Add page keywords and die attributes to the game’s combat page XML. Assign guest accessories in the game’s enemy deck XML. Move standalone-mod configurations into the paths listed above.</p>
+<p>Add page keywords and die attributes, including <a href="#xml-animation">ActionScript for attack animations</a>, to the game’s combat page XML. Assign guest accessories in the game’s enemy deck XML. Move standalone-mod configurations into the paths listed above.</p>
 <h3>Load your definitions</h3>
 <p>Enable Device Of Hermes, B.E.P Fairy Tech Util (<code>bep.fairytechutil</code>) and your content mod in that order. In the Library, press <kbd>N</kbd>, open Feature Settings, select the features you use and restart the game. Keep XML names and casing as shown. Replace sample IDs, images and scripts with entries that actually exist in your mod.</p>
 `
@@ -52,7 +52,8 @@ window.BEPDocs["xml-en"] = [
 <p>Omit <code>All</code> for effects on the user only. With <code>All="true"</code>, beneficial effects apply to all allies and debuffs apply to all enemies. Incineration cannot be combined with <code>Then</code>, <code>Special</code>, <code>Condition</code> or <code>Recollection</code>.</p>
 <p>The bundled Incineration effects generally cost fewer points than ordinary effects. All rarities share 50 effects for the user. Of the effects that target all allies or enemies, 30 are available from Limited onward and 20 are exclusive to Objet d’art.</p>
 <h3>Player settings and progress</h3>
-<p>All features listed in Feature settings are enabled on first launch. The player’s selection for the next launch is stored in <code>B.E.P Fairy Tech Util/Base/Features.xml</code> under the game’s save directory. Feature saves use <code>BattleFormation</code>, <code>PageAppend</code>, <code>PageExplorationBattle</code>, <code>Raid</code>, <code>Shop</code> and <code>Story</code>. The default Windows parent directory is <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code>.</p>
+<p>Feature settings lists 18 of the 19 modules. Only <code>DevAnimationEditer</code> starts disabled, with <code>defaultEnabled="false"</code>. Omitting this attribute enables the feature by default. A feature missing from an older selection file also uses its default.</p>
+<p>The player’s selection for the next launch is stored in <code>B.E.P Fairy Tech Util/Base/Features.xml</code> under the game’s save directory. Feature saves use <code>BattleFormation</code>, <code>PageAppend</code>, <code>PageExplorationBattle</code>, <code>Raid</code>, <code>Shop</code> and <code>Story</code>. The default Windows parent directory is <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code>.</p>
 `
   },
   {
@@ -152,6 +153,44 @@ window.BEPDocs["xml-en"] = [
 </tbody>
 </table>
 <p>Use lowercase <code>true</code> for die flags. The integer <code>BasePower Value</code> overrides the starting value of the first Coin flipped on the page.</p>
+`
+  },
+  {
+    id: "xml-animation",
+    title: "Assign an animation to an attack die",
+    html: `
+<h2>Build the generated C# into your mod</h2>
+<ol>
+<li>Choose <strong>Export C#</strong> in the <a href="#play-animation">Dice attack animation editor</a>. For example, saving a Mass Attack (Summation) as <code>MyMod_Wave.cs</code> generates the class <code>BehaviourAction_MyMod_Wave</code> and copies <code>ActionScript="MyMod_Wave"</code> to the clipboard. Use 1–96 ASCII letters, digits or underscores before the extension. Include your mod’s name to avoid conflicts.</li>
+<li>Add the <code>.cs</code> file to your mod’s C# project. The editor embeds up to 1 MiB of images as Base64 in the source. If it also writes <code>Anim_*.png</code> or <code>Anim_*.jpg</code> files beside the source, add those files to the project with their generated names and set their build action to <strong>Embedded Resource</strong> (<code>EmbeddedResource</code>).</li>
+<li>Reference <code>Assembly-CSharp.dll</code>, <code>UnityEngine.CoreModule.dll</code>, <code>UnityEngine.ImageConversionModule.dll</code> and <code>UnityEngine.AudioModule.dll</code> from the game’s <code>LibraryOfRuina_Data/Managed</code> folder. Build the project and place the DLL in your mod’s <code>Assemblies</code> folder. The generated animation runs independently of Util and Device Of Hermes.</li>
+</ol>
+<p>The C# includes image anchoring, tint, rotation, hold and fade times, sound references and pitch settings. It also stores the fade mode, direction, edge color, particle size and particle speed. Vanilla sounds load from the game, so you can distribute your mod without audio files. Include the <code>UnityEngine.AudioModule.dll</code> reference when rebuilding a file you opened and saved from the previous editor version, too.</p>
+<h2>Set the combat page range and assign the die</h2>
+<p>In your combat page XML, match the <code>Range</code> attribute of the existing <code>Spec</code> element to the attack type. Paste the copied <code>ActionScript</code> attribute into the attack die under <code>BehaviourList</code>, matching the filename’s case. This excerpt shows a Mass Attack (Summation).</p>
+<pre><code>&lt;Spec Range="FarArea" Cost="3"/&gt;
+&lt;BehaviourList&gt;
+  &lt;Behaviour Min="8" Dice="14" Type="Atk" Detail="Slash" Motion="J"
+             ActionScript="MyMod_Wave"/&gt;
+&lt;/BehaviourList&gt;</code></pre>
+<table>
+<thead><tr><th scope="col">Attack type</th><th scope="col">Attribute on Spec</th><th scope="col">Where to assign the animation</th></tr></thead>
+<tbody>
+<tr><td>Single target</td><td><code>Range="Near"</code></td><td>Assign it to a melee attack die. It plays on a win.</td></tr>
+<tr><td>Ranged</td><td><code>Range="Far"</code></td><td>Assign it to a ranged attack die. Use <code>Motion="F"</code> for the firing pose. It plays on a win.</td></tr>
+<tr><td>Mass Attack (Summation)</td><td><code>Range="FarArea"</code></td><td>Assign it to the attack die used for summation.</td></tr>
+<tr><td>Mass Attack (Individual)</td><td><code>Range="FarAreaEach"</code></td><td>Assign an animation to each attack die individually.</td></tr>
+</tbody>
+</table>
+<p>For example, export Azure Flurry as <code>AzureFlurry.cs</code> and set <code>ActionScript="AzureFlurry"</code> on one attack die of a melee page. That die plays all five slashes.</p>
+<h2>Create a new ranged page in C#</h2>
+<p>Classes exported as <strong>Ranged</strong> also include <code>CreatePage</code>. This example uses Azure Ray exported as <code>AzureRay.cs</code>. Supply your mod’s package ID, an unused page number, the page name and an artwork key from your mod.</p>
+<pre><code>var page = BehaviourAction_AzureRay.CreatePage(
+    new LorId("my.mod", 101), "Azure Ray", "AzureRayArt");
+ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
+    new System.Collections.Generic.List&lt;LOR_DiceSystem.DiceCardXmlInfo&gt; { page });</code></pre>
+<p>The default page costs 1 and has one Pierce die rolling 4–7. Override these with <code>cost</code>, <code>min</code>, <code>max</code> and <code>detail</code>. Register the page once after the game initializes its page list. If your mod registers pages together, include <code>page</code> in that list. Set up how players obtain the page separately.</p>
+<p>Restart the game and test the page in a reception. After further edits, update the source and images and rebuild your mod.</p>
 `
   },
   {

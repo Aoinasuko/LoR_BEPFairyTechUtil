@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ExMenu version="1">
+  <Button id="animationEditor">
+    <Label><jp>ダイス攻撃アニメーション編集</jp><en>Dice attack animation editor</en></Label>
+    <Action assembly="BEPFTU.DevAnimationEditer" type="BEPFTU.DevAnimationEditer.AnimationEditorInitializer" method="Open"/>
+  </Button>
+</ExMenu>

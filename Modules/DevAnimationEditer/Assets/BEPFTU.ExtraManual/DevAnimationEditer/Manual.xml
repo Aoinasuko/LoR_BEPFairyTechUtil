@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manual version="1">
+  <Category id="dice-animation">
+    <Title><jp>ダイス攻撃アニメーション編集</jp><en>Dice attack animation editor</en></Title>
+    <Entry id="edit">
+      <Title><jp>攻撃を作って再生する</jp><en>Create and preview an attack</en></Title>
+      <Page>
+        <Text>
+          <jp>図書館で N →「ダイス攻撃アニメーション編集」を開きます。編集用の別ウィンドウが開き、ゲーム画面では総記の階を背景にSDキャラクターの動きを確認できます。「作例」で「金の弧」「蒼の連斬」「蒼の光条」「星の雨」「消え方の比較」を試せます。
+
+編集画面が隠れたらゲーム右上の「編集を表示」で手前に戻せます。「閉じる」か編集ウィンドウの×で両方を閉じます。</jp>
+          <en>Press N in the Library and open Dice attack animation editor. The editor opens in a separate window. The game previews character sprites on the Floor of General Works (Keter). Choose Examples to try Golden Arc, Azure Flurry, Azure Ray, Starfall or Fade comparison.
+
+Choose Show editor in the top right of the game to bring the controls to the front. To close both views, choose Close in the game or × in the editor.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>「バニラから」の一覧を開いたままページ名・ID・ActionScript を入力します。マウスホイールか Page Up / Page Down でページを送ります。403002 または dawnAction で検索して「黎明の閃光」の #3 を選ぶと、元のページを変えずに3個目の攻撃を編集できます。
+
+遠距離は [Far]、広域は [FarArea]（合算）と [FarAreaEach]（個別）で検索できます。[Motion] は基本姿勢とエフェクトだけを取り込みます。</jp>
+          <en>Choose Vanilla and type a page name, ID or ActionScript to filter the list. Use the mouse wheel or Page Up / Page Down to change pages. Search for 403002 or dawnAction and select Flash of Sunup #3 to edit a copy of the third die.
+
+Search for [Far] for Ranged, [FarArea] for Summation or [FarAreaEach] for Individual. [Motion] copies only the basic pose and effect.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>編集ウィンドウ左上で「単体攻撃」「遠距離攻撃」「広域・合算」「広域・個別」を選びます。左の一覧から手順を選び、「上へ」「下へ」で並べ替えます。右の「動作」で姿勢や時間を変え、「命中」を1か所に指定します。広域は命中まで4.9秒以内、命中後14.9秒以内です。
+
+「画像」→「読み込み」で PNG か JPEG を選び、開始と終了の位置や大きさを設定します。基準位置が「相手」なら対象ごとに表示します。</jp>
+          <en>Choose the attack type at the top left of the editor. Select a step on the left. Move up and Move down change its order. Adjust poses and durations under Motion. Set Impact once. Mass attacks allow 4.9 seconds before impact and 14.9 seconds after it.
+
+Choose Image → Import for a PNG or JPEG. Set the start and end position and size. Anchor to Target to show it on each victim.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>ゲーム画面下部の「再生」「一時停止」かスペースキーで動きを確認します。「停止」で先頭の待機状態に戻ります。時間バーのドラッグ、反復、速度切り替えも使えます。
+
+近距離・遠距離では1人、広域では3人に命中する想定です。Dawn_H などの基本エフェクトに対応します。専用演出や正確な移動距離は接待で確認してください。ゲーム終了前に「保存」か「C#出力」で保存してください。</jp>
+          <en>Use Play and Pause in the game or press Space. Stop returns to the ready stance at the beginning. Drag the time bar, loop playback or change the speed.
+
+The preview shows one target for melee and ranged attacks or three for a mass attack. It supports basic effects such as Dawn_H. Check scripted effects and exact distances in a reception. Use Save or Export C# before quitting.</en>
+        </Text>
+      </Page>
+    </Entry>
+    <Entry id="ranged">
+      <Title><jp>遠距離攻撃とノックバック</jp><en>Ranged attacks and knockback</en></Title>
+      <Page>
+        <Text>
+          <jp>「作例」→「遠距離攻撃　蒼の光条」を開き、ゲーム画面右上の「距離」で間隔を7・14・28・42に切り替えて再生します。初期値は遠距離が28、近距離が7、広域が14です。実戦の距離は両者の位置から決まります。
+
+「蒼の光条」は0.4秒の構えと0.5秒の飛行の後、3手順目の開始時に命中します。</jp>
+          <en>Choose Examples → Ranged　Azure Ray. In the top right of the game, use Distance to preview from 7, 14, 28 or 42 world units away. The defaults are 28 for ranged, 7 for melee and 14 for mass attacks. Units’ positions determine the actual distance in battle.
+
+Azure Ray charges for 0.4 seconds, travels for 0.5 seconds and hits at the start of step three.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>「画像」→「基準位置」を「使用者 → 相手」にすると、画像の表示時間をかけて相手まで飛びます。「キャラ追従」は移動中の相手を追い、「発生位置に固定」は発射時の相手の位置に向かいます。
+
+「命中」タブの「開始時」「終了時」で命中を別の手順に移せます。「今の命中へ」で命中する手順に戻ります。</jp>
+          <en>In Image, set Anchor to Attacker → Target. The image travels to the target over its lifetime. Follow actor tracks a moving target. Lock at spawn aims at the target’s initial position.
+
+On the Impact tab, select Start or End to move the impact to a different step. Go to impact selects the current hit.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>命中する手順の「命中」→「ノックバック」で「ゲーム既定」か「指定距離」を選びます。指定距離は0～30を0.5刻みで調整でき、0にすると押し出しません。Shift を押しながら＋／－で5刻みになります。
+
+「命中後を表示」で移動先を確認できます。広域はダメージを受けた対象だけが移動します。壁がある場合は途中で止まります。</jp>
+          <en>On the impact step, choose Game default or Fixed distance under Impact → Knockback. Set 0 to disable pushback or increase the distance in steps of 0.5 up to 30. Hold Shift while pressing + or − to adjust by 5.
+
+Choose Show recoil to see the final position. Mass attacks push only targets that take damage. Walls can stop a target early.</en>
+        </Text>
+      </Page>
+    </Entry>
+    <Entry id="media">
+      <Title><jp>画像の補正と効果音</jp><en>Image settings and sound</en></Title>
+      <Page>
+        <Text>
+          <jp>手順を選び、「画像」→「読み込み」で PNG か JPEG を追加します。「基準位置」が「使用者」なら1枚、「相手」なら対象ごとに1枚表示します。「キャラ追従」はキャラと一緒に基準位置が動き、「発生位置に固定」は元の位置を保ちます。
+
+「開始」「終了」で X・Y、大きさ、回転角、不透明度を調整します。画像の1単位は総記の階で距離4.5に相当します。X の正方向は使用者の前方、Y は上です。静止させるには「使用者」か「相手」で基準位置を固定し、開始と終了を同じ値にします。</jp>
+          <en>Choose a step and select Image → Import for a PNG or JPEG. Set Anchor to Attacker for one image or Target for one per victim. Follow actor moves the anchor with the character. Lock at spawn keeps the original anchor.
+
+Set X, Y, size, angle and opacity under Start and End. One image unit equals 4.5 world units on Keter. Positive X points forward from the attacker and positive Y points up. To hold the image still, lock the attacker or target anchor and match the start and end values.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>「補正」の赤・緑・青は元の色に掛ける値です。すべて1で元の色に戻ります。加算角度は手順ごとに下限～上限から1回抽選し、開始と終了の回転角に加えます。両方0なら設定した回転角のままです。
+
+表示と消去の時間は「消去」タブと共通です。「消去」で全体・方向・粒子から消え方を選べます。</jp>
+          <en>Under Style, red, green and blue multiply the original color. Set all three to 1 to restore it. Each step adds one random offset between the two limits to both angles. Set both offsets to 0 for no variation.
+
+Style and Fade share the same hold and fade times. Open Fade to choose Uniform, Wipe or Particles.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>「効果音」→「バニラから選択」で638種類の効果音を名前で検索できます。例えば Sword_Hori を選び、「試聴」で確認します。効果音は手順の開始時に1回鳴ります。
+
+ピッチは0.1～3で、1が原音です。下限と上限を同じ値にすると固定、異なる値にすると再生ごとに範囲内から抽選します。「等倍に戻す」で両方1になります。</jp>
+          <en>Use Sound → Vanilla sounds to search 638 effects by name. Try Sword_Hori and choose Listen to hear it. The sound plays once at the start of the step.
+
+Pitch ranges from 0.1 to 3. Set both limits to the same value for a fixed pitch or choose different limits for a random pitch each time. Reset pitch returns both to 1, the original pitch.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>「作例」→「単体攻撃　蒼の連斬」を選び、ゲーム側で「再生」を押します。白い斬撃を青く補正し（赤0.15、緑0.65、青1）、相手の位置に0.3秒間隔で5回表示します。角度は−85～85度、MotionSound/Sword_Hori のピッチは0.85～1.15です。
+
+各画像は発生位置で0.5秒表示し、0.25秒かけて消えます。最後の手順は0.75秒、全体は1.95秒です。命中は5回目の開始時に1回で、ノックバックの指定距離は4.5です。</jp>
+          <en>Choose Examples → Single target　Azure Flurry and press Play in the game. The example tints a white slash blue (red 0.15, green 0.65, blue 1). Five slashes appear on the target at 0.3-second intervals. Angles vary from −85° to 85° and the pitch of MotionSound/Sword_Hori varies from 0.85 to 1.15.
+
+Each image stays in place for 0.5 seconds, then fades over 0.25 seconds. The final step lasts 0.75 seconds, for 1.95 seconds total. The fifth slash hits once and pushes the target back 4.5 world units.</en>
+        </Text>
+      </Page>
+    </Entry>
+    <Entry id="fade">
+      <Title><jp>画像の消え方</jp><en>How images disappear</en></Title>
+      <Page>
+        <Text>
+          <jp>「作例」→「単体攻撃　消え方の比較」を再生すると、3種類の消え方を順に確認できます。画像を使う手順で「消去」タブを開くと、消えている途中の状態が表示されます。
+
+「全体」は画像全体が徐々に透明になります。旧版のC#もこの設定で開きます。「方向」は光る境界が通った部分から消えます。「粒子」は境界から同じ色の粒が逆向きに流れます。</jp>
+          <en>Play Examples → Single target　Fade comparison to see the three modes in sequence. Select a step with an image and open Fade to preview it midway through the fade.
+
+Uniform fades the entire image evenly. Older C# files open in this mode. Wipe erases the image behind a glowing edge. Particles releases flecks of light from the edge in the opposite direction.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>「表示（秒）」の後に「消去（秒）」をかけて消えます。消去時間は0～5秒で、短いほど速く消えます。0なら演出なしで消え、両方0なら手順の間だけ表示します。
+
+表示と消去の合計を手順より長くすると、次の画像と重ねられます。最後の画像が消えるまで攻撃の時間を確保してください。消去の設定も出力したC#に含まれます。</jp>
+          <en>Hold (s) sets the time before Fade out (s) begins. Set a fade of up to 5 seconds. Shorter times give faster fades. Set it to 0 for an instant cut or set both times to 0 to show the image for the duration of the step.
+
+A longer image can overlap later steps. Allow time for the last image to disappear before the attack ends. The exported C# includes your fade settings.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>「画像内角度（度）」は元画像を基準に、0で上から下、90で左から右、180で下から上、270で右から左に進みます。画像を回転・反転すると、消える向きも粒の流れる向きも画像に合わせて変わります。境界は元画像の透明度に従い、透明な部分からは粒も出ません。「境界色」は赤・緑・青を各0～1で指定します。
+
+「粒子」で0度にすると、元画像の上端から下端へ消え、粒は上端に向かって流れます。画像の長辺を100%として、粒の大きさは0.5～20%、速さは毎秒0～500%に設定できます。</jp>
+          <en>In image (°) follows the original image. Choose 0° for top to bottom, 90° for left to right, 180° for bottom to top or 270° for right to left. Both the wipe and the particles rotate and flip with the image. Transparent pixels show no edge and emit no particles. Set each Edge color channel from 0 to 1.
+
+With Particles at 0°, the wipe moves toward the original image’s bottom edge and the particles drift toward its top edge. The image’s longer side counts as 100%. Set Size (%) from 0.5 to 20 and Speed (%/s) from 0 to 500.</en>
+        </Text>
+      </Page>
+    </Entry>
+    <Entry id="export">
+      <Title><jp>自分のMODで使う</jp><en>Use in your mod</en></Title>
+      <Page>
+        <Text>
+          <jp>「保存」と「C#出力」はどちらも C# ソースを作ります。「C#出力」で MyMod_Wave.cs として別名保存すると、BehaviourAction_MyMod_Wave クラスが生成され、ActionScript="MyMod_Wave" がコピーされます。
+
+「開く」で前の版で出力した .cs も編集できます。手書きの変更を加える前の .cs と、一緒に出力された画像を同じフォルダに保管してください。</jp>
+          <en>Save and Export C# both create C# source. Use Export C# to save a copy as MyMod_Wave.cs. This creates the class BehaviourAction_MyMod_Wave and copies ActionScript="MyMod_Wave" to the clipboard.
+
+Open also accepts files from the previous editor version. Keep the unmodified .cs file and any exported images together in the same folder.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>自分の MOD の C# プロジェクトに .cs を追加します。画像は合計 1 MiB までソースに埋め込まれます。別に出力された画像は名前を変えず、埋め込まれたリソース（EmbeddedResource）として追加します。
+
+Assembly-CSharp.dll と UnityEngine の CoreModule、ImageConversionModule、AudioModule の各 DLL を参照してビルドし、生成した DLL を MOD の Assemblies に置きます。音はゲーム内の音源を参照します。演出の再生に Util と Device Of Hermes は不要です。</jp>
+          <en>Add the .cs file to your mod’s C# project. Up to 1 MiB of images are embedded in the source. Include any separate images as EmbeddedResource and keep their filenames unchanged.
+
+Reference Assembly-CSharp.dll and the UnityEngine CoreModule, ImageConversionModule and AudioModule DLLs. Put your compiled DLL in your mod’s Assemblies folder. Sounds load from the game. The animation runs independently of Util and Device Of Hermes.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>自分のバトルページ XML で、対象ダイスの Behaviour にコピーした ActionScript を設定します。Spec の Range も編集時の種類に合わせます。
+
+単体攻撃　Range="Near"
+遠距離攻撃　Range="Far"
+広域・合算　Range="FarArea"
+広域・個別　Range="FarAreaEach"
+
+個別では攻撃ダイスごとに指定できます。再起動して接待で確認してください。</jp>
+          <en>Paste the copied ActionScript attribute into the attack die’s Behaviour element in your combat page XML. Match the Range attribute on Spec to the attack type.
+
+Single target   Range="Near"
+Ranged   Range="Far"
+Summation   Range="FarArea"
+Individual   Range="FarAreaEach"
+
+For Individual, assign an animation to each attack die. Restart the game and check the page in a reception.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>「遠距離攻撃」で出力したクラスの CreatePage を使うと、遠距離ページを C# で作れます。MOD のパッケージ ID と未使用のページ番号を組み合わせた LorId、ページ名、アートワーク名を渡します。
+
+既定はコスト1、貫通4～7のダイス1個、射撃姿勢（Motion="F"）です。戻り値を自分の MOD のページ一覧に登録し、入手方法を設定してください。配布フォルダの README.ja.md に使用例があります。</jp>
+          <en>Call CreatePage on a class exported as Ranged to create a page in C#. Pass a LorId with your mod’s package ID and an unused page number, the page name and your artwork key.
+
+The default page costs 1 and has one Pierce die rolling 4–7 with the firing pose (Motion="F"). Register the returned page with your mod’s pages and set up how players obtain it.</en>
+        </Text>
+      </Page>
+    </Entry>
+  </Category>
+</Manual>

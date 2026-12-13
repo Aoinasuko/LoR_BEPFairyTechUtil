@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="ImageDissolve.cs" LogicalName="ImageDissolve.cs.txt" />
+    <EmbeddedResource Include="VanillaSounds.cs" LogicalName="VanillaSounds.cs.txt" />
+    <EmbeddedResource Include="Templates\*.cs.txt;Examples\*.png;SoundCatalog.txt">
+      <WithCulture>false</WithCulture>
+      <LogicalName>%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>
