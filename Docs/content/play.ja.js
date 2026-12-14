@@ -11,7 +11,7 @@ window.BEPDocs["play-ja"] = [
 <div><dt>ページを集める</dt><dd><a href="#play-exploration">ページ探索バトル</a><a href="#play-loot">報酬・本編への持ち出し</a></dd></div>
 <div><dt>司書を強化する</dt><dd><a href="#play-shop">ショップと装備品</a><a href="#play-inscription">バトルページの追記</a><a href="#play-fusion">コアページ合成と帰属</a></dd></div>
 <div><dt>別の接待に挑む</dt><dd><a href="#play-chain">ページ合成連戦</a><a href="#play-raid">レイドバトル</a><a href="#play-receptions">接待一覧とストーリーライン</a></dd></div>
-<div><dt>編成を試す</dt><dd><a href="#play-formations">戦闘構成保存</a><a href="#play-sparring">模擬戦と編成の共有</a></dd></div>
+<div><dt>編成を試す</dt><dd><a href="#play-swap-librarian">司書補の入れ替え</a><a href="#play-formations">戦闘構成保存</a><a href="#play-sparring">模擬戦と編成の共有</a></dd></div>
 <div><dt>ページを読みやすくする</dt><dd><a href="#play-page-size">バトルページ説明サイズ</a><a href="#play-ui">UI拡張とキーワード説明</a></dd></div>
 <div><dt>戦闘中の操作を調べる</dt><dd><a href="#play-targets">サブターゲット選択</a><a href="#play-hands">追加手札</a><a href="#play-dice">追加ダイス</a><a href="#play-keywords">追加キーワード</a></dd></div>
 <div><dt>接待を見返す</dt><dd><a href="#play-record">戦闘録画とスクリーンショット</a></dd></div>
@@ -249,6 +249,19 @@ window.BEPDocs["play-ja"] = [
 <li><strong>渡す側</strong>は「エクスポート」で階を選び、必要なMODと機能を確認します。ほかにも必要なMODがあれば「＋」で追加し、「保存先を選ぶ」を押します。保存した編成ファイルと、クリップボードにコピーされた一覧を一緒に渡してください。</li>
 <li><strong>受け取る側</strong>は一覧のMODと機能を有効にしてゲームを再起動し、「模擬戦」→「インポート」で編成ファイルを開きます。読み込んだページや装備は、その模擬戦の相手だけが使えます。</li>
 </ul>
+`
+  },
+  {
+    id: "play-swap-librarian",
+    title: "司書補の入れ替え",
+    html: `
+<p>図書館の階層画面や司書の装備画面で、右上の一覧から司書補を2人選び、同じ階でも別の階でも入れ替えられます。初期設定はオンです。</p>
+<ol>
+<li>司書補の上で<strong>右ボタンを約0.35秒長押し</strong>します。顔と名前が表示されたら、押したままドラッグします。</li>
+<li>別の階に移すときは、一覧上部の階層アイコンにカーソルを合わせて階を切り替えます。階層画面では中央の階にも合わせられます。</li>
+<li>相手の司書補に合わせ、相手の名前が水色で表示されたら<strong>右ボタンを離します</strong>。入れ替えは自動で保存されます。<kbd>Esc</kbd> を押すか、対象外の場所で離すと中止します。</li>
+</ol>
+<p>名前、見た目の設定、外見投影、装備、デッキ、帰属、ギフトは本人と一緒に移ります。初期コアページは移動先の階に合わせます。指定司書、ロック中の司書、空き枠は対象外です。接待準備中とページ探索バトル中は使えません。</p>
 `
   },
   {

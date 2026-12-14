@@ -181,6 +181,9 @@
   "SubTargetSelect": [
     {"name": "BEPFTU.SubTargetSelect.Entry", "declaration": "public sealed class BEPFTU.SubTargetSelect.Entry : ModInitializer", "members": ["public override void OnInitializeMod()", "public Entry()"]}
   ],
+  "SwapLibrarian": [
+    {"name": "BEPFTU.SwapLibrarian.Entry", "declaration": "public sealed class BEPFTU.SwapLibrarian.Entry : ModInitializer", "members": ["public override void OnInitializeMod()", "public Entry()"]}
+  ],
   "UI": [
     {"name": "BEPKeywordSet.UIInitializer", "declaration": "public sealed class BEPKeywordSet.UIInitializer : ModInitializer", "members": ["public override void OnInitializeMod()", "public UIInitializer()"]}
   ]

@@ -11,7 +11,7 @@ window.BEPDocs["play-en"] = [
 <div><dt>Collect pages</dt><dd><a href="#play-exploration">Page Exploration Battle</a><a href="#play-loot">Rewards and transfers</a></dd></div>
 <div><dt>Improve a build</dt><dd><a href="#play-shop">Shop and accessories</a><a href="#play-inscription">Combat page inscription</a><a href="#play-fusion">Key page fusion and attribution</a></dd></div>
 <div><dt>Find a challenge</dt><dd><a href="#play-chain">Inscribed receptions</a><a href="#play-raid">Raid battles</a><a href="#play-receptions">Reception list and storylines</a></dd></div>
-<div><dt>Test a team</dt><dd><a href="#play-formations">Battle formations</a><a href="#play-sparring">Floor Sparring and sharing teams</a></dd></div>
+<div><dt>Test a team</dt><dd><a href="#play-swap-librarian">Swap assistant librarians</a><a href="#play-formations">Battle formations</a><a href="#play-sparring">Floor Sparring and sharing teams</a></dd></div>
 <div><dt>Make pages easier to read</dt><dd><a href="#play-page-size">Combat Page description size</a><a href="#play-ui">Interface and tooltips</a></dd></div>
 <div><dt>Learn battle controls</dt><dd><a href="#play-targets">Sub-target selection</a><a href="#play-hands">Extra hands</a><a href="#play-dice">Additional dice</a><a href="#play-keywords">Additional keywords</a></dd></div>
 <div><dt>Revisit a reception</dt><dd><a href="#play-record">Battle recording and screenshots</a></dd></div>
@@ -249,6 +249,19 @@ window.BEPDocs["play-en"] = [
 <li><strong>To share a formation,</strong> choose <strong>Export</strong>, pick a floor and review the required mods and features. Add any other mods with <strong>+</strong>, then click <strong>Save as…</strong>. Send the formation file together with the list copied to your clipboard.</li>
 <li><strong>To face a shared formation,</strong> enable the listed mods and features and restart the game. Open <strong>Floor Sparring</strong> → <strong>Import</strong> and select the file. The imported pages and equipment are available only to the opponents in that match.</li>
 </ul>
+`
+  },
+  {
+    id: "play-swap-librarian",
+    title: "Swap assistant librarians",
+    html: `
+<p>Use the upper-right roster on the Library floor or equipment screen to swap two assistants on the same floor or across floors. This feature is enabled by default.</p>
+<ol>
+<li><strong>Hold the right mouse button</strong> over an assistant for about 0.35 seconds. Start dragging when their portrait and name appear.</li>
+<li>To switch floors, keep holding the button and hover over a floor icon above the roster. On the floor screen you can also hover over a floor on the central map.</li>
+<li>Hover over another assistant. When their name appears in turquoise, <strong>release the right button</strong> to swap and save. Press <kbd>Esc</kbd> or release away from a valid target to cancel.</li>
+</ol>
+<p>Names, appearance settings, projections, equipped Key Pages, decks, passive attributions and gifts travel with each assistant. Starter Key Pages match the destination floor. Patron librarians, locked librarians and empty slots are excluded. Swapping is unavailable during reception preparation and Page Exploration Battles.</p>
 `
   },
   {

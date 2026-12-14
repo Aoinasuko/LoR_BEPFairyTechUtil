@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manual version="1">
+  <Category id="swap-librarian">
+    <Title><jp>司書補の入れ替え</jp><en>Swap assistant librarians</en></Title>
+    <Entry id="drag">
+      <Title><jp>同じ階・別の階で入れ替える</jp><en>Swapping within or between floors</en></Title>
+      <Page>
+        <Text>
+          <jp>図書館の右上で司書補にカーソルを合わせ、右ボタンを長押しします。顔と名前が表示されたら、押したまま相手の司書補までドラッグします。別の階に移すときは、途中で一覧上部の階層アイコンに合わせて階を切り替えます。
+相手の名前が水色で出たら、右ボタンを離すと見た目・装備ごと入れ替えて保存します。Esc または枠外で離すと中止します。指定司書とロック中の司書は動かせません。</jp>
+          <en>Hold the right mouse button over an assistant in the upper-right roster. When their portrait and name appear, drag onto another assistant. To switch floors, hover over a floor icon above the roster while dragging.
+When the other name appears in turquoise, release to swap and save. Appearance and equipment move with each assistant. Press Esc or drop outside the roster to cancel. Patron and locked librarians cannot be moved.</en>
+        </Text>
+      </Page>
+    </Entry>
+  </Category>
+</Manual>

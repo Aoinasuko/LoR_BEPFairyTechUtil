@@ -54,5 +54,6 @@ internal static class Program
         SubTargetChecks.Run();
         BattlePageDescSizeChecks.Run();
         ReceptionListChecks.Run();
+        SwapLibrarianChecks.Run();
     }
 }

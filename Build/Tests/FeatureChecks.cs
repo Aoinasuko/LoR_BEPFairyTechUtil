@@ -14,7 +14,7 @@ internal static class FeatureChecks
         "Base", "ExtraMenu", "ExtraManual", "ExtraHand", "BattleFormation", "UI", "CustomReceptionLine",
         "ReceptionList", "ExtraDice", "ExtraKeyword", "FixKeywordDesc", "SubTargetSelect", "PageAppend", "PageAppendReception",
         "Raid", "Shop", "SimulationBattle", "PageExplorationBattle",
-        Editor, "Record", "BattlePageDescSize", "RuinaDuelPatch"
+        Editor, "Record", "BattlePageDescSize", "SwapLibrarian", "RuinaDuelPatch"
     };
 
     private static void Initialize(string manifest, string settings)
@@ -121,6 +121,7 @@ internal static class FeatureChecks
             edited.DocumentElement.RemoveChild(edited.SelectSingleNode("/Selection/Feature[@id='SimulationBattle']"));
             edited.DocumentElement.RemoveChild(edited.SelectSingleNode("/Selection/Feature[@id='SubTargetSelect']"));
             edited.DocumentElement.RemoveChild(edited.SelectSingleNode("/Selection/Feature[@id='BattlePageDescSize']"));
+            edited.DocumentElement.RemoveChild(edited.SelectSingleNode("/Selection/Feature[@id='SwapLibrarian']"));
             var fix = edited.SelectSingleNode("/Selection/Feature[@id='FixKeywordDesc']");
             edited.DocumentElement.RemoveChild(fix);
             ((XmlElement)edited.SelectSingleNode("/Selection/Feature[@id='ExtraKeyword']")).SetAttribute("enabled", "false");
@@ -131,6 +132,7 @@ internal static class FeatureChecks
             Program.Require(Features.IsEnabled("SimulationBattle"), "An older selection should enable sparring.");
             Program.Require(ForLoading().Contains("SubTargetSelect"), "Sub-target selection should load without ExtraKeyword on upgrade.");
             Program.Require(ForLoading().Contains("BattlePageDescSize"), "An older selection should enable Combat Page description size.");
+            Program.Require(ForLoading().Contains("SwapLibrarian"), "An older selection should enable assistant librarian swapping.");
             Program.Require(!Features.IsEnabled(Editor) && !ForLoading().Contains(Editor),
                 "An older selection should leave the editor off.");
             Program.Require(!Features.IsEnabled("Record") && !ForLoading().Contains("Record"),

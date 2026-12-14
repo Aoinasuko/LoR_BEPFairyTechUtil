@@ -119,7 +119,7 @@ if (pages.Count &gt; 0)
   },
   {
     id: "api-index", title: "DLL別の型・メンバー一覧",
-    html: `<p>DLL名、型名の順に開くと、配布DLLにあるシグネチャを確認できます。17 DLLの公開型148件について、その型が宣言する公開メンバーと、派生クラスから利用できるprotectedメンバーを収録しています。アクセサーはプロパティ・イベントにまとめています。ゲーム本体や.NETから継承するメンバーは宣言元のライブラリを参照してください。</p>
+    html: `<p>DLL名、型名の順に開くと、配布DLLにあるシグネチャを確認できます。18 DLLの公開型149件について、その型が宣言する公開メンバーと、派生クラスから利用できるprotectedメンバーを収録しています。アクセサーはプロパティ・イベントにまとめています。ゲーム本体や.NETから継承するメンバーは宣言元のライブラリを参照してください。</p>
 <p><code>Bootstrap</code>、<code>Entry</code>、各Initializerはローダーが呼び出します。編成プリセットと <code>LibraryShopXml</code> はシリアライズ用の型、<code>ReceptionListView</code> はUnityコンポーネントです。同梱の装備品クラスには各効果の実装が入っています。一部の機能の <code>Entry.PackageId</code> はコンテンツIDの識別に使われます。Util全体のMOD IDを取得する場合は <code>BEPFTU.Base.ModPaths.PackageId</code> を使います。</p>` +
       window.BEPApiIndex("ja")
   }
