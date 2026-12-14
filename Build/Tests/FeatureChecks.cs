@@ -13,7 +13,7 @@ internal static class FeatureChecks
     internal static readonly string[] Expected = {
         "Base", "ExtraMenu", "ExtraManual", "ExtraHand", "BattleFormation", "UI", "CustomReceptionLine",
         "ReceptionList", "ExtraDice", "ExtraKeyword", "FixKeywordDesc", "PageAppend", "PageAppendReception", "Raid", "Shop", "SimulationBattle", "PageExplorationBattle",
-        Editor, "RuinaDuelPatch"
+        Editor, "Record", "RuinaDuelPatch"
     };
 
     private static void Initialize(string manifest, string settings)
@@ -40,7 +40,7 @@ internal static class FeatureChecks
         Program.Require(automatic.Hidden && automatic.RequiresMod == "RuinaDuel" &&
             Features.Visible.Select(f => f.Id).SequenceEqual(Expected.Where(id => id != patch)),
             "Duel integration must leave all existing menu entries and their order unchanged.");
-        var normal = Expected.Where(id => id != "Base" && id != patch && id != Editor);
+        var normal = Expected.Where(id => id != "Base" && id != patch && id != Editor && id != "Record");
         Program.Require(ForLoading().SequenceEqual(normal) &&
             ForLoading("3777948888", "ruinaduel", "RuinaDuelAddon").SequenceEqual(normal),
             "Unrelated or inactive mods must not load duel integration.");
@@ -69,8 +69,8 @@ internal static class FeatureChecks
             Program.Require(new HashSet<string>(Features.All.Select(f => f.Id)).SetEquals(Expected), "Unexpected feature catalog.");
             Program.Require(new HashSet<string>(Features.All.Where(f => f.Required).Select(f => f.Id)).SetEquals(new[] { "Base", "ExtraMenu" }),
                 "Base and ExtraMenu must be mandatory.");
-            Program.Require(Expected.All(id => Features.IsEnabled(id) == (id != Editor)),
-                "Only the animation editor should be off by default.");
+            Program.Require(Expected.All(id => Features.IsEnabled(id) == (id != Editor && id != "Record")),
+                "Only the animation editor and battle recording should be off by default.");
             CheckAutomaticLoading(manifest, settings);
             Initialize(manifest, settings);
             Program.Require(!Features.IsEnabled(Editor) && !ForLoading().Contains(Editor),
@@ -83,6 +83,10 @@ internal static class FeatureChecks
             Initialize(manifest, settings);
             Program.Require(!ForLoading().Contains(Editor), "The editor loaded after opting out and restarting.");
             Features.SetEnabled(Editor, true);
+            Features.SetEnabled("Record", true);
+            Program.Require(!Features.IsActive("Record"), "Recording started without restarting.");
+            Initialize(manifest, settings);
+            Program.Require(ForLoading().Contains("Record"), "Recording missing after opt-in and restart.");
             var loaded = typeof(Features).GetMethod("Loaded", BindingFlags.NonPublic | BindingFlags.Static);
             foreach (var feature in Expected) loaded.Invoke(null, new object[] { feature });
 
@@ -112,6 +116,7 @@ internal static class FeatureChecks
             edited.Load(settings);
             // Simulate an older selection missing both default-on and default-off modules.
             edited.DocumentElement.RemoveChild(edited.SelectSingleNode("/Selection/Feature[@id='DevAnimationEditer']"));
+            edited.DocumentElement.RemoveChild(edited.SelectSingleNode("/Selection/Feature[@id='Record']"));
             edited.DocumentElement.RemoveChild(edited.SelectSingleNode("/Selection/Feature[@id='SimulationBattle']"));
             var fix = edited.SelectSingleNode("/Selection/Feature[@id='FixKeywordDesc']");
             edited.DocumentElement.RemoveChild(fix);
@@ -123,6 +128,8 @@ internal static class FeatureChecks
             Program.Require(Features.IsEnabled("SimulationBattle"), "An older selection should enable sparring.");
             Program.Require(!Features.IsEnabled(Editor) && !ForLoading().Contains(Editor),
                 "An older selection should leave the editor off.");
+            Program.Require(!Features.IsEnabled("Record") && !ForLoading().Contains("Record"),
+                "An older selection must not start recording.");
             Program.Require(!Features.IsEnabled("PageExplorationBattle"), "Exploration requires ExtraKeyword.");
             Features.SetEnabled("SimulationBattle", false);
             Features.SetEnabled("FixKeywordDesc", false);

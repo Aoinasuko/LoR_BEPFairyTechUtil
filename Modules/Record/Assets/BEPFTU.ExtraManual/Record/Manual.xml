@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manual version="1">
+  <Category id="record">
+    <Title><jp>戦闘録画</jp><en>Battle recording</en></Title>
+    <Entry id="save">
+      <Title><jp>接待を録画して保存する</jp><en>Record and save a reception</en></Title>
+      <Page>
+        <Text>
+          <jp>通常の接待準備で「開幕」を押すと録画が始まり、リザルトに入ると止まります。右上で点滅する赤い丸と REC は動画に映りません。
+
+「閉幕」の下の「録画を保存」を押し、「保存済み」と表示されてから閉幕します。保存せずにリザルトを離れると、その録画は破棄されます。幻想体戦や「閉幕」が出ない特殊な結末では保存できません。</jp>
+          <en>Choose Begin Stageplay in preparation for a regular reception. Recording stops when the results open. The blinking red dot and REC in the upper right appear only on your game screen.
+
+Choose Save recording below the button that ends the reception. Wait for Saved before leaving. Leaving without saving discards the recording. You can’t save Abnormality battles or special endings that skip the results.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>開始時と録画中の3秒ごとに保存先の空き容量を確認します。100 GB未満なら開始せず、録画中に下回ると中断してその録画を破棄します。保存済みの動画は残ります。
+
+戦闘録画は初期設定でオフです。図書館の N →「使用機能設定」で切り替え、ゲームを再起動すると反映されます。</jp>
+          <en>The recorder checks the destination drive before starting and every three seconds during recording. It needs 100 GB free to start. If space drops below 100 GB, it stops and discards the current recording. Earlier recordings stay saved.
+
+Battle recording starts disabled. To change it, press N in the Library, open Feature settings and restart the game after making your selection.</en>
+        </Text>
+      </Page>
+    </Entry>
+    <Entry id="play">
+      <Title><jp>再生とスクリーンショット</jp><en>Playback and screenshots</en></Title>
+      <Page>
+        <Text>
+          <jp>図書館で N →「録画一覧」を開きます。左のサムネイルを選び、右の画面で再生します。再生バーで場面を選び、「コマ送り」で1コマずつ進めます。
+
+「スクリーンショットを保存」を押すと、表示中の映像だけを元の録画サイズのPNGに書き出します。</jp>
+          <en>Press N in the Library and open Recordings. Select a thumbnail on the left and press Play on the right. Drag the playback bar to a scene and use Next frame to advance one frame at a time.
+
+Save screenshot exports the current video frame as a PNG at the recording’s original resolution.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>Windowsの「ビデオ」内の B.E.P Fairy Tech Util/Record にMP4とサムネイルのJPEGを、その下の Screenshots にPNGを保存します。全セーブスロットで共有します。
+
+録画には Windows Media Foundation を使います。映像は最大1280×720・30 fpsです。ゲームの音声出力が44.1 kHzか48 kHzの場合はゲーム音も収録します。</jp>
+          <en>Open your Windows Videos folder and go to B.E.P Fairy Tech Util/Record for MP4 videos and JPEG thumbnails. Screenshots holds the PNGs. All save slots share these files.
+
+The recorder uses Windows Media Foundation to save video at up to 1280×720 and 30 fps. It includes game audio when the game outputs 44.1 or 48 kHz.</en>
+        </Text>
+      </Page>
+    </Entry>
+  </Category>
+</Manual>

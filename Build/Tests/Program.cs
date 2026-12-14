@@ -44,6 +44,7 @@ internal static class Program
             "Test resolved Base outside the selected distribution.");
         FeatureChecks.Run(package);
         DistributionChecks.Run(package, paths);
+        RecordChecks.Run(package);
         AnimationChecks.Run();
         StoryChecks.Run(package);
         SparringChecks.Run(package);

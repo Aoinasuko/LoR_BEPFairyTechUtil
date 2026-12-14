@@ -34,6 +34,9 @@ try {
         $module = Join-Path $repo "Modules\$($f.id)"
         $relative = if ($f.id -eq 'Base') { 'Assemblies\HermesAssemblies' } else { "Features\$($f.id)" }
         Add-PackageFile (Join-Path $module "bin\$Configuration\net48\$($f.dll)") "$relative\$($f.dll)"
+        if ($f.id -eq 'Record') {
+            Add-PackageFile (Join-Path $repo "Build\RecordEncoder\bin\$Configuration\net48\RecordEncoder.exe") "$relative\RecordEncoder.exe"
+        }
         if ($f.id -eq 'SimulationBattle') {
             $worker = Join-Path $repo 'Build\PrepareWorker'
             foreach ($file in 'PrepareWorker.exe','Mono.Cecil.dll') {

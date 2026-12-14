@@ -13,12 +13,13 @@ window.BEPDocs["play-en"] = [
 <div><dt>Find a challenge</dt><dd><a href="#play-chain">Inscribed receptions</a><a href="#play-raid">Raid battles</a><a href="#play-receptions">Reception list and storylines</a></dd></div>
 <div><dt>Test a team</dt><dd><a href="#play-formations">Battle formations</a><a href="#play-sparring">Floor Sparring and sharing teams</a></dd></div>
 <div><dt>Learn battle controls</dt><dd><a href="#play-hands">Extra hands</a><a href="#play-dice">Additional dice</a><a href="#play-keywords">Additional keywords</a><a href="#play-ui">Interface and tooltips</a></dd></div>
+<div><dt>Revisit a reception</dt><dd><a href="#play-record">Battle recording and screenshots</a></dd></div>
 <div><dt>Create an attack for a mod</dt><dd><a href="#play-animation">Dice attack animation editor</a><a href="#xml-animation">Assign an animation to a die</a></dd></div>
 </dl>
 <h2>Feature settings</h2>
 <ol>
 <li>Launch the game with mods. Load Device Of Hermes first, followed by B.E.P Fairy Tech Util, then any compatible content mods. Disable older standalone versions of features included in Util.</li>
-<li>Press <kbd>N</kbd> in the Library and open Feature settings. Only the Dice attack animation editor starts disabled. Base and Extra menu stay enabled.</li>
+<li>Press <kbd>N</kbd> in the Library and open Feature settings. Battle recording and the Dice attack animation editor start disabled. Base and Extra menu stay enabled.</li>
 <li>Check the features you want and restart the game. The game also enables their prerequisites. For example, Inscribed receptions requires Page inscription and fusion.</li>
 </ol>
 <p><strong>For RuinaDuel matches</strong>, both players should use the same Util version and enable the same features. Enabling RuinaDuel automatically loads the bundled patch. It has no settings entry and requires no separate installation.</p>
@@ -347,6 +348,25 @@ window.BEPDocs["play-en"] = [
 <li><strong>Yellow (Resonance)</strong> counts heads this Scene. [Resonance X] checks for at least X heads, including the current flip. Tails can trigger it if you’ve already reached X. A timing such as On Use or On Hit checks the count at that moment.</li>
 <li><strong>Red</strong> stores positive modifiers from normal Coin heads. A +3 adds 3. A −1 still adds one to yellow but leaves red unchanged. On heads, a gold Resonance Coin adds its own modifier and spends the entire red total to boost the roll. Tails saves the total for later.</li>
 </ul>
+`
+  },
+  {
+    id: "play-record",
+    title: "Battle recording and screenshots",
+    html: `
+<p>Battle recording starts disabled. Press <kbd>N</kbd> in the Library, open <strong>Feature settings</strong>, enable <strong>Battle recording</strong> and restart the game.</p>
+<h2>Record and save a reception</h2>
+<ol>
+<li>Choose <strong>Begin Stageplay</strong> in preparation for a regular reception. The blinking <strong>●REC</strong> in the upper right appears only on your game screen. Recording continues across floors and stops when the results open.</li>
+<li>On the results screen, choose <strong>Save recording</strong> below the button that ends the reception. Wait for <strong>Saved</strong> before leaving. Leaving without saving discards the recording.</li>
+</ol>
+<p>You can’t save Abnormality battles or special endings that skip the results screen.</p>
+<p>The recorder checks the destination drive before starting and every three seconds during recording. It needs at least 100 GB free to start. If free space drops below 100 GB, it stops and discards the current recording. Earlier recordings stay saved.</p>
+<h2>Play a recording and save a frame</h2>
+<p>Press <kbd>N</kbd> in the Library and open <strong>Recordings</strong>. Select a thumbnail on the left and press <strong>Play</strong> on the right. Drag the playback bar to a scene and use <strong>Next frame</strong> to advance one frame at a time. <strong>Save screenshot</strong> exports the current video frame as a PNG at the recording’s original resolution.</p>
+<h2>Files and recording format</h2>
+<p>Open your Windows Videos folder and go to <code>B.E.P Fairy Tech Util/Record</code> for MP4 videos and JPEG thumbnails. The <code>Screenshots</code> subfolder holds the PNGs. All save slots share these files. Copy this folder separately when moving your recordings to another PC.</p>
+<p>The recorder uses Windows Media Foundation to encode H.264 video at up to 1280×720 and 30 fps. It captures game audio in AAC when the game outputs 44.1 or 48 kHz. Other sample rates produce silent video.</p>
 `
   },
   {

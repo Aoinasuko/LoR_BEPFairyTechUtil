@@ -17,6 +17,7 @@ internal static class ExplorationChecks
     {
         var directory = Path.Combine(package, "BEPFTU.PageExplorationBattle");
         ExplorationGenerator.Initialize();
+        ExplorationFilterChecks.Run();
         var harmony = new Harmony("bep.fairytechutil.exploration.tests");
         try
         {

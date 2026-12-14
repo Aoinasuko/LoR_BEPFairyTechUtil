@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ExMenu version="1">
+  <Button id="recordings">
+    <Label><jp>録画一覧</jp><en>Recordings</en></Label>
+    <Action assembly="BEPFTU.Record" type="BEPFTU.Record.Gallery" method="Open"/>
+  </Button>
+</ExMenu>

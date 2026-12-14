@@ -14,7 +14,7 @@ namespace BEPFTU.PageExplorationBattle
 {
     public sealed class Entry : ModInitializer
     {
-        private const string PatchId = ModPaths.PackageId + ".pageexplorationbattle";
+        internal const string PatchId = ModPaths.PackageId + ".pageexplorationbattle";
         internal static bool Ready { get; private set; }
 
         public override void OnInitializeMod()
@@ -76,6 +76,7 @@ namespace BEPFTU.PageExplorationBattle
         internal static void Enter()
         {
             if (Session != null) return;
+            LimbusKeywordFilter.Install();
             var session = new LibrarySession(ExplorationSave.Read());
             Session = session;
             try
