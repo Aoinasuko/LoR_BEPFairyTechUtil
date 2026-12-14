@@ -58,18 +58,6 @@ namespace BEPFTU.RuinaDuelPatch
                 prefix: new HarmonyMethod(typeof(GeneratedPages), nameof(CardLookup)) { priority = Priority.Last });
             harmony.Patch(AccessTools.Method(typeof(BookXmlList), "GetData", signature),
                 prefix: new HarmonyMethod(typeof(GeneratedPages), nameof(BookLookup)) { priority = Priority.Last });
-            harmony.Patch(AccessTools.Method(typeof(CustomizingCardArtworkLoader), "GetSpecificArtworkSprite"),
-                postfix: new HarmonyMethod(typeof(GeneratedPages), nameof(ExplorationArtwork)));
-        }
-
-        // BattleDiceCardUI only queries Workshop artwork for mod IDs. Exploration
-        // rolls use the base game's art even though their package ID is virtual.
-        private static void ExplorationArtwork(string id, string name, ref UnityEngine.Sprite __result)
-        {
-            if (id != Exploration || catalog == null || __result != null || string.IsNullOrEmpty(name)) return;
-            foreach (char ch in name)
-                if (ch != '_' && !char.IsLetterOrDigit(ch)) return;
-            __result = Singleton<AssetBundleManagerRemake>.Instance.LoadCardSprite(name);
         }
 
         private static bool CardLookup(LorId __0, ref DiceCardXmlInfo __result)

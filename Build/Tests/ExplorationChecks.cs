@@ -44,6 +44,7 @@ internal static class ExplorationChecks
             CheckTransfers();
             CheckInventory(harmony);
             ExplorationFloorChecks.Run(harmony);
+            CheckArtwork(harmony);
         }
         finally { harmony.UnpatchSelf(); }
         Console.WriteLine("PASS exploration tables, 750 page and 300 die effects, weights, rarity gates, paired effects, Incineration, Singleton, Recollection, unique effects, 7 danger levels, native Speed passives, equipped ranges, boss cycles, copy limits, budgets, transfers, independent saves, PP and capacities.");
@@ -51,6 +52,62 @@ internal static class ExplorationChecks
 
     private static bool ShowWarning(object __0) => throw new InvalidOperationException(__0.ToString());
     private static bool SkipGift() => false;
+
+    private static string requestedArtwork;
+    private static UnityEngine.Sprite bundleSprite;
+
+    // Stand in for the Unity asset bundle, leaving the game's Workshop lookup intact.
+    private static bool LoadSprite(string name, ref UnityEngine.Sprite __result)
+    {
+        requestedArtwork = name;
+        __result = bundleSprite;
+        return false;
+    }
+
+    private static void CheckArtwork(Harmony harmony)
+    {
+        harmony.Patch(AccessTools.Method(typeof(AssetBundleManagerRemake), nameof(AssetBundleManagerRemake.LoadCardSprite)),
+            prefix: new HarmonyMethod(typeof(ExplorationChecks), nameof(LoadSprite)));
+        harmony.CreateClassProcessor(AccessTools.Inner(typeof(ExplorationUI), "CardArtwork")).Patch();
+        CheckBattleArtwork();
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void CheckBattleArtwork()
+    {
+        var loader = new CustomizingCardArtworkLoader();
+        var active = AccessTools.Property(typeof(BEPFTU.Base.ExplorationServices), "Active");
+        var random = new Random(576);
+        int sequence = 0;
+        bundleSprite = (UnityEngine.Sprite)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(typeof(UnityEngine.Sprite));
+        try
+        {
+            for (int danger = 1; danger <= 7; danger++)
+            foreach (var page in ExplorationGenerator.Create(danger, random, () => ++sequence).Cards)
+            {
+                var card = BattleDiceCardModel.CreatePlayingCard(page.ToXml());
+                foreach (bool exploring in new[] { true, false })
+                {
+                    active.SetValue(null, exploring);
+                    requestedArtwork = null;
+                    var sprite = loader.GetSpecificArtworkSprite(card.XmlData.workshopID, card.GetArtworkSrc());
+                    Program.Require(ReferenceEquals(sprite, bundleSprite) && !string.IsNullOrEmpty(requestedArtwork) &&
+                        requestedArtwork == page.Artwork, "Battle artwork differs from the generated card.");
+                }
+            }
+            requestedArtwork = null;
+            loader.GetSpecificArtworkSprite("other.mod", "Iron1");
+            loader.GetSpecificArtworkSprite(ExplorationGenerator.PackageId, "");
+            loader.GetSpecificArtworkSprite(ExplorationGenerator.PackageId, "../Iron1");
+            Program.Require(requestedArtwork == null, "An unrelated artwork lookup reached the exploration fallback.");
+        }
+        finally
+        {
+            active.SetValue(null, false);
+            bundleSprite = null;
+        }
+        Console.WriteLine("PASS generated battle artwork in all tiers, transferred pages and Workshop isolation.");
+    }
 
     private static List<DiceCardItemModel> visibleCards;
 

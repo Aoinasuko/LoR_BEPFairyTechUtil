@@ -196,6 +196,21 @@ namespace BEPFTU.PageExplorationBattle
             }
         }
 
+        // BattleDiceCardUI only checks Workshop artwork for mod IDs, unlike the
+        // library preview. The same generated pages can also be used outside exploration.
+        [HarmonyPatch(typeof(CustomizingCardArtworkLoader), nameof(CustomizingCardArtworkLoader.GetSpecificArtworkSprite))]
+        private static class CardArtwork
+        {
+            [HarmonyPriority(Priority.Last)]
+            private static void Postfix(string id, string name, ref Sprite __result)
+            {
+                if (id != ExplorationGenerator.PackageId || __result != null || string.IsNullOrEmpty(name)) return;
+                foreach (char ch in name)
+                    if (ch != '_' && !char.IsLetterOrDigit(ch)) return;
+                __result = Singleton<AssetBundleManagerRemake>.Instance.LoadCardSprite(name);
+            }
+        }
+
         // Workshop IDs would otherwise all resolve to the same generic portrait.
         // Borrow the game's own thumbnail for the chosen character skin where it exists.
         private static readonly Dictionary<string, Sprite> portraits = new Dictionary<string, Sprite>();
