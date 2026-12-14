@@ -1,4 +1,5 @@
 using HarmonyLib;
+using Mod;
 using UI;
 
 [assembly: System.Runtime.CompilerServices.InternalsVisibleTo("PackageChecks")]
@@ -11,6 +12,8 @@ namespace BEPFTU.ReceptionList
 
         public override void OnInitializeMod()
         {
+            var mods = Singleton<ModContentManager>.Instance;
+            HiddenReceptions.Reload(mods.GetAllMods(), mods.AddWarningLog);
             if (!Harmony.HasAnyPatches(PackageId))
                 new Harmony(PackageId).PatchAll(typeof(Entry).Assembly);
         }

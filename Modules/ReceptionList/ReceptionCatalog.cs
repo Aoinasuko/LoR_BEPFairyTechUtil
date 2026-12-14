@@ -89,7 +89,8 @@ namespace BEPFTU.ReceptionList
         internal static List<ReceptionGroup> Build(UIInvitationPanel panel)
         {
             var entries = new List<ReceptionEntry>();
-            var seen = new HashSet<LorId>();
+            // All three sources share this exclusion set, before grouping and numbering.
+            var seen = HiddenReceptions.ForList();
             int chapter = LibraryModel.Instance.GetChapter();
             // Story slots are authoritative for story progress, including branches supplied by mods.
             var slots = panel.InvCenterStoryPanel.GetComponentsInChildren<UIStoryProgressIconSlot>();

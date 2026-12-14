@@ -13,6 +13,7 @@ window.BEPDocs["xml-en"] = [
 <tr><td><code>BEPFTU.ExtraManual/Manual.xml</code></td><td>F1 manual categories and pages</td></tr>
 <tr><td><code>BEPFTU.ExtraHand/ExtendedHands.xml</code></td><td>Extended hand types</td></tr>
 <tr><td><code>BEPFTU.CustomReceptionLine/StoryLines.xml</code></td><td>Chapter switch buttons and reception maps</td></tr>
+<tr><td>Stage XML (e.g. <code>Data/StageInfo.xml</code>)</td><td><a href="#xml-reception-list">Hide a reception from the Reception List</a></td></tr>
 <tr><td><code>BEPFTU.PageAppend/Pages.xml</code></td><td>Inscribed guest pages</td></tr>
 <tr><td><code>BEPFTU.PageAppend/EnemyAttributions.xml</code></td><td>Guest passive attributions</td></tr>
 <tr><td><code>BEPFTU.PageAppend/StageRules.xml</code></td><td>Per-reception deployment restrictions</td></tr>
@@ -269,6 +270,21 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 &lt;/EnemyAttributions&gt;</code></pre>
 <p>For <code>Enemy</code> and <code>Donor</code>, an omitted <code>Pid</code> means the provider. On <code>Passive</code>, it inherits the donor’s package. Select one or more transferable passives present on each donor Key Page. A guest can use at most four distinct donors and 12 total passive cost. Duplicate or conflicting selections invalidate the entry. A passive already present on the guest’s equipped Key Page is skipped.</p>
 <p>An <code>Enemy</code> may also contain <code>&lt;Requires&gt;&lt;Mod&gt;other.mod&lt;/Mod&gt;&lt;/Requires&gt;</code>. To target another mod’s guest, qualify the enemy itself, for example <code>&lt;Enemy Pid="other.mod" id="1"&gt;</code>.</p>
+`
+  },
+  {
+    id: "xml-reception-list",
+    title: "Hide a reception from the Reception List",
+    html: `
+<p>Open the stage XML specified by <code>InvitationFile/Stage/Path</code> in your mod’s <code>StageModInfo.xml</code>. Add <code>HideFromReceptionList</code> directly inside the chosen <code>Stage</code> and restart the game.</p>
+<pre><code>&lt;StageXmlRoot&gt;
+  &lt;Stage id="12"&gt;
+    &lt;HideFromReceptionList&gt;true&lt;/HideFromReceptionList&gt;
+    &lt;!-- Keep the existing stage definition here --&gt;
+  &lt;/Stage&gt;
+&lt;/StageXmlRoot&gt;</code></pre>
+<p>Set the flag to <code>true</code> or <code>1</code> to exclude this reception from the list, search results, counts and numbering of duplicate names. Omit it or use <code>false</code> or <code>0</code> for normal visibility. Other mods can still use the same stage ID.</p>
+<p>This setting applies only to <code>ReceptionList</code>. Book recipes, regular and custom story maps and unlock conditions remain unchanged.</p>
 `
   },
   {

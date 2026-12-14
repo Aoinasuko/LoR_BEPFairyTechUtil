@@ -13,6 +13,7 @@ window.BEPDocs["xml-ja"] = [
 <tr><td><code>BEPFTU.ExtraManual/Manual.xml</code></td><td>F1マニュアルのカテゴリとページ</td></tr>
 <tr><td><code>BEPFTU.ExtraHand/ExtendedHands.xml</code></td><td>追加手札の種類</td></tr>
 <tr><td><code>BEPFTU.CustomReceptionLine/StoryLines.xml</code></td><td>章の切り替えボタンと独自接待マップ</td></tr>
+<tr><td>接待定義XML（例 <code>Data/StageInfo.xml</code>）</td><td><a href="#xml-reception-list">「招待一覧」から接待を隠す</a></td></tr>
 <tr><td><code>BEPFTU.PageAppend/Pages.xml</code></td><td>敵用の追記ページ</td></tr>
 <tr><td><code>BEPFTU.PageAppend/EnemyAttributions.xml</code></td><td>敵ユニットへのパッシブ帰属</td></tr>
 <tr><td><code>BEPFTU.PageAppend/StageRules.xml</code></td><td>接待ごとの出撃制限</td></tr>
@@ -269,6 +270,21 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 &lt;/EnemyAttributions&gt;</code></pre>
 <p><code>Enemy</code> と <code>Donor</code> の <code>Pid</code> は省略時に提供MOD、<code>Passive</code> の <code>Pid</code> は帰属元のパッケージを継承します。<code>Donor</code> にはそのコアページに存在する帰属可能なパッシブを1件以上指定します。1体あたり帰属元は最大4冊、合計コストは12までです。重複・競合する選択はエラーになります。実際の装備に同等の能力があれば二重に付与しません。</p>
 <p><code>Enemy</code> 直下にも <code>&lt;Requires&gt;&lt;Mod&gt;other.mod&lt;/Mod&gt;&lt;/Requires&gt;</code> を指定できます。外部MODの敵を対象にする場合は <code>&lt;Enemy Pid="other.mod" id="1"&gt;</code> のように対象の所有元を明示します。</p>
+`
+  },
+  {
+    id: "xml-reception-list",
+    title: "「招待一覧」から接待を隠す",
+    html: `
+<p>接待を提供するMODの <code>StageModInfo.xml</code> で <code>InvitationFile/Stage/Path</code> に指定した接待定義XMLを開きます。隠したい接待の <code>Stage</code> 直下に <code>HideFromReceptionList</code> を追加して、ゲームを再起動してください。</p>
+<pre><code>&lt;StageXmlRoot&gt;
+  &lt;Stage id="12"&gt;
+    &lt;HideFromReceptionList&gt;true&lt;/HideFromReceptionList&gt;
+    &lt;!-- 既存の接待定義はそのまま残します --&gt;
+  &lt;/Stage&gt;
+&lt;/StageXmlRoot&gt;</code></pre>
+<p><code>true</code> または <code>1</code> で「招待一覧」の表示、検索結果、件数、同名接待の連番から除外します。省略時と <code>false</code>、<code>0</code> は通常表示です。別のMODが同じ接待番号を使っていても影響しません。</p>
+<p>この設定は <code>ReceptionList</code> の表示にだけ適用されます。本の組み合わせによる招待や、本編・独自のストーリーマップでの表示、解放条件は変わりません。</p>
 `
   },
   {

@@ -275,6 +275,16 @@ B.E.P Fairy Tech は次の2本を直接参照します。実行時は「追加�
 </StageRules>
 ```
 
+### 特定の接待を「招待一覧」から隠す
+
+接待を提供するMODの `StageModInfo.xml` で `InvitationFile/Stage/Path` に指定した接待定義XML（例 `Data/StageInfo.xml`）を開き、隠したい `<Stage>` の直下に次の1行を追加します。
+
+```xml
+<HideFromReceptionList>true</HideFromReceptionList>
+```
+
+`true` または `1` を指定すると、`ReceptionList` の一覧、検索結果、件数、同名の接待の連番から除外します。省略時と `false`、`0` は通常表示です。本の組み合わせ、ストーリーマップ、独自接待マップからの招待条件は変わりません。変更後はゲームを再起動してください。
+
 ## XMLで独自接待ストーリーラインを作る
 
 接待を提供するMODに `BEPFTU.CustomReceptionLine/StoryLines.xml` を置きます。`Button` で入口を置く章・座標・大きさを、`Node` と `Stage` で接待の並びを指定できます。入口から独自マップへ切り替え、同じ位置の戻るボタンで本編マップへ戻れます。XMLでは既存の接待IDを参照します。
