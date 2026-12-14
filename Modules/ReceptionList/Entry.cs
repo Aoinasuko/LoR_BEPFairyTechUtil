@@ -1,6 +1,8 @@
 using HarmonyLib;
 using UI;
 
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("PackageChecks")]
+
 namespace BEPFTU.ReceptionList
 {
     public sealed class Entry : ModInitializer

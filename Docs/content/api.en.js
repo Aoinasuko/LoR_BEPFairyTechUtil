@@ -119,7 +119,7 @@ if (pages.Count &gt; 0)
   },
   {
     id: "api-index", title: "DLL, type and member index",
-    html: `<p>Expand an assembly, then a type, to see the signatures from the distributed DLLs. The index includes 147 exported types across 16 assemblies, their declared public members, and protected members for subclass authors. Accessors are grouped into properties or events. Inherited game and framework members are documented by their declaring libraries.</p>
+    html: `<p>Expand an assembly, then a type, to see the signatures from the distributed DLLs. The index includes 148 exported types across 17 assemblies, their declared public members, and protected members for subclass authors. Accessors are grouped into properties or events. Inherited game and framework members are documented by their declaring libraries.</p>
 <p><code>Bootstrap</code>, <code>Entry</code> and the initializer classes run through the loader. Formation presets and <code>LibraryShopXml</code> are serialization models. <code>ReceptionListView</code> is a Unity component. Built-in accessory classes implement the shop’s effects. The <code>PackageId</code> constants on some feature entry classes identify content IDs; use <code>BEPFTU.Base.ModPaths.PackageId</code> to identify the Util mod.</p>` +
       window.BEPApiIndex("en")
   }

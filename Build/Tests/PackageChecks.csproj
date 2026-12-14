@@ -14,6 +14,8 @@
     <Reference Include="BEPFTU.PageExplorationBattle" HintPath="$(PackagePath)\Features\PageExplorationBattle\BEPFTU.PageExplorationBattle.dll" Private="false" />
     <Reference Include="BEPFTU.ExtraKeyword" HintPath="$(PackagePath)\Features\ExtraKeyword\BEPFTU.ExtraKeyword.dll" Private="false" />
     <Reference Include="BEPFTU.SubTargetSelect" HintPath="$(PackagePath)\Features\SubTargetSelect\BEPFTU.SubTargetSelect.dll" Private="false" />
+    <Reference Include="BEPFTU.BattlePageDescSize" HintPath="$(PackagePath)\Features\BattlePageDescSize\BEPFTU.BattlePageDescSize.dll" Private="false" />
+    <Reference Include="BEPFTU.ReceptionList" HintPath="$(PackagePath)\Features\ReceptionList\BEPFTU.ReceptionList.dll" Private="false" />
     <Reference Include="System.IO.Compression;System.IO.Compression.FileSystem" />
   </ItemGroup>
 </Project>

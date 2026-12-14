@@ -12,7 +12,8 @@ window.BEPDocs["play-en"] = [
 <div><dt>Improve a build</dt><dd><a href="#play-shop">Shop and accessories</a><a href="#play-inscription">Combat page inscription</a><a href="#play-fusion">Key page fusion and attribution</a></dd></div>
 <div><dt>Find a challenge</dt><dd><a href="#play-chain">Inscribed receptions</a><a href="#play-raid">Raid battles</a><a href="#play-receptions">Reception list and storylines</a></dd></div>
 <div><dt>Test a team</dt><dd><a href="#play-formations">Battle formations</a><a href="#play-sparring">Floor Sparring and sharing teams</a></dd></div>
-<div><dt>Learn battle controls</dt><dd><a href="#play-targets">Sub-target selection</a><a href="#play-hands">Extra hands</a><a href="#play-dice">Additional dice</a><a href="#play-keywords">Additional keywords</a><a href="#play-ui">Interface and tooltips</a></dd></div>
+<div><dt>Make pages easier to read</dt><dd><a href="#play-page-size">Combat Page description size</a><a href="#play-ui">Interface and tooltips</a></dd></div>
+<div><dt>Learn battle controls</dt><dd><a href="#play-targets">Sub-target selection</a><a href="#play-hands">Extra hands</a><a href="#play-dice">Additional dice</a><a href="#play-keywords">Additional keywords</a></dd></div>
 <div><dt>Revisit a reception</dt><dd><a href="#play-record">Battle recording and screenshots</a></dd></div>
 <div><dt>Create an attack for a mod</dt><dd><a href="#play-animation">Dice attack animation editor</a><a href="#xml-animation">Assign an animation to a die</a></dd></div>
 </dl>
@@ -274,6 +275,8 @@ window.BEPDocs["play-en"] = [
 <h2>Send an invitation from the list</h2>
 <ol>
 <li>On the regular story map, press <kbd>Tab</kbd> or click the invitation icon near the upper right to open <strong>Reception List</strong>. Press <kbd>Tab</kbd> again to close it.</li>
+<li>Use the search box at the top to find part of a reception name, chapter title, mod title or package ID. Search ignores capitalization.</li>
+<li>Click a danger level icon to show only receptions at that level. You can combine it with the search box. Click the same icon again to clear just the danger level, or choose <strong>Reset</strong> to clear both filters.</li>
 <li>Expand a chapter or mod name and pick a reception. Each base game chapter groups its entries under Story and General invitations.</li>
 <li>Picking a story reception selects it on the map. For a general invitation, the game finds a matching set of books in your inventory and fills the slots. Check the addressee and books before choosing <strong>Send Invitation</strong>.</li>
 </ol>
@@ -286,6 +289,19 @@ window.BEPDocs["play-en"] = [
 <li>Click the chapter switch to return to the regular map. You can also cancel once to close an expanded stage list and again to return.</li>
 </ol>
 <p>Each storyline tracks its own victories, even when the same reception appears elsewhere. To unlock the next stage, beat the previous one on that map and meet any additional requirements.</p>
+`
+  },
+  {
+    id: "play-page-size",
+    title: "Combat Page description size",
+    html: `
+<p>Enlarge the sections showing a Combat Page’s effects and dice when you open its details in the Library or hover over it in your hand during battle. This feature starts enabled at <strong>1.5×</strong>.</p>
+<ol>
+<li>Press <kbd>N</kbd> in the Library and select <strong>Combat Page description size</strong> from the extra menu.</li>
+<li>Watch the preview as you drag the slider, click <strong>−</strong> or <strong>+</strong>, or press <kbd>←</kbd> or <kbd>→</kbd>. The scale ranges from <strong>1.0× to 2.0×</strong> in steps of 0.1×. Choose 1.0× for the original size.</li>
+<li>Select <strong>Save</strong>. The new scale takes effect the next time you view a page. You can keep playing without restarting the game.</li>
+</ol>
+<p>Choose <strong>Cancel</strong> to discard changes. To return to 1.5×, select <strong>Reset to default</strong> and then <strong>Save</strong>. All save slots share this setting.</p>
 `
   },
   {

@@ -20,5 +20,6 @@
   <Feature id="PageExplorationBattle" dll="BEPFTU.PageExplorationBattle.dll" requires="ExtraMenu,ExtraDice,ExtraKeyword" jp="ページ探索バトル" en="Page Exploration Battle"/>
   <Feature id="DevAnimationEditer" dll="BEPFTU.DevAnimationEditer.dll" requires="ExtraMenu" defaultEnabled="false" jp="ダイス攻撃アニメーション編集" en="Dice attack animation editor"/>
   <Feature id="Record" dll="BEPFTU.Record.dll" requires="ExtraMenu" defaultEnabled="false" jp="戦闘録画" en="Battle recording"/>
+  <Feature id="BattlePageDescSize" dll="BEPFTU.BattlePageDescSize.dll" requires="ExtraMenu" jp="バトルページ説明サイズ" en="Combat Page description size"/>
   <Feature id="RuinaDuelPatch" dll="BEPFTU.RuinaDuelPatch.dll" hidden="true" requiresMod="RuinaDuel" jp="RuinaDuel 連携" en="RuinaDuel compatibility"/>
 </Features>

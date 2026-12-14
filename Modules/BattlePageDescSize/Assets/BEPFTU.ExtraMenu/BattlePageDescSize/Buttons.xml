@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ExMenu version="1">
+  <Button id="battlePageDescSize">
+    <Label><jp>バトルページ説明サイズ</jp><en>Combat Page description size</en></Label>
+    <Action assembly="BEPFTU.BattlePageDescSize" type="BEPFTU.BattlePageDescSize.Entry" method="Open"/>
+  </Button>
+</ExMenu>

@@ -108,7 +108,11 @@ namespace BEPKeywordSet
             const float gap = 6f;
             int rows = (opponents.Count + columns - 1) / columns;
             var viewport = scroll.viewport;
-            viewport.anchoredPosition = main.anchoredPosition + new Vector2(0f, main.rect.yMin * main.localScale.y - gap);
+            // The main page's description can extend below the illustration.
+            float bottom = main.rect.yMin;
+            if (source.selfAbilityArea && source.selfAbilityArea.transform.parent.parent is RectTransform description)
+                bottom -= description.rect.height * Mathf.Max(0, description.localScale.y - 1);
+            viewport.anchoredPosition = main.anchoredPosition + new Vector2(0f, bottom * main.localScale.y - gap);
             float listWidth = columns * (width + gap) - gap;
             viewport.sizeDelta = new Vector2(listWidth, Mathf.Min(rows, 2) * (height + gap) - gap);
             content.sizeDelta = new Vector2(listWidth, rows * (height + gap) - gap);

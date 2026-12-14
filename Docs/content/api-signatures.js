@@ -21,6 +21,9 @@
     {"name": "BEPSaveBattleFormation.MemberPreset", "declaration": "public sealed class BEPSaveBattleFormation.MemberPreset", "members": ["public string Name", "public PageRef Book", "public int BookInstance", "public bool DefaultBook", "public bool FixedCharacter", "public bool FixedDeck", "public int CurrentDeck", "public List<DeckPreset> Decks", "public List<DonorPreset> Donors", "public List<ExtendedDonor> Extended", "public MemberPreset()"]},
     {"name": "BEPSaveBattleFormation.PageRef", "declaration": "public sealed class BEPSaveBattleFormation.PageRef", "members": ["public string Package", "public int Id", "public string FusionId", "public PageRef()"]}
   ],
+  "BattlePageDescSize": [
+    {"name": "BEPFTU.BattlePageDescSize.Entry", "declaration": "public sealed class BEPFTU.BattlePageDescSize.Entry : ModInitializer", "members": ["public override void OnInitializeMod()", "public static void Open()", "public Entry()"]}
+  ],
   "CustomReceptionLine": [
     {"name": "BEPFTU.CustomReceptionLine.Entry", "declaration": "public sealed class BEPFTU.CustomReceptionLine.Entry : ModInitializer", "members": ["public override void OnInitializeMod()", "public Entry()"]},
     {"name": "BEPFTU.CustomReceptionLine.ReceptionRoutes", "declaration": "public static class BEPFTU.CustomReceptionLine.ReceptionRoutes", "members": ["public static IEnumerable<StageClassInfo> AvailableStages(UIInvitationPanel panel)", "public static bool CanSelect(UIInvitationPanel panel, StageClassInfo stage)", "public static bool Select(UIInvitationPanel panel, StageClassInfo stage)"]}

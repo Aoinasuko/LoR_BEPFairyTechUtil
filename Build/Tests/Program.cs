@@ -52,5 +52,7 @@ internal static class Program
         ExplorationChecks.Run(package);
         ExtraDiceChecks.Run();
         SubTargetChecks.Run();
+        BattlePageDescSizeChecks.Run();
+        ReceptionListChecks.Run();
     }
 }

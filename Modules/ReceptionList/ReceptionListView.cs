@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace BEPFTU.ReceptionList
 {
-    public sealed class ReceptionListView : MonoBehaviour
+    public sealed partial class ReceptionListView : MonoBehaviour
     {
         // The native invitation panel has a 1920 x 1080 reference rect and a 550-unit right column.
         private const float DrawerWidth = 416f;
@@ -103,9 +103,10 @@ namespace BEPFTU.ReceptionList
             Label(drawer, Local("招待一覧", "Reception List", "접대 목록", "接待列表"), 18, 17, DrawerWidth - 36, 43,
                 30, Paper, TextAlignmentOptions.Center);
             Art(drawer, SpriteAt(native, "[Rect]Frames/[Image]UpperLabelFrame"), (DrawerWidth - 138) / 2, 59, 138, 12, Gold);
+            BuildFilters();
 
             viewport = Box(drawer, "Viewport", 0, 0, 0, 0);
-            Fill(viewport, 12, 73, 28, 18);
+            Fill(viewport, 12, ResultsTop, 28, 18);
             viewport.gameObject.AddComponent<Image>().color = Color.clear;
             viewport.gameObject.AddComponent<RectMask2D>();
             content = Box(viewport, "Content", 0, 0, ContentWidth, 0);
@@ -120,7 +121,7 @@ namespace BEPFTU.ReceptionList
             track.anchorMin = new Vector2(1, 0);
             track.anchorMax = Vector2.one;
             track.offsetMin = new Vector2(-22, 24);
-            track.offsetMax = new Vector2(-13, -81);
+            track.offsetMax = new Vector2(-13, -ResultsTop - 8);
             track.gameObject.AddComponent<Image>().color = new Color32(62, 51, 42, 255);
             var handle = Box(track, "Handle", 0, 0, 0, 0);
             Fill(handle);
@@ -152,7 +153,7 @@ namespace BEPFTU.ReceptionList
                 if (drawer.gameObject.activeSelf) CloseDrawer();
                 return;
             }
-            if (Input.GetKeyDown(KeyCode.Tab) && !ModalOpen()) ToggleDrawer();
+            if (Input.GetKeyDown(KeyCode.Tab) && string.IsNullOrEmpty(Input.compositionString) && !ModalOpen()) ToggleDrawer();
             if (!drawer.gameObject.activeSelf) return;
             if (ModalOpen()) { CloseDrawer(); return; }
             if (Input.GetMouseButtonDown(0))
@@ -180,7 +181,6 @@ namespace BEPFTU.ReceptionList
                 return;
             }
             groups = ReceptionCatalog.Build(panel);
-            if (expandedKey == null && groups.Count > 0) expandedKey = Key(groups[0]);
             drawer.gameObject.SetActive(true);
             Rebuild(null, 0);
             UISoundManager.instance.PlayEffectSound(UISoundType.Ui_Click);
@@ -199,6 +199,7 @@ namespace BEPFTU.ReceptionList
             savedOffset = content.anchoredPosition.y;
             CancelSelection();
             scroll.StopMovement();
+            hoveredGrade = 0;
             drawer.gameObject.SetActive(false);
             if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null
                 && EventSystem.current.currentSelectedGameObject.transform.IsChildOf(drawer))
@@ -210,7 +211,7 @@ namespace BEPFTU.ReceptionList
             return group.Chapter > 0 ? "chapter/" + group.Chapter : "mod/" + group.PackageId;
         }
 
-        private void Rebuild(ReceptionGroup anchor, float anchorOffset)
+        private void Rebuild(ReceptionGroup anchor, float anchorOffset, bool keepFocus = false)
         {
             foreach (Transform child in content)
             {
@@ -221,17 +222,22 @@ namespace BEPFTU.ReceptionList
             float y = 0;
             Button focus = null;
             float offset = savedOffset;
+            int count = 0;
             var selectedStage = panel.CurrentStage ?? panel.InvRightMainPanel.GetBookRecipe();
             foreach (var group in groups)
             {
+                var entries = group.MatchingEntries(query, danger);
+                if (entries.Count == 0) continue;
+                count += entries.Count;
+                if (expandedKey == null) expandedKey = Key(group);
                 bool expanded = Key(group) == expandedKey;
-                var header = AddGroup(group, expanded, y);
+                var header = AddGroup(group, expanded, y, entries.Count);
                 if (anchor == group) { offset = y - anchorOffset; focus = header; }
                 y += 50;
                 if (expanded)
                 {
                     bool? lastGeneral = null;
-                    foreach (var entry in group.Entries)
+                    foreach (var entry in entries)
                     {
                         if (group.Chapter > 0 && lastGeneral != entry.IsGeneral)
                         {
@@ -247,26 +253,29 @@ namespace BEPFTU.ReceptionList
                 }
                 y += 3;
             }
-            if (groups.Count == 0)
-                Label(content, Local("選択できる招待はありません", "No receptions available", "선택할 수 있는 접대가 없습니다", "暂无可选接待"),
-                    8, 12, ContentWidth - 16, 60, 21, Paper, TextAlignmentOptions.Center);
+            UpdateFilters(count);
+            if (count == 0)
+            {
+                var empty = Filtering
+                    ? Local("条件に合う接待はありません", "No matching receptions", "조건에 맞는 접대가 없습니다", "没有符合条件的接待")
+                    : Local("選択できる招待はありません", "No receptions available", "선택할 수 있는 접대가 없습니다", "暂无可选接待");
+                Label(content, empty, 8, 12, ContentWidth - 16, 60, 21, Paper, TextAlignmentOptions.Center);
+                y = 72;
+            }
             content.sizeDelta = new Vector2(ContentWidth, y);
             scroll.StopMovement();
             content.anchoredPosition = new Vector2(0, Mathf.Clamp(offset, 0, Mathf.Max(0, y - viewport.rect.height)));
             // Explicit neighbors keep a keyboard move inside this drawer, including off-screen rows.
             for (int i = 0; i < buttons.Count; i++)
             {
-                buttons[i].navigation = new Navigation { mode = Navigation.Mode.Explicit,
-                    selectOnUp = i > 0 ? buttons[i - 1] : toggle,
-                    selectOnDown = i + 1 < buttons.Count ? buttons[i + 1] : null };
+                buttons[i].navigation = Links(i > 0 ? buttons[i - 1] : grades[Mathf.Max(0, danger - 1)],
+                    i + 1 < buttons.Count ? buttons[i + 1] : null);
             }
-            toggle.navigation = new Navigation { mode = Navigation.Mode.Explicit,
-                selectOnDown = buttons.Count > 0 ? buttons[0] : null };
             if (focus != null) focus.Select();
-            else toggle.Select();
+            else if (!keepFocus) toggle.Select();
         }
 
-        private Button AddGroup(ReceptionGroup group, bool expanded, float y)
+        private Button AddGroup(ReceptionGroup group, bool expanded, float y, int count)
         {
             var rect = Box(content, "Group " + group.Title, 1, y, ContentWidth - 2, 50);
             var band = Art(rect, groupBand, 0, 0, ContentWidth - 2, 50, Color.white);
@@ -283,7 +292,9 @@ namespace BEPFTU.ReceptionList
                 }
             }
             Art(rect, glyph, 5, 3, 48, 44, Color.white, true);
-            Label(rect, group.Title, 59, 1, ContentWidth - 103, 48, 22, Paper);
+            Label(rect, group.Title, 59, 1, ContentWidth - (Filtering ? 148 : 103), 48, 22, Paper);
+            if (Filtering)
+                Label(rect, count.ToString(), ContentWidth - 89, 1, 42, 48, 19, Gold, TextAlignmentOptions.Right);
             var chevron = Art(rect, arrow, ContentWidth - 37, 14, 25, 22, Gold, true);
             chevron.rectTransform.pivot = Vector2.one * .5f;
             chevron.rectTransform.anchoredPosition += new Vector2(12.5f, -11);

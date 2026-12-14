@@ -16,13 +16,17 @@ namespace BEPFTU.ReceptionList
         internal string Name;
         internal bool IsGeneral => Stage.IsNormalInvitation();
 
-        internal ReceptionEntry(StageClassInfo stage, UIStoryProgressIconSlot slot = null)
+        internal ReceptionEntry(StageClassInfo stage, string name)
         {
             Stage = stage;
-            Name = Singleton<StageNameXmlList>.Instance.GetName(stage);
+            Name = name;
             if (string.IsNullOrEmpty(Name) || Name == "Unknown")
                 Name = string.IsNullOrEmpty(stage.stageName) ? "#" + stage._id : stage.stageName;
+        }
 
+        internal ReceptionEntry(StageClassInfo stage, UIStoryProgressIconSlot slot = null)
+            : this(stage, Singleton<StageNameXmlList>.Instance.GetName(stage))
+        {
             var sprites = UISpriteDataManager.instance;
             var icon = sprites.GetStoryIcon(stage.storyType);
             if (icon?.icon == null || icon == sprites.GetStoryIcon("None"))
@@ -65,6 +69,18 @@ namespace BEPFTU.ReceptionList
                 foreach (var entry in duplicates)
                     entry.Name += "  " + number++;
             }
+        }
+
+        // Filter the already numbered rows. A mod can contain receptions from
+        // several chapters even though its group has no chapter of its own.
+        internal List<ReceptionEntry> MatchingEntries(string query, int danger)
+        {
+            if (query.Length == 0 && danger == 0) return Entries;
+            bool Contains(string text) => text != null && text.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
+            bool wholeGroup = query.Length == 0 || Contains(Title) || Contains(PackageId);
+            if (danger == 0 && wholeGroup) return Entries;
+            return Entries.FindAll(entry => (danger == 0 || danger == entry.Stage.chapter)
+                && (wholeGroup || Contains(entry.Name)));
         }
     }
 
