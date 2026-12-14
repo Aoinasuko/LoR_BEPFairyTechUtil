@@ -332,8 +332,10 @@ window.BEPDocs["play-en"] = [
 <tr><th scope="row">Sparkling gold Guaranteed Win die</th><td>This die wins regardless of the rolls. A Slash roll of 2 beats an ordinary attack die’s 9 and hits with 2. Mass Attacks and clashes between two Guaranteed Win dice follow the usual rules.</td></tr>
 <tr><th scope="row">Gray Linked die</th><td>Win or lose, this die passes its abilities to allied Linked dice rolled later this Scene. The original triggers still apply. Identical abilities stack, but rerolling the same die adds no extra copy.</td></tr>
 <tr><th scope="row">Purple Subtractive die</th><td>A 7 beats a 4 and hits with the difference, 3. The reduced roll is at least 1. Subtract only once against Block. A one-sided attack keeps the full 7.</td></tr>
+<tr><th scope="row">Void die fading from white to gray</th><td>Always rolls 1 on attack or defense, even with Power or roll modifiers. It loses its die abilities and cannot gain new ones, even from passives. Page and unit effects still trigger.</td></tr>
 </tbody>
 </table>
+<p>When a die changes type, it flashes white before taking on its new color. For example, a hit with <strong>Void Claw</strong> (0 cost, Slash 3–5) turns every die on the opposing page into a Void die. That copy stays changed for the rest of the reception, even when drawn again. Other copies of the same page are unaffected.</p>
 <h2>Read a red Coin</h2>
 <p>A Coin starts from the preceding die’s roll on the same page before buffs or Power modifiers. A missing or negative roll counts as 0. With [Base Power X], the first Coin on the page always starts at X.</p>
 <p>Heads applies the printed modifier. Tails adds zero. The Coin’s own Power applies either way. With a previous natural roll of 7 and 3 Strength, a +2 attack Coin rolls 12 on heads or 10 on tails. Changes to minimum and maximum rolls have no effect. Rerolls use the same starting value.</p>

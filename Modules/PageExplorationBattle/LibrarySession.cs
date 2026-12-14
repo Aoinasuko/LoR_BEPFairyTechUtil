@@ -25,10 +25,12 @@ namespace BEPFTU.PageExplorationBattle
         private readonly SephirahType previousBattleFloor = Singleton<StageController>.Instance.CurrentFloor;
         private readonly int previousWave = Singleton<StageController>.Instance.CurrentWave;
         private readonly LibraryModel library;
+        private readonly HashSet<SephirahType> opened;
         private readonly List<Action<bool>> switches = new List<Action<bool>>();
         private readonly Dictionary<int, BookModel> owned = new Dictionary<int, BookModel>();
         private readonly Dictionary<int, UnitDataModel> librarians = new Dictionary<int, UnitDataModel>();
         internal readonly Dictionary<int, BookXmlInfo> BookXml = new Dictionary<int, BookXmlInfo>();
+        internal readonly Dictionary<string, string> SkinSources = new Dictionary<string, string>();
         internal readonly ExplorationCardCatalog CardXml = new ExplorationCardCatalog();
         internal readonly ExplorationData Data;
         internal readonly SephirahType PreviousFloor;
@@ -51,7 +53,8 @@ namespace BEPFTU.PageExplorationBattle
             history.Tutorial_GetFirstCoreBook = 1;
             Set("_playHistory", history);
             Set("_customStorage", new CustomSaveStorageModel());
-            Set("_openedSephirah", new HashSet<SephirahType>(original.GetOpenedSephirahList()));
+            opened = new HashSet<SephirahType>(original.GetOpenedSephirahList());
+            Set("_openedSephirah", opened);
             Set("_openedChapterPrologue", new HashSet<int>());
             Set("_storySeeInfo", new List<string>((List<string>)AccessTools.Field(typeof(LibraryModel), "_storySeeInfo").GetValue(original)));
             // Clear info is read by UI locks. Give it an independent copy, without
@@ -109,6 +112,7 @@ namespace BEPFTU.PageExplorationBattle
             // second reception. Unlock it only in the independent library.
             if (library.ClearInfo.GetClearCount(2) == 0) library.ClearInfo.AddClearCount(2);
 
+            Data.ReleaseMissingFloors(opened);
             foreach (var card in Data.Cards) CardXml.Add(card.Page);
             var slots = Singleton<DeckListModel>.Instance.DeckListData;
             for (int i = 0; i < Data.Presets.Count; i++)
@@ -134,7 +138,7 @@ namespace BEPFTU.PageExplorationBattle
                 floor.SetLevel(source.Level);
                 floor.SetOpenedUnitCount(5);
                 ((List<LibraryFloorModel>)Floors.GetValue(library)).Add(floor);
-                if (!original.GetOpenedSephirahList().Contains(source.Sephirah)) continue;
+                if (!opened.Contains(source.Sephirah)) continue;
                 var originals = (List<UnitDataModel>)Units.GetValue(source);
                 var units = floor.GetUnitDataList();
                 for (int i = 0; i < units.Count; i++)
@@ -158,7 +162,7 @@ namespace BEPFTU.PageExplorationBattle
                     unit.appearanceType = sourceUnit.appearanceType;
                     var info = row.Default.Page.ToXml();
                     info.optionList.Add(BookOption.Basic);
-                    info.CharacterSkin = new List<string>(unit.defaultBook.ClassInfo.CharacterSkin);
+                    CopyStarterSkin(info, unit.defaultBook.ClassInfo);
                     BookXml.Add(info.id.id, info);
                     var home = new BookModel(info);
                     home.SetBasicBookOwner(unit);
@@ -175,6 +179,17 @@ namespace BEPFTU.PageExplorationBattle
                 if (pair.Value == 0) Singleton<InventoryModel>.Instance.CreateEmptyItem(id);
                 else Singleton<InventoryModel>.Instance.AddCard(id, pair.Value);
             }
+        }
+
+        // The starter retains its own stats and ID. Workshop appearances are
+        // addressed by both package and name, including in floor mods' renderers.
+        internal void CopyStarterSkin(BookXmlInfo home, BookXmlInfo source)
+        {
+            home.CharacterSkin = new List<string>(source.CharacterSkin);
+            home.skinType = source.skinType;
+            if (source.skinType != "Custom" || string.IsNullOrEmpty(source.workshopID)) return;
+            foreach (var skin in source.CharacterSkin)
+                if (!string.IsNullOrEmpty(skin)) SkinSources[skin] = source.workshopID;
         }
 
         internal BookModel AddBook(KeyPage row)

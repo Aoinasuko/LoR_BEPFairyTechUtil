@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Xml.Serialization;
@@ -17,7 +18,23 @@ namespace BEPFTU.PageExplorationBattle
 
     public sealed class Librarian
     {
-        [XmlAttribute] public SephirahType Floor;
+        [XmlIgnore] public SephirahType Floor;
+
+        // Preserve the original names on disk. Extra floors (e.g. Da'at, 12)
+        // have no enum member and a mod can also override Enum.ToString().
+        [XmlAttribute("Floor")]
+        public string SerializedFloor
+        {
+            get => Enum.GetName(typeof(SephirahType), Floor) ?? ((int)Floor).ToString(CultureInfo.InvariantCulture);
+            set
+            {
+                if (int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int id))
+                    Floor = (SephirahType)id;
+                else if (!Enum.TryParse(value, out Floor) || Enum.GetName(typeof(SephirahType), Floor) != value)
+                    throw new InvalidDataException("Invalid exploration floor: " + value);
+            }
+        }
+
         [XmlAttribute] public int Index;
         [XmlAttribute] public int Equipped;
         public KeyPage Default;
@@ -53,6 +70,19 @@ namespace BEPFTU.PageExplorationBattle
         internal int NextId() => checked(++Sequence);
         internal int TotalCards => Cards.Sum(x => x.Copies);
         internal IEnumerable<KeyPage> AllBooks => Books.Concat(Roster.Select(x => x.Default));
+
+        // If a floor mod is removed, its absent librarians must not reserve
+        // equipment that can now be assigned to another floor. Keep their
+        // starter pages and the contents of every collectible key page.
+        internal void ReleaseMissingFloors(ISet<SephirahType> opened)
+        {
+            foreach (var row in Roster)
+            {
+                if (opened.Contains(row.Floor) || Enum.IsDefined(typeof(SephirahType), row.Floor)) continue;
+                row.Equipped = 0;
+                row.Default.Deck.RemoveAll(id => id > 0);
+            }
+        }
 
         internal int Wins(int danger) => NormalWins[danger - 1];
         internal bool BossReady(int danger) => Wins(danger) == BossThreshold;

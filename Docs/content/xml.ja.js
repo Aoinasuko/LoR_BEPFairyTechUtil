@@ -148,11 +148,19 @@ window.BEPDocs["xml-ja"] = [
 <tr><td><code>Linked="true"</code></td><td>同じ幕に後から振る味方の連結ダイスが、それまでに振った味方の連結ダイスの効果を引き継ぎます。</td></tr>
 <tr><td><code>Guaranteed="true"</code></td><td>通常の相手とのマッチに出目に関わらず勝利します。必勝同士や広域攻撃では通常の判定です。</td></tr>
 <tr><td><code>Subtract="true"</code></td><td>攻撃ダイス。マッチに勝つと相手の出目を引いた値（最低1）で的中します。</td></tr>
+<tr><td><code>Void="true"</code></td><td>虚無ダイス。他の特殊ダイス属性より優先されます。出目は補正後も1で、ダイス効果は付与できません。ページや使用者自身の効果は有効です。</td></tr>
 <tr><td><code>Coin="-2"</code></td><td>符号付き整数。表は指定値を加算、裏は0を加算。基準は直前の補正前の出目で、前のダイスがなければ0です。</td></tr>
 <tr><td><code>Coin="+2" Resonance="true"</code></td><td>共鳴コイン。通常コインの表で同じ幕に自陣営が蓄積した威力を利用します。</td></tr>
 </tbody>
 </table>
 <p>真偽属性は小文字の <code>true</code> で指定します。<code>BasePower Value</code> は整数で、ページで最初に振るコインの基準値を上書きします。</p>
+<h3>的中時に相手のダイスを虚無ダイスに変える</h3>
+<p>テスト用ページ「虚無の爪」は、斬撃ダイスに <code>Script="BEPVoidClaw"</code> を指定します。的中すると、相手のページのダイスがすべて、この接待の間だけ虚無ダイスになります。斬撃自体に <code>Void="true"</code> を付けると的中時の効果も失われます。</p>
+<pre><code>&lt;Spec Range="Near" Cost="0"/&gt;
+&lt;BehaviourList&gt;
+  &lt;Behaviour Min="3" Dice="5" Type="Atk" Detail="Slash" Motion="J" Script="BEPVoidClaw"/&gt;
+&lt;/BehaviourList&gt;</code></pre>
+<p>ほかの種類への変更や、ダイスを1個だけ変更する方法は<a href="#api-dice">ダイスのC# API</a>を参照してください。</p>
 `
   },
   {

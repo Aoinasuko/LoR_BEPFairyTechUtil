@@ -23,9 +23,11 @@ namespace BEPKeywordSet
         private static readonly Palette Purple = new Palette(new Color32(189, 111, 255, 255), new Color32(226, 176, 255, 255));
         private static readonly Palette Gray = new Palette(new Color32(183, 183, 183, 255), new Color32(225, 225, 225, 255));
         private static readonly Palette Gold = new Palette(new Color32(255, 202, 61, 255), new Color32(255, 237, 154, 255));
+        private static readonly Palette White = new Palette(Color.white, Color.white);
 
         private static Palette Colors(DiceBehaviour die)
         {
+            if (Void_Die.IsVoid(die)) return White;
             if (Guaranteed_Die.IsGuaranteed(die)) return Gold;
             if (Linked_Die.IsLinked(die)) return Gray;
             if (Subtractive_Die.IsSubtractive(die)) return Purple;
@@ -35,12 +37,13 @@ namespace BEPKeywordSet
         private sealed class IconTint
         {
             internal Color Original;
+            internal Sprite NativeGlyph, Mask;
         }
 
         private static readonly ConditionalWeakTable<Image, IconTint> TintedIcons =
             new ConditionalWeakTable<Image, IconTint>();
 
-        private static void SetIcon(Image icon, DiceBehaviour die)
+        private static void SetIcon(Image icon, DiceBehaviour die, Graphic range = null)
         {
             if (icon == null) return;
             var palette = Colors(die);
@@ -52,7 +55,7 @@ namespace BEPKeywordSet
                 if (palette != Green)
                 {
                     // The native binder has just assigned this detail's original, colored sprite.
-                    icon.sprite = Subtractive_IconMask.For(icon.sprite, preserveGlyph: palette == Gray || palette == Gold);
+                    icon.sprite = Subtractive_IconMask.For(icon.sprite, preserveGlyph: palette != Purple);
                 }
                 else
                 {
@@ -69,6 +72,7 @@ namespace BEPKeywordSet
                 icon.color = previous.Original;
                 TintedIcons.Remove(icon);
             }
+            Void_Fade.Bind(icon, palette == White)?.Tint(icon, range);
         }
 
         private static void SetIcons(IList<Image> icons, List<DiceBehaviour> dice)
@@ -78,10 +82,49 @@ namespace BEPKeywordSet
                 SetIcon(icons[i], dice[i]);
         }
 
+        private static void SetVoidGlyph(Image icon, bool active)
+        {
+            if (icon == null) return;
+            if (active)
+            {
+                // The orange/blue halo is baked into the glyph itself. Keep the white strokes
+                // bright and desaturate the surrounding glow before applying the shared fade.
+                var tint = TintedIcons.GetValue(icon, image => new IconTint { Original = image.color });
+                if (icon.sprite == tint.Mask) return;
+                tint.NativeGlyph = icon.sprite;
+                tint.Mask = Subtractive_IconMask.For(icon.sprite, preserveGlyph: true);
+                icon.sprite = tint.Mask;
+            }
+            else if (TintedIcons.TryGetValue(icon, out var previous))
+            {
+                // A queued conversion can reuse the same image without rebinding its sprite.
+                if (icon.sprite == previous.Mask) icon.sprite = previous.NativeGlyph;
+                var color = previous.Original;
+                color.a = icon.color.a;
+                icon.color = color;
+                TintedIcons.Remove(icon);
+            }
+        }
+
         private static void SetFaceColors(BattleSimpleActionUI_Dice slot, Palette palette)
         {
+            Guaranteed_Sparkles.Bind(slot.img_diceFace, palette == Gold);
+            SetVoidGlyph(slot.imgDetailIcon_Center, palette == White);
+            SetVoidGlyph(slot.imgIcon, palette == White);
+            Void_Fade.Bind(slot.img_diceFace, palette == White)?.Tint(slot.img_diceFace, slot.img_diceFaceClone,
+                slot.img_diceFaceLinearDodge, slot.img_diceFaceLinearDodgeClone, slot.txt_diceRange,
+                slot.imgDetailIcon_Center, slot.imgIcon);
+            if (palette == null) return;
             slot.img_diceFace.color = slot.img_diceFaceClone.color = palette.Face;
             slot.img_diceFaceLinearDodge.color = slot.img_diceFaceLinearDodgeClone.color = palette.Glow;
+        }
+
+        internal static void RefreshQueued(BattleSimpleActionUI_Dice slot, DiceBehaviour die)
+        {
+            slot.SetColors(die.Type, die.Detail);
+            slot.SetRangeText(die);
+            SetFaceColors(slot, Colors(die));
+            Coin_Presentation.Preview(slot, die);
         }
 
         [HarmonyPatch(typeof(BattleUnitKeepedDiceUI), nameof(BattleUnitKeepedDiceUI.Init))]
@@ -109,9 +152,7 @@ namespace BEPKeywordSet
             private static void SetRange(BattleSimpleActionUI_Dice slot, DiceBehaviour die)
             {
                 slot.SetRangeText(die);
-                var palette = Colors(die);
-                Guaranteed_Sparkles.Bind(slot.img_diceFace, palette == Gold);
-                if (palette != null) SetFaceColors(slot, palette);
+                SetFaceColors(slot, Colors(die));
             }
         }
 
@@ -131,8 +172,11 @@ namespace BEPKeywordSet
                 yield return AccessTools.Method(typeof(BattleDiceCardUI), nameof(BattleDiceCardUI.SetEgoCardForPopup));
             }
 
-            private static void Postfix(BattleDiceCardUI __instance) =>
+            private static void Postfix(BattleDiceCardUI __instance)
+            {
                 SetIcons(__instance.img_behaviourDetatilList, Coin_ActionPreview.DisplayDice(__instance.CardModel));
+                DieChange_Presentation.BindCard(__instance);
+            }
         }
 
         [HarmonyPatch]
@@ -144,11 +188,16 @@ namespace BEPKeywordSet
                 yield return AccessTools.Method(typeof(BattleDiceCard_BehaviourDescUI), nameof(BattleDiceCard_BehaviourDescUI.SetBehaviourInfo));
             }
 
-            private static void Postfix(DiceBehaviour behaviour, Image ___img_detail, TMPro.TextMeshProUGUI ___txt_range)
+            private static void Postfix(DiceBehaviour behaviour, Image ___img_detail, TMPro.TextMeshProUGUI ___txt_range,
+                TMPro.TextMeshProUGUI ___txt_ability)
             {
-                SetIcon(___img_detail, behaviour);
+                SetIcon(___img_detail, behaviour, ___txt_range);
                 var palette = Colors(behaviour);
                 if (___txt_range != null && palette != null) ___txt_range.color = palette.Face;
+                if (palette != White) return;
+                // Even without a script, Ruina falls back to the original description by card ID.
+                if (___txt_ability != null) ___txt_ability.text = string.Empty;
+                if (___txt_range != null) ___txt_range.text = "1-1";
             }
         }
 
@@ -160,6 +209,7 @@ namespace BEPKeywordSet
             {
                 var palette = Colors(behaviour);
                 if (palette != null) __instance.txt_diceRange.color = palette.Face;
+                if (palette == White) __instance.txt_diceRange.text = "1~1";
             }
         }
 
@@ -175,7 +225,8 @@ namespace BEPKeywordSet
                 if (____firstDiceIdx < 0 || ____firstDiceIdx >= visible - 1) return;
                 var first = behaviourList[____firstDiceIdx].behaviourInCard;
                 var last = behaviourList[visible - 1].behaviourInCard;
-                if (Linked_Die.IsLinked(first) || Linked_Die.IsLinked(last) ||
+                if (Void_Die.IsVoid(first) || Void_Die.IsVoid(last) ||
+                    Linked_Die.IsLinked(first) || Linked_Die.IsLinked(last) ||
                     Guaranteed_Die.IsGuaranteed(first) || Guaranteed_Die.IsGuaranteed(last))
                     ____remainDiceList[____firstDiceIdx].SetRangeText(first);
             }
@@ -192,18 +243,10 @@ namespace BEPKeywordSet
             private static void Postfix(BattleSimpleActionUI_Dice __instance, object __0, ref Color ___originColor,
                 Image ___img_ActionDefeatDestoryed, Image ___img_ActionDefeatDestoryedLinear)
             {
-                DiceBehaviour die;
-                switch (__0)
-                {
-                    case BattleDiceBehavior b: die = b.behaviourInCard; break;
-                    case BattleDiceBehaviourUI ui: die = ui.behaviourInCard; break;
-                    case List<BattleCardBehaviourResult> log when log.Count > 0: die = log[0].behaviourRawData; break;
-                    default: die = null; break;
-                }
+                var die = DieChange_Presentation.BindSlot(__instance, __0);
                 var palette = Colors(die);
-                Guaranteed_Sparkles.Bind(__instance.img_diceFace, palette == Gold);
-                if (palette == null) return;
                 SetFaceColors(__instance, palette);
+                if (palette == null) return;
                 ___img_ActionDefeatDestoryed.color = palette.Face;
                 ___img_ActionDefeatDestoryedLinear.color = palette.Glow;
                 ___originColor = palette.Face;
@@ -223,10 +266,13 @@ namespace BEPKeywordSet
 
             private static void Postfix(DiceBehaviour behaviour, Image ___img_diceFace, Image ___img_diceFaceSecond,
                 Image ___img_diceLinearDodge, Image ___img_tensPlaces, Image ___img_unitsPlaces,
-                Image ___img_diceFailFace, Image ___img_diceFailLinearDodge)
+                Image ___img_diceFailFace, Image ___img_diceFailLinearDodge, Image ___img_diceActionDetail)
             {
                 var palette = Colors(behaviour);
                 Guaranteed_Sparkles.Bind(___img_diceFace, palette == Gold);
+                SetVoidGlyph(___img_diceActionDetail, palette == White);
+                Void_Fade.Bind(___img_diceFace, palette == White)?.Tint(___img_diceFace, ___img_diceFaceSecond,
+                    ___img_diceLinearDodge, ___img_diceFailFace, ___img_diceFailLinearDodge, ___img_diceActionDetail);
                 if (palette == null) return;
                 ___img_diceFace.color = ___img_diceFaceSecond.color = ___img_diceFailFace.color = palette.Face;
                 ___img_tensPlaces.color = ___img_unitsPlaces.color = palette.Face;

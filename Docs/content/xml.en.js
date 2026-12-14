@@ -148,11 +148,19 @@ window.BEPDocs["xml-en"] = [
 <tr><td><code>Linked="true"</code></td><td>Later allied Linked dice inherit abilities from previously rolled allied Linked dice that Scene.</td></tr>
 <tr><td><code>Guaranteed="true"</code></td><td>Wins a clash against an ordinary die regardless of roll. Two Guaranteed dice and Mass Attacks use the usual checks.</td></tr>
 <tr><td><code>Subtract="true"</code></td><td>Attack dice. On a clash win, subtract the opposing roll for the hit, with a minimum of 1.</td></tr>
+<tr><td><code>Void="true"</code></td><td>Overrides all other special die attributes. A Void die always rolls 1 after modifiers and cannot carry die abilities. Page and unit effects still apply.</td></tr>
 <tr><td><code>Coin="-2"</code></td><td>Signed integer. Heads adds that value and tails adds 0. The starting value is the previous unmodified roll, or 0 with no previous die.</td></tr>
 <tr><td><code>Coin="+2" Resonance="true"</code></td><td>Marks a Resonance Coin, which uses the Power accumulated by your side’s normal Coin heads that Scene.</td></tr>
 </tbody>
 </table>
 <p>Use lowercase <code>true</code> for die flags. The integer <code>BasePower Value</code> overrides the starting value of the first Coin flipped on the page.</p>
+<h3>Turn an opposing page’s dice into Void dice on hit</h3>
+<p>The Void Claw test page uses <code>Script="BEPVoidClaw"</code> on its Slash die. A hit turns every die on the opposing page into a Void die for the rest of the reception. Leave <code>Void="true"</code> off the Slash die itself so it keeps its on-hit ability.</p>
+<pre><code>&lt;Spec Range="Near" Cost="0"/&gt;
+&lt;BehaviourList&gt;
+  &lt;Behaviour Min="3" Dice="5" Type="Atk" Detail="Slash" Motion="J" Script="BEPVoidClaw"/&gt;
+&lt;/BehaviourList&gt;</code></pre>
+<p>See the <a href="#api-dice">C# dice API</a> to change a single die or choose a different type.</p>
 `
   },
   {

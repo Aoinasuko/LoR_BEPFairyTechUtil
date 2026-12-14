@@ -12,6 +12,8 @@ namespace BEPKeywordSet
 
         internal static void Mark(DiceBehaviour die) => definitions.GetValue(die, _ => Marker);
         internal static bool IsLinked(DiceBehaviour die) => die != null && definitions.TryGetValue(die, out _);
+        internal static void Unmark(DiceBehaviour die) => definitions.Remove(die);
+
         internal static void ClearDefinitions() => definitions = new ConditionalWeakTable<DiceBehaviour, object>();
 
         [HarmonyPatch(typeof(DiceBehaviour), nameof(DiceBehaviour.Copy))]

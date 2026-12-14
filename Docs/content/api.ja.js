@@ -60,6 +60,14 @@ window.BEPDocs["api-ja"] = [
         &amp;&amp; heads;
 }</code></pre>
 <p><code>MarkNonStandardDie(LOR_DiceSystem.DiceBehaviour definition)</code> は独自ダイスの定義を特殊ダイスとして登録します。以降、ゲームがこの定義をコピーしても引き継がれます。<code>IsNonStandardDie(BattleDiceBehavior die)</code> は反撃ダイスやUtilが認識する特殊ダイスを含め、戦闘中のダイスを判定します。</p>
+<h3>接待中にダイスの種類を変える</h3>
+<p><code>DiceUtilities.TryChangeDieType</code> は指定したページ1枚のダイスの種類を変更します。接待が終わるまでは引き直しても変更が残り、同じIDの別のページには影響しません。<code>diceIndex</code> は印刷順で最初が <code>0</code>、すべてのダイスを選ぶときは <code>-1</code> です。</p>
+<pre><code>public static bool MakeAllDiceVoid(BattlePlayingCardDataInUnitModel page)
+{
+    return BEPKeywordSet.DiceUtilities.TryChangeDieType(page, -1, BEPKeywordSet.ExtraDieType.Void);
+}</code></pre>
+<p><code>BEPKeywordSet.ExtraDieType</code> には <code>Normal</code>、<code>Retained</code>、<code>Linked</code>、<code>Guaranteed</code>、<code>Subtractive</code>、<code>Coin</code>、<code>Void</code> があります。<code>Coin</code> では <code>coinPower</code>（既定0）で表の補正値を指定し、<code>resonance: true</code> で共鳴コインにできます。</p>
+<p><code>DiceUtilities.IsVoidDie(die)</code> は戦闘中の虚無ダイスを判定します。虚無ダイスは出目が1に固定され、ダイス効果を持てません。的中時に相手のページを変更する例は<a href="#xml-dice">「虚無の爪」のXML</a>を参照してください。</p>
 <h3>共鳴を参照するタイミング</h3>
 <p><code>GetResonance(Faction)</code> とユニットを受け取るオーバーロードは、対象陣営が現在の幕に出した表の回数を返します。<code>TryGetResonanceAtRoll</code> はそのコインを振った直後、<code>TryGetResonanceAtEvent</code> は命中・マッチ時点、<code>TryGetResonanceOnUse</code> はページ使用時の値です。<code>HasResonance*</code> は指定値以上かを判定します。</p>
 <p>装着中のパッシブ、使用中のページ能力、コインのダイス能力に <code>BEPKeywordSet.IResonanceListener.OnResonanceEvent(Resonance_Context context)</code> を実装できます。<code>Resonance_Context</code> と <code>Resonance_Timing</code> はBaseにあるため、ExtraDiceとBaseを参照します。<code>context</code> から <code>Page</code>、<code>Owner</code>、<code>Target</code>、<code>Die</code>、<code>Timing</code>、<code>Resonance</code> を取得できます。ページ使用時はダイスがnullの場合があります。タイミングは <code>OnRoll</code>、<code>OnUse</code>、<code>OnHit</code>、<code>OnClashWin</code>、<code>OnClashLose</code> です。</p>`

@@ -77,7 +77,7 @@ namespace BEPKeywordSet
             Coin_Flip.Bind(slot, slot.img_diceFace, slot.txt_diceRange.font, slot.txt_diceRange, slot.layout_numbers, slot.layout_numberbgs,
                 slot.img_diceFace, slot.img_diceFaceClone, slot.img_diceFaceLinearDodge, slot.img_diceFaceLinearDodgeClone, slot.imgDetailIcon_Center);
 
-        private static void Preview(BattleSimpleActionUI_Dice slot, DiceBehaviour die)
+        internal static void Preview(BattleSimpleActionUI_Dice slot, DiceBehaviour die)
         {
             if (Coin_Die.IsCoin(die)) Simple(slot).Preview(die);
             else slot.GetComponent<Coin_Flip>()?.ResetSlot();
@@ -96,8 +96,10 @@ namespace BEPKeywordSet
                     if (Results.TryGetValue(log[0], out _)) Simple(__instance).Begin(log[0]);
                     else Preview(__instance, log[0].behaviourRawData);
                 }
-                else if (__0 is BattleDiceBehavior live) Preview(__instance, live.behaviourInCard);
-                else if (__0 is BattleDiceBehaviourUI queued) Preview(__instance, queued.behaviourInCard);
+                else if (__0 is BattleDiceBehavior live)
+                    Preview(__instance, DieChange_Presentation.Displayed(live.card?.card, live.Index, live.behaviourInCard));
+                else if (__0 is BattleDiceBehaviourUI queued)
+                    Preview(__instance, DieChange_Presentation.Displayed(queued.cardmodel, queued.Index, queued.behaviourInCard));
                 else __instance.GetComponent<Coin_Flip>()?.ResetSlot();
             }
         }
@@ -160,7 +162,7 @@ namespace BEPKeywordSet
                 flip.ShowOutcome(outcome);
         }
 
-        private static readonly AccessTools.FieldRef<BattleUnitDiceActionUI, List<BattleSimpleActionUI_Dice>> Slots =
+        internal static readonly AccessTools.FieldRef<BattleUnitDiceActionUI, List<BattleSimpleActionUI_Dice>> Slots =
             AccessTools.FieldRefAccess<BattleUnitDiceActionUI, List<BattleSimpleActionUI_Dice>>("_remainDiceList");
 
         private static void StartArea(BattlePlayingCardDataInUnitModel card, bool all)

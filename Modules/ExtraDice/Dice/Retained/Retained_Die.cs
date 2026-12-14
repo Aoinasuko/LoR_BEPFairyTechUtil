@@ -10,6 +10,8 @@ namespace BEPKeywordSet
             new ConditionalWeakTable<DiceBehaviour, object>();
         private static readonly object Marker = new object();
 
+        internal static void Unmark(DiceBehaviour die) => definitions.Remove(die);
+
         internal static void ClearDefinitions() => definitions = new ConditionalWeakTable<DiceBehaviour, object>();
 
         internal static bool IsRetained(DiceBehaviour die) => die != null && definitions.TryGetValue(die, out _);

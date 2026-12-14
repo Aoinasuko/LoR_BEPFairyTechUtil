@@ -50,6 +50,17 @@ Subtract only once against a Block die. In a one-sided attack, use the full roll
         <Image>BEPFTU.ExtraManual/ManualImages/Subtractive.png</Image>
       </Page>
     </Entry>
+    <Entry id="void">
+      <Title><jp>虚無ダイス</jp><en>Void Die</en></Title>
+      <Page>
+        <Text>
+          <jp>白から灰色に変わる虚無ダイスは、威力や出目に補正があっても必ず1を出します。攻撃や守備はそのまま行います。ダイス自体の効果は失われ、パッシブなどで新しい効果を付けることもできません。ページや使用者自身の効果は引き続き発動します。
+ダイスの種類が変わると、一瞬白く光ってから新しい種類の色になります。例えば「虚無の爪」（コスト0、斬撃3～5）が的中すると、相手のページのダイスがすべて虚無ダイスになります。そのページを引き直しても、接待が終わるまで虚無ダイスのままです。</jp>
+          <en>A Void die fades from white to gray and always rolls 1, even with Power or roll modifiers. It still attacks or defends. It loses its die abilities and cannot gain new ones, even from passives. Page and unit effects still trigger.
+When a die changes type, it flashes white before taking on its new color. For example, a hit with Void Claw (0 cost, Slash 3–5) turns every die on the opposing page into a Void die. That copy stays changed for the rest of the reception, even when drawn again.</en>
+        </Text>
+      </Page>
+    </Entry>
     <Entry id="coin">
       <Title><jp>コイン</jp><en>Coin</en></Title>
       <Page>

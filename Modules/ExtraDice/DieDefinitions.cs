@@ -23,6 +23,7 @@ namespace BEPKeywordSet
             Guaranteed_Die.ClearDefinitions();
             Subtractive_Die.ClearDefinitions();
             Coin_Die.ClearDefinitions();
+            Void_Die.ClearDefinitions();
             CardXml.ReadAll(ReadPage);
         }
 
@@ -40,7 +41,7 @@ namespace BEPKeywordSet
         private static void ReadDieDefinitions(XmlElement card, LorId id)
         {
             var list = card["BehaviourList"];
-            if (list?.SelectSingleNode("Behaviour[@Retain='true' or @Linked='true' or @Guaranteed='true' or @Subtract='true' or @Coin]") == null) return;
+            if (list?.SelectSingleNode("Behaviour[@Retain='true' or @Linked='true' or @Guaranteed='true' or @Subtract='true' or @Coin or @Void='true']") == null) return;
             var dice = ItemXmlDataList.instance.GetCardItem(id, errNull: true)?.DiceBehaviourList;
             if (dice == null) return;
             int index = 0;
@@ -48,6 +49,11 @@ namespace BEPKeywordSet
             {
                 if (index >= dice.Count) break;
                 var die = dice[index++];
+                if (element.GetAttribute("Void") == "true")
+                {
+                    Void_Die.Mark(die);
+                    continue;
+                }
                 if (element.GetAttribute("Guaranteed") == "true")
                     Guaranteed_Die.Mark(die);
                 if (element.GetAttribute("Linked") == "true")

@@ -21,7 +21,7 @@ namespace BEPFTU.RuinaDuelPatch
         private enum Mark : byte
         {
             Retained = 1, Linked = 2, Guaranteed = 4, Subtractive = 8,
-            Coin = 16, Resonance = 32, External = 64
+            Coin = 16, Resonance = 32, External = 64, Void = 128
         }
 
         private delegate bool TryPower(DiceBehaviour die, out int power);
@@ -35,7 +35,7 @@ namespace BEPFTU.RuinaDuelPatch
         private static Action popUnit;
         private static ConditionalWeakTable<DiceBehaviour, object> external;
         private static Action<DiceBehaviour> markExternal;
-        private static readonly Mark[] Kinds = { Mark.Retained, Mark.Linked, Mark.Guaranteed, Mark.Subtractive };
+        private static readonly Mark[] Kinds = { Mark.Retained, Mark.Linked, Mark.Guaranteed, Mark.Subtractive, Mark.Void };
         private static readonly Func<DiceBehaviour, bool>[] checks = new Func<DiceBehaviour, bool>[Kinds.Length];
         private static readonly Action<DiceBehaviour>[] setters = new Action<DiceBehaviour>[Kinds.Length];
 
@@ -44,6 +44,13 @@ namespace BEPFTU.RuinaDuelPatch
             for (int i = 0; i < Kinds.Length; i++)
             {
                 string type = "BEPKeywordSet." + Kinds[i] + "_Die";
+                if (Kinds[i] == Mark.Void && Bridge.Type(type) == null)
+                {
+                    // An older ExtraDice can still exchange its existing die types.
+                    checks[i] = _ => false;
+                    setters[i] = _ => throw new InvalidDataException("Void dice require updated ExtraDice.");
+                    continue;
+                }
                 checks[i] = Bridge.Bind<Func<DiceBehaviour, bool>>(type, "Is" + Kinds[i]);
                 setters[i] = Bridge.Bind<Action<DiceBehaviour>>(type, "Mark");
             }
@@ -143,6 +150,8 @@ namespace BEPFTU.RuinaDuelPatch
                     if (external.TryGetValue(die, out _)) flags |= Mark.External;
                     if (tryPower(die, out power))
                         flags |= Mark.Coin | (resonance(die) ? Mark.Resonance : 0);
+                    // Void supersedes any previous marks, including external ones.
+                    if ((flags & Mark.Void) != 0) flags = Mark.Void;
                 }
                 if (writer == null)
                 {
@@ -170,7 +179,7 @@ namespace BEPFTU.RuinaDuelPatch
             {
                 var flags = (Mark)r.ReadByte();
                 if (flags == 0) continue;
-                if (die == null || (byte)flags >= 128 ||
+                if (die == null || ((flags & Mark.Void) != 0 && flags != Mark.Void) ||
                     (flags & (Mark.Coin | Mark.Resonance)) == Mark.Resonance ||
                     ((flags & Mark.Subtractive) != 0 && die.Type != BehaviourType.Atk))
                     throw new InvalidDataException("Invalid ExtraDice marks.");

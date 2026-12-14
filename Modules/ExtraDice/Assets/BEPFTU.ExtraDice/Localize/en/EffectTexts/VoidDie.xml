@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPVoidDie">
+      <Name>Void Die</Name>
+      <Desc>Always rolls 1. Abilities attached to this die do not activate.</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleEffectTextRoot>
+  <effectTextList>
+    <BattleEffectText ID="BEPVoidDie">
+      <Name>虚無ダイス</Name>
+      <Desc>出目が常に1になり、このダイスに付与された効果は発動しない。</Desc>
+    </BattleEffectText>
+  </effectTextList>
+</BattleEffectTextRoot>

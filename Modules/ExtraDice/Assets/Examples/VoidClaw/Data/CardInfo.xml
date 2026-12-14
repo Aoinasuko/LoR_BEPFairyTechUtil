@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DiceCardXmlRoot>
+  <Version>1.1</Version>
+  <Card ID="1">
+    <Name>虚無の爪</Name>
+    <TextId>-1</TextId>
+    <Artwork>VoidClaw.png</Artwork>
+    <Rarity>Rare</Rarity>
+    <Spec Range="Near" Cost="0" Affection="One" EmotionLimit="0" />
+    <BehaviourList>
+      <Behaviour Min="3" Dice="5" Type="Atk" Detail="Slash" Motion="J" MotionDefault="N" EffectRes="" Script="BEPVoidClaw" ActionScript="" Desc="" />
+    </BehaviourList>
+    <Chapter>2</Chapter>
+  </Card>
+</DiceCardXmlRoot>

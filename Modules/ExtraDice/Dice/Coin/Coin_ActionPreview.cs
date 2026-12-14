@@ -14,24 +14,28 @@ namespace BEPKeywordSet
         [ThreadStatic] internal static BattlePlayingCardDataInUnitModel Current;
         [ThreadStatic] private static BattlePlayingCardDataInUnitModel requested;
         private static readonly List<Coin_ActionPreview> Bound = new List<Coin_ActionPreview>();
+        internal static bool HasViews => Bound.Count != 0;
         private BattlePlayingCardDataInUnitModel action;
         private BattleDiceCardUI view;
         private BattleDiceCardUI.Option[] options;
 
-        internal static void Refresh(BattlePlayingCardDataInUnitModel page)
+        internal static void Refresh(BattlePlayingCardDataInUnitModel page, bool includeHand = false)
         {
-            if (Bound.Count != 0) RefreshBoundViews(page);
+            if (Bound.Count != 0) RefreshBoundViews(page, includeHand);
         }
 
-        private static void RefreshBoundViews(BattlePlayingCardDataInUnitModel page)
+        private static void RefreshBoundViews(BattlePlayingCardDataInUnitModel page, bool includeHand)
         {
             var previous = requested;
-            requested = page;
             try
             {
                 foreach (var binding in Bound.ToArray())
-                    if (ReferenceEquals(binding.action, page) && binding.view.isActiveAndEnabled)
-                        binding.view.SetCard(page.card, binding.options);
+                {
+                    if (!binding.view.isActiveAndEnabled || !ReferenceEquals(binding.view.CardModel, page.card)) continue;
+                    if (binding.action != page && !(includeHand && binding.action == null)) continue;
+                    requested = binding.action;
+                    binding.view.SetCard(page.card, binding.options);
+                }
             }
             finally { requested = previous; }
         }
@@ -45,6 +49,7 @@ namespace BEPKeywordSet
             for (int i = 0; i < printed.Count; i++)
             {
                 var die = Coin_PageOverrides.EffectiveDie(Current, i, printed[i]);
+                die = DieChange_Presentation.Displayed(Current.card, i, die);
                 if (ReferenceEquals(die, printed[i])) continue;
                 if (ReferenceEquals(display, printed)) display = new List<DiceBehaviour>(printed);
                 display[i] = die;
@@ -85,18 +90,13 @@ namespace BEPKeywordSet
             private static void Postfix(BattleDiceCardUI __instance, BattleDiceCardModel cardModel, BattleDiceCardUI.Option[] options)
             {
                 var binding = __instance.GetComponent<Coin_ActionPreview>();
-                if (Current == null || !ReferenceEquals(Current.card, cardModel))
+                if (binding == null) binding = __instance.gameObject.AddComponent<Coin_ActionPreview>();
+                if (binding.view == null)
                 {
-                    if (binding != null) binding.action = null;
-                    return;
-                }
-                if (binding == null)
-                {
-                    binding = __instance.gameObject.AddComponent<Coin_ActionPreview>();
                     binding.view = __instance;
                     Bound.Add(binding);
                 }
-                binding.action = Current;
+                binding.action = ReferenceEquals(Current?.card, cardModel) ? Current : null;
                 binding.options = options;
             }
 

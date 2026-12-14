@@ -42,6 +42,7 @@ internal static class ExplorationChecks
             CheckBossBattles();
             CheckTransfers();
             CheckInventory(harmony);
+            ExplorationFloorChecks.Run(harmony);
         }
         finally { harmony.UnpatchSelf(); }
         Console.WriteLine("PASS exploration tables, 750 page and 300 die effects, weights, rarity gates, paired effects, Incineration, Singleton, Recollection, unique effects, 7 danger levels, native Speed passives, equipped ranges, boss cycles, copy limits, budgets, transfers, independent saves, PP and capacities.");

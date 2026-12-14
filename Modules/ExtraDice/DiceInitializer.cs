@@ -3,6 +3,8 @@ using System.IO;
 using HarmonyLib;
 using LOR_DiceSystem;
 using BEPFTU.Base;
+using DeviceOfHermes.Resource;
+using LOR_XML;
 
 namespace BEPKeywordSet
 {
@@ -15,9 +17,22 @@ namespace BEPKeywordSet
             RegisterHooks();
             DieDefinitions.Reload();
             EffectResources.Register("ExtraDice");
+            TextModel.OnLoadLocalize += LoadAbilityText;
+            LoadAbilityText(TextDataModel.CurrentLanguage);
             if (GlobalGameManager.Instance != null)
                 GlobalGameManager.Instance.StartCoroutine(Keyword_EffectSound.Resonance.Load(Path.Combine(ModPaths.ModRoot, "Resource", "Sounds")));
             new Harmony(patchId).PatchAll(typeof(DiceInitializer).Assembly);
+        }
+
+        private static void LoadAbilityText(string language)
+        {
+            TextModel.SetBattleCardAbilityDesc(new BattleCardAbilityDesc
+            {
+                id = "BEPVoidClaw",
+                desc = new List<string> { language == "jp"
+                    ? "[的中] 相手のページのダイスを全て、この接待の間虚無ダイスに変える"
+                    : "[On Hit] Turn all dice on the opposing page into Void dice for the rest of this reception." }
+            }, replace: true);
         }
 
         internal static void RegisterHooks()
@@ -34,6 +49,8 @@ namespace BEPKeywordSet
             {
                 var id = card.id;
                 var displayDice = Coin_ActionPreview.DisplayDice(card, card.DiceBehaviourList);
+                if (displayDice.Exists(Void_Die.IsVoid) && !__result.Contains("BEPVoidDie"))
+                    __result.Add("BEPVoidDie");
                 if (Coin_BasePowerDescription.TryGet(id, out _) && !__result.Contains("BEPBasePower"))
                     __result.Add("BEPBasePower");
                 if (card.DiceBehaviourList.Exists(Linked_Die.IsLinked) && !__result.Contains("BEPLinkedDie"))

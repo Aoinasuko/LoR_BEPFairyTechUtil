@@ -47,6 +47,8 @@ internal static class Program
         AnimationChecks.Run();
         StoryChecks.Run(package);
         SparringChecks.Run(package);
+        // Install exploration's script patches before the first native die queue is built.
         ExplorationChecks.Run(package);
+        ExtraDiceChecks.Run();
     }
 }

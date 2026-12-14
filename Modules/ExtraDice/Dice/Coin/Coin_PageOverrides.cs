@@ -55,10 +55,24 @@ namespace BEPKeywordSet
         private static readonly ConditionalWeakTable<BattleDiceBehavior, Play> CounterOrigins =
             new ConditionalWeakTable<BattleDiceBehavior, Play>();
 
+        internal static BattlePlayingCardDataInUnitModel SourcePage(BattleDiceBehavior die) =>
+            die != null && CounterOrigins.TryGetValue(die, out var source) ? source.Page : die?.card;
+
+        internal static void ClearConversions(BattlePlayingCardDataInUnitModel page, int index, List<BattleDiceBehavior> live)
+        {
+            if (!Pages.TryGetValue(page, out var state)) return;
+            if (index == -1) state.Coins?.Clear();
+            else state.Coins?.Remove(index);
+            if (state.Counters != null)
+                foreach (var counter in state.Counters)
+                    if (!live.Contains(counter)) live.Add(counter);
+        }
+
         internal static bool TryConvert(BattlePlayingCardDataInUnitModel page, int index, int power, bool resonance)
         {
             var printed = page?.card?.GetBehaviourList();
-            if (page == null || page.isDestroyed || printed == null || index < 0 || index >= printed.Count || printed[index] == null)
+            if (page == null || page.isDestroyed || printed == null || index < 0 || index >= printed.Count ||
+                printed[index] == null || Void_Die.IsVoid(printed[index]))
                 return false;
             var state = Pages.GetOrCreateValue(page);
             if (state.Coins == null) state.Coins = new Dictionary<int, Conversion>();
@@ -71,7 +85,10 @@ namespace BEPKeywordSet
             // A counter may already be in its owner's separate keep queue.
             var counter = state.Counters?.Find(d => d.Index == index);
             if (counter != die) changed |= rule.Apply(counter);
-            if (changed) Coin_ActionPreview.Refresh(page);
+            if (changed) DieChange_Presentation.Play(page, index, new List<DiceBehaviour>(printed)
+            {
+                [index] = EffectiveDie(page, index, printed[index])
+            });
             return true;
         }
 

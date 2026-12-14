@@ -32,13 +32,26 @@ namespace BEPFTU.PageExplorationBattle
             }
         }
 
-        // Generated books have a private package ID but use native character
-        // appearances. Skip the second, Workshop-only skin lookup for those books.
+        // Both the portrait and the battle renderer ask for the starter's
+        // package. Resolve just its custom skin under the floor mod's ID.
+        [HarmonyPatch(typeof(CustomizingBookSkinLoader), nameof(CustomizingBookSkinLoader.GetWorkshopBookSkinData),
+            typeof(string), typeof(string))]
+        private static class StarterAppearance
+        {
+            private static void Prefix(ref string id, string name)
+            {
+                if (id == ExplorationGenerator.PackageId && name != null && Exploration.Active &&
+                    Exploration.Session != null && Exploration.Session.SkinSources.TryGetValue(name, out var source))
+                    id = source;
+            }
+        }
+
+        // Generated pages with a native appearance need no Workshop lookup.
         [HarmonyPatch(typeof(SdCharacterUtil), nameof(SdCharacterUtil.CreateSkin))]
         private static class NativeAppearance
         {
             private static bool UsesWorkshopSkin(BookModel book) =>
-                book.IsWorkshop && !LibrarySession.IsGenerated(book.BookId);
+                book.IsWorkshop && (!LibrarySession.IsGenerated(book.BookId) || book.ClassInfo.skinType == "Custom");
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions) =>
                 instructions.MethodReplacer(AccessTools.PropertyGetter(typeof(BookModel), nameof(BookModel.IsWorkshop)),
@@ -87,6 +100,36 @@ namespace BEPFTU.PageExplorationBattle
             {
                 if (Exploration.Active) __instance.SetOpenedUnitCount(5);
             }
+        }
+
+        // A custom floor can lock its patron's campaign key page via a postfix.
+        // In exploration that patron has a regular, editable starter instead.
+        [HarmonyPatch(typeof(UnitDataModel), nameof(UnitDataModel.IsChangeItemLock))]
+        private static class PatronEquipment
+        {
+            [HarmonyPriority(Priority.Last)]
+            private static void Postfix(UnitDataModel __instance, ref bool __result)
+            {
+                if (Exploration.Active && __instance.isSephirah &&
+                    LibrarySession.IsGenerated(__instance.defaultBook?.BookId) &&
+                    !System.Enum.IsDefined(typeof(SephirahType), __instance.OwnerSephirah))
+                    __result = __instance.forceItemChangeLock;
+            }
+        }
+
+        // Floor mods can start a story and consume a one-time unlock in their
+        // own prefix, even when the original CheckOpenFloor is skipped.
+        [HarmonyPatch(typeof(UIFloorPanel), nameof(UIFloorPanel.OnOpen))]
+        private static class CampaignFloorUnlock
+        {
+            private static void CheckCampaignFloor(UIFloorPanel panel)
+            {
+                if (!Exploration.Active) panel.CheckOpenFloor();
+            }
+
+            private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions) =>
+                instructions.MethodReplacer(AccessTools.Method(typeof(UIFloorPanel), nameof(UIFloorPanel.CheckOpenFloor)),
+                    AccessTools.Method(typeof(CampaignFloorUnlock), nameof(CheckCampaignFloor)));
         }
 
         // Late campaign equipment locks and floor quests belong to the main library.

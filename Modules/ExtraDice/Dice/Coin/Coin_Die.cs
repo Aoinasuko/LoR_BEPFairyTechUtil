@@ -15,6 +15,8 @@ namespace BEPKeywordSet
         private static ConditionalWeakTable<DiceBehaviour, Definition> definitions =
             new ConditionalWeakTable<DiceBehaviour, Definition>();
 
+        internal static void Unmark(DiceBehaviour die) => definitions.Remove(die);
+
         internal static void ClearDefinitions() => definitions = new ConditionalWeakTable<DiceBehaviour, Definition>();
 
         internal static void Mark(DiceBehaviour die, int power) => SetDefinition(die, power, false);

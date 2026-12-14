@@ -60,6 +60,14 @@ window.BEPDocs["api-en"] = [
         &amp;&amp; heads;
 }</code></pre>
 <p><code>MarkNonStandardDie(LOR_DiceSystem.DiceBehaviour definition)</code> marks a custom definition and its future native copies. <code>IsNonStandardDie(BattleDiceBehavior die)</code> checks a live die, including counter dice and the special types recognized by Util.</p>
+<h3>Change die types during a reception</h3>
+<p><code>DiceUtilities.TryChangeDieType</code> changes the dice on one copy of a page for the rest of the reception. The change persists when you draw that copy again. Other pages with the same ID are unaffected. Pass <code>0</code> for the first printed die or <code>-1</code> for all dice.</p>
+<pre><code>public static bool MakeAllDiceVoid(BattlePlayingCardDataInUnitModel page)
+{
+    return BEPKeywordSet.DiceUtilities.TryChangeDieType(page, -1, BEPKeywordSet.ExtraDieType.Void);
+}</code></pre>
+<p><code>BEPKeywordSet.ExtraDieType</code> accepts <code>Normal</code>, <code>Retained</code>, <code>Linked</code>, <code>Guaranteed</code>, <code>Subtractive</code>, <code>Coin</code> and <code>Void</code>. For <code>Coin</code>, set <code>coinPower</code> to the modifier on heads (default 0) and pass <code>resonance: true</code> for a Resonance Coin.</p>
+<p><code>DiceUtilities.IsVoidDie(die)</code> identifies a live Void die. It always rolls 1 and cannot carry die abilities. See the <a href="#xml-dice">Void Claw XML example</a> to change the opposing page on hit.</p>
 <h3>Choose the timing for a Resonance effect</h3>
 <p><code>GetResonance(Faction)</code> and the owner overload read that side’s heads in the current Scene. <code>TryGetResonanceAtRoll</code> returns the value immediately after this coin’s roll. <code>TryGetResonanceAtEvent</code> reads the current value for a live coin at hit/clash time. <code>TryGetResonanceOnUse</code> reads the value when a page is used. <code>HasResonance*</code> tests an inclusive threshold.</p>
 <p>Implement <code>BEPKeywordSet.IResonanceListener.OnResonanceEvent(Resonance_Context context)</code> on an equipped passive, a playing page’s ability, or a coin die’s ability. Reference Base as well as ExtraDice for <code>Resonance_Context</code> and <code>Resonance_Timing</code>. The context exposes <code>Page</code>, <code>Owner</code>, <code>Target</code>, <code>Die</code>, <code>Timing</code> and <code>Resonance</code>. A page-use event can have no die. Its timings are <code>OnRoll</code>, <code>OnUse</code>, <code>OnHit</code>, <code>OnClashWin</code> and <code>OnClashLose</code>.</p>`

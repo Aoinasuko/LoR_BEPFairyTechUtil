@@ -52,6 +52,26 @@ namespace BEPFTU.RuinaDuelPatch
             throw new Exception("Accepted malformed ExtraDice data.");
         }
 
+        private static void CheckVoid()
+        {
+            const string type = "BEPKeywordSet.Void_Die";
+            var page = Page();
+            Bridge.Bind<Action<DiceBehaviour>>(type, "Mark")(page.DiceBehaviourList[1]);
+            Bridge.Bind<Action<DiceBehaviour>>("BEPKeywordSet.DiceUtilities", "MarkNonStandardDie")(page.DiceBehaviourList[1]);
+            var data = Write(page);
+            var copy = Read(data);
+            if (data.Length != 10 || data[7] != 128 ||
+                !Bridge.Bind<Func<DiceBehaviour, bool>>(type, "IsVoid")(copy.DiceBehaviourList[1]) ||
+                !Write(copy).SequenceEqual(data) || Signature(copy) == "plain" || Signature(copy) != Signature(page))
+                throw new Exception("Void die did not round-trip as a standalone mark.");
+            for (int bit = 1; bit < 128; bit <<= 1)
+            {
+                data[7] = (byte)(128 | bit);
+                // Supply a zero Coin power so a missing payload cannot cause the rejection.
+                Reject(bit == 16 ? data.Concat(new byte[4]).ToArray() : data);
+            }
+        }
+
         private static bool OfflineHost(BattleUnitModel u, ref bool __result)
         {
             __result = u.faction == Faction.Enemy;
@@ -182,6 +202,7 @@ namespace BEPFTU.RuinaDuelPatch
         internal static void Run()
         {
             ExtendedDice.Bind();
+            CheckVoid();
             var source = Page();
             if (Write(source).Length != 0 || Signature(source) != "plain")
                 throw new Exception("Unexpected metadata on a standard page.");
