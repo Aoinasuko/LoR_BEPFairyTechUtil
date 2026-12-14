@@ -3,9 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Runtime.Serialization;
 using BEPKeywordSet;
 using HarmonyLib;
 using LOR_DiceSystem;
+using UnityEngine;
+using UnityEngine.UI;
 
 internal static class ExtraDiceChecks
 {
@@ -30,9 +33,66 @@ internal static class ExtraDiceChecks
             harmony.Patch(AccessTools.Method(typeof(DiceStatCalculator), nameof(DiceStatCalculator.MakeDiceResult)),
                 prefix: new HarmonyMethod(typeof(ExtraDiceChecks), nameof(Roll)));
             CheckVoid();
+            CheckPageIcons(harmony);
         }
         finally { harmony.UnpatchSelf(); }
         Console.WriteLine("PASS Void dice, roll modifiers, die ability suppression and per-copy conversion.");
+    }
+
+    // The desktop CLR can exercise the actual color binding without a Unity canvas.
+    private sealed class Icon : Image
+    {
+        public override Color color { get; set; }
+    }
+
+    private static readonly List<DiceBehaviour> boundDice = new List<DiceBehaviour>();
+    private static void RecordIcon(Image image, DiceBehaviour die, Graphic range) => boundDice.Add(die);
+    private static IEnumerable<CodeInstruction> SkipDrawing(IEnumerable<CodeInstruction> source) =>
+        source.MethodReplacer(AccessTools.Method(typeof(DiceUtilities).Assembly.GetType("BEPKeywordSet.Retained_DiePresentation"), "SetIcon"),
+            AccessTools.Method(typeof(ExtraDiceChecks), nameof(RecordIcon)));
+
+    private static void CheckPageIcons(Harmony harmony)
+    {
+        var assembly = typeof(DiceUtilities).Assembly;
+        var presentation = assembly.GetType("BEPKeywordSet.Retained_DiePresentation", true);
+        var bind = AccessTools.Method(presentation, "SetIcons");
+        harmony.Patch(bind, transpiler: new HarmonyMethod(typeof(ExtraDiceChecks), nameof(SkipDrawing)));
+        var first = new DiceBehaviour();
+        var second = new DiceBehaviour();
+        var icons = new Image[3];
+        foreach (var dice in new[] { new List<DiceBehaviour> { first, second }, new List<DiceBehaviour> { first }, null })
+        {
+            boundDice.Clear();
+            bind.Invoke(null, new object[] { icons, dice });
+            Program.Require(boundDice.Count == icons.Length &&
+                boundDice[0] == dice?.FirstOrDefault() && boundDice[1] == dice?.ElementAtOrDefault(1) && boundDice[2] == null,
+                "An empty or shorter page left a previous die on a hidden icon.");
+        }
+
+        var type = assembly.GetType("BEPKeywordSet.PageDieTint", true);
+        var apply = AccessTools.Method(type, "Apply");
+        var restore = AccessTools.Method(type, "Restore");
+        var source = FormatterServices.GetUninitializedObject(type);
+        var icon = (Icon)FormatterServices.GetUninitializedObject(typeof(Icon));
+        var original = new Color(.85f, .9f, .95f, .6f);
+        icon.color = original;
+        apply.Invoke(source, new object[] { icon, Color.green });
+
+        // Instantiate copies serialized fields and the Image color, but no external table entries.
+        var copy = FormatterServices.GetUninitializedObject(type);
+        foreach (var field in AccessTools.GetDeclaredFields(type).Where(f => f.IsDefined(typeof(SerializeField), false)))
+            field.SetValue(copy, field.GetValue(source));
+        var clonedIcon = (Icon)FormatterServices.GetUninitializedObject(typeof(Icon));
+        clonedIcon.color = icon.color;
+        restore.Invoke(copy, new object[] { clonedIcon });
+        Program.Require(clonedIcon.color == original && icon.color == new Color(0, 1, 0, .6f),
+            "A cloned page inherited a tint or reset the source page.");
+        apply.Invoke(source, new object[] { icon, Color.yellow });
+        icon.color = new Color(1, 1, 0, .4f);
+        restore.Invoke(source, new object[] { icon });
+        original.a = .4f;
+        Program.Require(icon.color == original, "Changing special dice lost the original icon color or current alpha.");
+        Console.WriteLine("PASS cloned, reused and hidden page die icons.");
     }
 
     private static IEnumerable<CodeInstruction> SkipAnimation(IEnumerable<CodeInstruction> source) =>

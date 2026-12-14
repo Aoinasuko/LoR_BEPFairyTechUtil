@@ -34,23 +34,23 @@ namespace BEPKeywordSet
             return Retained_Die.IsRetained(die) ? Green : null;
         }
 
-        private sealed class IconTint
+        private sealed class VoidGlyph
         {
             internal Color Original;
             internal Sprite NativeGlyph, Mask;
         }
 
-        private static readonly ConditionalWeakTable<Image, IconTint> TintedIcons =
-            new ConditionalWeakTable<Image, IconTint>();
+        private static readonly ConditionalWeakTable<Image, VoidGlyph> VoidGlyphs =
+            new ConditionalWeakTable<Image, VoidGlyph>();
 
         private static void SetIcon(Image icon, DiceBehaviour die, Graphic range = null)
         {
             if (icon == null) return;
-            var palette = Colors(die);
+            var palette = die == null ? null : Colors(die);
             Guaranteed_Sparkles.Bind(icon, palette == Gold);
+            var tint = icon.GetComponent<PageDieTint>();
             if (palette != null)
             {
-                var tint = TintedIcons.GetValue(icon, image => new IconTint { Original = image.color });
                 Color color = palette.Face;
                 if (palette != Green)
                 {
@@ -64,22 +64,20 @@ namespace BEPKeywordSet
                     if (detail >= 0 && detail < counterIcons.Count) icon.sprite = counterIcons[detail];
                     color.g = 1f;
                 }
-                color.a = tint.Original.a;
-                icon.color = color;
+                if (tint == null) tint = icon.gameObject.AddComponent<PageDieTint>();
+                tint.Apply(icon, color);
             }
-            else if (TintedIcons.TryGetValue(icon, out var previous))
-            {
-                icon.color = previous.Original;
-                TintedIcons.Remove(icon);
-            }
+            else if (tint != null) tint.Restore(icon);
             Void_Fade.Bind(icon, palette == White)?.Tint(icon, range);
         }
 
         private static void SetIcons(IList<Image> icons, List<DiceBehaviour> dice)
         {
-            if (dice == null || icons == null) return;
-            for (int i = 0; i < Math.Min(icons.Count, dice.Count); i++)
-                SetIcon(icons[i], dice[i]);
+            if (icons == null) return;
+            // A shorter or empty page hides its unused slots without resetting them.
+            int count = dice?.Count ?? 0;
+            for (int i = 0; i < icons.Count; i++)
+                SetIcon(icons[i], i < count ? dice[i] : null);
         }
 
         private static void SetVoidGlyph(Image icon, bool active)
@@ -89,20 +87,20 @@ namespace BEPKeywordSet
             {
                 // The orange/blue halo is baked into the glyph itself. Keep the white strokes
                 // bright and desaturate the surrounding glow before applying the shared fade.
-                var tint = TintedIcons.GetValue(icon, image => new IconTint { Original = image.color });
+                var tint = VoidGlyphs.GetValue(icon, image => new VoidGlyph { Original = image.color });
                 if (icon.sprite == tint.Mask) return;
                 tint.NativeGlyph = icon.sprite;
                 tint.Mask = Subtractive_IconMask.For(icon.sprite, preserveGlyph: true);
                 icon.sprite = tint.Mask;
             }
-            else if (TintedIcons.TryGetValue(icon, out var previous))
+            else if (VoidGlyphs.TryGetValue(icon, out var previous))
             {
                 // A queued conversion can reuse the same image without rebinding its sprite.
                 if (icon.sprite == previous.Mask) icon.sprite = previous.NativeGlyph;
                 var color = previous.Original;
                 color.a = icon.color.a;
                 icon.color = color;
-                TintedIcons.Remove(icon);
+                VoidGlyphs.Remove(icon);
             }
         }
 
