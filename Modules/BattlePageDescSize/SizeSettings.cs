@@ -9,7 +9,7 @@ namespace BEPFTU.BattlePageDescSize
     internal static class SizeSettings
     {
         // Keep the slider and the on-disk value in tenths, independent of locale.
-        internal const int Min = 10, Default = 15, Max = 20;
+        internal const int Min = 10, Default = 10, Max = 20;
         internal static int Tenths { get; private set; } = Default;
         internal static float Scale => Tenths / 10f;
         private static string FilePath => Path.Combine(ModPaths.SaveFolder("BattlePageDescSize"), "Scale.txt");
