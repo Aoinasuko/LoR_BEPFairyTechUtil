@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manual version="1">
+  <Category id="sub-target-select">
+    <Title><jp>サブターゲット選択</jp><en>Sub-target selection</en></Title>
+    <Entry id="choose-dice">
+      <Title><jp>速度ダイスの事前指定</jp><en>Choosing Speed dice</en></Title>
+      <Page>
+        <Text>
+          <jp>広域攻撃（合算・個別）のページを選び、Shiftを押しながらサブターゲットの速度ダイスを左クリックします。1人につき1個選べます。別のダイスで変更、同じダイスでもう一度で解除できます。
+矢印を確認したら、Shiftを離してメインの速度ダイスを左クリックします。メインの相手はサブから外れ、未指定の相手のダイスは通常どおり決まります。</jp>
+          <en>Select a Mass Attack (Summation or Individual). Hold Shift and left-click one Speed die per secondary target. Click another die on the same unit to change it, or the same die again to clear it.
+Check the arrows, release Shift and click the main target’s die. The main target drops out of the secondary list. Unmarked dice are chosen as usual.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>「追加キーワード」が有効なときは［対群 X］でも同じ操作ができます。X人を超えると、最も古い指定から入れ替わります。空きがあれば他の相手が自動で選ばれます。
+セット後は司書の速度ダイスを選ぶか、カーソルを合わせて Tab を押すと、破線で示すサブターゲットが切り替わります。</jp>
+          <en>With Additional Keywords enabled, use the same controls for [Group Combat X]. Choosing more than X opponents replaces the oldest choice first. Remaining places fill automatically.
+After assigning the page, select or hover over the librarian’s Speed die and press Tab to cycle the secondary targets shown by dashed arrows.</en>
+        </Text>
+      </Page>
+    </Entry>
+  </Category>
+</Manual>

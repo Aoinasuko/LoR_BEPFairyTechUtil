@@ -12,7 +12,7 @@ window.BEPDocs["play-en"] = [
 <div><dt>Improve a build</dt><dd><a href="#play-shop">Shop and accessories</a><a href="#play-inscription">Combat page inscription</a><a href="#play-fusion">Key page fusion and attribution</a></dd></div>
 <div><dt>Find a challenge</dt><dd><a href="#play-chain">Inscribed receptions</a><a href="#play-raid">Raid battles</a><a href="#play-receptions">Reception list and storylines</a></dd></div>
 <div><dt>Test a team</dt><dd><a href="#play-formations">Battle formations</a><a href="#play-sparring">Floor Sparring and sharing teams</a></dd></div>
-<div><dt>Learn battle controls</dt><dd><a href="#play-hands">Extra hands</a><a href="#play-dice">Additional dice</a><a href="#play-keywords">Additional keywords</a><a href="#play-ui">Interface and tooltips</a></dd></div>
+<div><dt>Learn battle controls</dt><dd><a href="#play-targets">Sub-target selection</a><a href="#play-hands">Extra hands</a><a href="#play-dice">Additional dice</a><a href="#play-keywords">Additional keywords</a><a href="#play-ui">Interface and tooltips</a></dd></div>
 <div><dt>Revisit a reception</dt><dd><a href="#play-record">Battle recording and screenshots</a></dd></div>
 <div><dt>Create an attack for a mod</dt><dd><a href="#play-animation">Dice attack animation editor</a><a href="#xml-animation">Assign an animation to a die</a></dd></div>
 </dl>
@@ -304,6 +304,19 @@ window.BEPDocs["play-en"] = [
 `
   },
   {
+    id: "play-targets",
+    title: "Sub-target selection",
+    html: `
+<p>After selecting a Mass Attack (Summation or Individual), you can pick secondary Speed dice before choosing your main target. This feature is on by default.</p>
+<ol>
+<li>Hold <kbd>Shift</kbd> and left-click a Speed die on each secondary target. Arrows show your choices. You can mark one die per unit.</li>
+<li>Shift-click another die on the same unit to switch, or the same die again to clear it. Cancelling the page selection clears all marks.</li>
+<li>Release <kbd>Shift</kbd> and click the main target’s die. That unit leaves the secondary list. The page still determines which units it hits, and unmarked dice are chosen as usual.</li>
+</ol>
+<p>With Additional Keywords enabled, you can also use these controls for <a href="#play-keywords">[Group Combat X]</a>. Marking more than X opponents replaces the oldest choice first. Any remaining places fill automatically. After assigning the page, press <kbd>Tab</kbd> to cycle targets.</p>
+`
+  },
+  {
     id: "play-hands",
     title: "Extra hands",
     html: `
@@ -440,6 +453,7 @@ window.BEPDocs["play-en"] = [
 </ul>
 <figure><a href="assets/play/Reminiscence.png"><img src="assets/play/Reminiscence.png" width="710" height="396" loading="lazy" alt="A page with Reminiscence 2 and a Japanese tooltip explaining when it returns."></a><figcaption>The number above the page shows the Scenes remaining. Use <a href="#play-hands">Extra hands</a> to inspect waiting pages.</figcaption></figure>
 <h2>Engage several opponents with Group Combat</h2>
+<p>With <a href="#play-targets">Sub-target selection</a> enabled, hold <kbd>Shift</kbd> and left-click secondary Speed dice before choosing the main target.</p>
 <p>[Group Combat X] targets your main opponent and one Speed die on each of up to X others. Select or hover over your librarian’s assigned Speed die and press <kbd>Tab</kbd> to cycle the secondary targets marked by dashed lines.</p>
 <p>Your librarian rolls each die once before the opponents roll. That result applies to the main target first, then each secondary target. When an opponent runs out of dice, further attacks against them are one-sided.</p>
 <h2>Status effects on dice</h2>

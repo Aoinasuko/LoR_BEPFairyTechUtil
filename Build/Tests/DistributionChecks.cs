@@ -25,6 +25,7 @@ internal static class DistributionChecks
         const string worker = "Features/SimulationBattle/Worker/";
         foreach (var path in new[] { worker + "PrepareWorker.exe", worker + "Cecil-LICENSE.txt", worker + "Mono.Cecil.dll",
             "BEPFTU.ExtraMenu/SimulationBattle/Buttons.xml", "BEPFTU.ExtraManual/SimulationBattle/Manual.xml",
+            "BEPFTU.ExtraManual/SubTargetSelect/Manual.xml",
             "BEPFTU.ExtraMenu/PageExplorationBattle/Buttons.xml", "BEPFTU.ExtraManual/PageExplorationBattle/Manual.xml",
             "BEPFTU.ExtraMenu/DevAnimationEditer/Buttons.xml", "BEPFTU.ExtraManual/DevAnimationEditer/Manual.xml",
             "Features/Record/RecordEncoder.exe", "BEPFTU.ExtraMenu/Record/Buttons.xml", "BEPFTU.ExtraManual/Record/Manual.xml",

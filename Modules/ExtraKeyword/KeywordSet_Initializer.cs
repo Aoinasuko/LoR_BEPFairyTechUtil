@@ -32,6 +32,8 @@ namespace BEPKeywordSet
 
         internal static void RegisterHooks()
         {
+            BattleFeatureHooks.GroupTargetLimit = GroupCombat_Targets.PageLimit;
+            BattleFeatureHooks.SetGroupTargets = GroupCombat_Targets.SetTargets;
             BattleFeatureHooks.IsReserved = Incineration_Runtime.IsReserved;
             BattleFeatureHooks.Remaining = (owner, page) =>
                 Keyword_Utilities.TryGetRecollectionRemaining(owner, page, out int turns) ? (int?)turns : null;

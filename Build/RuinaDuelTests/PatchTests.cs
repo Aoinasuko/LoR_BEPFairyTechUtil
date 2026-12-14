@@ -49,7 +49,8 @@ namespace BEPFTU.RuinaDuelPatch
             var copy = Bridge.Bind<Func<byte[], List<SaveData>>>(Codec, "DecodeUnits")(bytes).Single();
             var metadata = copy.GetData("bep.fairytechutil.ruinaduelpatch.v1");
             if (metadata == null || metadata.GetString("features") != Composition.Features ||
-                !Composition.Features.Split(',').Contains("PageAppend"))
+                !Composition.Features.Split(',').Contains("PageAppend") ||
+                !Composition.Features.Split(',').Contains("SubTargetSelect"))
                 throw new Exception("Missing integrated duel metadata or active features.");
             // A standalone CLR process has no Unity frame clock or Steam lobby.
             AccessTools.Field(typeof(Composition), "isHost").SetValue(null, (Func<bool>)(() => true));

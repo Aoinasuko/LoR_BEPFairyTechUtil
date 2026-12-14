@@ -7,6 +7,8 @@ using System.Runtime.Serialization;
 using HarmonyLib;
 using LOR_DiceSystem;
 using Steamworks;
+using Play = BattlePlayingCardDataInUnitModel;
+using Target = BattlePlayingCardDataInUnitModel.SubTarget;
 
 namespace BEPFTU.RuinaDuelPatch
 {
@@ -116,8 +118,7 @@ namespace BEPFTU.RuinaDuelPatch
             }
         }
 
-        // Exercise the real RuinaDuel dispatcher and parking queue. The only
-        // callbacks replaced here are the final in-game burn and flip effects.
+        // Exercise the real RuinaDuel dispatcher and parking queue.
         internal static void CheckDelivery()
         {
             const string transport = "RuinaDuel.Net.P2PTransport";
@@ -184,6 +185,7 @@ namespace BEPFTU.RuinaDuelPatch
                 pump();
                 if (seen != "flip1burn0" || inHand(owner, hand[0]))
                     throw new Exception("Invalid mirrored hand or replay: " + seen);
+                CheckSelectedTargets(owner, hand[0]);
                 CheckCoin(owner);
             }
             finally
@@ -196,6 +198,101 @@ namespace BEPFTU.RuinaDuelPatch
                 round.SetValue(null, 0);
                 stage.SetValue(null, saved);
                 UnityEngine.Debug.unityLogger.logEnabled = logging;
+            }
+        }
+
+        private static void CheckSelectedTargets(BattleUnitModel peer, BattleDiceCardModel card)
+        {
+            BattleUnitModel Unit(Faction side, int index)
+            {
+                var unit = (BattleUnitModel)FormatterServices.GetUninitializedObject(typeof(BattleUnitModel));
+                unit.index = index;
+                unit.faction = side;
+                unit.speedDiceResult = new List<SpeedDice> { new SpeedDice(), new SpeedDice() };
+                unit.cardSlotDetail = new BattlePlayingCardSlotDetail(unit);
+                unit.cardSlotDetail.InitCardSlots(2);
+                unit.bufListDetail = new BattleUnitBufListDetail(unit);
+                unit.passiveDetail = new BattleUnitPassiveDetail(unit);
+                return unit;
+            }
+            var local = Unit(Faction.Player, peer.index);
+            var action = new Play { owner = local, card = card, target = Unit(Faction.Enemy, 2) };
+            local.cardSlotDetail.cardAry[0] = action;
+            // The acting side flips between peers. Unit indices alone are ambiguous.
+            var enemy = new Target { target = Unit(Faction.Enemy, 1), targetSlotOrder = 1 };
+            var ally = new Target { target = Unit(Faction.Player, 1), targetSlotOrder = 1 };
+            action.subTargets.Add(new Target { target = enemy.target });
+            var mirrored = new Play { owner = peer, card = card };
+            var opposite = new Target { target = Unit(Faction.Player, 1) };
+            var same = new Target { target = Unit(Faction.Enemy, 1) };
+            mirrored.subTargets.AddRange(new[] { same, opposite });
+            peer.cardSlotDetail = new BattlePlayingCardSlotDetail(peer);
+            peer.cardSlotDetail.cardAry.Add(mirrored);
+            const string selection = "BEPFTU.SubTargetSelect.Selection";
+            var select = Bridge.Bind<Action<BattleUnitModel, BattleDiceCardModel, BattleUnitModel, int, int>>(selection, "Toggle");
+            var apply = Bridge.Bind<Func<Play, bool>>(selection, "Apply");
+            var clear = Bridge.Bind<Action>(selection, "Clear");
+            var send = AccessTools.Field(typeof(Extended), "send");
+            var targets = AccessTools.Field(typeof(Extended), "targets");
+            var realSend = send.GetValue(null);
+            var realTargets = targets.GetValue(null);
+            var xml = card.XmlData;
+            var range = xml.Spec.Ranged;
+            var sent = new List<byte[]>();
+            void Place(bool accepted) => Extended.AfterPlacement(accepted, Faction.Player, local.index, 0, xml);
+            void Apply(byte[] packet)
+            {
+                using (var r = new BinaryReader(new MemoryStream(packet)))
+                {
+                    r.BaseStream.Position = 19 + BitConverter.ToUInt16(packet, 17);
+                    Extended.ApplyTargets((Extended.Input)packet[4], peer, 0, xml.id, r);
+                }
+            }
+            try
+            {
+                BattleObjectManager.instance.GetList().Add(local);
+                send.SetValue(null, (Func<byte, byte[], bool>)((type, data) => { sent.Add(data); return true; }));
+                targets.SetValue(null, null); // Mass selection must work without ExtraKeyword.
+                xml.Spec.Ranged = CardRange.FarArea;
+                select(local, card, enemy.target, 1, int.MaxValue);
+                if (!apply(action)) throw new Exception("Mass selection was not applied.");
+                Place(false);
+                Place(true);
+                if (sent.Count != 0) throw new Exception("Failed placement leaked a selection.");
+                apply(action);
+                clear();
+                if (sent.Count != 0) throw new Exception("Selection sent before its placement.");
+                Place(true);
+                Place(true);
+                Apply(sent.Single());
+                if (opposite.targetSlotOrder != 1 || same.targetSlotOrder != 0)
+                    throw new Exception("Mass selection changed an unselected ally.");
+                xml.Spec.Ranged = CardRange.FarAreaEach;
+                opposite.targetSlotOrder = 0;
+                same.target.speedDiceResult[1].isControlable = false;
+                var packet = Extended.Encode(Extended.Input.Area, local, 0, xml.id, new[] { enemy, ally });
+                try { Apply(packet); throw new Exception("Invalid mass die accepted."); }
+                catch (InvalidDataException) { }
+                if (opposite.targetSlotOrder != 0) throw new Exception("Partial mass selection accepted.");
+                same.target.speedDiceResult[1].isControlable = true;
+                Apply(packet);
+                if (opposite.targetSlotOrder != 1 || same.targetSlotOrder != 1)
+                    throw new Exception("Mass selection lost a target.");
+                xml.Spec.Ranged = CardRange.Near;
+                var group = new List<Target> { enemy };
+                targets.SetValue(null, (Func<Play, List<Target>>)(_ => group));
+                Extended.AfterSelection(action, true);
+                Place(true);
+                if (sent.Count != 2 || !sent[1].SequenceEqual(Extended.Encode(Extended.Input.Switch, local, 0, xml.id, group)))
+                    throw new Exception("Group selection differs from a Tab switch.");
+            }
+            finally
+            {
+                xml.Spec.Ranged = range;
+                send.SetValue(null, realSend);
+                targets.SetValue(null, realTargets);
+                clear();
+                BattleObjectManager.instance.GetList().Remove(local);
             }
         }
 

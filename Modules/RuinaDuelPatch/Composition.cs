@@ -43,7 +43,7 @@ namespace BEPFTU.RuinaDuelPatch
         internal static void Install(Harmony harmony)
         {
             Features = string.Join(",", new[] { "Base", "PageAppend", "PageExplorationBattle",
-                "Shop", "ExtraKeyword", "ExtraDice", "ExtraHand" }.Where(Base.Features.IsActive));
+                "Shop", "ExtraKeyword", "ExtraDice", "ExtraHand", "SubTargetSelect" }.Where(Base.Features.IsActive));
             normalize = Bridge.Bind<Func<SaveData, List<string>, SaveData>>(Duel, "NormalizeLorIds");
             denormalize = Bridge.Bind<Func<SaveData, SaveData>>(Duel, "DenormalizeLorIds");
             restoreSlots = Bridge.Bind<Action<BookModel, SaveData>>(Duel, "RestorePassiveSlots");

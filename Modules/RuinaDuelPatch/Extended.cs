@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using System.Reflection.Emit;
+using System.Runtime.CompilerServices;
 using System.Text;
 using HarmonyLib;
+using LOR_DiceSystem;
 using Steamworks;
 using UnityEngine;
 using Card = BattleDiceCardModel;
@@ -14,8 +16,8 @@ using Target = BattlePlayingCardDataInUnitModel.SubTarget;
 
 namespace BEPFTU.RuinaDuelPatch
 {
-    // Tab actions do not pass through RuinaDuel's ApplySelectedCardGate. Send
-    // them on the same ordered stream as placements, without spending a die.
+    // Send Tab actions and selected secondary dice on the same ordered stream
+    // as placements, without spending a die.
     internal static class Extended
     {
         internal const byte Message = 0x6B;
@@ -27,7 +29,8 @@ namespace BEPFTU.RuinaDuelPatch
         private const string Burn = "BEPKeywordSet.Incineration_Runtime";
         private const string Group = "BEPKeywordSet.GroupCombat_Targets";
         private const string Hands = "BEPKeywordSet.ExtendedHand_Runtime";
-        internal enum Input : byte { Flip, Incinerate, Switch }
+        private const string Selection = "BEPFTU.SubTargetSelect.Selection";
+        internal enum Input : byte { Flip, Incinerate, Switch, Area }
 
         private static FieldInfo active, battle, testing, round, localCommit, peerCommit;
         private static Func<byte, byte[], bool> send, park;
@@ -37,6 +40,9 @@ namespace BEPFTU.RuinaDuelPatch
         private static Func<List<Card>, Unit, List<Card>> combined;
         private static Func<Play, List<Target>> targets;
         private static Func<Play, List<List<Target>>> options;
+        private static Func<IReadOnlyList<Target>> picks;
+        private static Func<Unit, int, bool> canSelect;
+        private static readonly ConditionalWeakTable<Play, byte[]> pending = new ConditionalWeakTable<Play, byte[]>();
         private static Unit remoteOwner;
         private static Card remoteCard;
 
@@ -52,7 +58,9 @@ namespace BEPFTU.RuinaDuelPatch
                 harmony.Patch(Bridge.Method(Turn, "LocateCard"), transpiler: Patch(nameof(IncludeExtraHands)));
                 harmony.Patch(Bridge.Method(Turn, "FindCardFor"), transpiler: Patch(nameof(IncludeExtraHands)));
             }
-            if (Bridge.Type(Choice) == null) return;
+            bool keywords = Bridge.Type(Choice) != null;
+            bool selection = Bridge.Type(Selection) != null;
+            if (!keywords && !selection) return;
 
             var session = Bridge.Type(Session);
             active = AccessTools.Field(session, "IsActive");
@@ -63,14 +71,27 @@ namespace BEPFTU.RuinaDuelPatch
             testing = AccessTools.Field(Bridge.Type("RuinaDuel.TestMode"), "Enabled");
             send = Bridge.Bind<Func<byte, byte[], bool>>(Transport, "SendGame");
             park = Bridge.Bind<Func<byte, byte[], bool>>(Turn, "ParkIfRoundNotReady");
-            canAct = Bridge.Bind<Func<bool>>(Turn, "CanActNow");
-            busy = Bridge.Bind<Func<bool>>(Burn, "get_IsBusy");
-            targets = Bridge.Bind<Func<Play, List<Target>>>(Group, "GetTargets");
-            options = Bridge.Bind<Func<Play, List<List<Target>>>>(Group, "GetOptions");
             var handlers = (Dictionary<byte, Action<SteamId, byte[]>>)AccessTools.Field(
                 Bridge.Type(Transport), "GameHandlers").GetValue(null);
             if (handlers.ContainsKey(Message)) throw new InvalidOperationException("RuinaDuel message 0x6B already registered.");
 
+            if (keywords) InstallKeywords(harmony);
+            if (selection)
+            {
+                picks = Bridge.Bind<Func<IReadOnlyList<Target>>>(Selection, "get_Picks");
+                canSelect = Bridge.Bind<Func<Unit, int, bool>>(Selection, "CanSelect");
+                harmony.Patch(Bridge.Method(Selection, "Apply"), postfix: Patch(nameof(AfterSelection)));
+                harmony.Patch(Bridge.Method(Turn, "SendPlacement"), postfix: Patch(nameof(AfterPlacement)));
+            }
+            handlers.Add(Message, Receive);
+        }
+
+        private static void InstallKeywords(Harmony harmony)
+        {
+            canAct = Bridge.Bind<Func<bool>>(Turn, "CanActNow");
+            busy = Bridge.Bind<Func<bool>>(Burn, "get_IsBusy");
+            targets = Bridge.Bind<Func<Play, List<Target>>>(Group, "GetTargets");
+            options = Bridge.Bind<Func<Play, List<List<Target>>>>(Group, "GetOptions");
             harmony.Patch(Bridge.Method(Choice, "TryFlip"), Patch(nameof(BeforeFlip)), Patch(nameof(AfterAction)));
             harmony.Patch(Bridge.Method(Burn, "TryStart"), Patch(nameof(AllowBurn)));
             harmony.Patch(Bridge.Method(Burn, "TryResolve"), Patch(nameof(BeforeBurn)), Patch(nameof(AfterAction)));
@@ -82,7 +103,6 @@ namespace BEPFTU.RuinaDuelPatch
             harmony.Patch(Bridge.Method("RuinaDuel.Battle.RoundCommitGate", "Prefix"), Patch(nameof(AllowCommit)));
             flip = Bridge.Bind<Func<Card, bool>>(Choice, "TryFlip");
             discard = Bridge.Bind<Func<Unit, Card, bool>>(Burn, "TryDiscard");
-            handlers.Add(Message, Receive);
         }
 
         private static bool Online => (bool)active.GetValue(null) && (bool)battle.GetValue(null) &&
@@ -166,7 +186,36 @@ namespace BEPFTU.RuinaDuelPatch
                 Ship(Encode(Input.Switch, action.owner, action.slotOrder, action.card.GetID(), chosen));
         }
 
-        internal static byte[] Encode(Input kind, Unit owner, int slot, LorId id, List<Target> chosen)
+        private static bool IsArea(Play action)
+        {
+            var range = action.card.GetSpec().Ranged;
+            return range == CardRange.FarArea || range == CardRange.FarAreaEach;
+        }
+
+        // Apply runs inside the click handler, before RuinaDuel ships the placement.
+        // Keep the payload on that exact assignment until the placement succeeds.
+        internal static void AfterSelection(Play action, bool __result)
+        {
+            if (!__result || !Online || action.owner.faction != Faction.Player) return;
+            bool area = IsArea(action);
+            var chosen = area ? picks() : targets?.Invoke(action);
+            if (chosen != null && chosen.Count > 0)
+                pending.Add(action, Encode(area ? Input.Area : Input.Switch, action.owner, action.slotOrder,
+                    action.card.GetID(), chosen));
+        }
+
+        internal static void AfterPlacement(bool __result, Faction srcFaction, int srcIndex, int srcOrder,
+            DiceCardXmlInfo cardDefinition)
+        {
+            if (!Online || srcFaction != Faction.Player || srcOrder < 0) return;
+            var slots = BattleObjectManager.instance.GetUnitWithIndex(srcFaction, srcIndex)?.cardSlotDetail?.cardAry;
+            var action = slots != null && srcOrder < slots.Count ? slots[srcOrder] : null;
+            if (action == null || action.card?.XmlData != cardDefinition || !pending.TryGetValue(action, out var data)) return;
+            pending.Remove(action);
+            if (__result) Ship(data);
+        }
+
+        internal static byte[] Encode(Input kind, Unit owner, int slot, LorId id, IReadOnlyList<Target> chosen)
         {
             using (var stream = new MemoryStream())
             using (var w = new BinaryWriter(stream))
@@ -177,13 +226,15 @@ namespace BEPFTU.RuinaDuelPatch
                 w.Write(slot);
                 w.Write(id.id);
                 var package = Encoding.UTF8.GetBytes(id.packageId ?? "");
-                if (19L + package.Length + 8L * (chosen?.Count ?? 0) > MaxPayload)
+                if (19L + package.Length + (kind == Input.Area ? 9L : 8L) * (chosen?.Count ?? 0) > MaxPayload)
                     throw new InvalidDataException("Oversized keyword action.");
                 w.Write((ushort)package.Length);
                 w.Write(package);
                 if (chosen != null)
                     foreach (var target in chosen)
                     {
+                        // Some mass attacks also hit allies. Both factions reuse unit indices.
+                        if (kind == Input.Area) w.Write(target.target.faction == owner.faction);
                         w.Write(target.target.index);
                         w.Write(target.targetSlotOrder);
                     }
@@ -213,12 +264,13 @@ namespace BEPFTU.RuinaDuelPatch
                 if (size > data.Length - r.BaseStream.Position || owner == null || owner.IsDead() || slot < 0)
                     throw new InvalidDataException("Invalid peer keyword source.");
                 var id = new LorId(Encoding.UTF8.GetString(r.ReadBytes(size)), number);
-                if (kind == Input.Switch)
+                if ((kind == Input.Switch && targets != null) || (kind == Input.Area && canSelect != null))
                 {
-                    ApplyTargets(owner, slot, id, r);
+                    ApplyTargets(kind, owner, slot, id, r);
+                    SingletonBehavior<BattleManagerUI>.Instance?.ui_TargetArrow?.UpdateTargetList();
                     return;
                 }
-                if ((kind != Input.Flip && kind != Input.Incinerate) || r.BaseStream.Position != data.Length ||
+                if (flip == null || (kind != Input.Flip && kind != Input.Incinerate) || r.BaseStream.Position != data.Length ||
                     (!(bool)localCommit.GetValue(null) && canAct()))
                     throw new InvalidDataException("Invalid peer keyword action or turn.");
                 var hand = Hand(owner);
@@ -235,12 +287,17 @@ namespace BEPFTU.RuinaDuelPatch
             }
         }
 
-        private static void ApplyTargets(Unit owner, int slot, LorId id, BinaryReader r)
+        internal static void ApplyTargets(Input kind, Unit owner, int slot, LorId id, BinaryReader r)
         {
             var slots = owner.cardSlotDetail?.cardAry;
             var action = slots != null && slot < slots.Count ? slots[slot] : null;
             if (action?.card == null || action.card.GetID() != id || action.owner != owner)
-                throw new InvalidDataException("Peer group-combat card mismatch.");
+                throw new InvalidDataException("Peer secondary target card mismatch.");
+            if (kind == Input.Area)
+            {
+                ApplyArea(action, r);
+                return;
+            }
             var current = targets(action);
             if (current.Count == 0 || r.BaseStream.Length - r.BaseStream.Position != 8 * current.Count)
                 throw new InvalidDataException("Invalid group-combat target count.");
@@ -258,7 +315,26 @@ namespace BEPFTU.RuinaDuelPatch
             }
             current.Clear();
             current.AddRange(chosen);
-            SingletonBehavior<BattleManagerUI>.Instance?.ui_TargetArrow?.UpdateTargetList();
+        }
+
+        private static void ApplyArea(Play action, BinaryReader r)
+        {
+            long bytes = r.BaseStream.Length - r.BaseStream.Position;
+            if (!IsArea(action) || bytes == 0 || bytes % 9 != 0 || bytes / 9 > action.subTargets.Count)
+                throw new InvalidDataException("Invalid mass attack or target count.");
+            // Validate the whole selection before changing any of the native dice.
+            var chosen = new Dictionary<Target, int>();
+            while (r.BaseStream.Position < r.BaseStream.Length)
+            {
+                bool ally = r.ReadBoolean();
+                int index = r.ReadInt32(), die = r.ReadInt32();
+                var sub = action.subTargets.Find(s => s.target.index == index &&
+                    (s.target.faction == action.owner.faction) == ally);
+                if (sub == null || chosen.ContainsKey(sub) || !canSelect(sub.target, die))
+                    throw new InvalidDataException("Invalid mass attack target.");
+                chosen.Add(sub, die);
+            }
+            foreach (var pair in chosen) pair.Key.targetSlotOrder = pair.Value;
         }
     }
 }

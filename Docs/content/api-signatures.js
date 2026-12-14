@@ -175,6 +175,9 @@
     {"name": "BEPLibraryShop.ExMenuActions", "declaration": "public static class BEPLibraryShop.ExMenuActions", "members": ["public static bool IsAvailable()", "public static void OpenShop()"]},
     {"name": "BEPLibraryShop.LibraryShopXml", "declaration": "public sealed class BEPLibraryShop.LibraryShopXml", "members": ["public string Version", "public XmlElement[] Entries", "public LibraryShopXml()"]}
   ],
+  "SubTargetSelect": [
+    {"name": "BEPFTU.SubTargetSelect.Entry", "declaration": "public sealed class BEPFTU.SubTargetSelect.Entry : ModInitializer", "members": ["public override void OnInitializeMod()", "public Entry()"]}
+  ],
   "UI": [
     {"name": "BEPKeywordSet.UIInitializer", "declaration": "public sealed class BEPKeywordSet.UIInitializer : ModInitializer", "members": ["public override void OnInitializeMod()", "public UIInitializer()"]}
   ]

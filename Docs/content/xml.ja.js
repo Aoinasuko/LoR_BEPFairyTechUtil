@@ -52,7 +52,7 @@ window.BEPDocs["xml-ja"] = [
 <p><code>All</code> を省略すると、自分に作用する効果のみ指定できます。<code>All="true"</code> なら支援は味方全員、弱体化は敵全員が対象です。焼却には <code>Then</code>、<code>Special</code>、<code>Condition</code>、<code>Recollection</code> を併記できません。</p>
 <p>標準の焼却効果は通常効果より必要ポイントが低めです。自分に作用する50種は全レアリティ共通で、全体効果は限定以上に30種、芸術専用に20種あります。</p>
 <h3>ユーザー設定と進行記録</h3>
-<p>全20モジュールのうち、設定画面には19項目が並びます。<a href="#play-record"><code>Record</code></a> と <code>DevAnimationEditer</code> は <code>defaultEnabled="false"</code> で初期状態はオフです。この属性を省くと既定はオンです。旧版の設定に項目がない場合も既定値を使います。</p>
+<p>全21モジュールのうち、設定画面には20項目が並びます。<a href="#play-record"><code>Record</code></a> と <code>DevAnimationEditer</code> は <code>defaultEnabled="false"</code> で初期状態はオフです。この属性を省くと既定はオンです。旧版の設定に項目がない場合も既定値を使います。</p>
 <p>プレイヤーが変更した次回起動時の選択はゲームの保存先 <code>B.E.P Fairy Tech Util/Base/Features.xml</code> に記録されます。機能別のセーブは <code>BattleFormation</code>、<code>PageAppend</code>、<code>PageExplorationBattle</code>、<code>Raid</code>、<code>Shop</code>、<code>Story</code> に保存されます。Windowsの標準の親フォルダは <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code> です。</p>
 `
   },

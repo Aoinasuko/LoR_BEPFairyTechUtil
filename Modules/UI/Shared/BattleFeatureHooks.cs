@@ -12,6 +12,8 @@ namespace BEPKeywordSet
         internal static Func<DiceCardXmlInfo, List<DiceBehaviour>, List<string>> InscribedKeywords;
         internal const string RecollectionId = "bep.keywordset:recollection";
         internal static Func<BattleDiceCardModel, bool> IsReserved = card => false;
+        internal static Func<BattleDiceCardModel, int> GroupTargetLimit = card => 0;
+        internal static Func<BattlePlayingCardDataInUnitModel, List<BattlePlayingCardDataInUnitModel.SubTarget>, bool> SetGroupTargets;
         internal static Func<BattleUnitModel, BattleDiceCardModel, int?> Remaining = (unit, card) => null;
         internal static Action<BattleUnitModel, BattleDiceCardModel, int> Wait;
         internal static Func<LorId, int> WaitTurns = id => 1;

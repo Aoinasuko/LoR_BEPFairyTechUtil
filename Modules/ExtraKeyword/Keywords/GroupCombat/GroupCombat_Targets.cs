@@ -32,13 +32,26 @@ namespace BEPKeywordSet
             return selection.Targets;
         }
 
-        private static int Limit(BattlePlayingCardDataInUnitModel action)
+        private static int Limit(BattlePlayingCardDataInUnitModel action) =>
+            action?.owner == null || action.target == null ? 0 : PageLimit(action.card);
+
+        internal static int PageLimit(BattleDiceCardModel page)
         {
-            if (action?.owner == null || action.target == null) return 0;
-            int count = GroupCombat_Ability.Count(action.card);
+            int count = GroupCombat_Ability.Count(page);
             if (count <= 0) return 0;
-            var spec = action.card.GetSpec();
+            var spec = page.GetSpec();
             return (spec.Ranged == CardRange.Near || spec.Ranged == CardRange.Far) && spec.affection != CardAffection.TeamNear ? count : 0;
+        }
+
+        internal static bool SetTargets(BattlePlayingCardDataInUnitModel action, List<SubTarget> picks)
+        {
+            int limit = Limit(action);
+            if (limit == 0) return false;
+            var selection = Selections.GetOrCreateValue(action);
+            if (selection.Locked) return false;
+            // Reuse Tab's validation and fill any remaining places in the usual order.
+            selection.Targets = Choose(GetOptions(action), picks, limit, advance: false);
+            return selection.Targets.Exists(t => picks.Exists(p => p.target == t.target && p.targetSlotOrder == t.targetSlotOrder));
         }
 
         private static List<List<SubTarget>> GetOptions(BattlePlayingCardDataInUnitModel action)

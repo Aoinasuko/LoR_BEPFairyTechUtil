@@ -11,6 +11,7 @@
   <Feature id="ExtraDice" dll="BEPFTU.ExtraDice.dll" jp="追加ダイス" en="Additional dice"/>
   <Feature id="ExtraKeyword" dll="BEPFTU.ExtraKeyword.dll" jp="追加キーワード" en="Additional keywords"/>
   <Feature id="FixKeywordDesc" dll="BEPFTU.FixKeywordDesc.dll" jp="キーワード説明修正" en="Keyword description fix"/>
+  <Feature id="SubTargetSelect" dll="BEPFTU.SubTargetSelect.dll" jp="サブターゲット選択" en="Sub-target selection"/>
   <Feature id="PageAppend" dll="BEPFTU.PageAppend.dll" jp="ページ追記・合成" en="Page inscription and fusion"/>
   <Feature id="PageAppendReception" dll="BEPFTU.PageAppendReception.dll" requires="PageAppend" jp="ページ合成連戦" en="Inscribed receptions"/>
   <Feature id="Raid" dll="BEPFTU.Raid.dll" jp="レイドバトル" en="Raid battles"/>

@@ -52,7 +52,7 @@ window.BEPDocs["xml-en"] = [
 <p>Omit <code>All</code> for effects on the user only. With <code>All="true"</code>, beneficial effects apply to all allies and debuffs apply to all enemies. Incineration cannot be combined with <code>Then</code>, <code>Special</code>, <code>Condition</code> or <code>Recollection</code>.</p>
 <p>The bundled Incineration effects generally cost fewer points than ordinary effects. All rarities share 50 effects for the user. Of the effects that target all allies or enemies, 30 are available from Limited onward and 20 are exclusive to Objet d’art.</p>
 <h3>Player settings and progress</h3>
-<p>Feature settings lists 19 of the 20 modules. Both <a href="#play-record"><code>Record</code></a> and <code>DevAnimationEditer</code> start disabled with <code>defaultEnabled="false"</code>. Omitting this attribute enables the feature by default. A feature missing from an older selection file also uses its default.</p>
+<p>Feature settings lists 20 of the 21 modules. Both <a href="#play-record"><code>Record</code></a> and <code>DevAnimationEditer</code> start disabled with <code>defaultEnabled="false"</code>. Omitting this attribute enables the feature by default. A feature missing from an older selection file also uses its default.</p>
 <p>The player’s selection for the next launch is stored in <code>B.E.P Fairy Tech Util/Base/Features.xml</code> under the game’s save directory. Feature saves use <code>BattleFormation</code>, <code>PageAppend</code>, <code>PageExplorationBattle</code>, <code>Raid</code>, <code>Shop</code> and <code>Story</code>. The default Windows parent directory is <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code>.</p>
 `
   },

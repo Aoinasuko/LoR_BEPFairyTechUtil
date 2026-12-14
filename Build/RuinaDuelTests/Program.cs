@@ -9,7 +9,7 @@ namespace BEPFTU.RuinaDuelPatch
     internal static class Program
     {
         private static readonly string[] Features = { "Base", "PageAppend", "Shop", "ExtraDice", "ExtraKeyword",
-            "ExtraHand", "PageExplorationBattle" };
+            "ExtraHand", "PageExplorationBattle", "SubTargetSelect" };
 
         private static int Main(string[] args)
         {

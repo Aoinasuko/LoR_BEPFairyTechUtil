@@ -12,7 +12,7 @@ window.BEPDocs["play-ja"] = [
 <div><dt>司書を強化する</dt><dd><a href="#play-shop">ショップと装備品</a><a href="#play-inscription">バトルページの追記</a><a href="#play-fusion">コアページ合成と帰属</a></dd></div>
 <div><dt>別の接待に挑む</dt><dd><a href="#play-chain">ページ合成連戦</a><a href="#play-raid">レイドバトル</a><a href="#play-receptions">接待一覧とストーリーライン</a></dd></div>
 <div><dt>編成を試す</dt><dd><a href="#play-formations">戦闘構成保存</a><a href="#play-sparring">模擬戦と編成の共有</a></dd></div>
-<div><dt>戦闘中の操作を調べる</dt><dd><a href="#play-hands">追加手札</a><a href="#play-dice">追加ダイス</a><a href="#play-keywords">追加キーワード</a><a href="#play-ui">UI拡張とキーワード説明</a></dd></div>
+<div><dt>戦闘中の操作を調べる</dt><dd><a href="#play-targets">サブターゲット選択</a><a href="#play-hands">追加手札</a><a href="#play-dice">追加ダイス</a><a href="#play-keywords">追加キーワード</a><a href="#play-ui">UI拡張とキーワード説明</a></dd></div>
 <div><dt>接待を見返す</dt><dd><a href="#play-record">戦闘録画とスクリーンショット</a></dd></div>
 <div><dt>MODの演出を作る</dt><dd><a href="#play-animation">ダイス攻撃アニメーション編集</a><a href="#xml-animation">バトルページへの設定</a></dd></div>
 </dl>
@@ -304,6 +304,19 @@ window.BEPDocs["play-ja"] = [
 `
   },
   {
+    id: "play-targets",
+    title: "サブターゲット選択",
+    html: `
+<p>広域攻撃（合算・個別）のページを選んだら、メインの相手を決める前に、他の相手のどの速度ダイスを狙うか指定できます。初期設定はオンです。</p>
+<ol>
+<li><kbd>Shift</kbd> を押しながら、狙う速度ダイスを左クリックします。矢印が付いたダイスが事前指定されています。1人につき1個ずつ指定できます。</li>
+<li>同じ相手の別のダイスを <kbd>Shift</kbd>＋左クリックすると変更、同じダイスなら解除できます。ページ選択を取り消すと指定も消えます。</li>
+<li><kbd>Shift</kbd> を離してメインの速度ダイスを左クリックします。メインに選んだ相手はサブから外れます。攻撃が当たる相手と、未指定の相手のダイスは通常どおり決まります。</li>
+</ol>
+<p>「追加キーワード」が有効なら<a href="#play-keywords">［対群 X］</a>でも使えます。X人を超えると古い指定から入れ替わり、空きは自動で埋まります。セット後は <kbd>Tab</kbd> で切り替えられます。</p>
+`
+  },
+  {
     id: "play-hands",
     title: "追加手札",
     html: `
@@ -440,6 +453,7 @@ window.BEPDocs["play-ja"] = [
 </ul>
 <figure><a href="assets/play/Reminiscence.png"><img src="assets/play/Reminiscence.png" width="710" height="396" loading="lazy" alt="追憶2のバトルページと、手札に戻るタイミングの説明"></a><figcaption>ページの上の数字が残り幕数です。待機中のページは<a href="#play-hands">追加手札</a>から確認できます。</figcaption></figure>
 <h2>対群で複数の相手を狙う</h2>
+<p><a href="#play-targets">サブターゲット選択</a>が有効なら、メインを決める前に <kbd>Shift</kbd>＋左クリックで相手の速度ダイスを指定できます。</p>
 <p>［対群 X］はメインの相手に加え、最大X人の別の相手の速度ダイスを1個ずつ狙えます。ページをセットした司書の速度ダイスを選ぶか、そこにカーソルを合わせて <kbd>Tab</kbd> を押すと、破線で示すサブターゲットが切り替わります。</p>
 <p>使用者は各ダイスを先に1回だけ振り、同じ出目でメイン、サブの順に判定します。相手のダイスが尽きると、その相手への残りの攻撃は一方攻撃になります。</p>
 <h2>速度ダイスと出目に関わる状態</h2>
