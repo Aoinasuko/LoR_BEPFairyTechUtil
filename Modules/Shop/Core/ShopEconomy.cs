@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Reflection;
+using BEPFTU.Base;
 using HarmonyLib;
 using LOR_DiceSystem;
 using UnityEngine;
@@ -70,6 +71,7 @@ namespace BEPLibraryShop
             internal BulkSaleQuote Quote;
             internal readonly ShopState State;
             internal readonly Dictionary<LorId, int> CardChanges, BookPurchases;
+            internal readonly HashSet<LorId> Symbols;
 
             internal TradeSession(TradeSession source = null)
             {
@@ -78,6 +80,7 @@ namespace BEPLibraryShop
                 Dirty = source != null && source.Dirty;
                 CardChanges = source == null ? new Dictionary<LorId, int>() : new Dictionary<LorId, int>(source.CardChanges);
                 BookPurchases = source == null ? new Dictionary<LorId, int>() : new Dictionary<LorId, int>(source.BookPurchases);
+                Symbols = source == null ? new HashSet<LorId>() : new HashSet<LorId>(source.Symbols);
             }
 
             internal void Add(ShopKind kind, LorId id, int unitPrice, int amount)
@@ -97,6 +100,10 @@ namespace BEPLibraryShop
                         break;
                     case ShopKind.KeyPage:
                         AddChange(BookPurchases, id, amount);
+                        break;
+                    case ShopKind.BattleSymbol:
+                        if (amount != 1 || !Symbols.Add(id))
+                            throw new InvalidOperationException("Invalid battle symbol purchase.");
                         break;
                 }
                 State.Points = points;
@@ -171,10 +178,11 @@ namespace BEPLibraryShop
             return (int)Math.Max(0L, Math.Min(int.MaxValue, (long)nativeCount + pending));
         }
 
-        internal static IEnumerable<ShopItem> ForSale()
+        internal static IEnumerable<ShopItem> ForSale(bool symbols)
         {
             foreach (var offer in ShopCatalog.Products)
             {
+                if ((offer.Kind == ShopKind.BattleSymbol) != symbols) continue;
                 var item = Resolve(offer);
                 if (item != null) yield return item;
             }
@@ -195,6 +203,13 @@ namespace BEPLibraryShop
                     item.Book = Singleton<BookXmlList>.Instance.GetData(offer.Id);
                     if (!Tradable(item.Book)) return null;
                     item.Count = ProjectedCount(Books.GetBookCount(offer.Id), OpenTrade?.BookPurchases, offer.Id);
+                    break;
+                case ShopKind.BattleSymbol:
+                    // Resolve at display time because the optional symbol module can load after Shop.
+                    item.Symbol = BattleSymbolServices.Resolve?.Invoke(offer.Id);
+                    if (item.Symbol == null) return null;
+                    item.Count = OpenTrade?.Symbols.Contains(offer.Id) == true ||
+                        BattleSymbolServices.IsUnlocked?.Invoke(offer.Id) == true ? 1 : 0;
                     break;
                 default:
                     item.Accessory = ShopCatalog.FindAccessory(offer.Id);
@@ -282,6 +297,13 @@ namespace BEPLibraryShop
             if (row?.Offer == null || !ShopCatalog.Products.Contains(row.Offer)) return InvalidItem;
             current = Resolve(row.Offer);
             if (current == null) return InvalidItem;
+            if (current.Kind == ShopKind.BattleSymbol)
+            {
+                if (current.Count > 0) return ShopText.Get("SymbolUnlocked");
+                if (BattleSymbolServices.CanUnlock?.Invoke() != true ||
+                    BattleSymbolServices.IsUnlocked == null || BattleSymbolServices.Unlock == null)
+                    return ShopText.Get("SymbolUnavailable");
+            }
             if (current.IsSaleLocked)
             {
                 var missing = current.Offer.RequiredSales.Where(id => !VisibleState.SoldBattlePages.Contains(id));
@@ -449,6 +471,7 @@ namespace BEPLibraryShop
                         throw new InvalidOperationException("Some copies pending sale are now equipped.");
                 if (trade.CardChanges.Count > 0) ApplyCards(trade.CardChanges, undo);
                 if (trade.BookPurchases.Count > 0) ApplyBooks(trade.BookPurchases, undo);
+                if (trade.Symbols.Count > 0) ApplySymbols(trade.Symbols, undo);
                 ShopSave.Persist(trade.State);
                 message = null;
                 return true;
@@ -461,6 +484,19 @@ namespace BEPLibraryShop
                 return false;
             }
             finally { busy = false; }
+        }
+
+        private static void ApplySymbols(HashSet<LorId> symbols, Stack<Action> undo)
+        {
+            // The symbol module owns the permanent unlock and its save record.
+            foreach (var id in symbols)
+            {
+                if (BattleSymbolServices.CanUnlock?.Invoke() != true ||
+                    BattleSymbolServices.IsUnlocked?.Invoke(id) != false || BattleSymbolServices.Resolve?.Invoke(id) == null)
+                    throw new InvalidOperationException("Battle symbol availability changed before checkout.");
+                undo.Push(BattleSymbolServices.Unlock?.Invoke(id)
+                    ?? throw new InvalidOperationException("Could not unlock battle symbol."));
+            }
         }
 
         private static void ApplyCards(Dictionary<LorId, int> changes, Stack<Action> undo)

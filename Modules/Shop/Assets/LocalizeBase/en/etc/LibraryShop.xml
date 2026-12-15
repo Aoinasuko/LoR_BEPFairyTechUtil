@@ -2,6 +2,12 @@
 <localize>
   <text id="bep.libraryshop.Title">Shop</text>
   <text id="bep.libraryshop.Buy">Buy</text>
+  <text id="bep.libraryshop.BattleSymbols">Battle Symbols</text>
+  <text id="bep.libraryshop.SymbolHint">Buy once for all current and future librarians.</text>
+  <text id="bep.libraryshop.UnlockSymbol">Unlock for all librarians</text>
+  <text id="bep.libraryshop.SymbolUnlocked">Unlocked</text>
+  <text id="bep.libraryshop.SymbolPurchased">When you close the shop, all librarians can equip {0} under Battle Symbols.</text>
+  <text id="bep.libraryshop.SymbolUnavailable">Purchases are unavailable because the game cannot save Battle Symbol progress.</text>
   <text id="bep.libraryshop.Sell">Sell</text>
   <text id="bep.libraryshop.Back">Back</text>
   <text id="bep.libraryshop.Balance">Balance  {0:N0} PP</text>
@@ -15,7 +21,7 @@
   <text id="bep.libraryshop.SearchPages">Search by name or effect</text>
   <text id="bep.libraryshop.DangerLevel">Threat level</text>
   <text id="bep.libraryshop.ResetFilters">Reset</text>
-  <text id="bep.libraryshop.NoMatches">No pages match these filters.</text>
+  <text id="bep.libraryshop.NoMatches">No items match these filters.</text>
   <text id="bep.libraryshop.SelectSale">Select a page to sell.</text>
   <text id="bep.libraryshop.SelectPurchase">Select a product to buy.</text>
   <text id="bep.libraryshop.SaleAmount">Quantity</text>

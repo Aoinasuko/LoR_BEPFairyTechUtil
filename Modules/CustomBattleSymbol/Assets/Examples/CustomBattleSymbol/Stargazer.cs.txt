@@ -1,0 +1,25 @@
+using BEPFTU.CustomBattleSymbol;
+
+public sealed class BEPCustomBattleSymbol_Stargazer : PassiveAbilityBase
+{
+    public override void OnRoundStart()
+    {
+        owner.bufListDetail.AddKeywordBufThisRoundByEtc(KeywordBuf.Quickness, 1, owner);
+    }
+}
+
+public static class ObservationRewards
+{
+    // Replace example.mod with your mod's Workshop ID. In battle, call this when
+    // your condition is met. Only participants in a winning reception earn this reward.
+    public static bool FlagInBattle(BattleUnitModel librarian)
+    {
+        return BattleSymbols.TryQueueReward(librarian, new LorId("example.mod", 1), requireVictory: true);
+    }
+
+    // For an immediate reward outside battle.
+    public static bool Grant(UnitDataModel librarian)
+    {
+        return BattleSymbols.TryGrant(librarian, new LorId("example.mod", 1));
+    }
+}

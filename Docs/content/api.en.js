@@ -123,6 +123,49 @@ if (pages.Count &gt; 0)
 <p>Selection opens the relevant game UI. Let the game start the reception and process the result. The module records a victory launched on that route and associates its <code>Story</code> snapshot with the current save slot. Stage order, entry conditions and layout are declared in <code>BEPFTU.CustomReceptionLine/StoryLines.xml</code>.</p>`
   },
   {
+    id: "api-symbols", title: "Granting battle symbols, checking ownership and scripting effects",
+    html: `<p>Reference <code>Features/CustomBattleSymbol/BEPFTU.CustomBattleSymbol.dll</code>. Build a <code>LorId</code> from the package ID of the mod containing <a href="#xml-symbols">Symbols.xml</a> and the symbol’s numeric <code>id</code>. This example shows how to award Stargazer’s Eye at the end of a reception or immediately. Replace <code>example.mod</code> with your package ID.</p>
+<pre><code>using BEPFTU.CustomBattleSymbol;
+
+public static class ObservationRewards
+{
+    public static bool FlagInBattle(BattleUnitModel librarian)
+    {
+        return BattleSymbols.TryQueueReward(librarian, new LorId("example.mod", 1), requireVictory: true);
+    }
+
+    public static bool Grant(UnitDataModel librarian)
+    {
+        var eye = new LorId("example.mod", 1);
+        return BattleSymbols.TryGrant(librarian, eye);
+    }
+}</code></pre>
+<h2>Award a symbol when a reception ends</h2>
+<p>Call <code>FlagInBattle(owner)</code> for each librarian who meets your condition in battle. <code>TryQueueReward</code> accepts a participant’s <code>BattleUnitModel</code> or <code>UnitBattleDataModel</code>. Omit the third argument to allow defeat, or pass <code>requireVictory: true</code> to require victory in the entire reception.</p>
+<p>A return value of true means the call queued a reward or relaxed a previous victory requirement. The method returns false for an unregistered symbol, an ineligible librarian, an existing owner or a redundant request. Requests survive Act and floor changes, including the librarian’s death. Abandoned receptions, sparring and exploration do not pay out.</p>
+<p>At the end of the reception, a qualifying request or XML <a href="#xml-symbols"><code>Reward</code></a> adds the symbol unequipped and displays it on the results screen. Each librarian earns it once. For participation or victory at a specific reception, XML alone is sufficient. <code>Condition</code> supplies display text.</p>
+<h2>Grant immediately</h2>
+<p><code>IsRegistered(id)</code> checks whether the definition loaded. <code>TryGrant</code> adds the symbol unequipped and returns true only on first acquisition. For a permanent reward, pass the <code>UnitDataModel</code> of a librarian in the campaign roster. The game stores the new symbol at the next campaign save. Grants to guests or a temporary exploration roster do not persist in the campaign.</p>
+<p><code>TryEquip(librarian, eye)</code> and <code>TryUnequip(librarian, eye)</code> return true when the equipment changes. Both return false if the librarian lacks the symbol or the change would exceed either the regular or extended attribution budget. Change equipment before battle unit initialization. See <a href="#play-symbols">equipping and saving symbols</a>.</p>
+<h2>Check ownership and equipment</h2>
+<p>These static methods on <code>BattleSymbols</code> include unequipped symbols by default. Pass <code>equippedOnly: true</code> as the last argument to check equipped symbols, including those with their appearance hidden.</p>
+<table><thead><tr><th>Call</th><th>Units checked</th></tr></thead><tbody>
+<tr><td><code>AnyInLibrary(eye)</code></td><td>Any librarian on an unlocked floor outside battle.</td></tr>
+<tr><td><code>AnyInTeam(owner.faction, eye, equippedOnly: true)</code></td><td>Any unit registered to that faction in the current battle. Defeated units count while still registered.</td></tr>
+<tr><td><code>HasSymbol(unit, eye)</code></td><td>One specific <code>UnitDataModel</code> or <code>BattleUnitModel</code>.</td></tr>
+</tbody></table>
+<h2>Run effects on the game’s battle symbol events</h2>
+<p>For <code>&lt;script&gt;Stargazer&lt;/script&gt;</code>, put the following public class in a DLL under the provider’s <code>Assemblies</code> folder. Derive from <code>PassiveAbilityBase</code> and keep a public parameterless constructor. This effect gives the wearer 1 Haste at the start of each Scene.</p>
+<pre><code>public sealed class BEPCustomBattleSymbol_Stargazer : PassiveAbilityBase
+{
+    public override void OnRoundStart()
+    {
+        owner.bufListDetail.AddKeywordBufThisRoundByEtc(KeywordBuf.Quickness, 1, owner);
+    }
+}</code></pre>
+<p>When a battle unit initializes, the game creates separate script instances for its equipped symbols. The game calls <code>OnRoundStart()</code> at the start of a Scene, <code>OnStartBattle()</code> at combat start and <code>OnRollDice(BattleDiceBehavior behavior)</code> on a die roll, alongside native battle symbol effects. Register each script in XML only. Adding it manually to the passive list would trigger it twice. The package includes both examples under <code>Examples/CustomBattleSymbol</code>.</p>`
+  },
+  {
     id: "api-accessories", title: "Shop accessory effects",
     html: `<p>Reference <code>BEPFTU.Shop.dll</code> and derive from <code>BEPLibraryShop.AccessoryEffect</code>. For <code>&lt;Script&gt;Lens&lt;/Script&gt;</code>, define one public concrete <code>BEPAccessories_Lens</code> with a public parameterless constructor in a DLL under the declaring mod’s <code>Assemblies</code> directory. The simple class name must be unique within that provider.</p>
 <pre><code>public sealed class BEPAccessories_Lens : BEPLibraryShop.AccessoryEffect
@@ -134,7 +177,7 @@ if (pages.Count &gt; 0)
   },
   {
     id: "api-index", title: "DLL, type and member index",
-    html: `<p>Expand an assembly, then a type, to see the signatures from the distributed DLLs. The index includes 180 exported types across 24 assemblies, their declared public members, and protected members for subclass authors. Accessors are grouped into properties or events. Inherited game and framework members are documented by their declaring libraries.</p>
+    html: `<p>Expand an assembly, then a type, to see the signatures from the distributed DLLs. The index includes 182 exported types across 25 assemblies, their declared public members, and protected members for subclass authors. Accessors are grouped into properties or events. Inherited game and framework members are documented by their declaring libraries.</p>
 <p><code>Bootstrap</code>, <code>Entry</code> and the initializer classes run through the loader. Formation presets and <code>LibraryShopXml</code> are serialization models. <code>ReceptionListView</code> is a Unity component. Built-in accessory classes implement the shop’s effects. The <code>PackageId</code> constants on some feature entry classes identify content IDs; use <code>BEPFTU.Base.ModPaths.PackageId</code> to identify the Util mod.</p>` +
       window.BEPApiIndex("en")
   }

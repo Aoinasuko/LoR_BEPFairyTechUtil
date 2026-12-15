@@ -23,5 +23,6 @@
   <Feature id="BattlePageDescSize" dll="BEPFTU.BattlePageDescSize.dll" requires="ExtraMenu" jp="バトルページ説明サイズ" en="Combat Page description size"/>
   <Feature id="SwapLibrarian" dll="BEPFTU.SwapLibrarian.dll" jp="司書補の入れ替え" en="Swap assistant librarians"/>
   <Feature id="FavoriteFolder" dll="BEPFTU.FavoriteFolder.dll" jp="お気に入りフォルダ" en="Favorite folders"/>
+  <Feature id="CustomBattleSymbol" dll="BEPFTU.CustomBattleSymbol.dll" jp="カスタム戦闘表象" en="Custom battle symbols"/>
   <Feature id="RuinaDuelPatch" dll="BEPFTU.RuinaDuelPatch.dll" hidden="true" requiresMod="RuinaDuel" jp="RuinaDuel 連携" en="RuinaDuel compatibility"/>
 </Features>

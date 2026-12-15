@@ -21,6 +21,7 @@ namespace BEPPageAppend
 
         internal IEnumerable<PassiveXmlInfo> Passives => Donors.SelectMany(d => selected[d]);
         internal int Cost => Passives.Sum(p => p.cost);
+        internal int Limit => CostLimit + (BEPFTU.Base.BattleSymbolServices.SymbolBonus?.Invoke(Target) ?? 0);
 
         internal bool CanAddDonor(BookModel donor) => Donors.Count < DonorLimit && !Donors.Contains(donor)
             && ExtendedAttribution.AvailableTo(Target, donor);
@@ -58,7 +59,7 @@ namespace BEPPageAppend
         internal bool CanSelect(BookModel donor, LorId id)
         {
             var candidate = Candidate(donor, id);
-            return candidate != null && (long)Cost + candidate.cost <= CostLimit &&
+            return candidate != null && (long)Cost + candidate.cost <= Limit &&
                 !Target.GetPassiveModelList().Any(p => Conflicts(p.originData?.currentpassive, candidate)) &&
                 !Passives.Any(p => Conflicts(p, candidate));
         }
@@ -93,6 +94,9 @@ namespace BEPPageAppend
     {
         private static readonly Dictionary<BookModel, AttributionDraft> Assigned = new Dictionary<BookModel, AttributionDraft>();
         internal static bool HasData => !BEPFTU.Base.ExplorationServices.Active && Assigned.Count > 0;
+
+        internal static int BonusRequired(BookModel target) =>
+            Assigned.TryGetValue(target, out var draft) ? Math.Max(0, draft.Cost - AttributionDraft.CostLimit) : 0;
 
         internal static List<PassiveXmlInfo> GetPassives(BookModel target)
         {

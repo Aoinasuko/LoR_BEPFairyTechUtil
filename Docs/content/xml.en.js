@@ -20,7 +20,8 @@ window.BEPDocs["xml-en"] = [
 <tr><td><code>BEPFTU.PageAppend/EnemyAttributions.xml</code></td><td>Guest passive attributions</td></tr>
 <tr><td><code>BEPFTU.PageAppend/StageRules.xml</code></td><td>Per-reception deployment restrictions</td></tr>
 <tr><td><code>BEPFTU.Raid/Raids.xml</code></td><td>Raid entries and reward rules</td></tr>
-<tr><td><code>BEPFTU.Shop/Products.xml</code></td><td>Shop offers, prices and unlocks</td></tr>
+<tr><td><code>BEPFTU.Shop/Products.xml</code></td><td><a href="#xml-products">Shop offers, prices, unlocks and battle symbol sales</a></td></tr>
+<tr><td><code>BEPFTU.CustomBattleSymbol/Symbols.xml</code></td><td><a href="#xml-symbols">Custom battle symbol appearances, stats, effects and reception rewards</a></td></tr>
 <tr><td><code>BEPFTU.Shop/Accessories.xml</code></td><td>Accessories and their effect scripts</td></tr>
 </tbody>
 </table>
@@ -61,6 +62,7 @@ window.BEPDocs["xml-en"] = [
 <tr><th scope="row"><code>BattlePageDescSize</code></th><td><a href="#play-page-size">Combat Page description size</a></td><td>Expand the effects and dice area</td></tr>
 <tr><th scope="row"><code>SwapLibrarian</code></th><td><a href="#play-swap-librarian">Swap assistant librarians</a></td><td>Hold the right button to swap assistants across floors</td></tr>
 <tr><th scope="row"><code>FavoriteFolder</code></th><td><a href="#play-favorite-folder">Favorite folders</a></td><td>Press F to organize pages in named folders</td></tr>
+<tr><th scope="row"><code>CustomBattleSymbol</code></th><td><a href="#play-symbols">Custom battle symbols</a></td><td>Earn and equip battle symbols added by mods</td></tr>
 <tr><th scope="row"><code>RuinaDuelPatch</code></th><td><a href="#play-duel">RuinaDuel compatibility</a></td><td>Load compatibility support when RuinaDuel is enabled</td></tr>
 </tbody></table>
 <h3>Excerpt from the bundled manifest</h3>
@@ -70,11 +72,12 @@ window.BEPDocs["xml-en"] = [
 <p><code>RuinaDuelPatch</code> uses two optional attributes. With <code>hidden="true"</code>, the feature has no settings entry and the game saves no user preference for it. With <code>requiresMod="RuinaDuel"</code>, the feature loads only when an active mod’s Workshop unique ID matches <code>RuinaDuel</code> exactly, including case.</p>
 <p><code>ExtraManual</code>, <code>SimulationBattle</code>, <code>DevAnimationEditer</code>, <code>Record</code> and <code>BattlePageDescSize</code> require <code>ExtraMenu</code>. <a href="#play-exploration">Page Exploration Battle</a> (<code>PageExplorationBattle</code>) requires <code>ExtraMenu</code>, <code>ExtraDice</code> and <code>ExtraKeyword</code>. See <a href="#xml-exploration">Exploration page generation</a> to customize the available dice and effects.</p>
 <h3>Player settings and progress</h3>
-<p>Feature Settings shows 23 of the 24 modules. Both <a href="#play-record"><code>Record</code></a> and <code>DevAnimationEditer</code> start disabled with <code>defaultEnabled="false"</code>. Omitting this attribute enables the feature by default. A feature missing from an older selection file also uses its default.</p>
-<p>The player’s selection for the next launch is stored in <code>B.E.P Fairy Tech Util/Base/Features.xml</code> under the game’s save directory. Feature saves use <code>BattleFormation</code>, <code>FavoriteFolder</code>, <code>PageAppend</code>, <code>PageExplorationBattle</code>, <code>Raid</code>, <code>Shop</code> and <code>Story</code>. The default Windows parent directory is <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code>.</p>
+<p>Feature Settings shows 24 of the 25 modules. Both <a href="#play-record"><code>Record</code></a> and <code>DevAnimationEditer</code> start disabled with <code>defaultEnabled="false"</code>. Omitting this attribute enables the feature by default. A feature missing from an older selection file also uses its default.</p>
+<p>The player’s selection for the next launch is stored in <code>B.E.P Fairy Tech Util/Base/Features.xml</code> under the game’s save directory. Feature saves use <code>BattleFormation</code>, <code>CustomBattleSymbol</code>, <code>FavoriteFolder</code>, <code>PageAppend</code>, <code>PageExplorationBattle</code>, <code>Raid</code>, <code>Shop</code> and <code>Story</code>. The default Windows parent directory is <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code>.</p>
 <p>Other files under <code>B.E.P Fairy Tech Util/</code> in that directory include the following.</p>
 <ul>
 <li><a href="#play-favorite-folder">Favorite folder</a> names and assignments are separate for the main Library and Exploration. Slot 1 uses <code>FavoriteFolder/Slot1.xml</code> and <code>FavoriteFolder/Slot1.Exploration.xml</code> respectively.</li>
+<li>Each main Library save records <a href="#xml-symbols">custom battle symbol</a> ownership, equipment, visibility and Library-wide shop unlocks in <code>CustomBattleSymbol/&lt;hash&gt;.xml</code>. Back up the whole folder with the game save.</li>
 <li><code>BattlePageDescSize/Scale.txt</code> stores the <a href="#play-page-size">description scale</a> in tenths. For example, <code>15</code> means 1.5×.</li>
 <li>The <a href="#xml-animation">attack animation editor</a> starts in <code>DevAnimationEditer/</code> when you first choose a C# output file.</li>
 </ul>
@@ -437,11 +440,95 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 <thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead>
 <tbody>
 <tr><td><code>id / itemId / packageId</code></td><td>id identifies the offer within the provider. Keep it stable so purchase counts survive updates. itemId identifies the item for sale, and packageId its owner. The owner defaults to the provider. Use @origin for a base-game item.</td></tr>
-<tr><td><code>kind</code></td><td>Use BattlePage, KeyPage or Accessory. The item must exist in the corresponding catalog.</td></tr>
-<tr><td><code>price / purchaseLimit</code></td><td>price is a positive integer. Optional purchaseLimit is also positive. Omit it for unlimited purchases.</td></tr>
+<tr><td><code>kind</code></td><td>Use BattlePage, KeyPage, Accessory or BattleSymbol. The item must exist in the corresponding catalog.</td></tr>
+<tr><td><code>price / purchaseLimit</code></td><td>Set the price in whole PP, at least 1. The optional purchase limit is a positive integer. Omit it to leave the offer uncapped. Each battle symbol can be purchased only once regardless of this setting.</td></tr>
 <tr><td><code>Unlock</code></td><td>One optional Unlock can set the minimum chapter (1–7) and gameClear="true" for story completion. If it contains several SoldBattlePage entries, each page must have been sold to unlock purchasing.</td></tr>
 </tbody>
 </table>
+<h3>Sell a battle symbol in the shop</h3>
+<p>Define the symbol in <a href="#xml-symbols"><code>Symbols.xml</code></a> first, then add an offer to your mod’s <code>BEPFTU.Shop/Products.xml</code>. This example uses offer ID 1 to sell symbol 3, Star Mark, for 120 PP.</p>
+<pre><code>&lt;LibraryShop version="1"&gt;
+  &lt;Product id="1" kind="BattleSymbol" itemId="3" price="120"/&gt;
+&lt;/LibraryShop&gt;</code></pre>
+<p>Use the <code>Symbol</code> entry’s <code>id</code> as <code>itemId</code>. To sell another mod’s symbol, set <code>packageId</code> on the <code>Product</code> to that mod’s Workshop unique ID. Standard <code>Unlock</code> conditions also apply.</p>
+<p>With Shop and Custom battle symbols enabled, the <a href="#play-shop">shop</a> shows a Battle Symbols tab when it has offers to list. Players can search names and effects and filter by mod. Closing the shop confirms a purchase and permanently unlocks that symbol for every current and future librarian on that save. Players cannot sell it. The unlock persists if Shop is later disabled.</p>
+`
+  },
+  {
+    id: "xml-symbols",
+    title: "Custom battle symbols",
+    html: `
+<p>Define the <a href="#play-symbols">battle symbols librarians can equip</a> in your mod’s <code>BEPFTU.CustomBattleSymbol/Symbols.xml</code>. This example grants Stargazer’s Eye through C#, awards Dawn Earring for a reception and sells Star Mark through a <a href="#xml-products">shop offer</a>.</p>
+<pre><code>&lt;BattleSymbols version="1"&gt;
+  &lt;Symbol id="1" position="Eye"&gt;
+    &lt;Name&gt;&lt;jp&gt;星読みの瞳&lt;/jp&gt;&lt;en&gt;Stargazer's Eye&lt;/en&gt;&lt;/Name&gt;
+    &lt;Description&gt;+8 HP, +5 Stagger Resist, +2 Speed, +1 Slash resistance, -1 Pierce Stagger resistance. Gain 1 Haste at the start of each Scene.&lt;/Description&gt;
+    &lt;Condition&gt;Complete the observation.&lt;/Condition&gt;
+    &lt;Image path="Images/Stargazer.png" side="Images/StargazerSide.png"/&gt;
+    &lt;Stats HP="8" Break="5" Speed="2" SResist="1" PBResist="-1"/&gt;
+    &lt;script&gt;Stargazer&lt;/script&gt;
+  &lt;/Symbol&gt;
+  &lt;Symbol id="2" position="Ear"&gt;
+    &lt;Name&gt;Dawn Earring&lt;/Name&gt;
+    &lt;Description&gt;+2 attribution points, +1 Speed die, +1 starting page, +1 starting Light, +2 initial maximum Light.&lt;/Description&gt;
+    &lt;Condition&gt;Participate in base game reception 1 or win reception 2 as a participant.&lt;/Condition&gt;
+    &lt;Reward stageId="1" packageId="@origin"/&gt;
+    &lt;Reward stageId="2" packageId="@origin" requireVictory="true"/&gt;
+    &lt;Stats PassiveCost="2" SpeedDice="1" StartHand="1" StartLight="1" MaxLight="2"/&gt;
+  &lt;/Symbol&gt;
+  &lt;Symbol id="3" position="Cheek"&gt;
+    &lt;Name&gt;Star Mark&lt;/Name&gt;
+    &lt;Description&gt;+3 HP&lt;/Description&gt;
+    &lt;Condition&gt;Unlock for all librarians in the shop.&lt;/Condition&gt;
+    &lt;Stats HP="3"/&gt;
+  &lt;/Symbol&gt;
+&lt;/BattleSymbols&gt;</code></pre>
+<h3>Participation and victory rewards</h3>
+<p>Place <code>Reward</code> directly inside <code>Symbol</code> to grant it at the end of a reception. A librarian can earn Dawn Earring by participating in base-game reception 1, even on defeat, or by taking part in a victory in base-game reception 2. Either qualifies.</p>
+<ul>
+<li>Use an empty <code>Reward</code> element with the positive reception ID in <code>stageId</code>. The optional <code>packageId</code> defaults to the mod defining the symbol. Use <code>@origin</code> for the base game or the Workshop unique ID of the mod providing the reception.</li>
+<li><code>requireVictory</code> defaults to <code>false</code>. Set it to <code>true</code> to require a win. A symbol can have multiple <code>Reward</code> elements for different receptions, one per reception.</li>
+<li>Only librarians who entered combat qualify, including those who died. Reserves who never entered combat are ineligible. Abandoning a reception, Floor Sparring and Page Exploration Battle give no reception rewards. Newly earned symbols appear beside each librarian on the results screen.</li>
+</ul>
+<p><code>Condition</code> is display text only. Omitting <code>Reward</code> disables automatic reception rewards for that symbol. The example grants symbol 1 from code and sells symbol 3 using a separate <code>Product</code> entry.</p>
+<h3>IDs, equipment slots and text</h3>
+<ul>
+<li>Put one <code>Symbol</code> per entry directly under <code>&lt;BattleSymbols version="1"&gt;</code>. Give each one a unique integer <code>id</code> within your mod (1 to 2147483647). Saves use both your mod’s Workshop unique ID and the symbol’s <code>id</code>. Keep both stable after release.</li>
+<li>The required <code>position</code> is one of <code>Eye</code>, <code>Nose</code>, <code>Cheek</code>, <code>Mouth</code>, <code>Ear</code>, <code>HairAccessory</code>, <code>Hood</code>, <code>Mask</code> or <code>Helmet</code>.</li>
+<li>Use <code>appearanceId</code> to choose a base-game symbol in the same slot as a reference for placement and size. Its stats and scripts do not carry over. If omitted, the loader uses the first visible symbol in that slot with a positive ID and an appearance resource. Registration requires a matching appearance.</li>
+<li>Use plain text or language elements for <code>Name</code> (required), <code>Description</code> (effect text) and <code>Condition</code> (displayed unlock condition). The loader tries the game’s language, then <code>en</code>, then the first child element. Use <code>jp</code> for Japanese.</li>
+</ul>
+<h3>Custom PNG artwork</h3>
+<p>To give a symbol its own artwork, add <code>&lt;Image path="Images/Stargazer.png"/&gt;</code> inside <code>Symbol</code>. Use a transparent PNG cropped close to the artwork. All paths are relative to <code>Symbols.xml</code>. Place the front view in this example at <code>BEPFTU.CustomBattleSymbol/Images/Stargazer.png</code> in your mod.</p>
+<ul>
+<li><code>path</code> is required for the front view. Set <code>side</code> for the side view and <code>icon</code> for the UI icon. Each uses the front image if its path is absent or the file cannot be loaded.</li>
+<li>By default, the image matches the center and width of the reference symbol. <code>scale="1"</code> sets the multiplier for that size. <code>x="0"</code> and <code>y="0"</code> set offsets in units of the reference width. Positive values move the artwork right and up, respectively. For example, <code>y="0.1"</code> moves it up by 10% of that width.</li>
+<li>Adjust the side view separately with <code>sideScale</code>, <code>sideX</code> and <code>sideY</code>. Each defaults to its front-view setting.</li>
+</ul>
+<p>If you omit <code>Image</code> or the front image cannot be loaded, the symbol uses the base-game artwork. This has no effect on unlocking the symbol or its stats.</p>
+<h3>Stats while equipped</h3>
+<p>Use a single optional, empty <code>Stats</code> element. Each attribute is an integer modifier per symbol and defaults to zero. The game adds up modifiers from equipped symbols before applying them to the base values.</p>
+<table>
+<thead><tr><th scope="col">Attribute</th><th scope="col">Allowed range</th><th scope="col">Effect</th></tr></thead>
+<tbody>
+<tr><td><code>HP</code>, <code>Break</code></td><td>-9999 to 9999</td><td>HP and Stagger Resist. Symbol penalties cannot reduce starting values below 1.</td></tr>
+<tr><td><code>Speed</code></td><td>-99 to 99</td><td>Adjusts both minimum and maximum Speed (base range 1–99).</td></tr>
+<tr><td><code>SpeedDice</code></td><td>-9 to 9</td><td>Adjusts the base number of Speed dice (1–10). Passives, Emotion Level and other battle effects apply afterward.</td></tr>
+<tr><td><code>PassiveCost</code></td><td>0 to 999</td><td>Raises the normal and extended attribution limits separately. Players cannot remove or swap a symbol or Key Page if either limit would be exceeded.</td></tr>
+<tr><td><code>StartHand</code></td><td>-9 to 9</td><td>Adjusts the opening draw count (minimum 0). Deck availability and hand limits still apply.</td></tr>
+<tr><td><code>StartLight</code>, <code>MaxLight</code></td><td>-12 to 12</td><td>Adjusts starting Light (base 0–13) and initial maximum Light (base 1–13) independently. Starting Light cannot exceed the current maximum.</td></tr>
+<tr><td><code>Resist</code></td><td>-5 to 5</td><td>Default resistance modifier for all six combinations of Slash, Pierce and Blunt damage to HP and Stagger Resist.</td></tr>
+<tr><td><code>SResist</code>, <code>PResist</code>, <code>HResist</code></td><td>-5 to 5</td><td>Individual Slash, Pierce and Blunt resistances to HP damage, respectively.</td></tr>
+<tr><td><code>SBResist</code>, <code>PBResist</code>, <code>HBResist</code></td><td>-5 to 5</td><td>Individual Slash, Pierce and Blunt resistances to Stagger damage, respectively.</td></tr>
+</tbody>
+</table>
+<p>Individual values override <code>Resist</code> on the same symbol. For example, <code>&lt;Stats Resist="1" PBResist="-1" HResist="0"/&gt;</code> lowers Pierce Stagger resistance by one grade, leaves Blunt HP resistance unchanged and raises the other four by one grade. Grades stay between <code>Weak</code> and <code>Immune</code>. The status display shows increases in blue and decreases in red.</p>
+<h3>Scripts and custom reward conditions</h3>
+<p>The lowercase element <code>&lt;script&gt;Stargazer&lt;/script&gt;</code> looks up <code>BEPCustomBattleSymbol_Stargazer</code> in the DLLs loaded from the providing mod’s <code>Assemblies/</code> directory. Exactly one class must match the case-sensitive name across those assemblies, ignoring namespaces. Use a public, concrete, non-generic subclass of <code>PassiveAbilityBase</code> with a public parameterless constructor.</p>
+<p>Repeat <code>script</code> for distinct effects. The game creates instances for each wearer when it initializes regular battle symbols and dispatches events such as <code>OnRoundStart</code> (Scene start), <code>OnStartBattle</code> (combat start) and <code>OnRollDice</code> (die roll). Omit <code>script</code> for stat changes alone.</p>
+<p>When your condition is met during combat, call <a href="#api-symbols"><code>BattleSymbols.TryQueueReward(unit, id)</code></a> to queue the symbol for that librarian at the end of the reception. Pass a <code>BattleUnitModel</code> or <code>UnitBattleDataModel</code>. The optional third argument <code>requireVictory</code> defaults to <code>false</code>. The sample method <code>ObservationRewards.FlagInBattle</code> sets it to <code>true</code> to require a win.</p>
+<p>Use <code>BattleSymbols.TryGrant(librarian, id)</code> to grant the symbol immediately, unequipped. For either method, construct <code>id</code> from the symbol provider’s Workshop unique ID and symbol number, for example <code>new LorId("example.mod", 1)</code>.</p>
+<p>From <code>Examples/CustomBattleSymbol/</code> in the distribution, copy the <code>BEPFTU.CustomBattleSymbol/</code> folder including the images into your mod. For the shop example, copy <code>BEPFTU.Shop/Products.xml</code> or add the <code>Product</code> to your existing file. Compile <code>Stargazer.cs.txt</code> into your mod’s DLL for symbol 1. Out-of-range stats, unknown <code>Stats</code> attributes and missing or duplicate scripts cause the loader to skip that symbol. Look for <code>[BEPFTU.CustomBattleSymbol]</code> and the entry ID in the log.</p>
 `
   },
   {

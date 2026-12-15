@@ -23,6 +23,25 @@ Select a greyed-out item to see which Combat Pages it requires at the bottom. Se
         <Image>BEPFTU.ExtraManual/ManualImages/ShopSearch.png</Image>
       </Page>
     </Entry>
+    <Entry id="symbols">
+      <Title><jp>戦闘表象を解放する</jp><en>Unlocking battle symbols</en></Title>
+      <Page>
+        <Text>
+          <jp>カスタム戦闘表象が有効で、販売対象の表象があると「戦闘表象」タブが現れます。名前や効果を検索したり、追加元のMODで絞り込んだりできます。
+表象を選んで「全司書に解放」を押し、「戻る」でショップを閉じます。司書の外見設定で「戦闘表象」を開くと、購入した表象を装着できます。</jp>
+          <en>With the Custom battle symbols feature enabled, the Battle Symbols tab appears when symbols are on offer. Search by name or effect, or filter by mod.
+Select a symbol, choose Unlock for all librarians, then choose Back to close the shop. Open Battle Symbols in a librarian’s appearance settings to equip your purchase.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>購入は表象ごとに1回限りです。そのセーブの全司書に解放され、後から加わる司書も使えます。売却はできません。ショップを無効にしても解放状態は残ります。
+接待報酬の表象は出撃した司書ごとに取得します。参加報酬は敗北時も、勝利報酬は勝利時だけ受け取れます。</jp>
+          <en>One purchase unlocks a symbol for every current and future librarian on that save. You cannot buy it again or sell it. It stays unlocked if you disable Shop.
+Librarians earn reception rewards individually by fighting. Participation rewards apply even on defeat. Victory rewards require a win.</en>
+        </Text>
+      </Page>
+    </Entry>
     <Entry id="sell">
       <Title><jp>ページを売ってPPを得る</jp><en>Selling for PP</en></Title>
       <Page>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BattleSymbols version="1">
+  <Symbol id="1" position="Eye">
+    <Name><jp>星読みの瞳</jp><en>Stargazer's Eye</en></Name>
+    <Image path="Images/Stargazer.png" side="Images/StargazerSide.png"/>
+    <Description>
+      <jp>体力 +8、混乱抵抗値 +5、速度 +2、斬撃耐性 +1、混乱貫通耐性 -1。幕開始時にクイック 1 を得る。</jp>
+      <en>+8 HP, +5 Stagger Resist, +2 Speed, +1 Slash resistance, -1 Pierce Stagger resistance. Gain 1 Haste at the start of each Scene.</en>
+    </Description>
+    <Condition><jp>星の観測を終える</jp><en>Complete the observation.</en></Condition>
+    <Stats HP="8" Break="5" Speed="2" SResist="1" PBResist="-1"/>
+    <script>Stargazer</script>
+  </Symbol>
+  <Symbol id="2" position="Ear">
+    <Name><jp>夜明けの耳飾り</jp><en>Dawn Earring</en></Name>
+    <Description>
+      <jp>帰属上限 +2、速度ダイス +1、初期手札 +1、初期光 +1、初期最大光 +2。</jp>
+      <en>+2 attribution points, +1 Speed die, +1 starting page, +1 starting Light, +2 initial maximum Light.</en>
+    </Description>
+    <Stats PassiveCost="2" SpeedDice="1" StartHand="1" StartLight="1" MaxLight="2"/>
+    <Condition>
+      <jp>本編の接待1に参加するか、接待2に参加して勝利する。</jp>
+      <en>Participate in base game reception 1 or win reception 2 as a participant.</en>
+    </Condition>
+    <Reward packageId="@origin" stageId="1"/>
+    <Reward packageId="@origin" stageId="2" requireVictory="true"/>
+  </Symbol>
+  <Symbol id="3" position="Cheek">
+    <Name><jp>星のしるし</jp><en>Star Mark</en></Name>
+    <Description><jp>体力 +3</jp><en>+3 HP</en></Description>
+    <Condition><jp>ショップで全司書に解放する。</jp><en>Unlock for all librarians in the shop.</en></Condition>
+    <Stats HP="3"/>
+  </Symbol>
+</BattleSymbols>

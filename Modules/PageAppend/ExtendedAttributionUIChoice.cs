@@ -19,13 +19,13 @@ namespace BEPPageAppend
         private static readonly List<Action> RefreshLabels = new List<Action>();
         private static bool choosing;
 
-        internal static void Show(Action<bool> selected)
+        internal static void Show(int limit, Action<bool> selected)
         {
             var popup = UIAlarmPopup.instance;
             popup.SetAlarmText(UIAlarmType.PassiveSuccessionChange, UIAlarmButtonType.YesNo, normal => selected(normal));
             choosing = true;
             var message = Message(popup);
-            RefreshLabels.Add(() => message.text = L10n.Get("AttrChooseMode") + "\n" + L10n.Get("AttrHint"));
+            RefreshLabels.Add(() => message.text = L10n.Get("AttrChooseMode") + "\n" + L10n.Format("AttrHint", limit));
             SetLabel(popup.YesButton, message, "AttrNormal");
             SetLabel(Second(popup), message, "AttrExtended");
             RefreshLanguage();

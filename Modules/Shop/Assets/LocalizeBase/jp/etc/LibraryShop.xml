@@ -2,6 +2,12 @@
 <localize>
   <text id="bep.libraryshop.Title">ショップ</text>
   <text id="bep.libraryshop.Buy">購入</text>
+  <text id="bep.libraryshop.BattleSymbols">戦闘表象</text>
+  <text id="bep.libraryshop.SymbolHint">一度購入すると、今後加わる司書を含め全員が装着できます。</text>
+  <text id="bep.libraryshop.UnlockSymbol">全司書に解放</text>
+  <text id="bep.libraryshop.SymbolUnlocked">解放済み</text>
+  <text id="bep.libraryshop.SymbolPurchased">ショップを閉じると、全司書の戦闘表象に「{0}」が加わります。</text>
+  <text id="bep.libraryshop.SymbolUnavailable">戦闘表象の取得情報を保存できないため、購入できません。</text>
   <text id="bep.libraryshop.Sell">売却</text>
   <text id="bep.libraryshop.Back">戻る</text>
   <text id="bep.libraryshop.Balance">所持  {0:N0} PP</text>
@@ -15,7 +21,7 @@
   <text id="bep.libraryshop.SearchPages">名前・効果で検索</text>
   <text id="bep.libraryshop.DangerLevel">危険度</text>
   <text id="bep.libraryshop.ResetFilters">リセット</text>
-  <text id="bep.libraryshop.NoMatches">条件に一致するページがありません。</text>
+  <text id="bep.libraryshop.NoMatches">条件に一致する商品がありません。</text>
   <text id="bep.libraryshop.SelectSale">売却するページを選んでください。</text>
   <text id="bep.libraryshop.SelectPurchase">購入する商品を選んでください。</text>
   <text id="bep.libraryshop.SaleAmount">売却枚数</text>

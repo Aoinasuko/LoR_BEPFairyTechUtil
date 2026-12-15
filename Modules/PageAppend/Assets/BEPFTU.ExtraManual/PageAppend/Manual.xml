@@ -85,9 +85,9 @@ Check the two names and choose Yes. Both key pages return to the Library. The co
       <Page>
         <Text>
           <jp>真エンディング後、パッシブを追加したいコアページの帰属ボタンを押し、「拡張帰属」を選びます。
-通常帰属とは別に、素材を4冊まで、パッシブを合計12コストまで追加できます。接待中、そのコアページを装着した司書の感情レベルが3に達すると、拡張帰属のパッシブが発動します。</jp>
+通常帰属とは別に、素材を4冊まで追加できます。拡張帰属の上限は基本12コストで、戦闘表象による加算は通常帰属と拡張帰属の両方に適用されます。拡張帰属のパッシブは司書の感情レベルが3に達すると発動します。</jp>
           <en>After the true ending, open the attribution menu on the key page you want to give passives to. Choose Extended Attribution.
-In addition to normal attribution, you can add up to four donor key pages and spend up to 12 points on their passives. These passives activate when the librarian wearing the key page reaches Emotion Level 3 in a reception.</en>
+Use up to four donors with a separate budget of 12 points. Battle Symbol bonuses increase both normal and extended budgets. Extended passives activate at Emotion Level 3.</en>
         </Text>
         <Image>
           <jp>BEPFTU.ExtraManual/ManualImages/AttributionMode.png</jp>

@@ -20,7 +20,8 @@ window.BEPDocs["xml-ja"] = [
 <tr><td><code>BEPFTU.PageAppend/EnemyAttributions.xml</code></td><td>敵ユニットへのパッシブ帰属</td></tr>
 <tr><td><code>BEPFTU.PageAppend/StageRules.xml</code></td><td>接待ごとの出撃制限</td></tr>
 <tr><td><code>BEPFTU.Raid/Raids.xml</code></td><td>レイド一覧の接待と報酬ルール</td></tr>
-<tr><td><code>BEPFTU.Shop/Products.xml</code></td><td>商品・価格・購入条件</td></tr>
+<tr><td><code>BEPFTU.Shop/Products.xml</code></td><td><a href="#xml-products">商品・価格・購入条件・戦闘表象の販売</a></td></tr>
+<tr><td><code>BEPFTU.CustomBattleSymbol/Symbols.xml</code></td><td><a href="#xml-symbols">カスタム戦闘表象の外見・能力値・効果・接待報酬</a></td></tr>
 <tr><td><code>BEPFTU.Shop/Accessories.xml</code></td><td>装備品と効果スクリプト</td></tr>
 </tbody>
 </table>
@@ -61,6 +62,7 @@ window.BEPDocs["xml-ja"] = [
 <tr><th scope="row"><code>BattlePageDescSize</code></th><td><a href="#play-page-size">バトルページ説明サイズ</a></td><td>ページの効果とダイスの表示欄を広げる</td></tr>
 <tr><th scope="row"><code>SwapLibrarian</code></th><td><a href="#play-swap-librarian">司書補の入れ替え</a></td><td>右ボタンの長押しで階をまたいで入れ替える</td></tr>
 <tr><th scope="row"><code>FavoriteFolder</code></th><td><a href="#play-favorite-folder">お気に入りフォルダ</a></td><td>F キーでページを名前付きフォルダに整理する</td></tr>
+<tr><th scope="row"><code>CustomBattleSymbol</code></th><td><a href="#play-symbols">カスタム戦闘表象</a></td><td>MODで追加された戦闘表象を取得・装備する</td></tr>
 <tr><th scope="row"><code>RuinaDuelPatch</code></th><td><a href="#play-duel">RuinaDuel 連携</a></td><td>RuinaDuel 有効時に対戦用の処理を読み込む</td></tr>
 </tbody></table>
 <h3>同梱一覧の抜粋</h3>
@@ -70,11 +72,12 @@ window.BEPDocs["xml-ja"] = [
 <p><code>RuinaDuelPatch</code> は2つの任意属性を使います。<code>hidden="true"</code> は設定画面に項目を表示せず、ユーザーごとの選択も保存しません。<code>requiresMod="RuinaDuel"</code> は、Workshopの固有IDが <code>RuinaDuel</code> と大文字・小文字まで一致するMODが有効な場合に限り、この機能を読み込みます。</p>
 <p><code>ExtraManual</code>、<code>SimulationBattle</code>、<code>DevAnimationEditer</code>、<code>Record</code>、<code>BattlePageDescSize</code> は <code>ExtraMenu</code> に依存します。<a href="#play-exploration">ページ探索バトル</a>（<code>PageExplorationBattle</code>）には <code>ExtraMenu</code>、<code>ExtraDice</code>、<code>ExtraKeyword</code> が必要です。抽選内容の変更は<a href="#xml-exploration">探索用の生成設定</a>を参照してください。</p>
 <h3>ユーザー設定と進行記録</h3>
-<p>全24モジュールのうち、設定画面には23項目が並びます。<a href="#play-record"><code>Record</code></a> と <code>DevAnimationEditer</code> は <code>defaultEnabled="false"</code> で初期状態はオフです。この属性を省くと既定はオンです。旧版の設定に項目がない場合も既定値を使います。</p>
-<p>プレイヤーが変更した次回起動時の選択はゲームの保存先 <code>B.E.P Fairy Tech Util/Base/Features.xml</code> に記録されます。機能別のセーブは <code>BattleFormation</code>、<code>FavoriteFolder</code>、<code>PageAppend</code>、<code>PageExplorationBattle</code>、<code>Raid</code>、<code>Shop</code>、<code>Story</code> に保存されます。Windowsの標準の親フォルダは <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code> です。</p>
+<p>全25モジュールのうち、設定画面には24項目が並びます。<a href="#play-record"><code>Record</code></a> と <code>DevAnimationEditer</code> は <code>defaultEnabled="false"</code> で初期状態はオフです。この属性を省くと既定はオンです。旧版の設定に項目がない場合も既定値を使います。</p>
+<p>プレイヤーが変更した次回起動時の選択はゲームの保存先 <code>B.E.P Fairy Tech Util/Base/Features.xml</code> に記録されます。機能別のセーブは <code>BattleFormation</code>、<code>CustomBattleSymbol</code>、<code>FavoriteFolder</code>、<code>PageAppend</code>、<code>PageExplorationBattle</code>、<code>Raid</code>、<code>Shop</code>、<code>Story</code> に保存されます。Windowsの標準の親フォルダは <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code> です。</p>
 <p>この保存先の <code>B.E.P Fairy Tech Util/</code> 以下には次のファイルもあります。</p>
 <ul>
 <li><a href="#play-favorite-folder">お気に入り</a>の名前と登録ページは <code>FavoriteFolder/Slot1.xml</code>（本編スロット1）と <code>FavoriteFolder/Slot1.Exploration.xml</code>（同じスロットの探索）に分かれます。</li>
+<li><a href="#xml-symbols">カスタム戦闘表象</a>の取得・装備・表示状態と、ショップでの全司書向けの解放記録は、本編の保存時に <code>CustomBattleSymbol/&lt;ハッシュ値&gt;.xml</code> に記録されます。本編セーブと一緒にフォルダごとバックアップしてください。</li>
 <li><a href="#play-page-size">説明欄の倍率</a>は <code>BattlePageDescSize/Scale.txt</code> に10倍した整数で保存されます。例えば <code>15</code> は1.5倍です。</li>
 <li><a href="#xml-animation">攻撃アニメーション</a>のC#出力先を選ぶとき、最初に開くフォルダは <code>DevAnimationEditer/</code> です。</li>
 </ul>
@@ -437,11 +440,95 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 <thead><tr><th scope="col">指定</th><th scope="col">意味</th></tr></thead>
 <tbody>
 <tr><td><code>id / itemId / packageId</code></td><td>idは提供MOD内で一意の商品番号。購入回数を引き継ぐため公開後も維持します。itemIdは販売対象の番号、packageIdはその所有元です。省略時は提供MOD、本編は@originです。</td></tr>
-<tr><td><code>kind</code></td><td>BattlePage（バトルページ）、KeyPage（コアページ）、Accessory（装備品）のいずれか。販売対象は該当カタログに登録します。</td></tr>
-<tr><td><code>price / purchaseLimit</code></td><td>priceは1以上の整数。任意のpurchaseLimitは1以上で、省略すると回数無制限です。</td></tr>
+<tr><td><code>kind</code></td><td>BattlePage（バトルページ）、KeyPage（コアページ）、Accessory（装備品）、BattleSymbol（戦闘表象）のいずれか。販売対象は該当カタログに登録します。</td></tr>
+<tr><td><code>price / purchaseLimit</code></td><td>価格は1 PP以上の整数です。任意の購入回数上限は1以上で、省略すると商品ごとの制限はありません。戦闘表象はこの設定にかかわらず同じ表象を1回だけ購入できます。</td></tr>
 <tr><td><code>Unlock</code></td><td>任意で1件。chapter（1～7）とgameClear="true"（本編クリア）で表示条件を設定。SoldBattlePageを複数記述すると、すべてのページを売却した後で購入できます。</td></tr>
 </tbody>
 </table>
+<h3>戦闘表象を販売する</h3>
+<p>先に <a href="#xml-symbols"><code>Symbols.xml</code></a> で表象を定義し、提供MODの <code>BEPFTU.Shop/Products.xml</code> に商品を登録します。次の例では、商品番号1で表象番号3「星のしるし」を120 PPで販売します。</p>
+<pre><code>&lt;LibraryShop version="1"&gt;
+  &lt;Product id="1" kind="BattleSymbol" itemId="3" price="120"/&gt;
+&lt;/LibraryShop&gt;</code></pre>
+<p><code>itemId</code> は <code>Symbol</code> の <code>id</code> です。別のMODの表象を販売する場合は <code>Product</code> の <code>packageId</code> にそのMODのWorkshop固有IDを指定します。ほかの商品と同じ <code>Unlock</code> 条件も使えます。</p>
+<p>ショップとカスタム戦闘表象を有効にし、表示対象の商品があると、<a href="#play-shop">ショップ</a>に「戦闘表象」タブが現れます。名前・効果の検索とMOD絞り込みができます。購入後にショップを閉じると、そのセーブの全司書が表象を使えるようになります。後から加わる司書も対象です。表象は売却できず、ショップを無効にしても解放状態は残ります。</p>
+`
+  },
+  {
+    id: "xml-symbols",
+    title: "カスタム戦闘表象",
+    html: `
+<p>提供MODの <code>BEPFTU.CustomBattleSymbol/Symbols.xml</code> に、司書が<a href="#play-symbols">装備できる戦闘表象</a>を定義します。作例では「星読みの瞳」をC#で付与し、「夜明けの耳飾り」を接待報酬に、「星のしるし」を<a href="#xml-products">ショップ商品</a>に設定します。</p>
+<pre><code>&lt;BattleSymbols version="1"&gt;
+  &lt;Symbol id="1" position="Eye"&gt;
+    &lt;Name&gt;&lt;jp&gt;星読みの瞳&lt;/jp&gt;&lt;en&gt;Stargazer's Eye&lt;/en&gt;&lt;/Name&gt;
+    &lt;Description&gt;体力 +8、混乱抵抗値 +5、速度 +2、斬撃耐性 +1、混乱貫通耐性 -1。幕開始時にクイック 1 を得る。&lt;/Description&gt;
+    &lt;Condition&gt;星の観測を終える&lt;/Condition&gt;
+    &lt;Image path="Images/Stargazer.png" side="Images/StargazerSide.png"/&gt;
+    &lt;Stats HP="8" Break="5" Speed="2" SResist="1" PBResist="-1"/&gt;
+    &lt;script&gt;Stargazer&lt;/script&gt;
+  &lt;/Symbol&gt;
+  &lt;Symbol id="2" position="Ear"&gt;
+    &lt;Name&gt;夜明けの耳飾り&lt;/Name&gt;
+    &lt;Description&gt;帰属上限 +2、速度ダイス +1、初期手札 +1、初期光 +1、初期最大光 +2。&lt;/Description&gt;
+    &lt;Condition&gt;本編の接待1に参加するか、接待2に参加して勝利する。&lt;/Condition&gt;
+    &lt;Reward stageId="1" packageId="@origin"/&gt;
+    &lt;Reward stageId="2" packageId="@origin" requireVictory="true"/&gt;
+    &lt;Stats PassiveCost="2" SpeedDice="1" StartHand="1" StartLight="1" MaxLight="2"/&gt;
+  &lt;/Symbol&gt;
+  &lt;Symbol id="3" position="Cheek"&gt;
+    &lt;Name&gt;星のしるし&lt;/Name&gt;
+    &lt;Description&gt;体力 +3&lt;/Description&gt;
+    &lt;Condition&gt;ショップで全司書に解放する。&lt;/Condition&gt;
+    &lt;Stats HP="3"/&gt;
+  &lt;/Symbol&gt;
+&lt;/BattleSymbols&gt;</code></pre>
+<h3>接待の参加報酬と勝利報酬</h3>
+<p><code>Symbol</code> の直下に <code>Reward</code> を置くと、接待終了時に条件を満たした司書が表象を取得します。「夜明けの耳飾り」は、本編の接待1なら勝敗を問わず、接待2なら勝利時に取得できます。どちらか一方で十分です。</p>
+<ul>
+<li><code>Reward</code> は空要素です。<code>stageId</code> に1以上の接待IDを指定します。接待の提供元を示す <code>packageId</code> は、省略すると表象の提供MOD、本編なら <code>@origin</code>、別のMODならそのWorkshop固有IDです。</li>
+<li><code>requireVictory</code> の既定値は <code>false</code> です。勝利時だけ付与するには <code>true</code> を指定します。異なる接待の <code>Reward</code> は複数並べられます。同じ表象に同じ接待を指定できるのは1回です。</li>
+<li>実際に出撃した司書が対象です。途中で死亡した司書も含み、控えのままの司書は対象外です。途中放棄・模擬戦・ページ探索バトルでは付与されません。新しく取得した表象は閉幕画面の各司書の欄に表示されます。</li>
+</ul>
+<p><code>Condition</code> は表示用の文言です。<code>Reward</code> を省略すると接待での自動付与はありません。作例の表象1はコードで付与し、表象3は別ファイルの <code>Product</code> で販売します。</p>
+<h3>識別子・部位・表示名</h3>
+<ul>
+<li><code>&lt;BattleSymbols version="1"&gt;</code> の直下に、表象ごとに <code>Symbol</code> を置きます。必須の <code>id</code> は提供MOD内で一意の整数（1～2147483647）です。セーブの照合に使うため、公開後も提供MODのWorkshop固有IDと表象の <code>id</code> を維持してください。</li>
+<li>必須の <code>position</code> は <code>Eye</code>、<code>Nose</code>、<code>Cheek</code>、<code>Mouth</code>、<code>Ear</code>、<code>HairAccessory</code>、<code>Hood</code>、<code>Mask</code>、<code>Helmet</code> のいずれかです。</li>
+<li><code>appearanceId</code> で、表示位置と大きさの基準にする同じ部位の本編戦闘表象IDを指定できます。能力値やスクリプトは引き継ぎません。省略時は同じ部位で外見があり、表示可能な正のIDの表象を一覧の先頭から探します。該当する外見がない場合は登録できません。</li>
+<li><code>Name</code>（必須）、<code>Description</code>（効果説明）、<code>Condition</code>（取得条件の表示文）には文字列か言語別の子要素を指定します。言語別の場合はゲームの言語、<code>en</code>、最初の子要素の順に探します。日本語は <code>jp</code> です。</li>
+</ul>
+<h3>表象ごとのPNG画像</h3>
+<p>独自の画像を使うには、<code>Symbol</code> の中に <code>&lt;Image path="Images/Stargazer.png"/&gt;</code> を追加します。背景を透過し、絵の周囲の余白を切り詰めたPNGを用意してください。パスはすべて <code>Symbols.xml</code> からの相対パスです。例の正面画像は提供MODの <code>BEPFTU.CustomBattleSymbol/Images/Stargazer.png</code> に置きます。</p>
+<ul>
+<li><code>path</code> は正面画像（必須）です。横向きの画像は <code>side</code>、一覧などのアイコンは <code>icon</code> で指定できます。省略した場合や読み込めない場合はそれぞれ正面画像を使います。</li>
+<li>初期設定では本編の表象に画像の中心と幅を合わせます。<code>scale="1"</code> はその大きさに対する倍率です。<code>x="0"</code> と <code>y="0"</code> は本編の表象の幅を1とした移動量です。正の値で右、上に動きます。例えば <code>y="0.1"</code> で幅の10%だけ上に移動します。</li>
+<li>横向きだけ調整するには <code>sideScale</code>、<code>sideX</code>、<code>sideY</code> を使います。省略した属性には正面の設定が適用されます。</li>
+</ul>
+<p><code>Image</code> を省略した場合や正面画像を読み込めない場合は、本編の表象の外見を使います。取得や能力値には影響しません。</p>
+<h3>装備中の能力値</h3>
+<p>任意の <code>Stats</code> は1つの空要素にまとめます。各属性は表象1つあたりの整数の補正値で、省略時は0です。装備中の表象の補正を合計してから基礎値に適用します。</p>
+<table>
+<thead><tr><th scope="col">属性</th><th scope="col">指定範囲</th><th scope="col">効果</th></tr></thead>
+<tbody>
+<tr><td><code>HP</code>、<code>Break</code></td><td>-9999～9999</td><td>体力、混乱抵抗値。表象による減少で開始時の値が1を下回らないようにします。</td></tr>
+<tr><td><code>Speed</code></td><td>-99～99</td><td>速度の最小値と最大値を同時に変更します（基礎値1～99）。</td></tr>
+<tr><td><code>SpeedDice</code></td><td>-9～9</td><td>速度ダイスの基礎個数を変更します（1～10個）。パッシブや感情レベルなどの増減はその後に適用します。</td></tr>
+<tr><td><code>PassiveCost</code></td><td>0～999</td><td>通常帰属と拡張帰属の上限をそれぞれ増やします。変更後にどちらかが上限を超える場合、表象やコアページの取り外し・交換はできません。</td></tr>
+<tr><td><code>StartHand</code></td><td>-9～9</td><td>初期手札のドロー枚数を変更します（最小0枚）。デッキ残数や手札上限も適用されます。</td></tr>
+<tr><td><code>StartLight</code>、<code>MaxLight</code></td><td>-12～12</td><td>初期光（基礎値0～13）と初期最大光（基礎値1～13）を別々に変更します。開始時の光はその時点の最大光までです。</td></tr>
+<tr><td><code>Resist</code></td><td>-5～5</td><td>体力・混乱ダメージの斬撃・貫通・打撃、全6種に共通の耐性補正です。</td></tr>
+<tr><td><code>SResist</code>、<code>PResist</code>、<code>HResist</code></td><td>-5～5</td><td>体力ダメージの斬撃・貫通・打撃耐性を個別に指定します。</td></tr>
+<tr><td><code>SBResist</code>、<code>PBResist</code>、<code>HBResist</code></td><td>-5～5</td><td>混乱ダメージの斬撃・貫通・打撃耐性を個別に指定します。</td></tr>
+</tbody>
+</table>
+<p>個別の耐性指定は同じ表象の <code>Resist</code> を上書きします。例えば <code>&lt;Stats Resist="1" PBResist="-1" HResist="0"/&gt;</code> は、混乱の貫通耐性を1段階下げ、体力の打撃耐性は変えず、残り4種を1段階上げます。耐性は <code>Weak</code> から <code>Immune</code> の範囲で変化し、ステータスでは上昇を青、低下を赤で表示します。</p>
+<h3>スクリプトと取得処理</h3>
+<p>小文字の <code>&lt;script&gt;Stargazer&lt;/script&gt;</code> は、提供MODの <code>Assemblies/</code> から読み込まれたDLLの中で <code>BEPCustomBattleSymbol_Stargazer</code> を探します。名前空間を除いたクラス名が大文字・小文字まで一致する型を1つだけ用意します。<code>PassiveAbilityBase</code> を継承し、引数なしの公開コンストラクターを持つ、公開の非ジェネリック具象クラスにしてください。</p>
+<p>異なる効果を付けるには <code>script</code> を複数並べます。装備者ごとに通常の戦闘表象と同じタイミングで生成され、<code>OnRoundStart</code>（幕開始）、<code>OnStartBattle</code>（戦闘開始）、<code>OnRollDice</code>（ダイスロール）などが呼ばれます。効果が能力値だけなら <code>script</code> は省略できます。</p>
+<p>戦闘中に独自条件を満たした場合は、<a href="#api-symbols"><code>BattleSymbols.TryQueueReward(unit, id)</code></a> でその司書への付与を接待終了時に予約します。<code>unit</code> は <code>BattleUnitModel</code> または <code>UnitBattleDataModel</code> です。第3引数 <code>requireVictory</code> は既定で <code>false</code> です。作例の <code>ObservationRewards.FlagInBattle</code> は <code>true</code> を指定し、勝利時だけ付与します。</p>
+<p>すぐに未装備で付与する場合は <code>BattleSymbols.TryGrant(librarian, id)</code> を使います。どちらの関数でも、<code>id</code> は <code>new LorId("example.mod", 1)</code> のように、表象の提供MODのWorkshop固有IDと表象番号で指定します。</p>
+<p>配布版の <code>Examples/CustomBattleSymbol/</code> から <code>BEPFTU.CustomBattleSymbol/</code> を画像ごと提供MODにコピーします。ショップの例は <code>BEPFTU.Shop/Products.xml</code> を追加し、既にファイルがある場合は <code>Product</code> を追記します。表象1を使う場合は <code>Stargazer.cs.txt</code> を提供MODのC#プロジェクトに組み込んでビルドしてください。範囲外の能力値、未知の <code>Stats</code> 属性、スクリプトの未検出や重複があると、その表象をスキップし、ログに <code>[BEPFTU.CustomBattleSymbol]</code> と対象のIDを出力します。</p>
 `
   },
   {

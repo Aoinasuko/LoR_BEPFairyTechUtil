@@ -56,5 +56,11 @@ internal static class Program
         ReceptionListChecks.Run();
         SwapLibrarianChecks.Run();
         FavoriteFolderChecks.Run();
+        SymbolCatalogChecks.Run(package);
+        SymbolStatsChecks.Run();
+        SymbolAttributionChecks.Run();
+        SymbolSaveChecks.Run();
+        SymbolRewardChecks.Run();
+        ShopSymbolChecks.Run();
     }
 }

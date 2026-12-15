@@ -99,7 +99,7 @@
   <text id="bep.pageappend.AttrChooseMode">Choose an attribution mode.</text>
   <text id="bep.pageappend.AttrNormal">Standard Attribution</text>
   <text id="bep.pageappend.AttrExtended">Extended Attribution</text>
-  <text id="bep.pageappend.AttrHint">Extended Attribution allows up to 4 Key Pages and 12 points.\nAdded passives activate at Emotion Level 3.</text>
+  <text id="bep.pageappend.AttrHint">Extended Attribution allows up to 4 Key Pages and {0} points.\nAdded passives activate at Emotion Level 3.</text>
   <text id="bep.pageappend.AttrEmotionHint">Activates at Emotion Level 3</text>
   <text id="bep.pageappend.ExtAttributionInvalid">The available Key Pages have changed. Select your source pages and passives again.</text>
   <text id="bep.pageappend.UiCreateTab">Create</text>

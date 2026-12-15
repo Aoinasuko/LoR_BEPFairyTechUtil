@@ -123,6 +123,49 @@ if (pages.Count &gt; 0)
 <p>選択後の接待開始と勝敗の反映はゲーム本体の処理に任せます。独自ラインから出撃して勝利すると、モジュールがその進行を現在のスロットに対応する <code>Story</code> に保存します。接待の順番、入口の解放条件、配置は <code>BEPFTU.CustomReceptionLine/StoryLines.xml</code> で設定します。</p>`
   },
   {
+    id: "api-symbols", title: "戦闘表象の付与・所持判定とスクリプト",
+    html: `<p><code>Features/CustomBattleSymbol/BEPFTU.CustomBattleSymbol.dll</code> を参照し、<a href="#xml-symbols">Symbols.xml</a> を置いたMODのパッケージIDと表象の <code>id</code> から <code>LorId</code> を作ります。以下では「星読みの瞳」を例に、接待終了時に受け取る方法とすぐに付与する方法を示します。<code>example.mod</code> を自作MODのIDに置き換えてください。</p>
+<pre><code>using BEPFTU.CustomBattleSymbol;
+
+public static class ObservationRewards
+{
+    public static bool FlagInBattle(BattleUnitModel librarian)
+    {
+        return BattleSymbols.TryQueueReward(librarian, new LorId("example.mod", 1), requireVictory: true);
+    }
+
+    public static bool Grant(UnitDataModel librarian)
+    {
+        var eye = new LorId("example.mod", 1);
+        return BattleSymbols.TryGrant(librarian, eye);
+    }
+}</code></pre>
+<h2>接待終了時に報酬を渡す</h2>
+<p>戦闘中に独自の条件を満たした時点で、対象の司書ごとに <code>FlagInBattle(owner)</code> を呼びます。<code>TryQueueReward</code> には出撃中の <code>BattleUnitModel</code> または <code>UnitBattleDataModel</code> を渡せます。第3引数を省略すると敗北時にも獲得でき、<code>requireVictory: true</code> なら接待全体に勝利したときだけ獲得できます。</p>
+<p>戻り値が true なら予約を追加したか、勝利限定の予約を敗北時も含む条件に広げました。所持済み・同一の予約・未登録・対象外の場合は false です。予約は舞台や階の変更後も残り、戦闘不能でも有効です。途中放棄、模擬戦、探索は対象外です。</p>
+<p>勝敗の確定時に、予約とXMLの <a href="#xml-symbols"><code>Reward</code></a> のいずれかを満たす表象を未装備で付与し、獲得画面に表示します。同じ表象は1人につき1回です。接待IDと勝敗だけで指定できる場合はXMLだけで設定できます。<code>Condition</code> は説明文です。</p>
+<h2>すぐに付与する</h2>
+<p><code>IsRegistered(id)</code> で定義の読み込みを確認できます。<code>TryGrant</code> は新たに取得した場合だけ true を返し、未装備の状態で追加します。次の本編セーブで所持状況が保存されるため、永続的な報酬には図書館の司書の <code>UnitDataModel</code> を渡します。探索中の一時編成やゲストへの付与は本編に残りません。</p>
+<p><code>TryEquip(librarian, eye)</code> と <code>TryUnequip(librarian, eye)</code> は装備状態が変わったときに true を返します。未所持の場合や、変更により通常帰属または拡張帰属の上限を超える場合は false です。装備の変更は戦闘ユニットの初期化前に行います。<a href="#play-symbols">装備と保存の仕組み</a>も参照してください。</p>
+<h2>所持と装備を調べる</h2>
+<p>以下はすべて <code>BattleSymbols</code> の静的メソッドです。既定では未装備を含みます。最後の引数に <code>equippedOnly: true</code> を指定すると、見た目を非表示にしているものを含め、装備中だけを調べます。</p>
+<table><thead><tr><th>呼び出し例</th><th>対象</th></tr></thead><tbody>
+<tr><td><code>AnyInLibrary(eye)</code></td><td>非戦闘時に、図書館の開放済みの階にいるいずれかの司書。</td></tr>
+<tr><td><code>AnyInTeam(owner.faction, eye, equippedOnly: true)</code></td><td>戦闘中に、指定陣営に登録されているいずれかのユニット。死亡したユニットも登録中は対象です。</td></tr>
+<tr><td><code>HasSymbol(unit, eye)</code></td><td>指定した1人。<code>UnitDataModel</code> と <code>BattleUnitModel</code> の両方に対応します。</td></tr>
+</tbody></table>
+<h2>通常の戦闘表象と同じタイミングで効果を発動する</h2>
+<p><code>&lt;script&gt;Stargazer&lt;/script&gt;</code> に対応する公開クラスを提供MODの <code>Assemblies</code> 配下のDLLに入れます。<code>PassiveAbilityBase</code> を継承し、引数なしで生成できるようにします。この例では、幕の開始時に装備者がクイックを1得ます。</p>
+<pre><code>public sealed class BEPCustomBattleSymbol_Stargazer : PassiveAbilityBase
+{
+    public override void OnRoundStart()
+    {
+        owner.bufListDetail.AddKeywordBufThisRoundByEtc(KeywordBuf.Quickness, 1, owner);
+    }
+}</code></pre>
+<p>戦闘ユニットの初期化時に、装備中の表象のスクリプトが装備者ごとに作られます。ゲーム本体が通常の戦闘表象とともに <code>OnRoundStart()</code>、戦闘開始時の <code>OnStartBattle()</code>、ダイスを振るときの <code>OnRollDice(BattleDiceBehavior behavior)</code> などを呼びます。手動でパッシブに追加すると二重に発動するため、XMLへの登録だけで利用します。配布物の <code>Examples/CustomBattleSymbol</code> にXMLとC#の例があります。</p>`
+  },
+  {
     id: "api-accessories", title: "ショップ装備品の効果",
     html: `<p><code>BEPFTU.Shop.dll</code> を参照し、<code>BEPLibraryShop.AccessoryEffect</code> から派生します。<code>&lt;Script&gt;Lens&lt;/Script&gt;</code> を指定した場合、提供MODの <code>Assemblies</code> 配下のDLLに公開具象クラス <code>BEPAccessories_Lens</code> と公開の引数なしコンストラクターを用意します。同じ提供MOD内でこのクラス名が一意になるようにします。</p>
 <pre><code>public sealed class BEPAccessories_Lens : BEPLibraryShop.AccessoryEffect
@@ -134,7 +177,7 @@ if (pages.Count &gt; 0)
   },
   {
     id: "api-index", title: "DLL別の型・メンバー一覧",
-    html: `<p>DLL名、型名の順に開くと、配布DLLにあるシグネチャを確認できます。24 DLLの公開型180件について、その型が宣言する公開メンバーと、派生クラスから利用できるprotectedメンバーを収録しています。アクセサーはプロパティ・イベントにまとめています。ゲーム本体や.NETから継承するメンバーは宣言元のライブラリを参照してください。</p>
+    html: `<p>DLL名、型名の順に開くと、配布DLLにあるシグネチャを確認できます。25 DLLの公開型182件について、その型が宣言する公開メンバーと、派生クラスから利用できるprotectedメンバーを収録しています。アクセサーはプロパティ・イベントにまとめています。ゲーム本体や.NETから継承するメンバーは宣言元のライブラリを参照してください。</p>
 <p><code>Bootstrap</code>、<code>Entry</code>、各Initializerはローダーが呼び出します。編成プリセットと <code>LibraryShopXml</code> はシリアライズ用の型、<code>ReceptionListView</code> はUnityコンポーネントです。同梱の装備品クラスには各効果の実装が入っています。一部の機能の <code>Entry.PackageId</code> はコンテンツIDの識別に使われます。Util全体のMOD IDを取得する場合は <code>BEPFTU.Base.ModPaths.PackageId</code> を使います。</p>` +
       window.BEPApiIndex("ja")
   }

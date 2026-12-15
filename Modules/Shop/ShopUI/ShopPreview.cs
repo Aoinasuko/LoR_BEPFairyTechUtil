@@ -11,6 +11,9 @@ namespace BEPLibraryShop
 {
     internal sealed class ShopPreview
     {
+        // The nine native slot labels follow GiftPosition order.
+        private static readonly string[] SymbolParts =
+            { "eye", "nose", "cheek", "mouth", "ear", "headdress1", "headdress2", "headdress3", "headdress4" };
         private readonly UIEquipDeckCardSlot combatFace;
         private readonly UIDetailCardSlot combatDetails;
         private readonly UIEquipPagePreviewPanel keyDetails;
@@ -30,14 +33,15 @@ namespace BEPLibraryShop
             {
                 case ShopKind.BattlePage: return item.Card.Name;
                 case ShopKind.KeyPage: return item.Book.Name;
+                case ShopKind.BattleSymbol: return item.Symbol.GetName();
                 default: return item.Accessory.Name;
             }
         }
 
         internal void Render(RectTransform area, ShopItem item, bool detail)
         {
-            var content = item.Kind == ShopKind.Accessory ? AccessoryVisual.Child(area, "Page")
-                : PreviewMaterials.Create(area, "Page");
+            var content = item.Kind == ShopKind.Accessory || item.Kind == ShopKind.BattleSymbol
+                ? AccessoryVisual.Child(area, "Page") : PreviewMaterials.Create(area, "Page");
             AccessoryVisual.Stretch(content);
             try
             {
@@ -46,6 +50,9 @@ namespace BEPLibraryShop
                     case ShopKind.Accessory:
                         if (detail) AccessoryVisual.Detail(content, item.Accessory);
                         else AccessoryVisual.Face(content, item.Accessory);
+                        break;
+                    case ShopKind.BattleSymbol:
+                        ShowSymbol(content, item.Symbol, detail);
                         break;
                     case ShopKind.KeyPage:
                         var book = new BookModel(item.Book);
@@ -71,6 +78,42 @@ namespace BEPLibraryShop
                 ShopSkin.Skin(area, ShopSkin.PanelFrame, 0, 0, area.rect.width, area.rect.height);
                 ShopSkin.Label(area, NameOf(item), 12, 12, area.rect.width - 24, area.rect.height - 24, 26, ShopSkin.Paper);
             }
+        }
+
+        private static Sprite SymbolIcon(GiftModel gift)
+        {
+            var icon = BEPFTU.Base.BattleSymbolServices.Icon?.Invoke(gift);
+            if (icon != null) return icon;
+            var appearance = Resources.Load<GiftAppearance>(gift.GetResourcePath());
+            if (appearance is GiftAppearance_Aura) return UISpriteDataManager.instance.GiftAuraIcon;
+            if (appearance == null) return null;
+            // Some prefabs have only a side view. Keep the name and effect readable.
+            var renderers = appearance.GetSpriteRenderers();
+            return renderers.Find(renderer => renderer != null && renderer.sprite != null)?.sprite;
+        }
+
+        private static void ShowSymbol(RectTransform area, GiftModel gift, bool detail)
+        {
+            float w = area.rect.width, h = area.rect.height;
+            area.gameObject.AddComponent<Image>().color = new Color32(17, 14, 11, 251);
+            ShopSkin.Skin(area, ShopSkin.PanelFrame, 0, 0, w, h).color = ShopSkin.Gold;
+            ShopSkin.Skin(area, ShopSkin.TitleBand, 4, 8, w - 8, 58);
+            ShopSkin.Label(area, gift.GetName(), 12, 8, w - 24, 58, detail ? 32 : 26, ShopSkin.Paper);
+
+            float left = detail ? 210 : w;
+            var frame = ShopSkin.Box(area, "Symbol icon", left / 2, 144, left - 42, 130);
+            var icon = BEPFTU.Base.BattleSymbolIcon.Create(frame.gameObject);
+            icon.rectTransform.pivot = new Vector2(.5f, .5f);
+            icon.sprite = SymbolIcon(gift);
+            icon.enabled = icon.sprite != null;
+            string part = TextDataModel.GetText("ui_gift_" + SymbolParts[(int)gift.ClassInfo.Position]);
+            ShopSkin.Label(area, part, 12, 216, left - 24, 46, 24, ShopSkin.Gold);
+            if (!detail) return;
+            var description = ShopSkin.Label(area, gift.GiftDesc, left, 74, w - left - 26, h - 145,
+                25, ShopSkin.Paper, TextAlignmentOptions.MidlineLeft);
+            description.fontSizeMin = 15;
+            ShopSkin.Skin(area, ShopSkin.ShelfLine, 18, h - 62, w - 36, 4);
+            ShopSkin.Label(area, ShopText.Get("SymbolHint"), 18, h - 55, w - 36, 45, 21, ShopSkin.Gold);
         }
 
         private void ShowCombat(RectTransform area, DiceCardItemModel model, bool detail)

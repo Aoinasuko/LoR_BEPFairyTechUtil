@@ -6,7 +6,7 @@ using HarmonyLib;
 
 internal static class SwapLibrarianChecks
 {
-    private static LibraryFloorModel Floor(SephirahType id)
+    internal static LibraryFloorModel Floor(SephirahType id)
     {
         var floor = new LibraryFloorModel();
         AccessTools.Field(typeof(LibraryFloorModel), "_sephirah").SetValue(floor, id);

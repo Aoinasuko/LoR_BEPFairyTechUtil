@@ -20,7 +20,7 @@ namespace BEPLibraryShop
         [XmlAnyElement] public XmlElement[] Entries;
     }
 
-    internal enum ShopKind { BattlePage, KeyPage, Accessory }
+    internal enum ShopKind { BattlePage, KeyPage, Accessory, BattleSymbol }
 
     internal sealed class AccessoryDef
     {
@@ -81,6 +81,7 @@ namespace BEPLibraryShop
         internal DiceCardXmlInfo Card;
         internal BookXmlInfo Book;
         internal AccessoryDef Accessory;
+        internal GiftModel Symbol;
         internal Product Offer;
         internal bool IsSaleLocked => Offer != null && !Offer.RequiredSales.IsSubsetOf(ShopEconomy.VisibleState.SoldBattlePages);
     }
@@ -131,23 +132,28 @@ namespace BEPLibraryShop
                 });
                 Read(Path.Combine(folder, "Products.xml"), element =>
                 {
-                    if (element.Name != "Product") throw new InvalidDataException("Expected <Product>.");
-                    var id = new LorId(owner, Number(element, "id"));
-                    if (!Enum.TryParse(Required(element, "kind"), true, out ShopKind kind) || !Enum.IsDefined(typeof(ShopKind), kind))
-                        throw new InvalidDataException("Unknown product kind.");
-                    var product = new Product { OfferId = id, Id = Reference(element, owner, "itemId"),
-                        Kind = kind, Price = Number(element, "price") };
-                    if (product.Price == 0) throw new InvalidDataException("Price must be positive.");
-                    if (element.HasAttribute("purchaseLimit"))
-                    {
-                        product.PurchaseLimit = Number(element, "purchaseLimit");
-                        if (product.PurchaseLimit == 0) throw new InvalidDataException("purchaseLimit must be positive.");
-                    }
-                    ReadUnlock(element, owner, product);
-                    if (!offerIds.Add(id)) throw new InvalidDataException("Duplicate product id.");
+                    var product = ReadProduct(element, owner);
+                    if (!offerIds.Add(product.OfferId)) throw new InvalidDataException("Duplicate product id.");
                     products.Add(product);
                 });
             }
+        }
+
+        private static Product ReadProduct(XmlElement element, string owner)
+        {
+            if (element.Name != "Product") throw new InvalidDataException("Expected <Product>.");
+            if (!Enum.TryParse(Required(element, "kind"), true, out ShopKind kind) || !Enum.IsDefined(typeof(ShopKind), kind))
+                throw new InvalidDataException("Unknown product kind.");
+            var product = new Product { OfferId = new LorId(owner, Number(element, "id")),
+                Id = Reference(element, owner, "itemId"), Kind = kind, Price = Number(element, "price") };
+            if (product.Price == 0) throw new InvalidDataException("Price must be positive.");
+            if (element.HasAttribute("purchaseLimit"))
+            {
+                product.PurchaseLimit = Number(element, "purchaseLimit");
+                if (product.PurchaseLimit == 0) throw new InvalidDataException("purchaseLimit must be positive.");
+            }
+            ReadUnlock(element, owner, product);
+            return product;
         }
 
         private static string ReadScriptId(XmlElement accessory, int id)

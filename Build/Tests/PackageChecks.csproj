@@ -18,6 +18,8 @@
     <Reference Include="BEPFTU.ReceptionList" HintPath="$(PackagePath)\Features\ReceptionList\BEPFTU.ReceptionList.dll" Private="false" />
     <Reference Include="BEPFTU.SwapLibrarian" HintPath="$(PackagePath)\Features\SwapLibrarian\BEPFTU.SwapLibrarian.dll" Private="false" />
     <Reference Include="BEPFTU.FavoriteFolder" HintPath="$(PackagePath)\Features\FavoriteFolder\BEPFTU.FavoriteFolder.dll" Private="false" />
+    <Reference Include="BEPFTU.CustomBattleSymbol" HintPath="$(PackagePath)\Features\CustomBattleSymbol\BEPFTU.CustomBattleSymbol.dll" Private="false" />
+    <Compile Include="$(PackagePath)\Examples\CustomBattleSymbol\Stargazer.cs.txt" Link="Stargazer.cs" />
     <Reference Include="System.IO.Compression;System.IO.Compression.FileSystem" />
   </ItemGroup>
 </Project>

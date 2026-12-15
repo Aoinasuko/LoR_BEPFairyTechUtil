@@ -15,16 +15,17 @@ namespace BEPLibraryShop
         private readonly Image[] selectionMarks = new Image[GradeCount];
         private TMP_InputField input;
         private TextMeshProUGUI gradeLabel;
+        private RectTransform grades;
         private Button reset;
         private Action changed;
         private string query = "";
         private int chapter, hoveredChapter;
-        private float inputWidth;
-        private bool sourceActive;
+        private float inputWidth, symbolInputWidth;
+        private bool sourceActive, symbols;
         internal Action ResetSource;
         private int escapeFrame = -1;
 
-        internal bool IsActive => chapter != 0 || query.Length > 0;
+        internal bool IsActive => (!symbols && chapter != 0) || query.Length > 0;
         internal bool IsTyping => input.isFocused;
 
         internal static ShopSearch Create(Transform parent, float x, float y, float width, float height, Action changed)
@@ -37,10 +38,12 @@ namespace BEPLibraryShop
             float resetWidth = height * 2.5f;
             float fieldWidth = width - captionWidth - GradeCount * step - resetWidth - 28;
             search.BuildInput(bar, fieldWidth, height);
-            search.gradeLabel = ShopSkin.Label(bar, "", fieldWidth + 10, 0, captionWidth, height, 23, ShopSkin.Paper);
+            search.symbolInputWidth = width - resetWidth - 12;
+            search.grades = ShopSkin.Box(bar, "Threat levels", 0, 0, width, height);
+            search.gradeLabel = ShopSkin.Label(search.grades, "", fieldWidth + 10, 0, captionWidth, height, 23, ShopSkin.Paper);
             float start = fieldWidth + 12 + captionWidth;
             for (int i = 0; i < GradeCount; i++)
-                search.BuildGrade(bar, i + 1, start + step * i, step, height);
+                search.BuildGrade(search.grades, i + 1, start + step * i, step, height);
             search.reset = ShopSkin.Action(bar, "Reset", ShopText.Get("ResetFilters"), width - resetWidth, 2,
                 resetWidth, height - 4, search.ResetFilters, out var resetText);
             resetText.enableWordWrapping = false;
@@ -94,13 +97,16 @@ namespace BEPLibraryShop
             child.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
         }
 
-        internal void SetSourceFilter(bool shown, bool active)
+        internal void SetSourceFilter(bool shown, bool active, bool battleSymbols)
         {
             sourceActive = shown && active;
+            symbols = battleSymbols;
+            grades.gameObject.SetActive(!symbols);
+            if (symbols) hoveredChapter = 0;
             var box = (RectTransform)input.transform;
             float inset = shown ? 332 : 0;
             box.anchoredPosition = new Vector2(inset, box.anchoredPosition.y);
-            box.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, inputWidth - inset);
+            box.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, (symbols ? symbolInputWidth : inputWidth) - inset);
             UpdateControls();
         }
 
@@ -157,7 +163,7 @@ namespace BEPLibraryShop
         {
             input.SetTextWithoutNotify("");
             query = "";
-            chapter = 0;
+            if (!symbols) chapter = 0;
             if (sourceActive) ResetSource?.Invoke();
             UpdateControls();
             changed();
@@ -184,6 +190,7 @@ namespace BEPLibraryShop
         internal bool Matches(ShopItem item)
         {
             if (!IsActive) return true;
+            if (item.Symbol != null) return Contains(item.Symbol.GetName()) || Contains(item.Symbol.GiftDesc);
             if (item.Accessory != null) return Matches(item.Accessory);
             if (chapter != 0 && chapter != (item.Card?.Chapter ?? item.Book.Chapter)) return false;
             if (query.Length == 0 || Contains(ShopPreview.NameOf(item))) return true;

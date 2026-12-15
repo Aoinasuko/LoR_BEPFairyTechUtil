@@ -25,6 +25,10 @@
   "BattlePageDescSize": [
     {"name": "BEPFTU.BattlePageDescSize.Entry", "declaration": "public sealed class BEPFTU.BattlePageDescSize.Entry : ModInitializer", "members": ["public override void OnInitializeMod()", "public static void Open()", "public Entry()"]}
   ],
+  "CustomBattleSymbol": [
+    {"name": "BEPFTU.CustomBattleSymbol.BattleSymbols", "declaration": "public static class BEPFTU.CustomBattleSymbol.BattleSymbols", "members": ["public static bool IsRegistered(LorId id)", "public static bool TryGrant(UnitDataModel unit, LorId id)", "public static bool TryQueueReward(BattleUnitModel unit, LorId id, bool requireVictory = false)", "public static bool TryQueueReward(UnitBattleDataModel unit, LorId id, bool requireVictory = false)", "public static bool TryEquip(UnitDataModel unit, LorId id)", "public static bool TryUnequip(UnitDataModel unit, LorId id)", "public static bool HasSymbol(UnitDataModel unit, LorId id, bool equippedOnly = false)", "public static bool HasSymbol(BattleUnitModel unit, LorId id, bool equippedOnly = false)", "public static bool AnyInLibrary(LorId id, bool equippedOnly = false)", "public static bool AnyInTeam(Faction faction, LorId id, bool equippedOnly = false)"]},
+    {"name": "BEPFTU.CustomBattleSymbol.Entry", "declaration": "public sealed class BEPFTU.CustomBattleSymbol.Entry : ModInitializer", "members": ["public override void OnInitializeMod()", "public Entry()"]}
+  ],
   "CustomReceptionLine": [
     {"name": "BEPFTU.CustomReceptionLine.Entry", "declaration": "public sealed class BEPFTU.CustomReceptionLine.Entry : ModInitializer", "members": ["public override void OnInitializeMod()", "public Entry()"]},
     {"name": "BEPFTU.CustomReceptionLine.ReceptionRoutes", "declaration": "public static class BEPFTU.CustomReceptionLine.ReceptionRoutes", "members": ["public static IEnumerable<StageClassInfo> AvailableStages(UIInvitationPanel panel)", "public static bool CanSelect(UIInvitationPanel panel, StageClassInfo stage)", "public static bool Select(UIInvitationPanel panel, StageClassInfo stage)"]}

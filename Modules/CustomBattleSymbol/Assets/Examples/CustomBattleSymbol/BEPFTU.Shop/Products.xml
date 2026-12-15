@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LibraryShop version="1">
+  <Product id="1" kind="BattleSymbol" itemId="3" price="120"/>
+</LibraryShop>

@@ -28,6 +28,7 @@ internal static class DistributionChecks
             "BEPFTU.ExtraManual/SubTargetSelect/Manual.xml",
             "BEPFTU.ExtraManual/SwapLibrarian/Manual.xml",
             "BEPFTU.ExtraManual/FavoriteFolder/Manual.xml",
+            "BEPFTU.ExtraManual/CustomBattleSymbol/Manual.xml",
             "BEPFTU.ExtraMenu/BattlePageDescSize/Buttons.xml",
             "BEPFTU.ExtraMenu/PageExplorationBattle/Buttons.xml", "BEPFTU.ExtraManual/PageExplorationBattle/Manual.xml",
             "BEPFTU.ExtraMenu/DevAnimationEditer/Buttons.xml", "BEPFTU.ExtraManual/DevAnimationEditer/Manual.xml",

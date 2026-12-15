@@ -19,7 +19,8 @@ namespace BEPLibraryShop
         private Action changed;
         private List<string> packages;
         private Dictionary<string, string> names;
-        private string selected;
+        private string selected, otherSelection;
+        private bool symbols;
         private int first;
 
         internal bool Active => selected != null;
@@ -41,8 +42,14 @@ namespace BEPLibraryShop
             return filter;
         }
 
-        internal void SetStock(List<ShopItem> stock)
+        internal void SetStock(List<ShopItem> stock, bool battleSymbols)
         {
+            // The sale list and the symbol list each remember their own source.
+            if (symbols != battleSymbols)
+            {
+                (selected, otherSelection) = (otherSelection, selected);
+                symbols = battleSymbols;
+            }
             if (names == null)
             {
                 names = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -58,7 +65,8 @@ namespace BEPLibraryShop
             }
             var ids = new HashSet<string>(stock.Select(item => item.Id.packageId), StringComparer.Ordinal);
             if (selected != null) ids.Add(selected); // A depleted package stays selected until the player changes it.
-            packages = new List<string> { null, "" };
+            packages = new List<string> { null };
+            if (!symbols || ids.Contains("")) packages.Add("");
             packages.AddRange(ids.Where(id => !string.IsNullOrEmpty(id)).OrderBy(NameOf, StringComparer.CurrentCultureIgnoreCase)
                 .ThenBy(id => id, StringComparer.Ordinal));
             UpdateCaption();

@@ -19,6 +19,7 @@ namespace BEPPageAppend
                 new Harmony(PatchId).PatchAll(typeof(Entry).Assembly);
             L10n.Initialize();
             BEPFTU.Base.SparringPages.Current = new SparringPageProvider();
+            BEPFTU.Base.BattleSymbolServices.ExtendedBonusRequired = ExtendedAttribution.BonusRequired;
             Debug.Log("[PageAppend] Loaded Page Inscription.");
         }
     }

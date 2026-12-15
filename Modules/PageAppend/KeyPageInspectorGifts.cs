@@ -84,16 +84,20 @@ namespace BEPPageAppend
             float nameHeight = Mathf.Min(42, h * .42f);
             float iconTop = h * .10f;
             float iconHeight = h - nameHeight - iconTop - h * .08f;
-            var icon = Box(slot, "Symbol icon", frameX + frameWidth * .12f, iconTop,
-                frameWidth * .76f, iconHeight).gameObject.AddComponent<InspectorGiftIcon>();
-            var appearance = Resources.Load<GiftAppearance>(gift.GetResourcePath());
-            if (appearance is GiftAppearance_Aura)
-                icon.sprite = UISpriteDataManager.instance.GiftAuraIcon;
-            else if (appearance != null)
+            var area = Box(slot, "Symbol icon", frameX + frameWidth * .12f, iconTop, frameWidth * .76f, iconHeight);
+            var icon = BEPFTU.Base.BattleSymbolIcon.Create(area.gameObject);
+            icon.sprite = BEPFTU.Base.BattleSymbolServices.Icon?.Invoke(gift);
+            if (icon.sprite == null)
             {
-                // A custom prefab can have side art but no front preview renderer.
-                try { icon.sprite = appearance.GetGiftPreview(); }
-                catch (System.NullReferenceException) { }
+                var appearance = Resources.Load<GiftAppearance>(gift.GetResourcePath());
+                if (appearance is GiftAppearance_Aura)
+                    icon.sprite = UISpriteDataManager.instance.GiftAuraIcon;
+                else if (appearance != null)
+                {
+                    // A custom prefab can have side art but no front preview renderer.
+                    try { icon.sprite = appearance.GetGiftPreview(); }
+                    catch (System.NullReferenceException) { }
+                }
             }
             icon.enabled = icon.sprite != null;
             icon.raycastTarget = false;
@@ -188,40 +192,6 @@ namespace BEPPageAppend
                 if (atlas != null) Destroy(atlas);
             Destroy(generatedSymbols.material);
             Destroy(generatedSymbols);
-        }
-    }
-
-    // Gift previews are character sprites. Their transparent canvas can be many times
-    // larger than the actual accessory. Fit the original sprite mesh and atlas UVs to the icon.
-    internal sealed class InspectorGiftIcon : Image
-    {
-        protected override void OnPopulateMesh(VertexHelper mesh)
-        {
-            mesh.Clear();
-            if (sprite == null) return;
-            var vertices = sprite.vertices;
-            if (vertices.Length == 0) return;
-            var min = vertices[0];
-            var max = min;
-            for (int i = 1; i < vertices.Length; i++)
-            {
-                min = Vector2.Min(min, vertices[i]);
-                max = Vector2.Max(max, vertices[i]);
-            }
-            Vector2 size = max - min;
-            if (size.x <= 0 || size.y <= 0) return;
-            Vector2 center = (min + max) / 2;
-            Rect rect = GetPixelAdjustedRect();
-            float scale = Mathf.Min(rect.width / size.x, rect.height / size.y);
-            var uvs = sprite.uv;
-            var triangles = sprite.triangles;
-            for (int i = 0; i < vertices.Length; i++)
-            {
-                Vector2 position = rect.center + (vertices[i] - center) * scale;
-                mesh.AddVert(position, color, uvs[i]);
-            }
-            for (int i = 0; i < triangles.Length; i += 3)
-                mesh.AddTriangle(triangles[i], triangles[i + 1], triangles[i + 2]);
         }
     }
 }

@@ -34,10 +34,12 @@ namespace BEPPageAppend
             var nativeStats = preview.GetComponentInChildren<UICharacterStatInfoPanel>(true);
             // The native Light graphic belongs to the stat panel rather than the icon dictionary.
             var lightIcon = nativeStats?.playpointText?.transform.parent?.GetComponent<Image>()?.sprite;
+            var owner = book.owner ?? book.basicBookOwner;
+            bool equipped = owner?.bookItem == book;
             AddStat(area, ref y, rowHeight, icons.GetBookStatsIcon(UIBookStatsIconType.HP)?.icon,
-                TextDataModel.GetText("ui_ability_hp"), book.HP.ToString());
+                TextDataModel.GetText("ui_ability_hp"), (equipped ? owner.MaxHp : book.HP).ToString());
             AddStat(area, ref y, rowHeight, icons.GetBookStatsIcon(UIBookStatsIconType.Break)?.icon,
-                TextDataModel.GetText("ui_ability_break"), book.Break.ToString());
+                TextDataModel.GetText("ui_ability_break"), (equipped ? owner.Break : book.Break).ToString());
             AddStat(area, ref y, rowHeight, icons.GetBookStatsIcon(UIBookStatsIconType.SpeedDice)?.icon,
                 TextDataModel.GetText("ui_ability_speeddice"), book.GetSpeedDiceText());
             AddStat(area, ref y, rowHeight, icons.GetBookStatsIcon(UIBookStatsIconType.SpeedDice)?.icon,
@@ -54,6 +56,8 @@ namespace BEPPageAppend
                     ? new[] { UIBookStatsIconType.BRSlash, UIBookStatsIconType.BRPenetrate, UIBookStatsIconType.BRHit }
                     : new[] { UIBookStatsIconType.ResistSlash, UIBookStatsIconType.ResistPenetrate, UIBookStatsIconType.ResistHit };
                 var types = new[] { BehaviourDetail.Slash, BehaviourDetail.Penetrate, BehaviourDetail.Hit };
+                var originals = stagger ? new[] { book.sBpResist, book.pBpResist, book.hBpResist }
+                    : new[] { book.sHpResist, book.pHpResist, book.hHpResist };
                 for (int i = 0; i < types.Length; i++)
                 {
                     var type = types[i];
@@ -61,13 +65,15 @@ namespace BEPPageAppend
                     var resistance = stagger ? book.GetResistBP(type) : book.GetResistHP(type);
                     string rating = stagger ? book.GetResistBP_Text(type, resistance) : book.GetResistHP_Text(type, resistance);
                     string multiplier = BookModel.GetResistRate(resistance).ToString("0.0##", CultureInfo.InvariantCulture);
-                    AddStat(area, ref y, rowHeight, icons.GetBookStatsIcon(resistIcons[i])?.icon,
+                    var value = AddStat(area, ref y, rowHeight, icons.GetBookStatsIcon(resistIcons[i])?.icon,
                         TextDataModel.GetText(key), L10n.Format("InspectResistance", rating, multiplier));
+                    if (resistance > originals[i]) value.color = new Color32(73, 169, 255, 255);
+                    if (resistance < originals[i]) value.color = new Color32(255, 87, 87, 255);
                 }
             }
         }
 
-        private void AddStat(RectTransform area, ref float y, float h, Sprite sprite, string caption, string value)
+        private TextMeshProUGUI AddStat(RectTransform area, ref float y, float h, Sprite sprite, string caption, string value)
         {
             float w = area.rect.width;
             float iconSize = Mathf.Min(36, h - 4);
@@ -88,6 +94,7 @@ namespace BEPPageAppend
             var name = Label(area, caption, nameX, y, valueX - nameX - 6, h, 24, Paper);
             FitStatText(name, 15);
             y += h;
+            return number;
         }
 
         private static void FitStatText(TextMeshProUGUI label, float minimum)

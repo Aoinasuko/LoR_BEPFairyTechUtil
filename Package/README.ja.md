@@ -21,6 +21,21 @@ Library of Ruina の図書館・接待・戦闘を拡張するMODです。modid 
 
 バトルページは同じ種類をまとめて登録します。一覧の先頭のフォルダをクリックすると展開し、もう一度クリックすると閉じます。コアページは1冊ごとに登録でき、一覧の先頭にフォルダ名ごとに並びます。検索や絞り込み中は、条件に合うページがあるフォルダだけが表示されます。
 
+## カスタム戦闘表象
+
+初期設定はオンです。対応するコンテンツMODが定めた条件を満たすと、対象の司書が戦闘表象を取得できます。配布フォルダの作例はMOD制作用です。
+
+- **接待報酬** は実際に出撃した司書が対象です。参加だけで取得できるものと、勝利が条件のものがあります。死亡した司書も対象です。控えのままの司書、途中放棄、模擬戦、ページ探索バトルは対象外です。新しく取得した表象は閉幕画面で確認できます。
+- **ショップ** に対象商品があるときは「戦闘表象」タブで名前や効果を検索し、MODで絞り込めます。購入してショップを閉じると、そのセーブの全司書に解放され、後から加わる司書も使用できます。購入は表象ごとに1回限りで、売却はできません。ショップを無効にしても解放状態は残ります。
+
+1. 取得した司書の外見設定で **戦闘表象** を開き、対象の部位を選びます。同じ部位に装着できる表象は1つです。
+2. 装着すると能力が反映されます。ステータス欄では、表象で上がった耐性は青、下がった耐性は赤で表示されます。見た目を非表示にしても効果は残ります。
+3. パッシブの帰属上限を増やす表象を外したり、別の表象やコアページに替えたりするとき、変更後の上限を超える操作はできません。先に通常帰属と拡張帰属のコストをそれぞれ調整してください。
+
+取得・装着・表示状態はゲームのセーブ時に保存されます。**司書補の入れ替え** で別の階に移っても、表象はその司書に付いていきます。
+
+**提供MODやこの機能を無効にする前に**、表象による上限増加がなくても収まるように帰属を調整してください。無効のままロードすると、上限を超えた帰属が解除されることがあります。バックアップや移行の際は、ゲームのセーブと `B.E.P Fairy Tech Util/CustomBattleSymbol` フォルダを一緒にコピーしてください。
+
 ## 司書補の入れ替え
 
 初期設定はオンです。図書館の階層画面や司書の装備画面で、右上の司書一覧を使います。
@@ -231,6 +246,7 @@ Windows の標準保存先は `%USERPROFILE%/AppData/LocalLow/Project Moon/Libra
 | `DevAnimationEditer` | ダイス攻撃アニメーションのC#ソースの既定保存先 |
 | `BattleFormation` | 旧版がゲームセーブに埋め込んだ戦闘構成を、ロード時にスロット・図書館ごとのXMLへ移行 |
 | `FavoriteFolder` | スロットごとのフォルダ名と登録ページ。通常の図書館は `Slot1.xml` など、ページ探索中は `Slot1.Exploration.xml` など |
+| `CustomBattleSymbol` | 司書ごとの取得・装着・表示状態と、ショップでの全司書向けの解放記録を `<SHA256>.xml` に保存。本編セーブには参照先を記録し、追加表象の装着部位には以前装着していた本編の表象を割り当てます。該当する表象がない部位は空き枠として保存します |
 | `PageAppend` | 旧 `PageAppend` の合成ページ、コアページ、リビジョン、バックアップ。連戦の最高記録は従来の PlayerPrefs から移行 |
 | `PageExplorationBattle` | 探索用の所持品、装備、保存デッキ、勝利数、未受領の売却PPを `<リビジョン>.xml.gz` に保存。本編に持ち出したページの性能と探索データの参照先はゲームのセーブに記録します。バックアップ時はこのフォルダも一緒にコピーしてください |
 | `Raid` | 旧 `BEPRaidBattle` の図書館別進行記録 |
@@ -252,6 +268,7 @@ Windows の標準保存先は `%USERPROFILE%/AppData/LocalLow/Project Moon/Libra
 | `BattleFormation` / `UI` | 戦闘構成の保存・復元 / 共通のページ表示補助 |
 | `SwapLibrarian` | 右ボタンの長押しとドラッグで、同じ階や別の階の司書補を見た目・装備ごと入れ替え |
 | `FavoriteFolder` | F キーでコアページとバトルページを名前付きフォルダに登録し、一覧の先頭に表示 |
+| `CustomBattleSymbol` | XMLで定義した戦闘表象の接待報酬、ショップ販売、コードからの付与、装着、所持判定、戦闘中のスクリプト実行 |
 | `CustomReceptionLine` / `ReceptionList` | ストーリーラインの切り替え / 接待一覧 |
 | `ExtraDice` / `ExtraKeyword` | 追加ダイス / 追憶・進化などの追加キーワード |
 | `FixKeywordDesc` | キーワード説明修正。バトルページのキーワード説明を1列4件ずつ表示し、5件目から2列目、9件目から3列目に並べます。 |
@@ -281,6 +298,7 @@ B.E.P Fairy Tech は次の2本を直接参照します。実行時は「追加�
 | メニューボタン | `BEPFTU.ExtraMenu/Buttons.xml` |
 | 追加マニュアル | `BEPFTU.ExtraManual/Manual.xml` |
 | 追加手札の定義 | `BEPFTU.ExtraHand/ExtendedHands.xml` |
+| カスタム戦闘表象 | `BEPFTU.CustomBattleSymbol/Symbols.xml` |
 | 敵の合成ページ・帰属 | `BEPFTU.PageAppend/Pages.xml`、`BEPFTU.PageAppend/EnemyAttributions.xml` |
 | 接待ごとの合成ページの使用制限 | `BEPFTU.PageAppend/StageRules.xml` |
 | レイド | `BEPFTU.Raid/Raids.xml` |
@@ -296,6 +314,96 @@ B.E.P Fairy Tech は次の2本を直接参照します。実行時は「追加�
   <Stage id="1" allowFusedKey="false" allowForbiddenKey="false" />
 </StageRules>
 ```
+
+### 戦闘表象を定義して司書に付与する
+
+配布フォルダの `Examples/CustomBattleSymbol` には、コードで付与する「星読みの瞳」、接待報酬の「夜明けの耳飾り」、ショップで販売する「星のしるし」の作例があります。
+
+1. 作例の `BEPFTU.CustomBattleSymbol` フォルダを、`Symbols.xml` と `Images` フォルダごと提供MODの直下にコピーします。
+2. 「星のしるし」を販売するには `BEPFTU.Shop/Products.xml` もコピーします。既にファイルがある場合は商品番号の重複を避けて `Product` を追記してください。
+3. 「星読みの瞳」を使う場合は、提供MODから `Features/CustomBattleSymbol/BEPFTU.CustomBattleSymbol.dll` とゲーム本体のDLLを参照します。`Stargazer.cs.txt` を `.cs` ファイルとしてプロジェクトに加え、`example.mod` を提供MODの `StageModInfo.xml` にある Workshop ID に置き換えます。
+4. 戦闘中に独自条件を満たした司書に勝利時だけ付与する場合は、作例の `ObservationRewards.FlagInBattle(librarian)` に対象の `BattleUnitModel` を渡します。戦闘外ですぐに付与する場合は `ObservationRewards.Grant(librarian)` に `UnitDataModel` を渡します。必要な呼び出しを追加してビルドしてください。
+
+```xml
+<BattleSymbols version="1">
+  <Symbol id="1" position="Eye">
+    <Name>星読みの瞳</Name>
+    <Description>体力 +8、混乱抵抗値 +5、速度 +2、斬撃耐性 +1、混乱貫通耐性 -1。幕開始時にクイック 1 を得る。</Description>
+    <Condition>星の観測を終える</Condition>
+    <Image path="Images/Stargazer.png" side="Images/StargazerSide.png" />
+    <Stats HP="8" Break="5" Speed="2" SResist="1" PBResist="-1" />
+    <script>Stargazer</script>
+  </Symbol>
+  <Symbol id="2" position="Ear">
+    <Name>夜明けの耳飾り</Name>
+    <Description>帰属上限 +2、速度ダイス +1、初期手札 +1、初期光 +1、初期最大光 +2。</Description>
+    <Condition>本編の接待1に参加するか、接待2に参加して勝利する。</Condition>
+    <Reward stageId="1" packageId="@origin"/>
+    <Reward stageId="2" packageId="@origin" requireVictory="true"/>
+    <Stats PassiveCost="2" SpeedDice="1" StartHand="1" StartLight="1" MaxLight="2"/>
+  </Symbol>
+  <Symbol id="3" position="Cheek">
+    <Name>星のしるし</Name>
+    <Description>体力 +3</Description>
+    <Condition>ショップで全司書に解放する。</Condition>
+    <Stats HP="3"/>
+  </Symbol>
+</BattleSymbols>
+```
+
+`id` は提供MOD内で一意の正整数です。セーブとの対応を保つため、配布後は Workshop ID と `id` を維持してください。`position` には `Eye`、`Nose`、`Cheek`、`Mouth`、`Ear`、`HairAccessory`、`Hood`、`Mask`、`Helmet` のいずれかを指定します。
+
+#### 接待報酬とショップ販売
+
+`Reward` は1つの表象につき接待ごとに1件指定できます。どれか1件の条件を満たすと、接待の終了時にその司書が未装着で取得します。上の例では本編の接待1に参加するか、本編の接待2に参加して勝利すると「夜明けの耳飾り」を取得できます。
+
+- `stageId` は正の接待IDです。`packageId` は省略すると表象の提供MODを参照します。本編の接待には `@origin`、別のMODの接待にはそのMODの Workshop ID を指定します。
+- `requireVictory` は既定で `false` です。敗北時にも付与する場合は省略し、勝利時に限る場合は `true` にします。
+- `Condition` は取得条件の表示文です。`Reward` を省略した表象は接待で自動付与されません。
+
+「星のしるし」を120 PPで販売するには、提供MODの `BEPFTU.Shop/Products.xml` に次のように記述します。
+
+```xml
+<LibraryShop version="1">
+  <Product id="1" kind="BattleSymbol" itemId="3" price="120"/>
+</LibraryShop>
+```
+
+`Product` の `id` は商品番号、`itemId` は表象番号です。別のMODの表象には `packageId` でそのMODの Workshop ID を指定します。ほかの商品と同じ `Unlock` 条件も使えます。購入は全司書共通で、`purchaseLimit` の設定にかかわらず表象ごとに1回限りです。
+
+#### 外見と装着中の効果
+
+画像の中心と幅は、同じ部位の本編の表象に合わせます。基準の表象は自動で選ばれますが、`Symbol` の `appearanceId` でIDを指定できます。能力やスクリプトは引き継ぎません。
+
+- 独自の画像を使う場合は、余白を切り詰めた透過PNGを用意し、`Image` の必須属性 `path` に正面画像を指定します。画像はすべて `Symbols.xml` からの相対パスで指定します。例の正面画像は `BEPFTU.CustomBattleSymbol/Images/Stargazer.png` に置きます。
+- `side` で横向きの画像、`icon` で一覧用のアイコンを指定できます。省略した画像や読み込めない画像には正面画像を使います。`Image` がない場合や正面画像を読み込めない場合は、本編の外見を使います。取得や能力値には影響しません。
+- `scale="1"` は基準の幅に合わせた後の倍率です。`x="0"` と `y="0"` は基準の幅を1とした移動量で、正の値でそれぞれ右、上に動きます。横向き用の `sideScale`、`sideX`、`sideY` は省略すると正面と同じ設定になります。
+
+| `Stats` の属性 | 装着中の補正 |
+| --- | --- |
+| `HP`、`Break`、`Speed` | 体力、混乱抵抗値、速度の最小値と最大値 |
+| `Resist` | 体力・混乱の全耐性。1で1段階上昇、-1で1段階低下 |
+| `SResist`、`PResist`、`HResist` | 斬撃、貫通、打撃の体力耐性を個別に指定。個別指定は `Resist` より優先 |
+| `SBResist`、`PBResist`、`HBResist` | 同じ順で混乱耐性を個別に指定 |
+| `PassiveCost` | 通常帰属と拡張帰属それぞれのポイント上限に加算 |
+| `SpeedDice`、`StartHand` | 速度ダイスの数、初期手札枚数 |
+| `StartLight`、`MaxLight` | 初期光、初期最大光 |
+
+`<script>Stargazer</script>` を指定した場合は、提供MODのDLLに `PassiveAbilityBase` を継承した公開クラス `BEPCustomBattleSymbol_Stargazer` を用意します。引数なしで生成できるようにし、`OnRoundStart()`、`OnStartBattle()`、`OnRollDice(BattleDiceBehavior behavior)` などをオーバーライドします。本編の戦闘表象と同じタイミングで呼ばれます。能力値だけを変更する場合は `script` を省略できます。
+
+`BEPFTU.CustomBattleSymbol.BattleSymbols` には次の関数があります。`id` には `new LorId("example.mod", 1)` のように提供MODのIDと表象番号を渡します。
+
+| 呼び出し | 用途 |
+| --- | --- |
+| `IsRegistered(id)` | 定義を読み込めたか確認 |
+| `TryGrant(librarian, id)` | 指定の司書に未装着で即時付与。取得済みなら `false` |
+| `TryQueueReward(unit, id, requireVictory: false)` | 出撃中の司書を `BattleUnitModel` または `UnitBattleDataModel` で指定し、閉幕時の報酬に予約。第3引数は省略可能で、`true` にすると勝利時だけ付与 |
+| `TryEquip(librarian, id)`、`TryUnequip(librarian, id)` | 指定の司書の表象を装着・解除。変更できた場合に `true` |
+| `AnyInLibrary(id)` | 非戦闘時に、開放済みの階の誰かが所持しているか確認 |
+| `AnyInTeam(faction, id)` | 戦闘中、指定した陣営の誰かが所持しているか確認 |
+| `HasSymbol(unit, id)` | `UnitDataModel` または `BattleUnitModel` で指定したユニットの所持を確認 |
+
+所持判定の3関数は未装着の表象も含みます。装着中のものに限るには、末尾に `equippedOnly: true` を指定してください。
 
 ### 特定の接待を「招待一覧」から隠す
 

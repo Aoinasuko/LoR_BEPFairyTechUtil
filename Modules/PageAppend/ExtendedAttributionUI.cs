@@ -28,7 +28,7 @@ namespace BEPPageAppend
             if (openingChoice || target == null || !CompositionStore.StoryCleared) return true;
             var draft = ExtendedAttribution.Begin(target);
             if (draft == null) return true;
-            AttributionChoice.Show(normal =>
+            AttributionChoice.Show(draft.Limit, normal =>
             {
                 Draft = normal ? null : draft;
                 openingChoice = true;
@@ -150,7 +150,7 @@ namespace BEPPageAppend
                 L10n.LanguageChanged += RefreshCostTitle;
             }
             title.text = L10n.Get("AttrExtended");
-            CostLabel(popup).text = Draft.Cost + " / " + AttributionDraft.CostLimit;
+            CostLabel(popup).text = Draft.Cost + " / " + Draft.Limit;
         }
 
         private static void RefreshCostTitle()

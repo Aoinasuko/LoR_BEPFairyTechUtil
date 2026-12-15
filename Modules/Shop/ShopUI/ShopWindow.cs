@@ -37,14 +37,17 @@ namespace BEPLibraryShop
         private AccessoryHoverPopup accessoryTip;
         private ScrollRect scroll;
         private TextMeshProUGUI balance, message, chosen, commitLabel, empty;
-        private Button buyTab, sellTab, commit;
-        private Image buyUnderline, sellUnderline;
+        private Button buyTab, symbolTab, sellTab, commit;
+        private Image buyUnderline, symbolUnderline, sellUnderline;
         private readonly Dictionary<int, ShopTile> tiles = new Dictionary<int, ShopTile>();
         private List<ShopItem> stock;
         private List<ShopItem> items = new List<ShopItem>();
         private ShopTile hovered;
         private ShopItem selection;
-        private bool selling;
+        private enum Tab { Buy, BattleSymbols, Sell }
+        private Tab tab;
+        private bool selling => tab == Tab.Sell;
+        private bool symbols => tab == Tab.BattleSymbols;
         private int firstRow = -1;
         private int session;
 
@@ -110,11 +113,12 @@ namespace BEPLibraryShop
             ShopSkin.Skin(page, "[Image]TotalFrame", 96, 27, 1728, 1026);
             ShopSkin.Skin(page, ShopSkin.TitleBand, 179, 65, 396, 63);
             ShopSkin.Label(page, ShopText.Get("Title"), 194, 65, 360, 63, 44, ShopSkin.Gold, TextAlignmentOptions.MidlineLeft);
-            buyTab = ShopSkin.Action(page, "Buy", ShopText.Get("Buy"), 649, 69, 190, 54, () => ChangeTab(false), out _);
-            sellTab = ShopSkin.Action(page, "Sell", ShopText.Get("Sell"), 846, 69, 190, 54, () => ChangeTab(true), out _);
-            buyUnderline = ShopSkin.Skin(page, ShopSkin.ShelfLine, 661, 124, 164, 4);
-            sellUnderline = ShopSkin.Skin(page, ShopSkin.ShelfLine, 858, 124, 164, 4);
-            balance = ShopSkin.Label(page, "", 1060, 66, 455, 62, 32, ShopSkin.Gold, TextAlignmentOptions.MidlineRight);
+            bool hasSymbols = ShopEconomy.ForSale(true).Any();
+            buyTab = AddTab(Tab.Buy, hasSymbols ? 601 : 649, hasSymbols ? 145 : 190, out buyUnderline);
+            if (hasSymbols) symbolTab = AddTab(Tab.BattleSymbols, 754, 228, out symbolUnderline);
+            sellTab = AddTab(Tab.Sell, hasSymbols ? 990 : 846, hasSymbols ? 145 : 190, out sellUnderline);
+            float balanceLeft = hasSymbols ? 1158 : 1060;
+            balance = ShopSkin.Label(page, "", balanceLeft, 66, 1515 - balanceLeft, 62, 32, ShopSkin.Gold, TextAlignmentOptions.MidlineRight);
             ShopSkin.Action(page, "Close", ShopText.Get("Back"), 1550, 68, 168, 56, Close, out _);
             BuildShelves();
             chosen = ShopSkin.Label(page, "", 213, 923, 930, 43, 27, ShopSkin.Paper, TextAlignmentOptions.MidlineLeft);
@@ -141,31 +145,40 @@ namespace BEPLibraryShop
             empty = ShopSkin.Label(page, "", 290, 420, 1330, 120, 30, ShopSkin.Paper);
         }
 
-        private void ChangeTab(bool sell)
+        private Button AddTab(Tab target, float x, float width, out Image line)
         {
-            if (sell == selling) return;
+            string name = target.ToString();
+            var button = ShopSkin.Action(page, name, ShopText.Get(name), x, 69, width, 54, () => ChangeTab(target), out _);
+            line = ShopSkin.Skin(page, ShopSkin.ShelfLine, x + 12, 124, width - 26, 4);
+            return button;
+        }
+
+        private void ChangeTab(Tab target)
+        {
+            if (target == tab) return;
             confirmation.Cancel();
-            selling = sell;
-            quantity.gameObject.SetActive(sell);
-            source.gameObject.SetActive(sell);
-            sellMatching.gameObject.SetActive(sell);
-            ((RectTransform)commit.transform).anchoredPosition = new Vector2(1322, sell ? -916 : -930);
-            chosen.rectTransform.sizeDelta = new Vector2(sell ? 649 : 930, 43);
-            message.rectTransform.sizeDelta = new Vector2(sell ? 1090 : 1170, 43);
+            source.Close(false);
+            tab = target;
+            quantity.gameObject.SetActive(selling);
+            source.gameObject.SetActive(selling || symbols);
+            sellMatching.gameObject.SetActive(selling);
+            ((RectTransform)commit.transform).anchoredPosition = new Vector2(1322, selling ? -916 : -930);
+            chosen.rectTransform.sizeDelta = new Vector2(selling ? 649 : 930, 43);
+            message.rectTransform.sizeDelta = new Vector2(selling ? 1090 : 1170, 43);
             Refresh(true);
         }
 
         private void Refresh(bool resetScroll, LorId selectedOfferId = null)
         {
-            stock = (selling ? ShopEconomy.Sellable() : ShopEconomy.ForSale()).ToList();
-            if (selling) source.SetStock(stock);
+            stock = (selling ? ShopEconomy.Sellable() : ShopEconomy.ForSale(symbols)).ToList();
+            if (selling || symbols) source.SetStock(stock, symbols);
             ApplyFilter(resetScroll, selectedOfferId);
         }
 
         private void ApplyFilter(bool resetScroll, LorId selectedOfferId = null)
         {
             confirmation.Cancel();
-            search.SetSourceFilter(selling, source.Active);
+            search.SetSourceFilter(selling || symbols, source.Active, symbols);
             float offset = resetScroll ? 0 : content.anchoredPosition.y;
             quantity.ResetAmount(0);
             message.text = "";
@@ -173,7 +186,7 @@ namespace BEPLibraryShop
             foreach (var tile in tiles.Values) ShopSkin.Retire(tile.gameObject);
             tiles.Clear();
             firstRow = -1;
-            items = search.IsActive || (selling && source.Active) ? stock.Where(MatchesFilters).ToList() : stock;
+            items = search.IsActive || ((selling || symbols) && source.Active) ? stock.Where(MatchesFilters).ToList() : stock;
             selection = selectedOfferId == null ? null : items.Find(item => item.Offer?.OfferId == selectedOfferId);
             sellMatching.interactable = selling && ShopSave.Readable && items.Count > 0;
             float height = Mathf.Max(ShelfHeight, ((items.Count + Columns - 1) / Columns) * RowHeight);
@@ -182,14 +195,15 @@ namespace BEPLibraryShop
             content.anchoredPosition = new Vector2(0, Mathf.Clamp(offset, 0, height - ShelfHeight));
             empty.text = items.Count > 0 ? "" : ShopText.Get(stock.Count > 0 ? "NoMatches" :
                 selling ? "NoPagesToSell" : "NoProducts");
-            buyUnderline.enabled = !selling;
+            buyUnderline.enabled = tab == Tab.Buy;
+            if (symbolUnderline) symbolUnderline.enabled = symbols;
             sellUnderline.enabled = selling;
             balance.text = ShopSave.Readable ? ShopText.Get("Balance", ShopEconomy.Balance) : "";
             UpdateSelection();
             DrawVisible();
         }
 
-        private bool MatchesFilters(ShopItem item) => (!selling || source.Matches(item)) && search.Matches(item);
+        private bool MatchesFilters(ShopItem item) => (tab == Tab.Buy || source.Matches(item)) && search.Matches(item);
 
         // Only the visible shelves and one entering row carry native Unity card prefabs.
         private void DrawVisible()
@@ -223,7 +237,7 @@ namespace BEPLibraryShop
             tiles.Add(index, tile);
             tile.Owner = this;
             tile.Index = index;
-            tile.SaleLocked = !selling && item.IsSaleLocked;
+            tile.SaleLocked = !selling && (item.IsSaleLocked || (symbols && item.Count != 0));
             tile.targetGraphic = hit;
             tile.onClick.AddListener(() => Pick(tile));
             var front = ShopSkin.Box(rect, "Face", (CellWidth - FaceWidth) * .5f, 8, FaceWidth, FaceHeight);
@@ -234,14 +248,16 @@ namespace BEPLibraryShop
             price.color = tile.PriceColor;
             tile.PriceFrame = price;
             string priceText = ShopText.Get("Price", item.Price);
-            if (item.Offer?.RemainingPurchases is int remaining)
+            if (symbols && item.Count != 0)
+                ShopSkin.Label(rect, ShopText.Get("SymbolUnlocked"), 65, PriceTop + 2, CellWidth - 130, 46, 26, ShopSkin.Paper);
+            else if (item.Offer?.RemainingPurchases is int remaining)
             {
                 ShopSkin.Label(rect, priceText, 60, PriceTop + 1, CellWidth - 120, 27, 24, ShopSkin.Paper);
-                string stockText = remaining == 0 ? ShopText.Get("SoldOut") : ShopText.Get("RemainingStock", remaining);
+                string stockText = remaining == 0 ? ShopText.Get("SoldOut") : ShopText.Get("RemainingStock", symbols ? 1 : remaining);
                 ShopSkin.Label(rect, stockText, 60, PriceTop + 26, CellWidth - 120, 22, 18, ShopSkin.Paper);
             }
             else ShopSkin.Label(rect, priceText, 65, PriceTop + 2, CellWidth - 130, 46, 29, ShopSkin.Paper);
-            if (item.Count > 0)
+            if (!symbols && item.Count > 0)
             {
                 float width = item.Count >= 1000 ? 112 : 65;
                 ShopSkin.Label(rect, ShopText.Get("Quantity", item.Count), CellWidth - width - 4, PriceTop - 34,
@@ -266,9 +282,9 @@ namespace BEPLibraryShop
         private void UpdateSelection()
         {
             chosen.text = selection == null
-                ? (selling ? ShopText.Get("SelectSale") : ShopText.Get("SelectPurchase"))
+                ? ShopText.Get(selling ? "SelectSale" : symbols ? "SymbolHint" : "SelectPurchase")
                 : NameAndPrice(selection);
-            commitLabel.text = !selling ? ShopText.Get("BuyOne") : selection != null && quantity.Valid
+            commitLabel.text = symbols ? ShopText.Get("UnlockSymbol") : !selling ? ShopText.Get("BuyOne") : selection != null && quantity.Valid
                 ? ShopText.Get("SellFor", (long)selection.Price * quantity.Amount) : ShopText.Get("Sell");
             string buyError = !selling && selection != null ? ShopEconomy.BuyError(selection, out _) : null;
             commit.interactable = ShopSave.Readable && selection != null && (selling ? quantity.Valid : buyError == null);
@@ -304,6 +320,7 @@ namespace BEPLibraryShop
             Refresh(false, item.Offer?.OfferId);
             if (!ok) message.text = result;
             else if (selling) message.text = ShopText.Get("SoldAmount", ShopPreview.NameOf(item), amount, (long)item.Price * amount);
+            else if (symbols) message.text = ShopText.Get("SymbolPurchased", ShopPreview.NameOf(item));
             else if (selection != null && !commit.interactable) message.text = ShopText.Get("PurchasedLast", message.text);
             else message.text = ShopText.Get("Purchased", NameAndPrice(item));
             if (ok) UISoundManager.instance.PlayEffectSound(UISoundType.Ui_Click);
@@ -315,7 +332,7 @@ namespace BEPLibraryShop
                 int index = items.IndexOf(selection);
                 float center = (index / Columns + .5f) * RowHeight - content.anchoredPosition.y;
                 if (center >= 0 && center <= ShelfHeight && tiles.TryGetValue(index, out var tile)) tile.Select();
-                else buyTab.Select();
+                else (symbols ? symbolTab : buyTab).Select();
             }
         }
 

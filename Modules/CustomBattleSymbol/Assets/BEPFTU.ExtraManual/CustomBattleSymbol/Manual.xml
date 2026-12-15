@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manual version="1">
+  <Category id="custom-battle-symbol">
+    <Title><jp>カスタム戦闘表象</jp><en>Custom battle symbols</en></Title>
+    <Entry id="equipment">
+      <Title><jp>取得と装着</jp><en>Obtain and equip symbols</en></Title>
+      <Page>
+        <Text>
+          <jp>対応MODが定めた条件を満たすと、対象の司書が戦闘表象を取得できます。その司書の外見設定で戦闘表象を開き、装着したい部位を選びます。同じ部位に装着できる表象は1つです。
+表象を非表示にしても効果は残ります。ステータス欄では、上がった耐性が青、下がった耐性が赤で表示されます。</jp>
+          <en>Meet the conditions set by the mod that adds the symbol. Open Battle Symbols in the recipient’s appearance settings and select the body part. Each part can hold one symbol.
+Hiding a symbol keeps its effects active. The status panel shows improved resistances in blue and reduced resistances in red.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>対応MODでは戦闘表象ごとに、正面・横向き・一覧アイコンに別々のPNG画像を使えます。横向きの画像やアイコンが未設定の場合や読み込めない場合は、正面画像を表示します。
+正面画像が未設定の場合や読み込めない場合は、同じ部位の本編の表象を使って外見を表示します。取得条件や装着時の効果は変わりません。</jp>
+          <en>Mods can give each symbol separate PNG images for the front view, side view and menu icon. If the side view or icon is missing or cannot load, the game shows the front image instead.
+If the front image is missing or cannot load, the game shows artwork from a base-game symbol in the same slot. Unlock conditions and equipment effects stay the same.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>帰属上限を増やす戦闘表象は、通常帰属と拡張帰属の両方に効果があります。変更後の上限を超える場合は、表象を外したり別の表象やコアページに替えたりできません。
+帰属画面で通常帰属と拡張帰属のコストを確認し、先にそれぞれを変更後の上限内に収めてください。</jp>
+          <en>Extra attribution points apply separately to regular and extended attributions. You cannot remove or replace a symbol or change a Key Page if doing so would leave either set over its limit.
+Check both costs in the attribution screen and reduce each to fit the new limit before changing equipment.</en>
+        </Text>
+      </Page>
+    </Entry>
+    <Entry id="rewards">
+      <Title><jp>接待報酬とショップ</jp><en>Reception rewards and shop</en></Title>
+      <Page>
+        <Text>
+          <jp>参加報酬の表象は、接待に出撃すると勝敗を問わず取得できます。勝利報酬の表象は、出撃した接待で勝利すると取得できます。途中で死亡した司書も対象です。
+控えのままの司書は対象外です。途中放棄・模擬戦・ページ探索バトルでは接待報酬を受け取れません。新しく取得した表象は閉幕画面で各司書の欄に表示されます。</jp>
+          <en>Participation rewards go to librarians who fought, even on defeat. Victory rewards also require winning the reception. Librarians who died in battle still qualify.
+Reserves who never fought are ineligible. Abandoned receptions, Floor Sparring and Page Exploration Battle give no reception rewards. Check each librarian’s row on the results screen for new symbols.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>ショップで表象を販売しているときは、「戦闘表象」タブで商品を選び、「全司書に解放」を押します。「戻る」でショップを閉じると、全司書がその表象を装着できるようになります。
+購入は表象ごとに1回限りです。後から加わる司書にも解放されます。表象は売却できず、ショップを無効にしても解放状態は残ります。</jp>
+          <en>When the shop offers symbols, select one on the Battle Symbols tab and choose Unlock for all librarians. Choose Back to close the shop. Every librarian on that save can now equip the symbol.
+Each symbol is a one-time purchase that also covers future librarians. You cannot sell symbols. They stay unlocked if you disable Shop.</en>
+        </Text>
+      </Page>
+    </Entry>
+    <Entry id="saves">
+      <Title><jp>入れ替えとセーブ</jp><en>Swaps and saves</en></Title>
+      <Page>
+        <Text>
+          <jp>司書補を入れ替えると、取得した戦闘表象も本人と一緒に移ります。取得・装着・表示状態はセーブ時に記録されます。
+セーブを移すときは、ゲームのセーブと同じ場所にある B.E.P Fairy Tech Util/CustomBattleSymbol フォルダも一緒にコピーしてください。</jp>
+          <en>When you swap assistant librarians, each keeps their symbols. Saving records ownership, equipment and visibility.
+When moving your game save, also copy the B.E.P Fairy Tech Util/CustomBattleSymbol folder in the save directory.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>表象を追加するMODやこの機能を無効にする前に、表象の補正がなくても帰属コストが上限内に収まるように調整してください。上限を超えた帰属はロード時に解除されることがあります。
+追加表象が使えないときは、同じ部位に以前装着していた本編の表象が表示されます。該当する表象がなければ空き枠になります。</jp>
+          <en>Before disabling this feature or a mod that adds symbols, reduce attribution costs to fit the limits without those bonuses. Loading a save may remove attributions that exceed the limits.
+If a symbol is unavailable, its slot reverts to the base game symbol previously worn there, or stays empty if there was none.</en>
+        </Text>
+      </Page>
+    </Entry>
+  </Category>
+</Manual>

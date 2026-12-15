@@ -10,7 +10,7 @@ window.BEPDocs["play-en"] = [
 <h2>What would you like to do?</h2>
 <dl class="setup">
 <div><dt>Collect pages</dt><dd><a href="#play-exploration">Page Exploration Battle</a><a href="#play-loot">Rewards and transfers</a></dd></div>
-<div><dt>Improve a build</dt><dd><a href="#play-shop">Shop and accessories</a><a href="#play-inscription">Combat page inscription</a><a href="#play-fusion">Key page fusion and attribution</a></dd></div>
+<div><dt>Improve a build</dt><dd><a href="#play-shop">Shop and accessories</a><a href="#play-inscription">Combat page inscription</a><a href="#play-fusion">Key page fusion and attribution</a><a href="#play-symbols">Custom battle symbols</a></dd></div>
 <div><dt>Find a challenge</dt><dd><a href="#play-chain">Inscribed receptions</a><a href="#play-raid">Raid battles</a><a href="#play-receptions">Reception list and storylines</a></dd></div>
 <div><dt>Test a team</dt><dd><a href="#play-favorite-folder">Favorite folders</a><a href="#play-swap-librarian">Swap assistant librarians</a><a href="#play-formations">Battle formations</a><a href="#play-sparring">Floor Sparring and sharing teams</a></dd></div>
 <div><dt>Read page details</dt><dd><a href="#play-key-inspector">Key Page details and passive abilities</a><a href="#play-page-size">Combat Page description size</a><a href="#play-ui">Interface and tooltips</a></dd></div>
@@ -145,6 +145,10 @@ window.BEPDocs["play-en"] = [
 </ol>
 <p><strong>Sold out</strong> means the shop has no more stock. A page can also reach its ownership limit while stock remains. Enabling the shop increases the campaign limit for Combat Pages normally capped at 150 to 99,999 copies of each, including equipped copies. <a href="#play-loot">Exploration inventory limits</a> are separate.</p>
 <figure><a href="assets/play/Shop.png"><img src="assets/play/Shop.png" width="1600" height="900" loading="lazy" alt="The shop’s Buy tab with the PP balance at the upper right."></a><figcaption>Check the price below each item. The example shows the Japanese interface.</figcaption></figure>
+<h2>Unlock a Battle Symbol for all librarians</h2>
+<p>When the shop and <a href="#play-symbols">custom battle symbols</a> are enabled, the <strong>Battle Symbols</strong> tab appears if a compatible mod has an offer visible at your current progress. Filter by source mod, name or effect. Select a symbol, choose <strong>Unlock for all librarians</strong> and close the shop with <strong>Back</strong> to complete the purchase.</p>
+<p>One purchase makes the symbol available to every current and future librarian. Existing owners keep their equipment. You cannot buy the same symbol twice or sell it.</p>
+<figure><a href="assets/play/symbol-shop.png"><img src="assets/play/symbol-shop.png" width="1600" height="900" loading="lazy" alt="The Battle Symbols tab with effects and price for Stargazer’s Eye and the unlock button in the lower right."></a><figcaption>Hover over an item to check its slot and effects. Each mod sets its own selection and prices. This example shows the Japanese interface.</figcaption></figure>
 <h2>Equip an accessory</h2>
 <p>Open a librarian’s Combat Pages and click the + at the bottom right of the deck. Choose an accessory for the equipped Key Page. Each Key Page has one accessory slot in addition to its nine Combat Pages. Click the occupied slot to swap accessories or choose <strong>Unequip</strong> to return one to your inventory.</p>
 <p>Accessories activate automatically when their conditions are met. During a reception, select a librarian or guest and hover over their accessory beside the Abnormality Pages to check its effect and conditions.</p>
@@ -187,7 +191,7 @@ window.BEPDocs["play-en"] = [
 <ul>
 <li><strong>Base Stats</strong> on the left shows HP, Stagger Resist, the range and number of Speed dice, starting and maximum Light, starting hand size, and resistance ratings and multipliers for Slash, Pierce and Blunt.</li>
 <li>Click <strong>View Passive Abilities</strong> in the center to separate Key Page Passives, Attributed Passives and <a href="#play-fusion">Extended Attributed Passives</a> into three columns. Each column scrolls independently.</li>
-<li><strong>Combat Pages</strong> on the right shows each deck and pages gained at specific Emotion Levels. For an equipped Key Page, you can also check the librarian’s equipped <strong>Battle Symbols</strong> below.</li>
+<li><strong>Combat Pages</strong> on the right shows each deck and pages gained at specific Emotion Levels. For an equipped Key Page, you can also check the librarian’s equipped <strong>Battle Symbols</strong> below, including <a href="#play-symbols">custom symbols</a>.</li>
 </ul>
 <p>Choose <strong>Back</strong> or press <kbd>Esc</kbd> to return from the passive list to the overview. Press <kbd>Esc</kbd> again to close it. Pressing <kbd>P</kbd> closes either screen directly.</p>
 `
@@ -210,7 +214,7 @@ window.BEPDocs["play-en"] = [
 <h2>Recover both Key Pages</h2>
 <p>Unequip the fused page and remove any standard or extended attributions involving it. Open <strong>Book → Key Page → Fused Pages</strong> and select it. Check both names and choose Yes to recover the base and the material. <strong>The Combat Page spent on a legacy is lost.</strong></p>
 <h2>Use Extended Attribution</h2>
-<p>Open the attribution menu on the receiving Key Page and choose <strong>Extended Attribution</strong>. Add up to four donors on the right, select up to 12 points of passives in the center, then choose Confirm. You cannot select duplicate passives or passives that conflict with one of the same type.</p>
+<p>Open the attribution menu on the receiving Key Page and choose <strong>Extended Attribution</strong>. Add up to four donors on the right, select passives in the center, then choose Confirm. The limit is 12 points plus any attribution bonuses from equipped <a href="#play-symbols">custom Battle Symbols</a>. You cannot select duplicate passives or passives that conflict with one of the same type.</p>
 <p>The extra passives activate when the wearer reaches <strong>Emotion Level 3</strong> in a reception. To equip a donor again, click the × beside its name here and confirm.</p>
 <p>After confirming, hover over the recipient Key Page and press <kbd>P</kbd>. Open the <a href="#play-key-inspector">passive list</a> to compare standard and extended attributions.</p>
 `
@@ -301,6 +305,36 @@ window.BEPDocs["play-en"] = [
 <li>You can play pages from <a href="#play-hands">extra hands</a> and use <a href="#play-dice">additional dice</a>. <a href="#play-keywords">Choice, Incineration and Group Combat</a> and <a href="#play-targets">sub-target selection</a> use the same controls as regular receptions. Wait for Incineration to finish before confirming your actions.</li>
 </ol>
 <p>If you see <code>B.E.P Fairy Tech Util features differ</code> when loading a formation, compare the <code>Local</code> and <code>Peer</code> lists, match the differing settings and restart.</p>
+`
+  },
+  {
+    id: "play-symbols",
+    title: "Custom battle symbols",
+    html: `
+<p>Librarians can equip Battle Symbols they earn from compatible mods. Custom battle symbols (<code>BEPFTU.CustomBattleSymbol</code>) are enabled by default. The mod that adds each symbol determines how to earn it and what it does.</p>
+<h2>Earn symbols in a reception</h2>
+<p>Participation rewards go to librarians who fought in the specified reception, even on defeat. Victory rewards require winning the whole reception. Both include fallen librarians and exclude reserves who never fought. Abandoning a reception, sparring and exploration do not grant reception rewards.</p>
+<p>Some mods also award symbols at the end of a reception for meeting special conditions during battle. The results screen lists new symbols beside each librarian on the right. You can equip them later. Some symbols are available as <a href="#play-shop">library-wide purchases in the shop</a>.</p>
+<figure><a href="assets/play/symbol-result.png"><img src="assets/play/symbol-result.png" width="1600" height="900" loading="lazy" alt="Two librarians and their new Battle Symbols appear on the right of the results screen."></a><figcaption>Both participants earned Dawn Earring on defeat. The fallen librarian also earned Stargazer’s Eye. The example shows the Japanese interface.</figcaption></figure>
+<h2>Equip a symbol and check its effects</h2>
+<ol>
+<li>In the Library, select the librarian who earned the symbol and open their information tab.</li>
+<li>Under <strong>Battle Symbols</strong> in the lower right, select a slot such as the eyes or ears, then choose a symbol from the list. Check its name and description because it can look like a base game symbol with different effects. Each slot holds one symbol.</li>
+<li>Turn off the slot’s visibility to hide the symbol while keeping its effects. To remove the effects too, open the slot and choose <strong>Unequip</strong>.</li>
+</ol>
+<figure><a href="assets/play/symbol-equipment.png"><img src="assets/play/symbol-equipment.png" width="1600" height="900" loading="lazy" alt="The star-patterned glasses of Stargazer’s Eye appear on the librarian’s face and in the eye slot."></a><figcaption>The equipped symbol appears at the top. The star-patterned glasses in this example use custom artwork from the mod.</figcaption></figure>
+<p>Some mods use different images for the front view, side view and icon. If the front image is missing, the game uses a base game symbol’s appearance for that slot. The effects stay the same.</p>
+<p>Symbols can change HP, Stagger Resist, Speed, the number of Speed dice, starting hand size, starting Light and starting maximum Light. Some effects trigger at the start of a Scene, at the start of combat or when rolling dice.</p>
+<p>Resistances to HP and Stagger damage change independently. A +1 raises a resistance by one rank and a −1 lowers it by one rank. The librarian’s stats show <strong>improved resistances in blue and reduced resistances in red</strong>.</p>
+<figure><a href="assets/play/symbol-stats.png"><img src="assets/play/symbol-stats.png" width="1600" height="900" loading="lazy" alt="Librarian stats on the right show the Slash resistance for HP in blue and the Pierce resistance for Stagger in red."></a><figcaption>This librarian takes less HP damage from Slash attacks and more Stagger damage from Pierce attacks.</figcaption></figure>
+<h2>Increase attribution limits</h2>
+<p>Attribution bonuses from equipped symbols add up and increase the limits for standard and <a href="#play-fusion">Extended Attribution</a> separately. If both limits are 12, a +2 symbol gives you <strong>14 standard points and 14 extended points</strong>. Extended Attribution still accepts up to four donors.</p>
+<p>If removing or replacing a symbol or Key Page would put you over either limit, the game blocks the change. Reduce the cost of the affected passives first. If you still cannot remove a symbol, check the librarian’s starter Key Page for attributed passives too.</p>
+<h2>Swapping librarians and saving progress</h2>
+<p>When you <a href="#play-swap-librarian">swap assistant librarians</a>, each assistant keeps their earned symbols, equipped symbols and visibility settings, even across floors.</p>
+<p>The game stores earned and equipped symbols in <code>B.E.P Fairy Tech Util/CustomBattleSymbol/</code>. The main save records the previous base game symbol for that slot if available, or leaves the slot empty. This keeps the main save readable if you remove the mod.</p>
+<p>Back up or transfer this folder alongside your main save. Before disabling the feature or the mod that adds a symbol, bring attribution costs within the limits without the bonus to prevent passives from being removed on load.</p>
+<p>To add symbols to a mod, see the <a href="#xml-symbols">Battle Symbol XML definitions</a> and the <a href="#api-symbols">API for granting symbols, checking ownership and scripting effects</a>.</p>
 `
   },
   {

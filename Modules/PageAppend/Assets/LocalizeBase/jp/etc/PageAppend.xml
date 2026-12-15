@@ -99,7 +99,7 @@
   <text id="bep.pageappend.AttrChooseMode">帰属の種類を選択してください。</text>
   <text id="bep.pageappend.AttrNormal">通常帰属</text>
   <text id="bep.pageappend.AttrExtended">拡張帰属</text>
-  <text id="bep.pageappend.AttrHint">拡張帰属は4枚・合計12コストまで。\n追加したパッシブは感情レベル3で発動します。</text>
+  <text id="bep.pageappend.AttrHint">拡張帰属は4枚・合計{0}コストまで。\n追加したパッシブは感情レベル3で発動します。</text>
   <text id="bep.pageappend.AttrEmotionHint">感情レベル3で発動</text>
   <text id="bep.pageappend.ExtAttributionInvalid">帰属できるページが変わったため、素材とパッシブを選び直してください。</text>
   <text id="bep.pageappend.UiCreateTab">追記作成</text>
