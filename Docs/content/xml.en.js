@@ -5,7 +5,8 @@ window.BEPDocs["xml-en"] = [
     id: "xml-layout",
     title: "Configuration files",
     html: `
-<p>Create each feature directory alongside the content mod’s <code>StageModInfo.xml</code>. For example, a mod that only adds shop offers can ship a single <code>BEPFTU.Shop/Products.xml</code>.</p>
+<p>Create each feature folder next to your mod’s <code>StageModInfo.xml</code>. For example, add <code>BEPFTU.Shop/Products.xml</code> to sell existing pages in the shop. You can leave Util’s own settings unchanged.</p>
+<p>Replace <code>example.mod</code> with the <code>Workshop/ID</code> from your mod’s <code>StageModInfo.xml</code> and <code>other.mod</code> with the ID of the mod you reference. Keep <code>@origin</code> as written for base-game content. Files under <code>Examples/</code> in the distribution do not load automatically. Copy the parts you want into your mod at the paths below.</p>
 <table>
 <thead><tr><th scope="col">Path from the mod root</th><th scope="col">Registers</th></tr></thead>
 <tbody>
@@ -28,7 +29,7 @@ window.BEPDocs["xml-en"] = [
 </tbody>
 </table>
 <h3>Extend the game’s existing files</h3>
-<p>For the three game XML files in the table, edit the files registered under <code>InvitationFile</code> in <code>StageModInfo.xml</code>. Look for <code>CardInfo/Path</code> for Combat Pages, <code>Deck/Path</code> for guest decks and <code>Stage/Path</code> for receptions. Move standalone-mod configurations into the paths listed above.</p>
+<p>Combat Page, guest deck and reception filenames vary by mod. In your mod’s <code>StageModInfo.xml</code>, look under <code>InvitationFile</code> and edit the files listed in <code>CardInfo/Path</code> for Combat Pages, <code>Deck/Path</code> for guest decks and <code>Stage/Path</code> for receptions. Move configurations from older standalone mods to the paths in the table.</p>
 <p>ExtraHand, ExtraKeyword and ExtraDice read the first <code>/DiceCardXmlRoot/Card</code> with each <code>ID</code> in the file. Put all additions in the original <code>Card</code> and keep the dice in <code>BehaviourList</code> in their registered order.</p>
 <h3>Load your definitions</h3>
 <p>Enable Device Of Hermes, B.E.P Fairy Tech Util (<code>bep.fairytechutil</code>) and your content mod in that order. In the Library, press <kbd>N</kbd>, open Feature Settings, select the features you use and restart the game. Keep XML names and casing as shown. Replace sample IDs, images and scripts with entries that actually exist in your mod.</p>
@@ -38,7 +39,7 @@ window.BEPDocs["xml-en"] = [
     id: "xml-features",
     title: "Feature manifest and saves",
     html: `
-<p>The Util distribution’s <code>BEPFTU.Base/Features.xml</code> maps feature IDs to assemblies. Base uses this manifest to load enabled features in dependency order. Content mods ship the XML read by each feature they use.</p>
+<p>Ship the XML for the features your mod uses and tell players which features to enable. For example, pages with Coins require Additional dice (<code>ExtraDice</code>). Use the <code>BEPFTU.Base/Features.xml</code> bundled with Util to check feature names and dependencies.</p>
 <h2>Find a guide by feature ID</h2>
 <table><thead><tr><th>Feature ID</th><th>Guide</th><th>What you can do</th></tr></thead><tbody>
 <tr><th scope="row"><code>Base</code></th><td><a href="#play-start">Base</a></td><td>Load features and manage settings</td></tr>
@@ -50,7 +51,7 @@ window.BEPDocs["xml-en"] = [
 <tr><th scope="row"><code>CustomReceptionLine</code></th><td><a href="#play-receptions">Custom reception storylines</a></td><td>Unlock custom receptions in sequence</td></tr>
 <tr><th scope="row"><code>ReceptionList</code></th><td><a href="#play-receptions">Reception list</a></td><td>Press Tab to search and filter by threat level</td></tr>
 <tr><th scope="row"><code>ExtraDice</code></th><td><a href="#play-dice">Additional dice</a></td><td>Use special dice and coins</td></tr>
-<tr><th scope="row"><code>ExtraKeyword</code></th><td><a href="#play-keywords">Additional keywords</a></td><td>Use Evolution, Recollection, Incineration and Group Combat</td></tr>
+<tr><th scope="row"><code>ExtraKeyword</code></th><td><a href="#play-keywords">Additional keywords</a></td><td>Use Evolution, Reminiscence, Incineration and Group Combat</td></tr>
 <tr><th scope="row"><code>FixKeywordDesc</code></th><td><a href="#play-ui">Keyword description fix</a></td><td>Combine duplicate keyword descriptions</td></tr>
 <tr><th scope="row"><code>SubTargetSelect</code></th><td><a href="#play-targets">Sub-target selection</a></td><td>Use Shift to select secondary dice for Mass Attacks and Group Combat</td></tr>
 <tr><th scope="row"><code>PageAppend</code></th><td><a href="#play-inscription">Page inscription and fusion</a></td><td>Inscribe pages, <a href="#play-fusion">fuse Key Pages</a> and <a href="#play-key-inspector">inspect them with P</a></td></tr>
@@ -74,12 +75,12 @@ window.BEPDocs["xml-en"] = [
 <p><code>RuinaDuelPatch</code> uses two optional attributes. With <code>hidden="true"</code>, the feature has no settings entry and the game saves no user preference for it. With <code>requiresMod="RuinaDuel"</code>, the feature loads only when an active mod’s Workshop unique ID matches <code>RuinaDuel</code> exactly, including case.</p>
 <p><code>ExtraManual</code>, <code>SimulationBattle</code>, <code>DevAnimationEditer</code>, <code>Record</code> and <code>BattlePageDescSize</code> require <code>ExtraMenu</code>. <a href="#play-exploration">Page Exploration Battle</a> (<code>PageExplorationBattle</code>) requires <code>ExtraMenu</code>, <code>ExtraDice</code> and <code>ExtraKeyword</code>. See <a href="#xml-exploration">Exploration page generation</a> to customize the available dice and effects.</p>
 <h3>Player settings and progress</h3>
-<p>Feature Settings shows 24 of the 25 modules. Both <a href="#play-record"><code>Record</code></a> and <code>DevAnimationEditer</code> start disabled with <code>defaultEnabled="false"</code>. Omitting this attribute enables the feature by default. A feature missing from an older selection file also uses its default.</p>
+<p>Battle recording (<code>Record</code>) and Dice attack animation editor (<code>DevAnimationEditer</code>) start disabled. Enable them in Feature Settings and restart to use them. Features missing from an older settings file use the bundled <code>defaultEnabled</code> value, which defaults to true.</p>
 <p>The player’s selection for the next launch is stored in <code>B.E.P Fairy Tech Util/Base/Features.xml</code> under the game’s save directory. Feature saves use <code>BattleFormation</code>, <code>CustomBattleSymbol</code>, <code>FavoriteFolder</code>, <code>PageAppend</code>, <code>PageExplorationBattle</code>, <code>Raid</code>, <code>Shop</code> and <code>Story</code>. The default Windows parent directory is <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code>.</p>
-<p>Other files under <code>B.E.P Fairy Tech Util/</code> in that directory include the following.</p>
+<p>When moving to another computer, back up <code>B.E.P Fairy Tech Util/</code> together with the main game save. This folder holds files referenced by the save as well as player preferences.</p>
 <ul>
 <li><a href="#play-favorite-folder">Favorite folder</a> names and assignments are separate for the main Library and Exploration. Slot 1 uses <code>FavoriteFolder/Slot1.xml</code> and <code>FavoriteFolder/Slot1.Exploration.xml</code> respectively.</li>
-<li>Each main Library save records <a href="#xml-symbols">custom battle symbol</a> ownership, equipment, visibility and Library-wide shop unlocks in <code>CustomBattleSymbol/&lt;hash&gt;.xml</code>. Back up the whole folder with the game save.</li>
+<li>Each main Library save records <a href="#xml-symbols">custom battle symbol</a> ownership, equipment, visibility and Library-wide shop unlocks in <code>CustomBattleSymbol/&lt;hash&gt;.xml</code>.</li>
 <li><code>BattlePageDescSize/Scale.txt</code> stores the <a href="#play-page-size">description scale</a> in tenths. For example, <code>15</code> means 1.5×.</li>
 <li>The <a href="#xml-animation">attack animation editor</a> starts in <code>DevAnimationEditer/</code> when you first choose a C# output file.</li>
 </ul>
@@ -89,7 +90,8 @@ window.BEPDocs["xml-en"] = [
     id: "xml-exploration",
     title: "Exploration page generation",
     html: `
-<p>Open <code>BEPFTU.PageExplorationBattle/</code> in the Util distribution. The files <code>Dice.xml</code>, <code>PageEffects.xml</code> and <code>DiceEffects.xml</code> list dice, page effects and die effects respectively. Set <code>MinRarity="Rare"</code> for Limited and above, or <code>MinRarity="Unique"</code> for Objet d’art only. Changes apply to newly generated pages after restart. <a href="https://github.com/Aoinasuko/LoR_BEPFairyTechUtil/blob/main/Modules/PageExplorationBattle/Assets/BEPFTU.PageExplorationBattle/README.ja.md">See budgets and examples in Japanese ↗</a></p>
+<p>Page Exploration Battle reads its generation settings from <code>BEPFTU.PageExplorationBattle/</code> in the Util installation. Adding a folder of the same name to your own mod has no effect. To customize your local game, keep a copy of the original files, edit the tables and restart. Changes apply to newly generated pages.</p>
+<p><code>Dice.xml</code>, <code>PageEffects.xml</code> and <code>DiceEffects.xml</code> list dice, page effects and die effects respectively. Set <code>MinRarity="Rare"</code> for Limited and above, or <code>MinRarity="Unique"</code> for Objet d’art only. The bundled <code>README.ja.md</code> in the same folder lists costs and effects in Japanese.</p>
 <p>Each <code>&lt;Die&gt;</code> or <code>&lt;Effect&gt;</code> in the three files accepts a <code>Weight</code> relative to other eligible entries in the same roll. The default is 1. Use <code>0.5</code> for half that weight or <code>0</code> to disable the entry.</p>
 <h3>Add dice and effects</h3>
 <p>Put the first line in the <code>Dice</code> element of <code>Dice.xml</code>, the second in <code>Effects</code> in <code>DiceEffects.xml</code>, and the third in <code>Effects</code> in <code>PageEffects.xml</code>. The last example draws two pages on use if the deck meets the Singleton condition.</p>
@@ -120,7 +122,7 @@ window.BEPDocs["xml-en"] = [
     id: "xml-menu",
     title: "Extra Menu buttons",
     html: `
-<p>Register a click handler in <code>BEPFTU.ExtraMenu/Buttons.xml</code>. This example assumes that your mod ships <code>ExampleMod.dll</code> with a public <code>ExampleMod.LibraryActions</code> type.</p>
+<p>Register a click handler in your mod’s <code>BEPFTU.ExtraMenu/Buttons.xml</code>. This example assumes you implement a ledger screen. Replace the values in <code>Action</code> with <a href="#api-menu">the assembly, class and methods from your own DLL</a>. Omit <code>Icon</code> if you have no image for the button.</p>
 <pre><code>&lt;ExMenu version="1"&gt;
   &lt;Button id="ledger"&gt;
     &lt;Label&gt;&lt;jp&gt;記録帳&lt;/jp&gt;&lt;en&gt;Ledger&lt;/en&gt;&lt;/Label&gt;
@@ -166,8 +168,8 @@ window.BEPDocs["xml-en"] = [
   &lt;/Hand&gt;
 &lt;/ExtendedHands&gt;</code></pre>
 <h3>Child of a combat page</h3>
-<pre><code>&lt;ExtendedHand Type="archive" Pid="example.mod"/&gt;</code></pre>
-<p>Use a local <code>Id</code> without a colon. Its API identifier is <code>example.mod:archive</code>. Omit <code>Pid</code> when the page and hand belong to the same mod. <code>Tint</code> accepts <code>#RRGGBB</code> or <code>#RRGGBBAA</code> and defaults to white. <code>Icon</code> is an optional relative image path. The local ID serves as the fallback name.</p>
+<pre><code>&lt;ExtendedHand Type="archive"/&gt;</code></pre>
+<p>For a hand in the same mod, specify just <code>Type</code>. For a hand from a different mod, add <code>Pid="other.mod"</code> with that mod’s ID. The local <code>Id</code> cannot contain a colon. If your mod ID is <code>example.mod</code>, the <a href="#api-hands">hand ID in C#</a> is <code>example.mod:archive</code>. <code>Tint</code> accepts <code>#RRGGBB</code> or <code>#RRGGBBAA</code> and defaults to white. <code>Icon</code> is an optional relative image path. The local ID serves as the fallback name.</p>
 <p><code>CanPlay</code> defaults to true. <code>CanChoose</code> (switch a Choice face) and <code>CanIncinerate</code> default to <code>CanPlay</code>. Optional <code>&lt;Script&gt;Archive&lt;/Script&gt;</code> resolves a public concrete <code>BEPExtraHand_Archive</code> subclass of <code>BEPKeywordSet.BEPExtraHand_Base</code> with a public parameterless constructor. Use the <code>Reminiscence</code> keyword for Reminiscence timers.</p>
 <p>The Archive hand in this example allows play and Incineration and disables Choice. To disable burning too, add <code>CanIncinerate="false"</code> to <code>Hand</code>. These flags control which actions are available. Define the <a href="#xml-keywords">keywords on the page</a> to grant those actions. The Reminiscence waiting hand is reserved and cannot be assigned through <code>ExtendedHand</code>.</p>
 `
@@ -187,7 +189,7 @@ window.BEPDocs["xml-en"] = [
 <tbody>
 <tr><td><code>&lt;li Wait="2"&gt;Reminiscence&lt;/li&gt;</code></td><td>Returns the played copy at the start of the Scene two Scenes later. Wait must be positive and defaults to 1. Enable ExtraHand to inspect waiting copies in the Reminiscence hand.</td></tr>
 <tr><td><code>&lt;li ID="102"&gt;Choice&lt;/li&gt;</code></td><td>Switches to the referenced page face. Give the other face a Choice back to the original for a two-way switch.</td></tr>
-<tr><td><code>&lt;li Cost="1" Script="Burn"&gt;Incineration&lt;/li&gt;</code></td><td>Pay Light and discard the page to trigger the specified self ability. Cost is non-negative and defaults to 0. Script is an optional self-ability ID.</td></tr>
+<tr><td><code>&lt;li Cost="1" Script="drawCard"&gt;Incineration&lt;/li&gt;</code></td><td>Spend 1 Light and discard the page to draw one page with a base-game self ability. <code>Cost</code> is non-negative and defaults to 0. <code>Script</code> is an optional self-ability ID.</td></tr>
 <tr><td><code>&lt;li Uses="3" ID="103"&gt;Evolution&lt;/li&gt;</code></td><td>After the same copy is played Uses times, its evolved form enters the hand at the start of the next Scene. Uses must be positive.</td></tr>
 <tr><td><code>&lt;li Count="1"&gt;GroupCombat&lt;/li&gt;</code></td><td>Engages the main target and up to Count additional opponents. Count must be positive.</td></tr>
 <tr><td><code>&lt;li&gt;Banned&lt;/li&gt;</code></td><td>A deck can hold one Banned Combat Page in total. The native Keyword element also accepts BEPBanned.</td></tr>
@@ -204,14 +206,15 @@ window.BEPDocs["xml-en"] = [
 <p>For <code>Choice</code> and <code>Incineration</code>, set <code>Key</code> to <code>Tab</code>, <code>Shift</code> or <code>A</code>. Press <kbd>Shift</kbd> on its own when assigned. To set the shortcut on one page, use <code>&lt;li ID="102" Key="A"&gt;Choice&lt;/li&gt;</code>.</p>
 <p>Explicit bindings take priority over defaults. If both actions omit <code>Key</code> or both use <code>Tab</code>, <kbd>Tab</kbd> burns the page and <kbd>Shift</kbd>+<kbd>Tab</kbd> switches its face. Deck previews always keep their original controls.</p>
 <h3>Combine keywords on a page</h3>
-<p>List each keyword ID and each built-in effect only once per page. For <code>Choice</code> and <code>Evolution</code>, use a non-negative <code>ID</code> that resolves to a different registered page. Optional <code>Pid</code> defaults to the authoring mod. Use <code>@origin</code> for the base game. These lines belong to page 101.</p>
+<p>List each keyword ID and each built-in effect only once per page. For <code>Choice</code> and <code>Evolution</code>, use a non-negative <code>ID</code> that resolves to a different registered page. Optional <code>Pid</code> defaults to your mod. Use <code>@origin</code> for the base game.</p>
+<p>Add the following to the original page. Here 101, 102 and 103 stand for your original page, alternate Choice face and Evolution target respectively. Use the IDs of three pages you have registered.</p>
 <pre><code>&lt;BEPExtraKeyword&gt;
   &lt;li ID="102"&gt;Choice&lt;/li&gt;
   &lt;li Uses="3" ID="103"&gt;Evolution&lt;/li&gt;
-  &lt;li Cost="1" Script="ArchiveBurn"&gt;Incineration&lt;/li&gt;
+  &lt;li Cost="1" Script="drawCard"&gt;Incineration&lt;/li&gt;
 &lt;/BEPExtraKeyword&gt;</code></pre>
-<p>In deck building, hold <kbd>Tab</kbd> to preview evolution 103 or <kbd>Shift</kbd>+<kbd>Tab</kbd> to preview face 102. In battle, hover over page 101 in hand and press <kbd>Tab</kbd> to burn it or <kbd>Shift</kbd>+<kbd>Tab</kbd> to switch to 102. Burning spends 1 Light and discards the page without advancing its use count for Evolution.</p>
-<p><code>Script="ArchiveBurn"</code> calls <code>DiceCardSelfAbility_ArchiveBurn</code>. A subclass of <a href="#api-keywords"><code>Incineration_Ability</code></a> receives <code>OnIncinerate(owner, page)</code>. Other self abilities receive <code>OnUseCard()</code>. No attack target or active die exists during a burn. Playing the page normally or discarding it through another effect skips this burn script.</p>
+<p>In deck building, hold <kbd>Tab</kbd> to preview evolution 103 or <kbd>Shift</kbd>+<kbd>Tab</kbd> to preview face 102. In battle, hover over page 101 in hand and press <kbd>Tab</kbd> to burn it or <kbd>Shift</kbd>+<kbd>Tab</kbd> to switch to 102. Burning spends 1 Light and discards page 101, then draws one page without advancing its use count for Evolution.</p>
+<p><code>Script="drawCard"</code> invokes <code>OnUseCard()</code> on the base game’s <code>DiceCardSelfAbility_drawCard</code>. To give a page a custom burn effect, implement <code>OnIncinerate(owner, page)</code> in a subclass of <a href="#api-keywords"><code>Incineration_Ability</code></a>. Set <code>Script</code> to the part of the class name after <code>DiceCardSelfAbility_</code>. No attack target or active die exists during a burn. Playing the page normally or discarding it through another effect skips this burn script.</p>
 <h3>Choose secondary targets for Group Combat and Mass Attacks</h3>
 <p><code>ExtraKeyword</code> provides Group Combat on pages with <code>Range="Near"</code> or <code>Range="Far"</code>. It excludes <code>TeamNear</code> and Mass Attacks. In this example, each die rolls once and the result applies to the main opponent and then up to two more opponents.</p>
 <pre><code>&lt;Spec Range="Near" Cost="2"/&gt;
@@ -281,12 +284,13 @@ window.BEPDocs["xml-en"] = [
 <p>Suppose your side has flipped no other Coins this Scene. Heads on the first die rolls 8 and stores 3 Power for your side. Heads on the second adds its printed 2 and the stored 3 to 8, giving 13 before modifiers and spending all stored Power. Tails on the second leaves the roll at 8 and keeps the 3 stored Power.</p>
 <p>Only positive values on ordinary Coin heads build stored Power. The heads count exposed by the <a href="#api-dice">Resonance API</a> includes Resonance Coin heads and stays intact when Power is spent. Both totals reset per side each Scene. See <a href="#play-dice">Additional Dice</a> for the odds of heads and Emotion Coin rules.</p>
 <h3>Turn an opposing page’s dice into Void dice on hit</h3>
-<p>The Void Claw test page uses <code>Script="BEPVoidClaw"</code> on its Slash die. A hit turns every die on the opposing page into a Void die for the rest of the reception. On a one-sided hit, only the page assigned to the targeted Speed die can change. An empty slot has no effect. Leave <code>BEPExtraDice="BEPVoid"</code> off the Slash die itself so it keeps its on-hit ability.</p>
+<p>Set <code>Script="BEPVoidClaw"</code> on an attack die of your own Combat Page. This die ability comes with <code>ExtraDice</code>. The example sets up one Slash die on a 0-cost melee page. On an existing page, you can change just the <code>Script</code> attribute of the chosen <code>Behaviour</code>.</p>
 <pre><code>&lt;Spec Range="Near" Cost="0"/&gt;
 &lt;BehaviourList&gt;
   &lt;Behaviour Min="3" Dice="5" Type="Atk" Detail="Slash" Motion="J" Script="BEPVoidClaw"/&gt;
 &lt;/BehaviourList&gt;</code></pre>
-<p>See the <a href="#api-dice">C# dice API</a> to change a single die or choose a different type.</p>
+<p>On hit, all dice on that copy of the opposing page become Void dice for the rest of the reception. Subsequent rolls are fixed at 1. On a one-sided hit, the effect targets the page assigned to the chosen Speed die. An empty slot has no effect. Leave <code>BEPExtraDice="BEPVoid"</code> off the attacking die itself so it keeps its on-hit ability.</p>
+<p>Use the <a href="#api-dice">C# dice API</a> to change just one die or choose a different type.</p>
 `
   },
   {
@@ -316,9 +320,9 @@ window.BEPDocs["xml-en"] = [
 <tr><td>Mass Attack (Individual)</td><td><code>Range="FarAreaEach"</code></td><td>Assign an animation to each attack die individually.</td></tr>
 </tbody>
 </table>
-<p>For example, export Azure Flurry as <code>AzureFlurry.cs</code> and set <code>ActionScript="AzureFlurry"</code> on one attack die of a melee page. That die plays all five slashes.</p>
+<p>For a melee example, choose <strong>Examples → Single target　Azure Flurry</strong> in the editor. Export it as <code>AzureFlurry.cs</code>, build it into your DLL and set <code>ActionScript="AzureFlurry"</code> on one attack die of a melee page. That die plays all five slashes.</p>
 <h2>Create a new ranged page in C#</h2>
-<p>Classes exported as <strong>Ranged</strong> also include <code>CreatePage</code>. This example uses Azure Ray exported as <code>AzureRay.cs</code>. Supply your mod’s package ID, an unused page number, the page name and an artwork key from your mod.</p>
+<p>Classes exported as <strong>Ranged</strong> also include <code>CreatePage</code>. For this example choose <strong>Examples → Ranged　Azure Ray</strong> and export it as <code>AzureRay.cs</code>. Replace <code>my.mod</code> with your mod ID, <code>101</code> with an unused page number and <code>AzureRayArt</code> with your artwork key. You can change the page name too.</p>
 <pre><code>var page = BehaviourAction_AzureRay.CreatePage(
     new LorId("my.mod", 101), "Azure Ray", "AzureRayArt");
 ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
@@ -331,9 +335,10 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
     id: "xml-story",
     title: "Reception storylines",
     html: `
-<p>Arrange existing receptions on a custom map in <code>BEPFTU.CustomReceptionLine/StoryLines.xml</code>. This example adds an entrance left of the Chapter 2 title. Obtaining book 1 opens the route. Clearing reception 101 on this route unlocks 102.</p>
+<p>Use <code>BEPFTU.CustomReceptionLine/StoryLines.xml</code> to arrange receptions already registered by your mod. This example places an entrance left of the Chapter 2 title. Obtaining book 1 opens the route. Clearing reception 101 on this route unlocks 102.</p>
+<p>Replace <code>1</code> in <code>UnlockBook</code> and <code>101</code> and <code>102</code> in the <code>Stage</code> entries with the book and reception IDs from your mod. Omit <code>UnlockBook</code> if you want to open the route without a book.</p>
 <pre><code>&lt;StoryLines version="1"&gt;
-  &lt;Line id="archive" title="@example.Archive" description="@example.ArchiveIntro"&gt;
+  &lt;Line id="archive" title="Workshop" description="Select a reception."&gt;
     &lt;Button chapter="2" x="-277" y="0" size="73.33"/&gt;
     &lt;UnlockBook id="1"/&gt;
     &lt;Node x="0" y="325"&gt;&lt;Stage id="101"/&gt;&lt;/Node&gt;
@@ -351,18 +356,20 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 </tbody>
 </table>
 <p>On <code>Stage</code>, <code>RequireClear</code> and <code>UnlockBook</code>, <code>Pid</code> defaults to the provider. Supply another mod’s ID or <code>@origin</code> for base-game content. <code>restoreAfterClear</code> uses the <code>Pid</code> on the same <code>UnlockBook</code>.</p>
-<h3>Saving and a complete example</h3>
-<p>When the game saves, it writes route clears and book unlocks to <code>B.E.P Fairy Tech Util/Story/slot-&lt;number&gt;/&lt;revision&gt;.xml</code>. Keep the provider mod ID and <code>Line id</code> stable across updates. Copy the game save and the <code>Story</code> directory together when moving libraries. Progress starts fresh from the old storyline implementation. The release includes Fairy Tech’s seven-reception example in <code>Examples/CustomReceptionLine/StoryLines.xml</code>.</p>
+<h3>Adapt the bundled example</h3>
+<p>The distribution’s <code>Examples/CustomReceptionLine/StoryLines.xml</code> illustrates a route through seven receptions from a separate mod, B.E.P Fairy Tech. Installing Util alone does not add these receptions. Copy the file to your mod’s <code>BEPFTU.CustomReceptionLine/</code> and change the reception, book and prerequisite IDs. Replace text beginning with <code>@</code> with your localization keys or literal text. Supply your own paths for <code>icon</code> and <code>emblem</code> or omit those attributes.</p>
+<h3>Keep route progress across updates</h3>
+<p>When the game saves, it writes route clears and book unlocks to <code>B.E.P Fairy Tech Util/Story/slot-&lt;number&gt;/&lt;revision&gt;.xml</code>. Keep your mod ID and <code>Line id</code> stable after release. Copy the game save and the <code>Story</code> folder together when moving to another computer.</p>
 `
   },
   {
     id: "xml-pages",
     title: "Inscribed guest pages",
     html: `
-<p>Recipes in <code>BEPFTU.PageAppend/Pages.xml</code> generate pages that guest decks can reference by a stable ID. This example uses two base-game pages and adds the first material die’s ability to the first die on the base page.</p>
+<p>Recipes in <code>BEPFTU.PageAppend/Pages.xml</code> generate pages that guest decks can reference by a stable ID. This example uses the base-game pages Draw of the Sword (512001) and Switcheroo (614001). The first die on Draw of the Sword gains the first die’s on-hit Paralysis effect from Switcheroo.</p>
 <pre><code>&lt;PageAppend version="1"&gt;
   &lt;Page id="1" mode="append" baseDie="1" materialDie="1"&gt;
-    &lt;Name textId="example.InscribedSlash"&gt;Inscribed Slash&lt;/Name&gt;
+    &lt;Name&gt;Inscribed Slash&lt;/Name&gt;
     &lt;Base Pid="@origin"&gt;512001&lt;/Base&gt;
     &lt;Material Pid="@origin"&gt;614001&lt;/Material&gt;
   &lt;/Page&gt;
@@ -375,17 +382,17 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 <tr><td><code>replace</code></td><td>Replaces the selected base die with the selected material die.</td></tr>
 </tbody>
 </table>
-<p>Use a positive <code>Page id</code> unique to the provider. Dice indices in <code>append</code> and <code>replace</code> are one-based. Both inputs must be existing, uninscribed pages, and the material’s cost must be at most the base’s cost. Omit <code>Name</code> to use the names of the source pages. <code>Pid</code> defaults to the provider.</p>
+<p>Use a positive <code>Page id</code> unique to the provider. Dice indices in <code>append</code> and <code>replace</code> are one-based. Both inputs must be existing, uninscribed pages, and the material’s cost must be at most the base’s cost. For a localized name, set <code>textId</code> on <code>Name</code> to your translation key. Omit <code>Name</code> to use the names of the source pages. <code>Pid</code> defaults to the provider.</p>
 <h3>Reference the result in a guest deck</h3>
 <pre><code>&lt;Card Pid="@example.mod.pageappend"&gt;1&lt;/Card&gt;</code></pre>
-<p>Put this element inside the game’s enemy <code>Deck</code> when the provider’s mod ID is <code>example.mod</code>. For optional integrations, add <code>&lt;Requires&gt;&lt;Mod&gt;other.mod&lt;/Mod&gt;&lt;/Requires&gt;</code> inside <code>Page</code>. The recipe registers when all listed mods are active.</p>
+<p>Add this element to your guest <code>Deck</code>. Replace <code>example.mod</code> with the ID of the mod defining the recipe, keeping the leading <code>@</code> and trailing <code>.pageappend</code>. The value <code>1</code> is the recipe’s <code>Page id</code>. For optional integrations, add <code>&lt;Requires&gt;&lt;Mod&gt;other.mod&lt;/Mod&gt;&lt;/Requires&gt;</code> inside <code>Page</code>. The recipe registers when all listed mods are active.</p>
 `
   },
   {
     id: "xml-attributions",
     title: "Guest passive attributions",
     html: `
-<p>Use <code>BEPFTU.PageAppend/EnemyAttributions.xml</code> to assign passives to a guest by enemy unit ID. This example grants enemy 1 in the declaring mod a passive from Sayo’s base-game Key Page.</p>
+<p>Use <code>BEPFTU.PageAppend/EnemyAttributions.xml</code> to assign passives to a guest. This example grants Dark Cloud Blade (230118) from Sayo’s base-game Key Page (230018). Replace the number in <code>Enemy id="1"</code> with the guest’s unit ID in your mod.</p>
 <pre><code>&lt;EnemyAttributions version="1"&gt;
   &lt;Enemy id="1"&gt;
     &lt;Donor Pid="@origin" id="230018"&gt;
@@ -411,15 +418,15 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 <p>Set the flag to <code>true</code> or <code>1</code> to exclude this reception from the list, search results, counts and numbering of duplicate names. Omit it or use <code>false</code> or <code>0</code> for normal visibility. Other mods can still use the same stage ID.</p>
 <p>This setting applies only to <code>ReceptionList</code>. Book recipes, regular and custom story maps and unlock conditions remain unchanged.</p>
 <p>Add the element once as a child of the stage definition. The loader ignores attributes on <code>Stage</code> and settings placed on references in <code>StoryLines.xml</code>. It trims surrounding whitespace and accepts either case for true and false. Empty or invalid values produce a warning and leave the normal listing rules in effect.</p>
-<h3>Test a hidden reception</h3>
-<p>For example, place stage 12 after another reception on a <a href="#xml-story">custom storyline</a>. Clear its predecessor and check that stage 12 is available on the map. Then search the <a href="#play-receptions">Reception List</a> by reception name, mod title or package ID and select the threat icon for its chapter. Stage 12 should stay hidden. Each reception uses its own chapter for this filter, so one mod can span multiple threat levels.</p>
+<h3>Direct players to your custom map</h3>
+<p>For example, put reception 12 after another reception on a <a href="#xml-story">custom storyline</a>. Hiding it keeps it out of name searches and threat filters in the <a href="#play-receptions">Reception List</a>. Players can still select it on the map once they clear its predecessor. Replace <code>12</code> with your reception ID.</p>
 `
   },
   {
     id: "xml-stage-rules",
     title: "Deployment restrictions",
     html: `
-<p>Use <code>BEPFTU.PageAppend/StageRules.xml</code> to restrict the equipment librarians can deploy with in a specific reception. The following example, as used by the enhanced Red Mist mod, restricts ordinary and Forbidden fused Key Pages in the provider’s stage 1.</p>
+<p>Use <code>BEPFTU.PageAppend/StageRules.xml</code> to restrict what librarians can equip for a reception. This example blocks both ordinary and Forbidden fused Key Pages while allowing inscribed Combat Pages. Replace the number in <code>id="1"</code> with the reception ID from your mod.</p>
 <pre><code>&lt;StageRules version="1"&gt;
   &lt;Stage id="1" allowFusedKey="false" allowForbiddenKey="false"/&gt;
 &lt;/StageRules&gt;</code></pre>
@@ -454,14 +461,14 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
   &lt;Clear stageId="1"/&gt;
   &lt;Clear packageId="other.mod" stageId="8"/&gt;
 &lt;/Unlock&gt;</code></pre>
-<p>Add this inside a later <code>Raid</code>, for example <code>stageId="2"</code>. Every listed raid must be cleared. The default <code>packageId</code> is this raid’s provider. A raid cannot require itself. Use <code>requireStageOpen</code> for ordinary invitation availability.</p>
+<p>Add this inside a later <code>Raid</code>, for example <code>stageId="2"</code>. All listed raids must be cleared. Omitting <code>packageId</code> selects your mod. Keep the second <code>Clear</code> only if your raid depends on another mod, and replace its mod ID and raid stage number. A raid cannot require itself. Use <code>requireStageOpen</code> for ordinary invitation availability.</p>
 `
   },
   {
     id: "xml-products",
     title: "Shop offers and unlocks",
     html: `
-<p>Use <code>BEPFTU.Shop/Products.xml</code> to set what the shop sells, its price and its purchase limit. This offer sells the provider’s combat page 101 for 500, up to twice, from Chapter 3 after the specified base-game page has been sold.</p>
+<p>Use <code>BEPFTU.Shop/Products.xml</code> to set the item, price and purchase limit. From Chapter 3 onward, players who have sold the base-game page Bite Off (101004) can buy your Combat Page up to twice for 500 PP each. Replace the number in <code>itemId="101"</code> with your page ID.</p>
 <pre><code>&lt;LibraryShop version="1"&gt;
   &lt;Product id="9001" kind="BattlePage" itemId="101" price="500" purchaseLimit="2"&gt;
     &lt;Unlock chapter="3"&gt;
@@ -478,6 +485,7 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 <tr><td><code>Unlock</code></td><td>One optional Unlock can set the minimum chapter (1–7) and gameClear="true" for story completion. If it contains several SoldBattlePage entries, each page must have been sold to unlock purchasing.</td></tr>
 </tbody>
 </table>
+<p>If an offer or its item definition is missing when the shop data loads, its purchase count resets on the next save. Sold-out and locked offers retain their counts. Tell players which mods and features they need for items supplied by another mod.</p>
 <h3>Sell a battle symbol in the shop</h3>
 <p>Define the symbol in <a href="#xml-symbols"><code>Symbols.xml</code></a> first, then add an offer to your mod’s <code>BEPFTU.Shop/Products.xml</code>. This example uses offer ID 1 to sell symbol 3, Star Mark, for 120 PP.</p>
 <pre><code>&lt;LibraryShop version="1"&gt;
@@ -491,7 +499,8 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
     id: "xml-symbols",
     title: "Custom battle symbols",
     html: `
-<p>Define the <a href="#play-symbols">battle symbols librarians can equip</a> in your mod’s <code>BEPFTU.CustomBattleSymbol/Symbols.xml</code>. The sample awards Stargazer’s Eye for landing hits and Dawn Earring for a specific reception. Star Mark is a <a href="#xml-products">shop offer</a>.</p>
+<p>Define the <a href="#play-symbols">battle symbols librarians can equip</a> in <code>BEPFTU.CustomBattleSymbol/Symbols.xml</code> in your own mod. These three examples are adapted from <code>Examples/CustomBattleSymbol/</code> in the distribution. They become available when you add them to your mod.</p>
+<p>To start with XML alone, put only symbol 2, Dawn Earring, inside <code>BattleSymbols</code>. Symbol 1, Stargazer’s Eye, uses the bundled C# code. To sell symbol 3, Star Mark, add a <a href="#xml-products">shop offer</a> too.</p>
 <pre><code>&lt;BattleSymbols version="1"&gt;
   &lt;Symbol id="1" position="Eye"&gt;
     &lt;Name&gt;&lt;jp&gt;星読みの瞳&lt;/jp&gt;&lt;en&gt;Stargazer's Eye&lt;/en&gt;&lt;/Name&gt;
@@ -539,7 +548,7 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 <li>Load a front PNG and an optional side PNG. Use transparent images cropped close to the artwork. Drag to move and resize each view. Fine-tune <code>scale</code>, <code>x</code> and <code>y</code> as needed.</li>
 <li>Copy the generated <code>&lt;Image .../&gt;</code> directly inside the matching <code>Symbol</code> in <code>Symbols.xml</code>, replacing any existing <code>Image</code>. Copy the PNGs into your mod separately at the paths shown in the XML.</li>
 </ol>
-<p>The guide traces the outline of the base game's head image using its alpha channel. Vertical black ovals mark the centers and heights of the eyes in the normal expression for eye style 0. Use the eye icon to hide the symbol temporarily. Check the final appearance with hair and expressions in game.</p>
+<p>Use the face outline and the black ovals as placement guides. The ovals mark the centers and heights of the eyes in the normal expression for eye style 0. Use the eye icon to hide the symbol temporarily. Check the final appearance with hair and expressions in game.</p>
 <p>For the Eyes slot, select <strong>Align eyes</strong> to center the PNG between the eyes in front view or on the visible eye in side view. The XML includes these offsets. Zoom and opacity only affect the preview.</p>
 <p>All paths are relative to <code>Symbols.xml</code>. For example, <code>&lt;Image path="Images/Stargazer.png"/&gt;</code> expects the front view at <code>BEPFTU.CustomBattleSymbol/Images/Stargazer.png</code> in your mod.</p>
 <ul>
@@ -573,28 +582,34 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 </ul>
 <p>The loader looks for <code>BEPCustomBattleSymbol_</code> followed by the specified name in DLLs loaded from the provider’s <code>Assemblies/</code> directory. Exactly one class must match the case-sensitive name, ignoring namespaces. Use a public, concrete, non-generic subclass of <code>PassiveAbilityBase</code> with a public parameterless constructor. Grant scripts can use its subclass <code>BattleSymbolGrantScript</code> as their base.</p>
 <p>From other events, call <code>BattleSymbols.TryQueueReward(unit, id)</code> to queue a reward for the end of the reception or <code>BattleSymbols.TryGrant(librarian, id)</code> to grant it immediately.</p>
-<p>From <code>Examples/CustomBattleSymbol/</code> in the distribution, copy the <code>BEPFTU.CustomBattleSymbol/</code> folder including the images into your mod. For the shop example, copy <code>BEPFTU.Shop/Products.xml</code> or add the <code>Product</code> to your existing file. Compile <code>Stargazer.cs.txt</code> into your mod’s DLL for symbol 1. Out-of-range stats, unknown <code>Stats</code> attributes and missing or duplicate scripts cause the loader to skip that symbol. Look for <code>[BEPFTU.CustomBattleSymbol]</code> and the entry ID in the log.</p>
+<h3>Add all three bundled symbols to your mod</h3>
+<ol>
+<li>Copy <code>BEPFTU.CustomBattleSymbol/</code> and its images from <code>Examples/CustomBattleSymbol/</code> to your mod root. If you already have <code>Symbols.xml</code>, append the <code>Symbol</code> entries and avoid duplicate IDs.</li>
+<li>For symbol 1, add <code>Stargazer.cs.txt</code> to your C# project as <code>Stargazer.cs</code>. <a href="#api-symbols">Reference the required DLLs and build</a>, then place the compiled DLL in your mod’s <code>Assemblies/</code> folder.</li>
+<li>For symbol 3, copy the example’s <code>BEPFTU.Shop/Products.xml</code> or append just the <code>Product</code> to your existing file. If you changed the symbol’s ID, update the offer’s <code>itemId</code> to match.</li>
+</ol>
+<p>If a symbol is missing, look for <code>[BEPFTU.CustomBattleSymbol]</code> and its ID in the log. Out-of-range stats, unknown <code>Stats</code> attributes and missing or duplicate scripts cause the loader to skip that symbol.</p>
 `
   },
   {
     id: "xml-accessories",
     title: "Accessories and guest decks",
     html: `
-<p>Define an accessory in <code>BEPFTU.Shop/Accessories.xml</code> and implement its effect in your mod’s DLL. This example uses artwork from base-game combat page 101004 and binds accessory 701 to <code>BEPAccessories_ArchivePin</code>.</p>
+<p>Define an accessory in <code>BEPFTU.Shop/Accessories.xml</code> and implement its effect in your mod’s DLL. This example uses the artwork from the base-game page Bite Off (101004) and adds 3 to the wearer’s maximum HP. Compile <a href="#api-accessories">the C# example <code>BEPAccessories_Lens</code></a> into your DLL to use <code>&lt;Script&gt;Lens&lt;/Script&gt;</code>.</p>
 <pre><code>&lt;LibraryShop version="1"&gt;
   &lt;Accessory id="701" rarity="Rare"&gt;
     &lt;Chapter&gt;3&lt;/Chapter&gt;
-    &lt;Name&gt;&lt;jp&gt;記録のピン&lt;/jp&gt;&lt;en&gt;Archive Pin&lt;/en&gt;&lt;/Name&gt;
-    &lt;Description&gt;&lt;jp&gt;工房製の徽章。&lt;/jp&gt;&lt;en&gt;A pin from the workshop.&lt;/en&gt;&lt;/Description&gt;
+    &lt;Name&gt;&lt;jp&gt;工房のレンズ&lt;/jp&gt;&lt;en&gt;Workshop Lens&lt;/en&gt;&lt;/Name&gt;
+    &lt;Description&gt;&lt;jp&gt;最大体力 +3&lt;/jp&gt;&lt;en&gt;Max HP +3&lt;/en&gt;&lt;/Description&gt;
     &lt;Artwork packageId="@origin" cardId="101004"/&gt;
-    &lt;Script&gt;ArchivePin&lt;/Script&gt;
+    &lt;Script&gt;Lens&lt;/Script&gt;
   &lt;/Accessory&gt;
 &lt;/LibraryShop&gt;</code></pre>
 <p>Use a game <code>rarity</code> such as <code>Common</code>, <code>Uncommon</code>, <code>Rare</code> or <code>Unique</code>. Optional <code>Chapter</code> ranges from 1 to 7 and defaults to 1. A <code>Name</code> and <code>Description</code> are required and accept literal text, language children or <code>textId</code>. Required <code>Artwork</code> references an existing combat page by <code>cardId</code> and optional <code>packageId</code>.</p>
 <p><code>Script</code> is the class-name suffix after <code>BEPAccessories_</code>. It defaults to the accessory ID. The matching public concrete type must derive from <code>BEPLibraryShop.AccessoryEffect</code>, have a public parameterless constructor and load from the provider’s <code>Assemblies/</code> tree. To sell it, add a separate offer with <code>kind="Accessory" itemId="701"</code> to <code>Products.xml</code>.</p>
 <h3>Equip a guest deck</h3>
-<pre><code>&lt;Accessory Pid="example.mod"&gt;701&lt;/Accessory&gt;</code></pre>
-<p>Add one such child to <code>/DeckXmlRoot/Deck</code> in the registered enemy deck XML. Omit <code>Pid</code> for an accessory from the deck’s own mod. The accessory definition and its effect class must be available.</p>
+<pre><code>&lt;Accessory&gt;701&lt;/Accessory&gt;</code></pre>
+<p>Add one such child to <code>/DeckXmlRoot/Deck</code> in your guest deck XML. Here <code>701</code> identifies an accessory in the same mod. For a different provider, use <code>&lt;Accessory Pid="other.mod"&gt;701&lt;/Accessory&gt;</code> with that mod’s ID and accessory number.</p>
 `
   }
 ];

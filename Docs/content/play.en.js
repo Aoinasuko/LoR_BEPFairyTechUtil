@@ -5,7 +5,7 @@ window.BEPDocs["play-en"] = [
     id: "play-start",
     title: "Choosing and enabling features",
     html: `
-<p>Press <kbd>N</kbd> on the Library floor map to open the Extended Menu. After clearing the Rats’ reception, you can also select “…” below Credenza. The menu shows four available actions at a time.</p>
+<p>Press <kbd>N</kbd> on the Library floor map to open the Extra menu. After clearing the Rats’ reception, you can also select “…” below Credenza. The menu shows up to four available actions at a time.</p>
 <p>Use <strong>Previous</strong> and <strong>Next</strong> to change pages. On the keyboard, move up or down to <strong>Back</strong>, then left or right to a page button. Press <kbd>Enter</kbd> to confirm. Press <kbd>N</kbd> or <kbd>Esc</kbd> to close the menu.</p>
 <h2>What would you like to do?</h2>
 <dl class="setup">
@@ -18,23 +18,28 @@ window.BEPDocs["play-en"] = [
 <div><dt>Revisit a reception</dt><dd><a href="#play-record">Battle recording and screenshots</a></dd></div>
 <div><dt>Get help in the game</dt><dd><a href="#play-manual">Mod manuals</a></dd></div>
 <div><dt>Play against another person</dt><dd><a href="#play-duel">RuinaDuel compatibility</a></dd></div>
-<div><dt>Create an attack for a mod</dt><dd><a href="#play-animation">Dice attack animation editor</a><a href="#xml-animation">Assign an animation to a die</a></dd></div>
+<div><dt>Preview attack animations</dt><dd><a href="#play-animation">Dice attack animation editor</a><a href="#xml-animation">Assign an animation to a die</a></dd></div>
 </dl>
 <h2>Feature settings</h2>
 <ol>
 <li>If you’re installing the ZIP release, close the game and extract the archive into <code>LibraryOfRuina_Data/Mods</code>. Check that you have <code>Mods/B.E.P Fairy Tech Util/StageModInfo.xml</code>.</li>
-<li>Launch the game with mods. Load Device Of Hermes (Workshop ID <code>3689874580</code>) first, followed by B.E.P Fairy Tech Util, then any compatible content mods. Disable older standalone versions of features included in Util.</li>
+<li>Launch the game with mods. Load Device Of Hermes (Workshop ID <code>3689874580</code>) first, followed by B.E.P Fairy Tech Util. If you use compatible content mods, load them after Util. Disable older standalone versions of features included in Util.</li>
 <li>Press <kbd>N</kbd> in the Library and open Feature settings. Battle recording and the Dice attack animation editor start disabled. Base and Extra menu stay enabled.</li>
 <li>Check the features you want. The game also enables their prerequisites. Turning off <strong>Page inscription and fusion</strong> also turns off <strong>Inscribed receptions</strong>. Turning off either <strong>Additional dice</strong> or <strong>Additional keywords</strong> disables <strong>Page Exploration Battle</strong>.</li>
 <li>Each change saves automatically and takes effect when you restart the game. All save slots share these settings.</li>
 </ol>
-<p>If you play with B.E.P Fairy Tech, enable <strong>Additional keywords</strong>, <strong>Extra hands</strong> and <strong>Custom reception storylines</strong>.</p>
+<p>Check the installation instructions for any other mods you use. If a mod lists <code>ExtraDice</code> as a requirement, for example, enable <strong>Additional dice</strong>. The <a href="#xml-features">feature ID list</a> shows the name to look for in the settings.</p>
 <h2>If a button is missing</h2>
 <p>Close any equipment screens or reception preparation panels and return to the Library’s main screen. During exploration, the menu only shows Feature settings and Page Exploration Battle. Choose Page Exploration Battle again to return to the campaign and access the other features.</p>
-<p>The available receptions, shop items and extra hands depend on the active content mods. Check that their required features are still enabled after changing your settings.</p>
-<h2>Moving a save</h2>
-<p>Close the game and back up both your game saves and the <code>B.E.P Fairy Tech Util</code> folder next to them. On Windows, the default location is <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code>. The game needs both parts to restore exploration inventories, formations and shop data.</p>
-<p>The first time you enable Page Inscription, the shop or raids, Util copies data from the corresponding standalone mod. The original files stay in place. If a file with the same name already exists in the destination, Util keeps it. <a href="#play-record">Battle recordings</a> are stored separately in Videos.</p>
+<p>Receptions, shop items and extra hands vary with the active content mods. If an item in a screenshot is missing, enable the mod that adds it and its required features, then restart the game. Installing Util alone does not add the sample content in the <code>Examples</code> folder to your game.</p>
+<h2>Back up or move a save</h2>
+<p>Close the game and <strong>copy both your campaign saves and the <code>B.E.P Fairy Tech Util</code> folder beside them.</strong> The default location on Windows is <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code>. When moving to another PC or restoring an earlier save, use both parts from the same backup. <a href="#play-record">Battle recordings</a> are stored separately in Videos.</p>
+<p>When you first enable Page Inscription, the shop or raids, Util copies files from the corresponding standalone mod. The originals stay in place. If a file with the same name already exists at the destination, Util keeps it.</p>
+<p>Older campaign saves can contain raid clears, the stats and effects of pages transferred from exploration, and battle formations. Enable the corresponding features and load your save to start migration. The next campaign save links to the files in the folder above for each successful transfer.</p>
+<h2>If you see a Blank Page or Broken Page</h2>
+<p><strong>Keep B.E.P Fairy Tech Util itself enabled.</strong> If a transferred or inscribed Combat Page cannot be loaded, it appears as a Blank Page. A missing exploration Key Page appears as a Broken Page. A fusion with missing materials appears as a <a href="#play-fusion">Broken Fused Page</a>. You cannot equip a broken Key Page.</p>
+<p>Enable the relevant features and the mods that supply the pages or materials. If files are missing, close the game and restore them from your backup. Restart the game, reload your save and re-equip any pages that came off.</p>
+<p>This protection does not cover every page from other mods. If the game asks whether to delete invalid items, choose <strong>No</strong> to keep them and check which mods supplied them.</p>
 `
   },
   {
@@ -70,7 +75,7 @@ window.BEPDocs["play-en"] = [
 <tr><th scope="row">1 · Canard</th><td>1–3</td><td>×1</td><td>Melee pages, normal and counter dice</td></tr>
 <tr><th scope="row">2 · Urban Myth</th><td>2–3</td><td>×1</td><td>Same range and dice as Canard</td></tr>
 <tr><th scope="row">3 · Urban Legend</th><td>3–4</td><td>×1</td><td>Ranged pages</td></tr>
-<tr><th scope="row">4 · Urban Plague</th><td>3–5</td><td>×1</td><td><a href="#play-dice">Additional dice</a>, including coins</td></tr>
+<tr><th scope="row">4 · Urban Plague</th><td>3–5</td><td>×1</td><td><a href="#play-dice">Additional dice</a> such as Retained, Linked, Guaranteed Win, Subtractive and Coin dice</td></tr>
 <tr><th scope="row">5 · Urban Nightmare</th><td>3–5</td><td>×1.2</td><td>Mass attacks on Limited and Objet d'art pages</td></tr>
 <tr><th scope="row">6 · Star of the City</th><td>3–5</td><td>×1.5</td><td>Limited and Objet d'art key pages have a 50% chance to start with 4 Light.</td></tr>
 <tr><th scope="row">7 · Impuritas Civitatis</th><td>3–5</td><td>×2</td><td>Same options as Star of the City, with tougher guests</td></tr>
@@ -85,13 +90,13 @@ window.BEPDocs["play-en"] = [
 <p>[Combat Start] triggers before the page takes its turn. The Shield from Device Of Hermes absorbs damage only for the current Scene. Clash Power Up boosts clashes in the next Scene.</p>
 <p>To trigger [<a href="#play-keywords">Incineration X</a>] during page assignment, hover over the page in hand and press <kbd>Tab</kbd> to spend X Light and discard it. Playing the page or discarding it another way won’t trigger the effect. For example, [Incineration 0] with a one-page draw lets you replace the page without spending Light.</p>
 <p>By default, each page effect roll has a 5% chance to include Incineration alongside ordinary effects. The roll can still pick an ordinary effect. All rarities can have Incineration effects that help the user. Limited and higher pages can also support all allies or weaken all enemies.</p>
-<p>The default pool contains 400 dice, 750 page effects and 300 die effects. To change how often they appear or which rarities can roll them, see <a href="#xml-exploration">Exploration page generation</a>.</p>
+<p>The default pool contains 400 dice, 750 page effects and 300 die effects. See <a href="#xml-exploration">exploration page generation</a> to adjust how often an effect appears and which rarities can roll it.</p>
 <h2>After ten wins at one level</h2>
 <p>Win ten regular receptions at the same level to turn its icon red and reveal <strong>BOSS</strong>. Each level keeps its own count. A loss leaves your progress intact, and you can play another level before returning to the boss.</p>
 <figure><a href="assets/play/exploration-boss.png"><img src="assets/play/exploration-boss.png" width="1600" height="900" loading="lazy" alt="The Japanese Invitation panel shows red BOSS markers for Canard and Star of the City. Star of the City is selected."></a><figcaption>At Star of the City, the two escorts have 1.5 times their base HP and Stagger Resist. The boss has three times its base values.</figcaption></figure>
 <p>The next reception at that level has one boss with an Objet d'art key page and two escorts. The boss doubles the usual HP and Stagger Resist for the level. Its combat pages have 1.5 times the usual point budget.</p>
 <p class="tip"><strong>You can back out of preparation and keep the boss available.</strong> Starting the battle resets that level’s counter. Win or lose, you need another ten regular wins to trigger the next boss.</p>
-<p>See <a href="#play-loot">Exploration rewards, sales and transfers</a> for ways to use your new pages. To change the pool of available dice and effects, see <a href="#xml-exploration">Exploration page generation</a>.</p>
+<p>For help making room for the next reception, see <a href="#play-loot">Exploration rewards, sales and transfers</a>.</p>
 `
   },
   {
@@ -109,7 +114,7 @@ window.BEPDocs["play-en"] = [
 <tr><th scope="row">Filter the list and press <kbd>Shift</kbd> + <kbd>Ctrl</kbd></th><td>Sell all eligible matches, including those off screen. Check the total number of copies and PP before confirming.</td></tr>
 </tbody>
 </table>
-<p class="tip"><strong>Transfers are one-way.</strong> Your exploration inventory loses one copy and you cannot move it back. Keep Page Exploration Battle, Additional dice and Additional keywords enabled when loading this save. Crafting also requires Page inscription and fusion.</p>
+<p class="tip"><strong>Transfers are one-way.</strong> Your exploration inventory loses one copy and you cannot move it back. Enable Page Exploration Battle, Additional dice and Additional keywords to use these pages in the campaign. Crafting also requires Page inscription and fusion. If you disable exploration, transferred pages temporarily appear as <a href="#play-start">Blank Pages or Broken Pages</a>.</p>
 <p>Starting key pages, basic combat pages, equipped key pages and combat pages in decks are protected. Moving or selling a key page returns its deck to the exploration inventory.</p>
 <figure><a href="assets/play/exploration-transfer.png"><img src="assets/play/exploration-transfer.png" width="1600" height="900" loading="lazy" alt="Japanese confirmation dialog after pressing Z over a key page in exploration."></a><figcaption>To bring the combat pages from that deck along, transfer them separately from the combat page list.</figcaption></figure>
 <h2>Capacity and PP</h2>
@@ -144,11 +149,12 @@ window.BEPDocs["play-en"] = [
 <li>Select an item and choose <strong>Buy one</strong>. For example, Backstreet Grip costs 50 PP. Choose Back to close the shop and save the trades from this visit.</li>
 </ol>
 <p><strong>Sold out</strong> means the shop has no more stock. A page can also reach its ownership limit while stock remains. Enabling the shop increases the campaign limit for Combat Pages normally capped at 150 to 99,999 copies of each, including equipped copies. <a href="#play-loot">Exploration inventory limits</a> are separate.</p>
+<p>If the game cannot find an offer or the item it sells when you load a save, the shop resets the purchase count for that offer only. This can happen after disabling a content mod. Sold-out and locked offers keep their counts. You keep your shop inventory and sales history, but spent PP is not refunded.</p>
 <figure><a href="assets/play/Shop.png"><img src="assets/play/Shop.png" width="1600" height="900" loading="lazy" alt="The shop’s Buy tab with the PP balance at the upper right."></a><figcaption>Check the price below each item. The example shows the Japanese interface.</figcaption></figure>
 <h2>Unlock a Battle Symbol for all librarians</h2>
 <p>When the shop and <a href="#play-symbols">custom battle symbols</a> are enabled, the <strong>Battle Symbols</strong> tab appears if a compatible mod has an offer visible at your current progress. Filter by source mod, name or effect. Select a symbol, choose <strong>Unlock for all librarians</strong> and close the shop with <strong>Back</strong> to complete the purchase.</p>
 <p>One purchase makes the symbol available to every current and future librarian. Existing owners keep their equipment. You cannot buy the same symbol twice or sell it.</p>
-<figure><a href="assets/play/symbol-shop.png"><img src="assets/play/symbol-shop.png" width="1600" height="900" loading="lazy" alt="The Battle Symbols tab with effects and price for Stargazer’s Eye and the unlock button in the lower right."></a><figcaption>Hover over an item to check its slot and effects. Each mod sets its own selection and prices. This example shows the Japanese interface.</figcaption></figure>
+<figure><a href="assets/play/symbol-shop.png"><img src="assets/play/symbol-shop.png" width="1600" height="900" loading="lazy" alt="The Battle Symbols tab with effects and price for Stargazer’s Eye and the unlock button in the lower right."></a><figcaption>Hover over an item to check its slot and effects. This Japanese screenshot shows a mod that offers Stargazer’s Eye. The selection and prices depend on the mod.</figcaption></figure>
 <h2>Equip an accessory</h2>
 <p>Open a librarian’s Combat Pages and click the + at the bottom right of the deck. Choose an accessory for the equipped Key Page. Each Key Page has one accessory slot in addition to its nine Combat Pages. Click the occupied slot to swap accessories or choose <strong>Unequip</strong> to return one to your inventory.</p>
 <p>Accessories activate automatically when their conditions are met. During a reception, select a librarian or guest and hover over their accessory beside the Abnormality Pages to check its effect and conditions.</p>
@@ -213,6 +219,8 @@ window.BEPDocs["play-en"] = [
 <figure><a href="assets/play/CorePageFusion-English.png"><img src="assets/play/CorePageFusion-English.png" width="1600" height="900" loading="lazy" alt="Key Page Fusion showing the resistance choices and innate passives."></a><figcaption>The preview on the right shows the selected resistance and passive abilities.</figcaption></figure>
 <h2>Recover both Key Pages</h2>
 <p>Unequip the fused page and remove any standard or extended attributions involving it. Open <strong>Book → Key Page → Fused Pages</strong> and select it. Check both names and choose Yes to recover the base and the material. <strong>The Combat Page spent on a legacy is lost.</strong></p>
+<p class="tip"><strong>To restore a Broken Fused Page, keep the fusion intact.</strong> Enable Page inscription and fusion and the mods that supply its ingredients. For materials from exploration, enable Page Exploration Battle too. Restore the <a href="#play-start">matching save and external files</a> and reload.</p>
+<p>To recover only the available materials, enable Page inscription and fusion and follow the dismantling steps above. If exploration is disabled, its materials remain as Broken Pages. Once you dismantle the fusion, you cannot recover missing materials from other mods or the Combat Page spent on the legacy.</p>
 <h2>Use Extended Attribution</h2>
 <p>Open the attribution menu on the receiving Key Page and choose <strong>Extended Attribution</strong>. Add up to four donors on the right, select passives in the center, then choose Confirm. The limit is 12 points plus any attribution bonuses from equipped <a href="#play-symbols">custom Battle Symbols</a>. You cannot select duplicate passives or passives that conflict with one of the same type.</p>
 <p>The extra passives activate when the wearer reaches <strong>Emotion Level 3</strong> in a reception. To equip a donor again, click the × beside its name here and confirm.</p>
@@ -260,7 +268,7 @@ window.BEPDocs["play-en"] = [
 </ol>
 <p>Assign Combat Pages to both teams on the main floor’s stage. If the HP bars on the right cover a back-row Speed die, hover over the bars to move them aside.</p>
 <h2>Emotion Coins and page choices</h2>
-<p>Each living librarian gains extra Emotion Coins at the start of each Scene, up to the usual cap. The raid also determines how you choose Abnormality and E.G.O pages.</p>
+<p>Each raid sets the extra Emotion Coins that surviving librarians receive at the start of a Scene and how you choose Abnormality and E.G.O pages. The table shows the included raids. The usual Emotion Coin cap applies.</p>
 <table>
 <thead><tr><th scope="col">Raid</th><th scope="col">Extra coins per librarian</th><th scope="col">When offered a page</th></tr></thead>
 <tbody>
@@ -270,6 +278,7 @@ window.BEPDocs["play-en"] = [
 </table>
 <p>Both floors share the E.G.O pages you acquire. Survivors from the same two floors continue to the next Act. Winning the final Act marks the raid as Cleared on the list.</p>
 <p>Raid Battles temporarily disappears from the extra menu during the Reverberation Ensemble’s first assault on the individual floors.</p>
+<p>If Raid Battles disappears after moving a save, check <code>B.E.P Fairy Tech Util/Raid/</code> in the <a href="#play-start">matching backup</a>. When neither the clear history nor its backup can be read, raids stay unavailable to preserve the original record.</p>
 `
   },
   {
@@ -290,8 +299,8 @@ window.BEPDocs["play-en"] = [
 <li><strong>To face a shared formation,</strong> enable the listed mods and features and restart the game. Open <strong>Floor Sparring</strong> → <strong>Import</strong> and select the file. The imported pages and equipment are available only to the opponents in that match.</li>
 </ul>
 <h2>Why a second process starts during sparring</h2>
-<p>Before playing a page, the opponent considers actions such as Incineration and custom mod interactions. Mod authors can <a href="#api-sparring">register their own hand actions</a>.</p>
-<p>The opposing AI uses a separate Unity player built from your local installation to test the effects of actions in hand. If a trial times out, the match continues with normal page evaluation. The cache is in <code>%LOCALAPPDATA%/BEPFTU.SimulationBattle/Runtime</code> and logs are in <code>%TEMP%/BEPFTU.SimulationBattle/Sessions</code>.</p>
+<p>Before playing a page, the opponent can consider Incineration and <a href="#api-sparring">hand actions supported by other mods</a>. A second process may start automatically to compare the outcomes. You can keep playing without switching windows.</p>
+<p>If the comparison times out, your opponent continues choosing pages as usual. For troubleshooting, logs are in <code>%TEMP%/BEPFTU.SimulationBattle/Sessions</code> and the cache is in <code>%LOCALAPPDATA%/BEPFTU.SimulationBattle/Runtime</code>.</p>
 `
   },
   {
@@ -311,10 +320,10 @@ window.BEPDocs["play-en"] = [
     id: "play-symbols",
     title: "Custom battle symbols",
     html: `
-<p>Librarians can equip Battle Symbols they earn from compatible mods. Custom battle symbols (<code>BEPFTU.CustomBattleSymbol</code>) are enabled by default. The mod that adds each symbol determines how to earn it and what it does.</p>
+<p>Custom battle symbols are enabled by default. Enable a mod that adds symbols, then meet its conditions to earn them. The screenshots below show a mod that uses the bundled examples. Installing Util alone does not make these symbols available.</p>
 <h2>Earn symbols in a reception</h2>
 <p>Participation rewards go to librarians who fought in the specified reception, even on defeat. Victory rewards require winning the whole reception. Both include fallen librarians and exclude reserves who never fought. Abandoning a reception, sparring and exploration do not grant reception rewards.</p>
-<p>Some symbols reward actions in battle. In the bundled example, a librarian earns Stargazer’s Eye by landing three hits in one reception. Hits carry over between Acts and reset at the next reception. A librarian who already owns the symbol cannot earn it again, even if it is unequipped.</p>
+<p>If the condition is “Land three hits in one reception,” use the same librarian for all three hits. Hits carry over between Acts and reset at the next reception. A librarian who already owns the symbol cannot earn it again, even if it is unequipped.</p>
 <p>The results screen lists new symbols beside each librarian on the right. You can equip them later. Some symbols are available as <a href="#play-shop">library-wide purchases in the shop</a>.</p>
 <figure><a href="assets/play/symbol-result.png"><img src="assets/play/symbol-result.png" width="1600" height="900" loading="lazy" alt="Two librarians and their new Battle Symbols appear on the right of the results screen."></a><figcaption>Both participants earned Dawn Earring on defeat. The fallen librarian also earned Stargazer’s Eye. The example shows the Japanese interface.</figcaption></figure>
 <h2>Equip a symbol and check its effects</h2>
@@ -333,16 +342,16 @@ window.BEPDocs["play-en"] = [
 <p>If removing or replacing a symbol or Key Page would put you over either limit, the game blocks the change. Reduce the cost of the affected passives first. If you still cannot remove a symbol, check the librarian’s starter Key Page for attributed passives too.</p>
 <h2>Swapping librarians and saving progress</h2>
 <p>When you <a href="#play-swap-librarian">swap assistant librarians</a>, each assistant keeps their earned symbols, equipped symbols and visibility settings, even across floors.</p>
-<p>The game stores earned and equipped symbols in <code>B.E.P Fairy Tech Util/CustomBattleSymbol/</code>. The main save records the previous base game symbol for that slot if available, or leaves the slot empty. This keeps the main save readable if you remove the mod.</p>
-<p>Back up or transfer this folder alongside your main save. Before disabling the feature or the mod that adds a symbol, bring attribution costs within the limits without the bonus to prevent passives from being removed on load.</p>
-<p>To create a symbol for your mod, position its artwork in the <a href="symbol-editor/index.html?lang=en">Battle Symbol editor</a> and copy the result into your <a href="#xml-symbols">symbol XML</a>. Use the <a href="#api-symbols">Battle Symbol API</a> for custom unlock conditions and effects.</p>
+<p>Earned symbols, equipped slots and visibility settings are saved in <code>B.E.P Fairy Tech Util/CustomBattleSymbol/</code>. If you disable the feature or the mod that supplies a symbol, its slot shows the previous base game symbol or stays empty if none was equipped.</p>
+<p>Before disabling a symbol’s source mod or the feature, bring both standard and extended attributions within their limits without the bonus. Loading over the limit can remove attributed passives. When moving to another PC, <a href="#play-start">copy your save and external files together</a>.</p>
+<p>For a closer look at these examples, see the <a href="#xml-symbols">sample Battle Symbol settings</a> and <a href="#api-symbols">unlock conditions and equipment effects</a>. The <a href="symbol-editor/index.html?lang=en">Battle Symbol editor</a> lets you preview where an image sits when equipped.</p>
 `
   },
   {
     id: "play-favorite-folder",
     title: "Favorite folders",
     html: `
-<p>Keep frequently used pages at the top of the list. The Favorite folders feature (<code>BEPFTU.FavoriteFolder</code>) is enabled by default.</p>
+<p>Keep frequently used pages at the top of the list. Favorite folders are enabled by default.</p>
 <ol>
 <li>In the Library or before a reception, hover over a Key Page or Combat Page and press <kbd>F</kbd>.</li>
 <li>Choose a number from <strong>1 to 10</strong>. Click the field beside any number to enter a folder name of up to 24 characters. Clear the field to restore the default name, “Favorites”.</li>
@@ -384,6 +393,7 @@ window.BEPDocs["play-en"] = [
 <li>Select the destination floor on the left and click <strong>Load</strong> beside the saved formation. Equipment goes to librarians in roster order, even when you choose a different floor.</li>
 </ol>
 <p><strong>Save any lineup you want to keep in another slot before loading.</strong> Loading takes effect immediately and can move a Key Page from another floor. If you lack pages or a librarian’s equipment is locked, the completion message identifies the librarians whose equipment could not be changed.</p>
+<p>Each Library’s formations are stored in <code>B.E.P Fairy Tech Util/BattleFormation/</code>. When importing an older save, an existing external preset takes priority over the copy in the same slot in the save. To use your formations on another PC, <a href="#play-start">move the folder with your campaign save</a>.</p>
 <h2>Unequip several librarians at once</h2>
 <p>Choose <strong>Unequip this floor</strong> or <strong>Unequip all floors</strong> and confirm the selection. For eligible librarians, this removes attributions, empties editable decks and restores default Key Pages. Your saved formations remain available.</p>
 `
@@ -476,8 +486,9 @@ window.BEPDocs["play-en"] = [
     id: "play-dice",
     title: "Additional dice",
     html: `
-<p>Check the colors and symbols on a Combat Page before choosing a target. A sparkling gold die can beat a high roll in a clash. A purple die hits at full strength when you can make a one-sided attack.</p>
-<h2>Identify special dice</h2>
+<p>Enable Additional dice to use special dice on compatible Combat Pages. In <a href="#play-exploration">Page Exploration Battle</a>, you can find them from Urban Plague onward. Clash against a high roll with a Guaranteed Win die, or use a one-sided attack to keep a Subtractive die’s full roll.</p>
+<h2>Identify the included dice</h2>
+<p>The table shows the standard colors and effects in Util. Mods may use different colors or animations. Hover over the page to check its <a href="#play-ui">keyword descriptions</a> if you’re unsure.</p>
 <table>
 <thead><tr><th scope="col">Appearance</th><th scope="col">How it works</th></tr></thead>
 <tbody>
@@ -488,7 +499,7 @@ window.BEPDocs["play-en"] = [
 <tr><th scope="row">Void die fading from white to gray</th><td>Always rolls 1 on attack or defense, even with Power or roll modifiers. It loses its die abilities and cannot gain new ones, even from passives. Page and unit effects still trigger.</td></tr>
 </tbody>
 </table>
-<p>When a die changes type, it flashes white before taking on its new color. For example, a hit with <strong>Void Claw</strong> (0 cost, Slash 3–5) turns every die on the opposing page into a Void die. That copy stays changed for the rest of the reception, even when drawn again. Other copies of the same page are unaffected.</p>
+<p>When an effect changes a die’s type in battle, that die briefly flashes white. For example, if a Slash die with a range of 3–5 becomes a Void die, its last roll stands and its next roll will be 1. The change lasts for the rest of the reception, even if you draw that page again. Other copies of the same page are unaffected.</p>
 <h2>Read a red Coin</h2>
 <p>A Coin starts from the preceding die’s roll on the same page before buffs or Power modifiers. A missing or negative roll counts as 0. With [Base Power X], the first Coin on the page always starts at X.</p>
 <p>Heads applies the printed modifier. Tails adds zero. The Coin’s own Power applies either way. With a previous natural roll of 7 and 3 Strength, a +2 attack Coin rolls 12 on heads or 10 on tails. Changes to minimum and maximum rolls have no effect. Rerolls use the same starting value.</p>
@@ -525,7 +536,7 @@ window.BEPDocs["play-en"] = [
     id: "play-animation",
     title: "Dice attack animation editor",
     html: `
-<p>The editor starts disabled. Press <kbd>N</kbd> in the Library, open <strong>Feature settings</strong> and enable <strong>Dice attack animation editor</strong>. Restart the game, press <kbd>N</kbd> again and choose the editor.</p>
+<p>Use the included examples to preview attacks and sounds in the game. The editor starts disabled. In the Library, press <kbd>N</kbd>, open <strong>Feature settings</strong> and enable <strong>Dice attack animation editor</strong>. Restart the game, return to the Library, press <kbd>N</kbd> and choose <strong>Dice attack animation editor</strong>.</p>
 <p>On Windows, the editor opens in a separate window. The game shows its own character sprites on the Floor of General Works (Keter). Choose <strong>Show editor</strong> in the top right of the game to bring the controls back to the front. To close both views, choose <strong>Close</strong> in the game or × in the editor.</p>
 <h2>Create and preview an attack</h2>
 <ol>
@@ -534,9 +545,9 @@ window.BEPDocs["play-en"] = [
 <li>On the <strong>Impact</strong> tab, set one hit at the start or end of a step. You can time an effect separately with <strong>Trigger</strong>. Each animation can have up to 64 steps and last up to 60 seconds. For mass attacks, allow up to 4.9 seconds before impact and 14.9 seconds after it.</li>
 <li>Use <strong>Image</strong>, <strong>Style</strong>, <strong>Fade</strong> and <strong>Sound</strong> to customize each step. Hold <kbd>Shift</kbd> while pressing + or − to multiply the adjustment by ten.</li>
 <li>Use <strong>Play</strong> and <strong>Pause</strong> below the game preview or press <kbd>Space</kbd>. <strong>Stop</strong> returns the characters to their ready stance at the beginning. Drag the time bar, toggle looping or change the speed between 1×, 0.5× and 0.25×.</li>
-<li>Choose <strong>Save</strong> and name the file, for example <code>MyMod_Slash.cs</code>. <strong>Export C#</strong> saves a new copy and puts the <a href="#xml-animation">attribute for your attack die</a> on the clipboard. <strong>Open</strong> also accepts <code>.cs</code> files from the previous version. Keep the source and image files together with their original names and contents.</li>
+<li>To resume editing later, choose <strong>Save</strong> and enter a name such as <code>AzureSlash.cs</code>. Use <strong>Open</strong> to reopen an exported <code>.cs</code> file, including one from an earlier version. Keep the original file and images together with their names and contents unchanged. <strong>Export C#</strong> saves a new copy and puts the <a href="#xml-animation">attribute for the attack die</a> on the clipboard.</li>
 </ol>
-<p>The preview shows one successful die hitting one target for a melee or ranged attack or three for a mass attack. It supports basic effects such as <code>Dawn_H</code>. Check scripted effects and exact travel distances in a reception.</p>
+<p>The preview shows one die hitting one target for a melee or ranged attack, or three for a mass attack. It supports basic effects such as <code>Dawn_H</code>. In a reception, special animations and the units’ positions can change how the attack looks and how far the attacker moves.</p>
 <h2>Ranged attacks and knockback</h2>
 <p>Choose <strong>Examples</strong> → <strong>Ranged　Azure Ray</strong>. In the top right of the game, use <strong>Distance</strong> to preview the shot from 7, 14, 28 or 42 world units away. The defaults are 28 for ranged, 7 for melee and 14 for mass attacks. This affects only the preview. In a reception, the positions of both units determine the distance.</p>
 <p>Under <strong>Image</strong>, set <strong>Anchor</strong> to <strong>Attacker → Target</strong> to move the image between them over its lifetime. <strong>Follow actor</strong> tracks a moving target. <strong>Lock at spawn</strong> aims at the target’s initial position. Azure Ray charges for 0.4 seconds, travels for 0.5 seconds and hits at the start of step three.</p>
@@ -568,15 +579,16 @@ window.BEPDocs["play-en"] = [
 <p>With the selector open, type a page name, ID or ActionScript to filter the list. Use the mouse wheel or <kbd>Page Up</kbd> / <kbd>Page Down</kbd> to change pages. For example, search for <code>403002</code> or <code>dawnAction</code> and select the third die (#3) of Flash of Sunup. You can edit its half-second dash without changing the original page or animation.</p>
 <p>Imports cover ordinary melee and ranged attacks and 44 special scripts. Search for <code>[Far]</code> to see ranged attacks. For special scripts, the editor imports the attacker’s moves for a maximum roll that wins against a melee opponent.</p>
 <p>Search for <code>[FarArea]</code> for Summation or <code>[FarAreaEach]</code> for Individual. The editor keeps the mass attack type, the die’s basic pose and its effect. The starting sequence has a one-second windup and half a second of recovery.</p>
-<p>Entries marked <code>[Motion]</code> provide only the basic pose and effect. Custom target reactions, scripted mass attack sequences and battle callbacks are excluded.</p>
+<p>Entries marked <code>[Motion]</code> import the attacker’s basic pose and effect. The preview leaves out special reactions from the target, unique mass attack sequences and actions triggered by conditions in combat.</p>
 `
   },
   {
     id: "play-keywords",
     title: "Additional keywords",
     html: `
-<p>Look for [Choice] or [Incineration] on pages in your hand before assigning them. If the current face has both, press <kbd>Tab</kbd> to burn the page or <kbd>Shift</kbd>+<kbd>Tab</kbd> to switch faces.</p>
-<h2>Hand and deck controls</h2>
+<p>Look for [Choice] or [Incineration] on pages in your hand before assigning them. By default, if the current face has both, press <kbd>Tab</kbd> to burn the page or <kbd>Shift</kbd>+<kbd>Tab</kbd> to switch faces.</p>
+<p>Some mods assign different keys. If the tooltip shows <kbd>A</kbd> or <kbd>Shift</kbd>, select or hover over the page in hand and press that key on its own. If another page is selected, cancel that selection first.</p>
+<h2>Default hand and deck controls</h2>
 <table>
 <thead><tr><th scope="col">Context</th><th scope="col">Controls and results</th></tr></thead>
 <tbody>

@@ -38,23 +38,25 @@
       visibility: '表象を隠して顔を確認', align: '目に合わせる', alignTip: 'PNGの中心を目の基準点に移動',
       minus: '縮小', plus: '拡大', fit: '表象と顔の全体を表示', zoom: '表示を100%に戻す',
       opacity: '不透明度', move: 'ドラッグで移動', resize: '四隅で拡大縮小', keys: '矢印キーで微調整',
-      images: '表象画像', transform: '位置とサイズ', sample: 'サンプル', sampleTip: 'サンプルに戻す',
+      images: '表象画像', transform: '位置とサイズ', sample: 'サンプル', sampleTip: '画像と設定をサンプルに戻す',
       reset: 'リセット', resetTip: '表示中の向きの位置と倍率をリセット', drop: 'ここにPNGをドロップ',
       inherit: '正面の画像を使用', remove: '横向きの画像を外す', base: '外見ID', slot: '装着部位', auto: '自動',
       parts: ['目', '鼻', '頬', '口', '耳', '頭飾り', 'フード', 'マスク', 'ヘルメット'],
       x: '横位置 X', y: '縦位置 Y', scale: '倍率', output: 'XML出力', paths: 'パス設定', copy: 'XMLをコピー',
       copied: 'XMLをコピーしました', manual: '選択したXMLを手動でコピーしてください', format: '出力するタグ',
       icon: '一覧アイコン（任意）', id: '表象ID', name: '表象名', apply: '適用する', close: '閉じる',
-      invalid: '読み込めるPNGファイルを選択してください。', badPath: 'Symbols.xml 以下の相対パスを .png まで入力してください。',
+      invalid: '読み込めるPNGファイルを選択してください。', badPath: 'Symbols.xml があるフォルダからの相対パスを、拡張子 .png まで入力してください。',
       samePath: '横向きに別の画像を使う場合はパスを分けてください。', required: '表象名を入力してください。',
-      pathInfo: 'Symbols.xml からの相対パスを設定します。表象IDと表象名は Symbol タグの出力に使います。',
+      pathInfo: '自分のMODの BEPFTU.CustomBattleSymbol フォルダを基準に、PNGのパスを指定します。新しい Symbol には、MOD内で未使用の表象IDと表示名を設定してください。',
       steps: [
-        '装着部位と外見IDを、作成する Symbol に合わせます。外見IDを省略する場合は「自動」を選びます。',
+        '最初はサンプル画像が表示されます。画像を用意しなくても、移動や拡大縮小を試せます。',
+        '作りたい表象の装着部位を選びます。外見IDを指定しない場合は「自動」のままにします。',
         '正面か横向きを選んでPNGを読み込みます。ファイルを画像欄やプレビューにドロップすることもできます。横向きの画像を外すと、正面の画像を共用します。',
         '画像をドラッグして移動し、四隅で倍率を変えます。X は右、Y は上が正の方向で、1 は基準表象の幅です。矢印キーは 0.01、Shift 併用で 0.1 ずつ移動します。',
         '「目に合わせる」でPNGの中心を正面では両目の中点、横向きでは片目の中心に移動します。目のアイコンを押すと顔だけを確認できます。',
         '背景のドラッグとホイールで表示範囲を変えられます。ズームと不透明度は確認用で、XMLには反映されません。',
-        '「パス設定」でPNGの配置先を確認します。既存の Symbol 内に Image を貼るか、新規作成なら Symbol を選んでコピーします。PNGは別途MOD内の指定場所に配置してください。'
+        '「パス設定」で画像のパスを指定し、自分のMODにPNGを配置します。例えば Images/Eye.png と指定した画像は BEPFTU.CustomBattleSymbol/Images/Eye.png に置きます。',
+        'BEPFTU.CustomBattleSymbol/Symbols.xml を開きます。既存の表象なら Image をコピーしてその表象の Image と差し替えます。新しい表象なら Symbol をコピーして BattleSymbols の中に貼り付けます。'
       ],
       notice: '顔は本編の頭部の輪郭と通常時の目（ID 0）をもとにしたガイドです。髪や個別の表情を含む最終表示はゲーム内でご確認ください。画像はこのブラウザー内でのみ処理します。', guide: 'XML設定ガイド'
     },
@@ -64,7 +66,7 @@
       visibility: 'Hide the symbol to check the face', align: 'Align eyes', alignTip: 'Move the PNG center to the eye reference',
       canvas: 'Battle Symbol preview', minus: 'Zoom out', plus: 'Zoom in', zoom: 'Reset view to 100%', fit: 'Fit face and symbol',
       opacity: 'Opacity', move: 'Drag to move', resize: 'Drag corners to resize', keys: 'Nudge with arrows',
-      images: 'Symbol images', transform: 'Position and size', sample: 'Sample', sampleTip: 'Restore the sample',
+      images: 'Symbol images', transform: 'Position and size', sample: 'Sample', sampleTip: 'Restore the sample images and settings',
       reset: 'Reset', resetTip: 'Reset position and size for this view', drop: 'Drop a PNG here',
       inherit: 'Using front image', remove: 'Remove side image', base: 'Appearance ID', slot: 'Slot', auto: 'Auto',
       parts: ['Eyes', 'Nose', 'Cheek', 'Mouth', 'Ear', 'Hair accessory', 'Hood', 'Mask', 'Helmet'],
@@ -73,14 +75,16 @@
       icon: 'Inventory icon (optional)', id: 'Symbol ID', name: 'Symbol name', apply: 'Apply', close: 'Close',
       invalid: 'Choose a readable PNG file.', badPath: 'Use a relative PNG path under the Symbols.xml directory.',
       samePath: 'Use different paths for separate front and side files.', required: 'Enter a symbol name.',
-      pathInfo: 'Paths are relative to Symbols.xml. The Symbol tag uses the ID and name below.',
+      pathInfo: 'Enter PNG paths relative to the BEPFTU.CustomBattleSymbol folder in your mod. For a new Symbol, choose an unused symbol ID in your mod and enter a display name.',
       steps: [
-        'Match the slot and appearance ID to your Symbol. Select Auto if you omit appearanceId.',
+        'The editor opens with sample images. Try moving and resizing them before loading your own PNGs.',
+        'Choose the slot for your symbol. Leave Appearance ID on Auto to omit appearanceId.',
         'Select Front or Side and load a PNG. You can also drop a file onto an image row or the preview. Remove the side image to reuse the front PNG.',
         'Drag the image to move it or its corners to resize it. Positive X moves right, positive Y moves up. One unit equals the base symbol width. Arrow keys move by 0.01 or 0.1 with Shift.',
         'Align eyes centers the PNG between the two eyes in front view, or over the visible eye in side view. Toggle the eye icon to see the face alone.',
         'Drag the background to pan and scroll to zoom. Zoom and opacity only affect the preview.',
-        'Check File paths. Copy Image into an existing Symbol or choose Symbol for a new definition. Place the PNGs separately at the specified locations in your mod.'
+        'Set the paths under File paths and place the PNGs in your mod. For example, if you enter Images/Eye.png, save the image at BEPFTU.CustomBattleSymbol/Images/Eye.png.',
+        'Open BEPFTU.CustomBattleSymbol/Symbols.xml. To update a symbol, copy Image and replace its existing Image tag. For a new symbol, copy Symbol and paste it inside BattleSymbols.'
       ],
       notice: 'The guide uses the base game head outline and normal eye style 0. Check the final appearance with hair and expressions in game. Images are processed locally in your browser.', guide: 'XML configuration guide'
     }
@@ -90,7 +94,7 @@
   let t = words[lang];
   const defaults = { x: 0, y: 0, scale: 1 };
   const example = () => ({
-    slot: 'Eye', base: '', id: 1, name: '星読みの瞳', icon: '',
+    slot: 'Eye', base: '', id: 1, name: lang === 'ja' ? '星読みの瞳' : "Stargazer's Eye", icon: '',
     front: { ...defaults, file: { src: 'Stargazer.png', ratio: 264 / 600, path: 'Images/Stargazer.png' } },
     side: { ...defaults, file: { src: 'StargazerSide.png', ratio: 264 / 104, path: 'Images/StargazerSide.png' } }
   });

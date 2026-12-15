@@ -5,7 +5,8 @@ window.BEPDocs["xml-ja"] = [
     id: "xml-layout",
     title: "設定ファイルの配置",
     html: `
-<p>設定を追加するMODの <code>StageModInfo.xml</code> と同じ階層に、使う機能のフォルダを作成します。たとえばショップの商品だけを追加するMODなら、用意するファイルは <code>BEPFTU.Shop/Products.xml</code> です。</p>
+<p>自作MODの <code>StageModInfo.xml</code> と同じ階層に、使う機能のフォルダを作ります。例えば既存のページをショップに並べる場合は、<code>BEPFTU.Shop/Products.xml</code> を追加します。Util本体の設定はそのままで使えます。</p>
+<p>このガイドの <code>example.mod</code> は自作MODの <code>StageModInfo.xml</code> にある <code>Workshop/ID</code> に、<code>other.mod</code> は参照先のMODのIDに置き換えます。<code>@origin</code> はゲーム本編を指す固定の値です。配布版の <code>Examples/</code> 以下のファイルは自動登録されません。使う例だけを下記の配置に合わせて自作MODに取り込んでください。</p>
 <table>
 <thead><tr><th scope="col">ファイル（MOD直下から）</th><th scope="col">追加するもの</th></tr></thead>
 <tbody>
@@ -28,7 +29,7 @@ window.BEPDocs["xml-ja"] = [
 </tbody>
 </table>
 <h3>ゲームの既存ファイルを拡張する</h3>
-<p>上の3種類のゲーム用XMLは、<code>StageModInfo.xml</code> の <code>InvitationFile</code> に指定したファイルを編集します。バトルページは <code>CardInfo/Path</code>、敵デッキは <code>Deck/Path</code>、接待は <code>Stage/Path</code> で指定します。旧MOD専用の設定フォルダを使っている場合は上記の配置に移してください。</p>
+<p>バトルページ、敵デッキ、接待のファイル名はMODによって異なります。自作MODの <code>StageModInfo.xml</code> で <code>InvitationFile</code> を開き、バトルページは <code>CardInfo/Path</code>、敵デッキは <code>Deck/Path</code>、接待は <code>Stage/Path</code> が指すファイルを編集してください。旧版の単体MOD用の設定は表の場所に移します。</p>
 <p>バトルページは <code>/DiceCardXmlRoot/Card</code> の <code>ID</code> で照合します。追加手札・追加キーワード・追加ダイスは同じファイルに同じIDが複数あると先頭の定義を読みます。新しい設定は元の <code>Card</code> にまとめ、<code>BehaviourList</code> のダイスは登録時の順番を保ってください。</p>
 <h3>ゲームで読み込む</h3>
 <p>Device Of Hermes、B.E.P Fairy Tech Util（<code>bep.fairytechutil</code>）、コンテンツMODの順に有効化します。図書館で <kbd>N</kbd> →「使用機能設定」を開き、利用する機能を選んでゲームを再起動します。綴りと大文字小文字を保ち、例のID・画像・スクリプトは自分のMODに実在するものに置き換えてください。</p>
@@ -38,7 +39,7 @@ window.BEPDocs["xml-ja"] = [
     id: "xml-features",
     title: "機能一覧と保存先",
     html: `
-<p>統合MODの <code>BEPFTU.Base/Features.xml</code> が機能IDとDLLを結び付けます。Baseはこの一覧から選択済みの機能を依存順に起動します。コンテンツMODには利用する機能の設定XMLを同梱します。</p>
+<p>自作MODを配布するときは、使う機能のXMLを同梱し、プレイヤーに有効化してほしい機能名を案内します。例えばコインを使うページには「追加ダイス」（<code>ExtraDice</code>）が必要です。必要な機能と依存関係は、Utilに同梱の <code>BEPFTU.Base/Features.xml</code> で確認できます。</p>
 <h2>機能IDから操作を調べる</h2>
 <table><thead><tr><th>機能ID</th><th>説明へのリンク</th><th>できること</th></tr></thead><tbody>
 <tr><th scope="row"><code>Base</code></th><td><a href="#play-start">基礎機能</a></td><td>機能の起動と設定を管理する</td></tr>
@@ -74,12 +75,12 @@ window.BEPDocs["xml-ja"] = [
 <p><code>RuinaDuelPatch</code> は2つの任意属性を使います。<code>hidden="true"</code> は設定画面に項目を表示せず、ユーザーごとの選択も保存しません。<code>requiresMod="RuinaDuel"</code> は、Workshopの固有IDが <code>RuinaDuel</code> と大文字・小文字まで一致するMODが有効な場合に限り、この機能を読み込みます。</p>
 <p><code>ExtraManual</code>、<code>SimulationBattle</code>、<code>DevAnimationEditer</code>、<code>Record</code>、<code>BattlePageDescSize</code> は <code>ExtraMenu</code> に依存します。<a href="#play-exploration">ページ探索バトル</a>（<code>PageExplorationBattle</code>）には <code>ExtraMenu</code>、<code>ExtraDice</code>、<code>ExtraKeyword</code> が必要です。抽選内容の変更は<a href="#xml-exploration">探索用の生成設定</a>を参照してください。</p>
 <h3>ユーザー設定と進行記録</h3>
-<p>全25モジュールのうち、設定画面には24項目が並びます。<a href="#play-record"><code>Record</code></a> と <code>DevAnimationEditer</code> は <code>defaultEnabled="false"</code> で初期状態はオフです。この属性を省くと既定はオンです。旧版の設定に項目がない場合も既定値を使います。</p>
+<p>「戦闘録画」（<code>Record</code>）と「ダイス攻撃アニメーション編集」（<code>DevAnimationEditer</code>）は初期状態でオフです。使うときは「使用機能設定」で有効にして再起動します。旧版の設定にない機能は同梱一覧の <code>defaultEnabled</code> に従い、この属性がなければオンになります。</p>
 <p>プレイヤーが変更した次回起動時の選択はゲームの保存先 <code>B.E.P Fairy Tech Util/Base/Features.xml</code> に記録されます。機能別のセーブは <code>BattleFormation</code>、<code>CustomBattleSymbol</code>、<code>FavoriteFolder</code>、<code>PageAppend</code>、<code>PageExplorationBattle</code>、<code>Raid</code>、<code>Shop</code>、<code>Story</code> に保存されます。Windowsの標準の親フォルダは <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code> です。</p>
-<p>この保存先の <code>B.E.P Fairy Tech Util/</code> 以下には次のファイルもあります。</p>
+<p>別のPCへ移すときは本編セーブと <code>B.E.P Fairy Tech Util/</code> を一緒にバックアップしてください。本編セーブから参照するデータや個人設定がこのフォルダに保存されます。</p>
 <ul>
 <li><a href="#play-favorite-folder">お気に入り</a>の名前と登録ページは <code>FavoriteFolder/Slot1.xml</code>（本編スロット1）と <code>FavoriteFolder/Slot1.Exploration.xml</code>（同じスロットの探索）に分かれます。</li>
-<li><a href="#xml-symbols">カスタム戦闘表象</a>の取得・装備・表示状態と、ショップでの全司書向けの解放記録は、本編の保存時に <code>CustomBattleSymbol/&lt;ハッシュ値&gt;.xml</code> に記録されます。本編セーブと一緒にフォルダごとバックアップしてください。</li>
+<li><a href="#xml-symbols">カスタム戦闘表象</a>の取得・装備・表示状態と、ショップでの全司書向けの解放記録は、本編の保存時に <code>CustomBattleSymbol/&lt;ハッシュ値&gt;.xml</code> に記録されます。</li>
 <li><a href="#play-page-size">説明欄の倍率</a>は <code>BattlePageDescSize/Scale.txt</code> に10倍した整数で保存されます。例えば <code>15</code> は1.5倍です。</li>
 <li><a href="#xml-animation">攻撃アニメーション</a>のC#出力先を選ぶとき、最初に開くフォルダは <code>DevAnimationEditer/</code> です。</li>
 </ul>
@@ -89,7 +90,8 @@ window.BEPDocs["xml-ja"] = [
     id: "xml-exploration",
     title: "ページ探索バトルの生成設定",
     html: `
-<p>統合MOD内の <code>BEPFTU.PageExplorationBattle/</code> にある <code>Dice.xml</code>、<code>PageEffects.xml</code>、<code>DiceEffects.xml</code> は、それぞれダイス、ページ効果、ダイス効果の候補です。<code>MinRarity="Rare"</code> は限定以上、<code>MinRarity="Unique"</code> は芸術限定です。設定を変更して再起動すると、新しく生成するページに反映されます。<a href="https://github.com/Aoinasuko/LoR_BEPFairyTechUtil/blob/main/Modules/PageExplorationBattle/Assets/BEPFTU.PageExplorationBattle/README.ja.md">生成ポイントと効果の設定例を見る ↗</a></p>
+<p>ページ探索バトルは、Utilのインストール先にある <code>BEPFTU.PageExplorationBattle/</code> から生成設定を読み込みます。自作MODに同名のフォルダを追加しても候補は増えません。設定を変更する前に、元のファイルのバックアップを取ってください。ゲームを再起動すると、新しく生成するページに反映されます。</p>
+<p><code>Dice.xml</code> はダイス、<code>PageEffects.xml</code> はページ効果、<code>DiceEffects.xml</code> はダイス効果の候補です。<code>MinRarity="Rare"</code> は限定以上、<code>MinRarity="Unique"</code> は芸術限定です。生成ポイントと効果の一覧は、同じフォルダにある <code>README.ja.md</code> に掲載しています。</p>
 <p>3ファイルの各 <code>&lt;Die&gt;</code> と <code>&lt;Effect&gt;</code> に <code>Weight</code> を指定できます。同じ抽選に参加する候補同士の相対的な重みです。省略時は1、<code>0.5</code> ならその半分、<code>0</code> なら抽選対象外です。</p>
 <h3>ダイスと効果の候補を追加する</h3>
 <p>次の例は上から <code>Dice.xml</code> の <code>Dice</code>、<code>DiceEffects.xml</code> の <code>Effects</code>、<code>PageEffects.xml</code> の <code>Effects</code> に1行ずつ追加します。最後の例では、「唯一」状態で使用時に2枚引きます。</p>
@@ -120,7 +122,7 @@ window.BEPDocs["xml-ja"] = [
     id: "xml-menu",
     title: "拡張メニューボタン",
     html: `
-<p><code>BEPFTU.ExtraMenu/Buttons.xml</code> に、押したときに実行するメソッドを登録します。次の例では提供MODの <code>ExampleMod.dll</code> に <code>ExampleMod.LibraryActions</code> を実装します。</p>
+<p>自作MODの <code>BEPFTU.ExtraMenu/Buttons.xml</code> に、ボタンを押したときに実行するメソッドを登録します。次の例は、記録帳を開く処理を自分で実装する場合の書式です。<code>Action</code> の各値を<a href="#api-menu">自作DLLのクラスとメソッド</a>に合わせ、アイコンを用意しない場合は <code>Icon</code> を省いてください。</p>
 <pre><code>&lt;ExMenu version="1"&gt;
   &lt;Button id="ledger"&gt;
     &lt;Label&gt;&lt;jp&gt;記録帳&lt;/jp&gt;&lt;en&gt;Ledger&lt;/en&gt;&lt;/Label&gt;
@@ -166,8 +168,8 @@ window.BEPDocs["xml-ja"] = [
   &lt;/Hand&gt;
 &lt;/ExtendedHands&gt;</code></pre>
 <h3>バトルページ内の指定</h3>
-<pre><code>&lt;ExtendedHand Type="archive" Pid="example.mod"/&gt;</code></pre>
-<p><code>Id</code> はコロンを含まないローカル名です。APIで参照するIDは <code>example.mod:archive</code>。ページと手札が同じMODなら <code>Pid</code> は省略できます。<code>Tint</code> は <code>#RRGGBB</code> / <code>#RRGGBBAA</code>（既定は白）、<code>Icon</code> は任意の画像パスです。<code>Name</code> を省くとローカル名を表示します。</p>
+<pre><code>&lt;ExtendedHand Type="archive"/&gt;</code></pre>
+<p>同じMODに追加した手札は <code>Type</code> だけで指定できます。別のMODの手札なら <code>Pid="other.mod"</code> にそのMODのIDを指定します。手札の <code>Id</code> にはコロンを使えません。自作MODのIDが <code>example.mod</code> なら、<a href="#api-hands">C#で使う手札ID</a>は <code>example.mod:archive</code> です。<code>Tint</code> は <code>#RRGGBB</code> / <code>#RRGGBBAA</code>（既定は白）、<code>Icon</code> は任意の画像パスです。<code>Name</code> を省くとローカル名を表示します。</p>
 <p><code>CanPlay</code>（使用）は既定で真。<code>CanChoose</code>（択一）と <code>CanIncinerate</code>（焼却）は省略時に <code>CanPlay</code> を継承します。<code>&lt;Script&gt;Archive&lt;/Script&gt;</code> を追加すると、<code>BEPKeywordSet.BEPExtraHand_Base</code> を継承する公開具象型 <code>BEPExtraHand_Archive</code>（引数なしの公開コンストラクター）を解決します。追憶の待機には次項の <code>Reminiscence</code> を使います。</p>
 <p>上の例では手札「記録」から通常使用と焼却ができ、択一は使えません。焼却も禁止する場合は <code>Hand</code> に <code>CanIncinerate="false"</code> を加えます。これらは操作の許可設定です。焼却や択一の能力は<a href="#xml-keywords">ページ側</a>に付けます。追憶の待機用手札は予約済みなので、<code>ExtendedHand</code> の移動先には指定できません。</p>
 `
@@ -187,7 +189,7 @@ window.BEPDocs["xml-ja"] = [
 <tbody>
 <tr><td><code>&lt;li Wait="2"&gt;Reminiscence&lt;/li&gt;</code></td><td>追憶。使用した1枚が2幕後の幕開始時に戻ります。Waitは正の整数で、既定は1です。追加手札を有効にすると追憶手札で待機を確認できます。</td></tr>
 <tr><td><code>&lt;li ID="102"&gt;Choice&lt;/li&gt;</code></td><td>択一。指定したページ面へ切り替えます。双方向にするには相手側にも元ページへのChoiceを指定します。</td></tr>
-<tr><td><code>&lt;li Cost="1" Script="Burn"&gt;Incineration&lt;/li&gt;</code></td><td>焼却時に光を支払って捨て、指定した自己能力を実行します。Costは0以上（既定0）、Scriptは任意の自己能力名。</td></tr>
+<tr><td><code>&lt;li Cost="1" Script="drawCard"&gt;Incineration&lt;/li&gt;</code></td><td>焼却。光を1支払ってこのページを捨て、本編の自己能力で1枚引きます。<code>Cost</code> は0以上（既定0）、<code>Script</code> は任意の自己能力名です。</td></tr>
 <tr><td><code>&lt;li Uses="3" ID="103"&gt;Evolution&lt;/li&gt;</code></td><td>同じ1枚を指定回数使うと、次の幕の開始時に指定した進化先が手札に入ります。Usesは正の整数。</td></tr>
 <tr><td><code>&lt;li Count="1"&gt;GroupCombat&lt;/li&gt;</code></td><td>主対象に加えて最大Count体の相手と交戦します。Countは正の整数。</td></tr>
 <tr><td><code>&lt;li&gt;Banned&lt;/li&gt;</code></td><td>禁書。各デッキに装着できる禁書バトルページは合計1枚です。ゲームのKeyword要素にBEPBannedを指定する方法もあります。</td></tr>
@@ -204,14 +206,15 @@ window.BEPDocs["xml-ja"] = [
 <p><code>Choice</code> と <code>Incineration</code> では <code>Key</code> に <code>Tab</code>、<code>Shift</code>、<code>A</code> のいずれか1キーを指定できます。<code>Shift</code> は単独で押します。ページごとに設定する場合は <code>&lt;li ID="102" Key="A"&gt;Choice&lt;/li&gt;</code> のように書きます。</p>
 <p>指定したキーは既定の操作より優先されます。両方の <code>Key</code> を省略した場合や両方に <code>Tab</code> を割り当てた場合は、<kbd>Tab</kbd> で焼却、<kbd>Shift</kbd>＋<kbd>Tab</kbd> で択一です。デッキ編成時のプレビュー操作は変わりません。</p>
 <h3>同じページに複数のキーワードを付ける</h3>
-<p>同じキーワードIDや同じ組み込み効果は、1ページに1回ずつ指定します。<code>Choice</code> と <code>Evolution</code> の <code>ID</code> は0以上で、元のページと異なる登録済みのページを指定します。<code>Pid</code> は省略時に提供MOD、本編なら <code>@origin</code> です。次はページ101の設定例です。</p>
+<p>同じキーワードIDや同じ組み込み効果は、1ページに1回ずつ指定します。<code>Choice</code> と <code>Evolution</code> の <code>ID</code> には元のページと異なる登録済みのページ番号（0以上）を指定します。<code>Pid</code> は省略時に自作MOD、本編なら <code>@origin</code> です。</p>
+<p>次は自作MODのページ101に追加する例です。101、102、103はそれぞれ元のページ、択一先、進化先として用意したページの番号に読み替えてください。</p>
 <pre><code>&lt;BEPExtraKeyword&gt;
   &lt;li ID="102"&gt;Choice&lt;/li&gt;
   &lt;li Uses="3" ID="103"&gt;Evolution&lt;/li&gt;
-  &lt;li Cost="1" Script="ArchiveBurn"&gt;Incineration&lt;/li&gt;
+  &lt;li Cost="1" Script="drawCard"&gt;Incineration&lt;/li&gt;
 &lt;/BEPExtraKeyword&gt;</code></pre>
-<p>デッキ編成で <kbd>Tab</kbd> を押している間は進化先の103、<kbd>Shift</kbd>＋<kbd>Tab</kbd> では択一先の102を確認できます。戦闘中に手札の101にカーソルを合わせると、<kbd>Tab</kbd> で焼却、<kbd>Shift</kbd>＋<kbd>Tab</kbd> で102に切り替えます。焼却を使うと光を1支払って捨てるため、進化の使用回数は増えません。</p>
-<p><code>Script="ArchiveBurn"</code> は <code>DiceCardSelfAbility_ArchiveBurn</code> を呼び出します。<a href="#api-keywords"><code>Incineration_Ability</code></a> を継承すると <code>OnIncinerate(owner, page)</code>、通常の自己能力なら <code>OnUseCard()</code> が実行されます。焼却時に攻撃対象や使用中のダイスはありません。通常使用や他の効果による破棄では、この焼却スクリプトは実行されません。</p>
+<p>デッキ編成で <kbd>Tab</kbd> を押している間は進化先の103、<kbd>Shift</kbd>＋<kbd>Tab</kbd> では択一先の102を確認できます。戦闘中に手札の101にカーソルを合わせると、<kbd>Tab</kbd> で焼却、<kbd>Shift</kbd>＋<kbd>Tab</kbd> で102に切り替えます。焼却を使うと光を1支払って101を捨て、1枚引きます。進化の使用回数は増えません。</p>
+<p><code>Script="drawCard"</code> は本編の <code>DiceCardSelfAbility_drawCard</code> の <code>OnUseCard()</code> を呼びます。独自の焼却効果を付けるには、<a href="#api-keywords"><code>Incineration_Ability</code></a> を継承したクラスで <code>OnIncinerate(owner, page)</code> を実装し、<code>Script</code> にクラス名の <code>DiceCardSelfAbility_</code> より後の部分を書きます。焼却時に攻撃対象や使用中のダイスはありません。通常使用や他の効果による破棄では、この焼却スクリプトは実行されません。</p>
 <h3>対群と広域のサブターゲットを選択する</h3>
 <p>対群は <code>ExtraKeyword</code> の機能です。<code>Range="Near"</code> または <code>Range="Far"</code> のページで使えます。<code>TeamNear</code> と広域ページは対象外です。次の例では主対象1人と追加で最大2人に、各ダイスを1回振った結果を順に適用します。</p>
 <pre><code>&lt;Spec Range="Near" Cost="2"/&gt;
@@ -281,12 +284,13 @@ window.BEPDocs["xml-ja"] = [
 <p>この幕に味方がまだコインを振っていない場合、1個目が表なら出目は8、陣営の蓄積威力は3です。2個目も表なら、8に印字の2と蓄積した3を足して補正前13になり、蓄積威力を使い切ります。2個目が裏なら出目は8で、蓄積威力3は残ります。</p>
 <p>蓄積するのは通常コインが表のときの正の値だけです。<a href="#api-dice">共鳴のAPI</a>で参照する「表の回数」には共鳴コインの表も含まれ、蓄積威力を消費しても減りません。どちらも陣営別に幕ごとにリセットされます。表の確率と感情コインの扱いは<a href="#play-dice">追加ダイス</a>を参照してください。</p>
 <h3>的中時に相手のダイスを虚無ダイスに変える</h3>
-<p>テスト用ページ「虚無の爪」は、斬撃ダイスに <code>Script="BEPVoidClaw"</code> を指定します。的中すると、相手のページのダイスがすべて、この接待の間だけ虚無ダイスになります。一方攻撃では狙った速度ダイスにセットされたページが対象で、空きダイスなら変更はありません。斬撃自体に <code>BEPExtraDice="BEPVoid"</code> を付けると的中時の効果も失われます。</p>
+<p>自作ページの攻撃ダイスに <code>Script="BEPVoidClaw"</code> を指定します。これは <code>ExtraDice</code> に含まれるダイス能力です。次の例では、コスト0の近距離ページに斬撃ダイスを1個設定します。既存のページに付ける場合は、対象の <code>Behaviour</code> の <code>Script</code> だけを変更します。</p>
 <pre><code>&lt;Spec Range="Near" Cost="0"/&gt;
 &lt;BehaviourList&gt;
   &lt;Behaviour Min="3" Dice="5" Type="Atk" Detail="Slash" Motion="J" Script="BEPVoidClaw"/&gt;
 &lt;/BehaviourList&gt;</code></pre>
-<p>ほかの種類への変更や、ダイスを1個だけ変更する方法は<a href="#api-dice">ダイスのC# API</a>を参照してください。</p>
+<p>攻撃が的中すると、相手が使ったページ1枚の全ダイスが接待終了まで虚無ダイスになり、以降の出目が1に固定されます。一方攻撃では狙った速度ダイスにセットされたページが対象です。空きダイスなら変更はありません。攻撃側のダイスに <code>BEPExtraDice="BEPVoid"</code> を付けると、的中時の能力も失われます。</p>
+<p>変更するダイスを1個に絞る場合や、別の種類に変える場合は<a href="#api-dice">ダイスのC# API</a>を使います。</p>
 `
   },
   {
@@ -316,9 +320,9 @@ window.BEPDocs["xml-ja"] = [
 <tr><td>広域・個別</td><td><code>Range="FarAreaEach"</code></td><td>個別判定する攻撃ダイスごとに設定できます。</td></tr>
 </tbody>
 </table>
-<p>例えば「蒼の連斬」を <code>AzureFlurry.cs</code> として出力した場合は、近距離ページの攻撃ダイス1個に <code>ActionScript="AzureFlurry"</code> を指定します。5回の斬撃はこのダイス1個の演出です。</p>
+<p>近距離の例を試すには、編集画面の「作例」→「単体攻撃　蒼の連斬」を選びます。<code>AzureFlurry.cs</code> として出力してビルドしたら、近距離ページの攻撃ダイス1個に <code>ActionScript="AzureFlurry"</code> を指定します。5回の斬撃はこのダイス1個の演出です。</p>
 <h2>遠距離ページをC#で新規作成する</h2>
-<p>「遠距離攻撃」で出力したクラスには <code>CreatePage</code> も含まれます。「蒼の光条」を <code>AzureRay.cs</code> として出力した例です。パッケージID、未使用のページ番号、ページ名、アートワーク名を自分のMODに合わせます。</p>
+<p>「遠距離攻撃」で出力したクラスには <code>CreatePage</code> も含まれます。次は編集画面の「作例」→「遠距離攻撃　蒼の光条」を <code>AzureRay.cs</code> として出力した場合の呼び出し方です。<code>my.mod</code> は自作MODのID、<code>101</code> は未使用のページ番号、<code>AzureRayArt</code> は用意したアートワークの名前に置き換えます。ページ名も変更できます。</p>
 <pre><code>var page = BehaviourAction_AzureRay.CreatePage(
     new LorId("my.mod", 101), "蒼の光条", "AzureRayArt");
 ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
@@ -331,9 +335,10 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
     id: "xml-story",
     title: "独自接待ストーリーライン",
     html: `
-<p><code>BEPFTU.CustomReceptionLine/StoryLines.xml</code> で既存の接待を独自マップに並べます。次の例は第2章のタイトル左に入口を置き、MODの本1を入手すると開きます。接待101をこのラインでクリアすると102が遊べます。</p>
+<p>自作MODの <code>BEPFTU.CustomReceptionLine/StoryLines.xml</code> に、登録済みの接待を並べます。次の例では第2章のタイトル左に入口を置き、本1を入手すると開くようにします。このラインで接待101をクリアすると102が遊べます。</p>
+<p><code>UnlockBook</code> の <code>1</code> と <code>Stage</code> の <code>101</code>、<code>102</code> は、自作MODの本と接待のIDに置き換えます。本を入手する条件が不要なら <code>UnlockBook</code> を省きます。</p>
 <pre><code>&lt;StoryLines version="1"&gt;
-  &lt;Line id="archive" title="@example.Archive" description="@example.ArchiveIntro"&gt;
+  &lt;Line id="archive" title="工房" description="接待を選択してください。"&gt;
     &lt;Button chapter="2" x="-277" y="0" size="73.33"/&gt;
     &lt;UnlockBook id="1"/&gt;
     &lt;Node x="0" y="325"&gt;&lt;Stage id="101"/&gt;&lt;/Node&gt;
@@ -351,18 +356,20 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 </tbody>
 </table>
 <p><code>Stage</code>、<code>RequireClear</code>、<code>UnlockBook</code> の <code>Pid</code> は省略時に提供MOD、他MODならそのmodid、本編なら <code>@origin</code> です。<code>restoreAfterClear</code> は同じ <code>UnlockBook</code> の <code>Pid</code> を使います。</p>
-<h3>セーブと実例</h3>
-<p>ゲーム保存時に <code>B.E.P Fairy Tech Util/Story/slot-&lt;番号&gt;/&lt;リビジョン&gt;.xml</code> に勝利回数と本による解放状態を保存します。提供MODのIDと <code>Line id</code> は更新後も維持してください。別PCにはゲームセーブと <code>Story</code> を一緒にコピーします。旧ストーリーの進行は新規に始まります。配布版の <code>Examples/CustomReceptionLine/StoryLines.xml</code> にはFairy Techの7接待の設定を収録しています。</p>
+<h3>同梱の設定例を使う</h3>
+<p>配布版の <code>Examples/CustomReceptionLine/StoryLines.xml</code> は、別のMOD「B.E.P Fairy Tech」の7接待を使った設定例です。Utilだけでこの7接待が追加されることはありません。自作MODの <code>BEPFTU.CustomReceptionLine/</code> にコピーし、接待・本・解放条件のIDを変更します。<code>@</code> で始まる表示文は自作の翻訳キーか直接入力した文に置き換え、<code>icon</code> と <code>emblem</code> は自作の画像パスに変えるか省略してください。</p>
+<h3>進行を引き継ぐ</h3>
+<p>本編の保存時に、勝利回数と本による解放状態を <code>B.E.P Fairy Tech Util/Story/slot-&lt;番号&gt;/&lt;リビジョン&gt;.xml</code> に記録します。公開後はMODのIDと <code>Line id</code> を維持し、別のPCへ移すときは本編セーブと <code>Story</code> フォルダを一緒にコピーしてください。</p>
 `
   },
   {
     id: "xml-pages",
     title: "敵の追記ページ",
     html: `
-<p><code>BEPFTU.PageAppend/Pages.xml</code> に素材の組み合わせを登録すると、敵デッキから専用のIDで参照できます。この例では本編の2枚を使い、素材の1番目のダイス効果を土台の1番目のダイスに追記します。</p>
+<p><code>BEPFTU.PageAppend/Pages.xml</code> に素材の組み合わせを登録すると、敵デッキから専用のIDで参照できます。この例は本編の「抜剣」（512001）を土台にし、「引換え」（614001）の1個目のダイスが持つ麻痺付与の効果を、土台の1個目のダイスに追記します。</p>
 <pre><code>&lt;PageAppend version="1"&gt;
   &lt;Page id="1" mode="append" baseDie="1" materialDie="1"&gt;
-    &lt;Name textId="example.InscribedSlash"&gt;Inscribed Slash&lt;/Name&gt;
+    &lt;Name&gt;Inscribed Slash&lt;/Name&gt;
     &lt;Base Pid="@origin"&gt;512001&lt;/Base&gt;
     &lt;Material Pid="@origin"&gt;614001&lt;/Material&gt;
   &lt;/Page&gt;
@@ -375,17 +382,17 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 <tr><td><code>replace</code></td><td>指定した土台ダイスを素材ダイスに置換します。</td></tr>
 </tbody>
 </table>
-<p><code>Page id</code> は正の整数で提供MOD内で一意。<code>append</code> と <code>replace</code> のダイス番号は1始まりです。土台・素材とも既存の未追記ページを指定し、素材のコストは土台以下にします。<code>Name</code> を省略すると土台と素材の名前が使われます。<code>Pid</code> の既定は提供MODです。</p>
+<p><code>Page id</code> は正の整数で提供MOD内で一意。<code>append</code> と <code>replace</code> のダイス番号は1始まりです。土台・素材とも既存の未追記ページを指定し、素材のコストは土台以下にします。翻訳を使う場合は <code>Name</code> に <code>textId</code> で自作の翻訳キーを指定できます。<code>Name</code> を省略すると土台と素材の名前が使われます。<code>Pid</code> の既定は提供MODです。</p>
 <h3>敵デッキから参照する</h3>
 <pre><code>&lt;Card Pid="@example.mod.pageappend"&gt;1&lt;/Card&gt;</code></pre>
-<p>提供MODが <code>example.mod</code> の場合の、ゲームの敵デッキ <code>Deck</code> 内の書式です。任意依存の素材には <code>Page</code> 内に <code>&lt;Requires&gt;&lt;Mod&gt;other.mod&lt;/Mod&gt;&lt;/Requires&gt;</code> を加えると、列挙したMODがすべて有効な場合だけレシピを登録します。</p>
+<p>敵デッキの <code>Deck</code> 内に追加してください。<code>Pid</code> の <code>example.mod</code> はレシピを登録したMODのIDに置き換え、先頭の <code>@</code> と末尾の <code>.pageappend</code> を残します。要素の値 <code>1</code> はレシピの <code>Page id</code> です。任意依存の素材には <code>Page</code> 内に <code>&lt;Requires&gt;&lt;Mod&gt;other.mod&lt;/Mod&gt;&lt;/Requires&gt;</code> を加えると、列挙したMODがすべて有効な場合だけレシピを登録します。</p>
 `
   },
   {
     id: "xml-attributions",
     title: "敵のパッシブ帰属",
     html: `
-<p><code>BEPFTU.PageAppend/EnemyAttributions.xml</code> は敵ユニットのIDに帰属を設定します。例では提供MODの敵1に、本編の小夜のコアページからパッシブを1件付与します。</p>
+<p><code>BEPFTU.PageAppend/EnemyAttributions.xml</code> で、敵ユニットにパッシブを帰属させます。次の例では本編の小夜のコアページ（230018）から「黒雲道」（230118）を付与します。<code>Enemy id="1"</code> の番号を自作MODの敵ユニットIDに置き換えてください。</p>
 <pre><code>&lt;EnemyAttributions version="1"&gt;
   &lt;Enemy id="1"&gt;
     &lt;Donor Pid="@origin" id="230018"&gt;
@@ -411,15 +418,15 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 <p><code>true</code> または <code>1</code> で「招待一覧」の表示、検索結果、件数、同名接待の連番から除外します。省略時と <code>false</code>、<code>0</code> は通常表示です。別のMODが同じ接待番号を使っていても影響しません。</p>
 <p>この設定は <code>ReceptionList</code> の表示にだけ適用されます。本の組み合わせによる招待や、本編・独自のストーリーマップでの表示、解放条件は変わりません。</p>
 <p>指定は <code>Stage</code> の子要素として1件だけ追加します。<code>Stage</code> の属性にしたり、<code>StoryLines.xml</code> の <code>Stage</code> に書いたりしても読み込まれません。値は前後の空白と英字の大文字・小文字を無視します。空欄など無効な値はログに警告が出て、通常の掲載条件が適用されます。</p>
-<h3>隠し接待を確認する</h3>
-<p>例えば<a href="#xml-story">独自ストーリーライン</a>の途中に接待12を置いたら、前の接待をクリアしてマップから12を選べる状態にします。続いて<a href="#play-receptions">招待一覧</a>で接待名、MOD名やパッケージIDを検索し、接待の章に対応する危険度アイコンを選んでも12が表示されないことを確認します。危険度は各接待の章を使うため、同じMODで複数の危険度を扱えます。</p>
+<h3>独自マップからだけ案内する場合</h3>
+<p>例えば、接待12を<a href="#xml-story">独自ストーリーライン</a>の途中に置き、前の接待をクリアしてから挑めるようにします。接待12を非表示にすると、<a href="#play-receptions">招待一覧</a>の名前検索や危険度の絞り込みには出ず、マップでは解放後に選択できます。<code>12</code> は対象の接待IDに置き換えてください。</p>
 `
   },
   {
     id: "xml-stage-rules",
     title: "接待のページ使用制限",
     html: `
-<p><code>BEPFTU.PageAppend/StageRules.xml</code> で、特定の接待に出撃できる司書の装備を制限します。強化赤い霧と同じ例では、提供MODのステージ1で通常の合成コアページ・禁書の合成コアページの両方を制限します。</p>
+<p><code>BEPFTU.PageAppend/StageRules.xml</code> で、特定の接待に出撃する司書の装備を制限できます。次の例では、通常と禁書の両方の合成コアページを禁止し、追記バトルページは許可します。<code>id="1"</code> の番号を自作MODの接待IDに置き換えてください。</p>
 <pre><code>&lt;StageRules version="1"&gt;
   &lt;Stage id="1" allowFusedKey="false" allowForbiddenKey="false"/&gt;
 &lt;/StageRules&gt;</code></pre>
@@ -454,14 +461,14 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
   &lt;Clear stageId="1"/&gt;
   &lt;Clear packageId="other.mod" stageId="8"/&gt;
 &lt;/Unlock&gt;</code></pre>
-<p>上記は後続の <code>Raid</code>（例 <code>stageId="2"</code>）の直下に追加します。<code>Clear</code> はすべてのレイドでの勝利が必要で、<code>packageId</code> の既定はこのレイドの提供MODです。自分自身は条件にできません。通常の接待解放条件は <code>requireStageOpen</code> で扱います。</p>
+<p>後続の <code>Raid</code>（例 <code>stageId="2"</code>）の直下に追加します。次のレイドを解放するには、ここに挙げた全レイドでの勝利が必要です。<code>packageId</code> を省くと自作MODを参照します。別のMODも条件にする場合だけ、2行目の <code>Clear</code> に実際のMOD IDとレイドの接待番号を指定します。自分自身は条件にできません。通常の接待の解放条件は <code>requireStageOpen</code> で扱います。</p>
 `
   },
   {
     id: "xml-products",
     title: "ショップの商品・解放条件",
     html: `
-<p><code>BEPFTU.Shop/Products.xml</code> は「何を、いくらで、何回買えるか」を設定します。この例は第3章以降、本編の指定バトルページを一度売却すると、提供MODのバトルページ101を500で2回まで購入できます。</p>
+<p><code>BEPFTU.Shop/Products.xml</code> に商品、価格、購入上限を指定します。次の例では、第3章以降に本編の「喰らいつく」（101004）を売却済みなら、自作のバトルページを500 PPで2回まで購入できます。<code>itemId="101"</code> の番号を自作MODで販売したいページのIDに置き換えます。</p>
 <pre><code>&lt;LibraryShop version="1"&gt;
   &lt;Product id="9001" kind="BattlePage" itemId="101" price="500" purchaseLimit="2"&gt;
     &lt;Unlock chapter="3"&gt;
@@ -478,6 +485,7 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 <tr><td><code>Unlock</code></td><td>任意で1件。chapter（1～7）とgameClear="true"（本編クリア）で表示条件を設定。SoldBattlePageを複数記述すると、すべてのページを売却した後で購入できます。</td></tr>
 </tbody>
 </table>
+<p>ショップの読み込み時に商品や販売対象の定義が見つからないと、その商品の購入回数がリセットされ、次回の保存に反映されます。売り切れや解放条件を満たしていないだけなら購入回数は残ります。別のMODの商品を扱う場合は、必要なMODと機能をプレイヤーに案内してください。</p>
 <h3>戦闘表象を販売する</h3>
 <p>先に <a href="#xml-symbols"><code>Symbols.xml</code></a> で表象を定義し、提供MODの <code>BEPFTU.Shop/Products.xml</code> に商品を登録します。次の例では、商品番号1で表象番号3「星のしるし」を120 PPで販売します。</p>
 <pre><code>&lt;LibraryShop version="1"&gt;
@@ -491,7 +499,8 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
     id: "xml-symbols",
     title: "カスタム戦闘表象",
     html: `
-<p>提供MODの <code>BEPFTU.CustomBattleSymbol/Symbols.xml</code> に、司書が<a href="#play-symbols">装備できる戦闘表象</a>を定義します。作例では「星読みの瞳」を攻撃の的中回数で獲得し、「夜明けの耳飾り」を指定の接待で、「星のしるし」を<a href="#xml-products">ショップ</a>で入手できます。</p>
+<p>自作MODの <code>BEPFTU.CustomBattleSymbol/Symbols.xml</code> に、司書が<a href="#play-symbols">装備できる戦闘表象</a>を定義します。次は配布版の <code>Examples/CustomBattleSymbol/</code> にある3種類の設定を簡略化したものです。表象は作例を自作MODに取り込むと使えるようになります。</p>
+<p>XMLだけで始めるなら、<code>BattleSymbols</code> の中に表象2「夜明けの耳飾り」だけを入れます。表象1「星読みの瞳」には同梱のC#コード、表象3「星のしるし」の販売には<a href="#xml-products">ショップの商品設定</a>も必要です。</p>
 <pre><code>&lt;BattleSymbols version="1"&gt;
   &lt;Symbol id="1" position="Eye"&gt;
     &lt;Name&gt;&lt;jp&gt;星読みの瞳&lt;/jp&gt;&lt;en&gt;Stargazer's Eye&lt;/en&gt;&lt;/Name&gt;
@@ -539,7 +548,7 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 <li>余白を切り詰めた正面用の透過PNGを読み込みます。横向きに別の絵を使う場合は、そのPNGも読み込みます。ドラッグで位置と大きさを調整し、必要に応じて <code>scale</code>、<code>x</code>、<code>y</code> で微調整します。</li>
 <li>生成された <code>&lt;Image .../&gt;</code> を <code>Symbols.xml</code> の対象の <code>Symbol</code> 直下に貼り付けます。既に <code>Image</code> がある場合は置き換えます。PNGは別途、出力されたパスに合わせてMOD内に配置してください。</li>
 </ol>
-<p>プレビューの輪郭は本編の頭部画像の透明度から抽出しました。黒い縦長の楕円は通常時の目（ID 0）の中心と高さを示します。目のアイコンで表象を一時的に隠せます。髪や表情を含めた見え方はゲーム内で確認してください。</p>
+<p>プレビューの顔の輪郭と、通常時の目（ID 0）の中心と高さを示す黒い楕円を目安に配置します。目のアイコンで表象を一時的に隠せます。髪や表情を含めた見え方はゲーム内で確認してください。</p>
 <p>装着部位が「目」のときは「目に合わせる」で、PNGの中心を正面では両目の中点、横向きでは片目の中心に移動できます。この移動量はXMLに反映されます。表示用のズームと不透明度はXMLに影響しません。</p>
 <p>パスはすべて <code>Symbols.xml</code> からの相対パスです。例えば <code>&lt;Image path="Images/Stargazer.png"/&gt;</code> の正面画像は提供MODの <code>BEPFTU.CustomBattleSymbol/Images/Stargazer.png</code> に置きます。</p>
 <ul>
@@ -573,28 +582,34 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 </ul>
 <p>提供MODの <code>Assemblies/</code> から読み込まれたDLLに、<code>BEPCustomBattleSymbol_</code> と指定名を連結した公開クラスを用意します。名前空間を除いたクラス名が大文字・小文字まで一致する型は1つだけにします。<code>PassiveAbilityBase</code> を継承する非ジェネリック具象クラスに、引数なしの公開コンストラクターが必要です。取得判定には <code>PassiveAbilityBase</code> の派生クラス <code>BattleSymbolGrantScript</code> を継承すると、表象IDを指定せずに予約できます。</p>
 <p>別のイベントからは <code>BattleSymbols.TryQueueReward(unit, id)</code> で閉幕時の報酬を予約し、<code>BattleSymbols.TryGrant(librarian, id)</code> で即時付与できます。</p>
-<p>配布版の <code>Examples/CustomBattleSymbol/</code> から <code>BEPFTU.CustomBattleSymbol/</code> を画像ごと提供MODにコピーします。ショップの例は <code>BEPFTU.Shop/Products.xml</code> を追加し、既にファイルがある場合は <code>Product</code> を追記します。表象1を使う場合は <code>Stargazer.cs.txt</code> を提供MODのC#プロジェクトに組み込んでビルドしてください。範囲外の能力値、未知の <code>Stats</code> 属性、スクリプトの未検出や重複があると、その表象をスキップし、ログに <code>[BEPFTU.CustomBattleSymbol]</code> と対象のIDを出力します。</p>
+<h3>同梱の3種類を自作MODに追加する</h3>
+<ol>
+<li><code>Examples/CustomBattleSymbol/</code> から <code>BEPFTU.CustomBattleSymbol/</code> を画像ごと自作MODの直下にコピーします。既に <code>Symbols.xml</code> があれば <code>Symbol</code> を追記し、IDの重複を避けます。</li>
+<li>表象1には <code>Stargazer.cs.txt</code> を <code>Stargazer.cs</code> として自作MODのプロジェクトに追加し、<a href="#api-symbols">必要なDLLを参照してビルド</a>します。生成したDLLを自作MODの <code>Assemblies/</code> に置きます。</li>
+<li>表象3には同じ作例内の <code>BEPFTU.Shop/Products.xml</code> をコピーします。既存のファイルがあれば <code>Product</code> だけを追記します。表象のIDを変えた場合は商品の <code>itemId</code> も合わせます。</li>
+</ol>
+<p>表象が表示されないときは、ログで <code>[BEPFTU.CustomBattleSymbol]</code> と対象のIDを探します。範囲外の能力値、未知の <code>Stats</code> 属性、スクリプトの未検出や重複があると、その表象は登録されません。</p>
 `
   },
   {
     id: "xml-accessories",
     title: "装備品と敵デッキ",
     html: `
-<p><code>BEPFTU.Shop/Accessories.xml</code> で装備品を定義し、提供MODのDLLで効果を実装します。次の例では本編バトルページ101004のアートを使い、<code>BEPAccessories_ArchivePin</code> の効果を装備品701に結び付けます。</p>
+<p><code>BEPFTU.Shop/Accessories.xml</code> で装備品を定義し、自作MODのDLLで効果を実装します。次の例は本編の「喰らいつく」（101004）の画像を使い、装備者の最大体力を3増やします。<a href="#api-accessories">C#の例 <code>BEPAccessories_Lens</code></a> を自作MODに組み込むと、<code>&lt;Script&gt;Lens&lt;/Script&gt;</code> で呼び出せます。</p>
 <pre><code>&lt;LibraryShop version="1"&gt;
   &lt;Accessory id="701" rarity="Rare"&gt;
     &lt;Chapter&gt;3&lt;/Chapter&gt;
-    &lt;Name&gt;&lt;jp&gt;記録のピン&lt;/jp&gt;&lt;en&gt;Archive Pin&lt;/en&gt;&lt;/Name&gt;
-    &lt;Description&gt;&lt;jp&gt;工房製の徽章。&lt;/jp&gt;&lt;en&gt;A pin from the workshop.&lt;/en&gt;&lt;/Description&gt;
+    &lt;Name&gt;&lt;jp&gt;工房のレンズ&lt;/jp&gt;&lt;en&gt;Workshop Lens&lt;/en&gt;&lt;/Name&gt;
+    &lt;Description&gt;&lt;jp&gt;最大体力 +3&lt;/jp&gt;&lt;en&gt;Max HP +3&lt;/en&gt;&lt;/Description&gt;
     &lt;Artwork packageId="@origin" cardId="101004"/&gt;
-    &lt;Script&gt;ArchivePin&lt;/Script&gt;
+    &lt;Script&gt;Lens&lt;/Script&gt;
   &lt;/Accessory&gt;
 &lt;/LibraryShop&gt;</code></pre>
 <p><code>rarity</code> は <code>Common</code>、<code>Uncommon</code>、<code>Rare</code>、<code>Unique</code> などゲームのレア度です。<code>Chapter</code> は1～7、既定1。<code>Name</code> と <code>Description</code> は必須で、文字列、言語別子要素、<code>textId</code> に対応します。必須の <code>Artwork</code> は <code>cardId</code> と任意の <code>packageId</code> で既存ページを参照します。</p>
 <p><code>Script</code> には <code>BEPAccessories_</code> に続くクラス名部分を記入します。省略時は装備品ID。提供MODの <code>Assemblies/</code> 以下で読み込まれる公開具象型が <code>BEPLibraryShop.AccessoryEffect</code> を継承し、引数なしの公開コンストラクターを持つ必要があります。ショップで販売するときは別途 <code>Products.xml</code> に <code>kind="Accessory" itemId="701"</code> の商品を登録します。</p>
 <h3>敵デッキへの装着</h3>
-<pre><code>&lt;Accessory Pid="example.mod"&gt;701&lt;/Accessory&gt;</code></pre>
-<p>敵デッキXMLの <code>/DeckXmlRoot/Deck</code> に1つだけ追加します。<code>Pid</code> を省くとデッキを提供するMODを参照します。対象の装備品が登録済みで、効果クラスを読み込めることを確認してください。</p>
+<pre><code>&lt;Accessory&gt;701&lt;/Accessory&gt;</code></pre>
+<p>敵デッキXMLの <code>/DeckXmlRoot/Deck</code> に1つだけ追加します。<code>701</code> は同じMOD内の装備品IDです。別MODの装備品を使う場合は <code>&lt;Accessory Pid="other.mod"&gt;701&lt;/Accessory&gt;</code> と書き、提供元のIDと装備品番号を指定します。</p>
 `
   }
 ];

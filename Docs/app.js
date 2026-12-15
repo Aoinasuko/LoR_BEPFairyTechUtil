@@ -12,35 +12,37 @@
   const text = lang === 'ja' ? {
     index: 'ドキュメント', search: '機能・操作・APIを検索', empty: '一致する項目がありません。',
     nav: '目次', skip: '本文へ', home: 'はじめに', title: 'プレイ・MOD開発ガイド',
-    intro: 'B.E.P Fairy Tech Utilで追加される遊び方と、コンテンツMODの作り方を紹介します。',
-    play: '機能説明', playIntro: 'ページ探索バトルの始め方、合成やショップの使い方、戦闘中の操作を調べます。',
-    xml: 'XML設定', api: 'C# API', xmlIntro: '独自接待の配置、追加手札、ショップの商品などをXMLで定義します。',
-    apiIntro: 'ゲーム内スクリプトから使える型・メソッドと、参照する機能DLLを調べます。',
+    intro: 'B.E.P Fairy Tech Utilで遊ぶ方は「機能説明」から、自分のMODに機能を取り入れたい方は「XML設定」や「C# API」からお読みください。',
+    play: '機能説明', playIntro: '導入と初期設定、ページ探索バトルの始め方、合成やショップの使い方を紹介します。',
+    xml: 'XML設定', api: 'C# API', xmlIntro: '自分のMODに独自の接待マップや追加手札、ショップの商品を追加する方法を説明します。',
+    apiIntro: '機能ごとに参照するDLLと、スクリプトで使える型やメソッドを検索できます。',
     editor: '戦闘表象の位置調整ツール', editorIntro: '正面と横向きのPNGを配置し、位置と大きさをXMLに書き出せます。',
     setup: 'ゲームを始める前に', order: '読み込み順', features: '機能の有効化', manual: 'ゲーム内の解説',
-    orderText: 'Device Of Hermes、B.E.P Fairy Tech Utilの順に読み込みます。対応するコンテンツMODも使う場合は、その後に読み込みます。',
+    orderText: 'MOD使用モードで、Device Of Hermes、B.E.P Fairy Tech Utilの順に有効にします。ほかのMODが提供する接待やページで遊ぶには、そのMODも続けて有効にしてください。',
     featuresText: '図書館の階層画面で N キーを押して拡張メニューを開きます。「使用機能設定」で使いたい機能を選び、ゲームを再起動します。',
     featureList: '機能名・IDから操作を調べる',
     manualText: '「追加マニュアル」が有効なら、F1でマニュアルを開き「B.E.P Mods」タブから各機能の説明を読めます。',
-    sample: '独自接待の記述例', sampleText: 'B.E.P Fairy Techの7接待を使った例で、入口ボタン・本による解放・接待の進行条件を確認できます。',
-    viewSample: 'StoryLines.xml を見る', previous: '前の項目', next: '次の項目', pages: '項目の移動',
+    sample: '自分のMODに接待マップを追加する', storyGuide: '入口の配置と接待の解放条件を設定する',
+    sampleText: '配布版の Examples/CustomReceptionLine/StoryLines.xml は、複数の接待を順に解放する記述例です。このファイルだけでは接待は追加されません。自分のMODで使う場合は、接待と本のID、画像のパス、翻訳キーを自分のMODに合わせてください。',
+    viewSample: '同梱のStoryLines.xmlをGitHubで見る', previous: '前の項目', next: '次の項目', pages: '項目の移動',
     missing: '項目が見つかりません', back: '目次の先頭に戻る',
     filter: 'DLL・型・メンバー名で絞り込み', noType: '該当する型がありません。'
   } : {
     index: 'Documentation', search: 'Search features, controls or APIs', empty: 'No matching topics.',
     nav: 'Contents', skip: 'Skip to content', home: 'Getting started', title: 'Player and modding guide',
-    intro: 'Learn how to play with B.E.P Fairy Tech Util and use its features in your own content mods.',
-    play: 'Gameplay features', playIntro: 'Start a Page Exploration Battle, combine pages, visit the shop and learn the battle controls.',
-    xml: 'XML configuration', api: 'C# API', xmlIntro: 'Define reception storylines, extra hands, shop products and other content in XML.',
-    apiIntro: 'Look up the types and methods available to game scripts and find the feature DLL to reference.',
+    intro: 'Start with Gameplay features to play with B.E.P Fairy Tech Util. To use its features in your own mod, see XML configuration and the C# API.',
+    play: 'Gameplay features', playIntro: 'Set up the mod, start a Page Exploration Battle, combine pages and use the shop.',
+    xml: 'XML configuration', api: 'C# API', xmlIntro: 'Add reception maps, extra hands and shop products to your mod.',
+    apiIntro: 'Find the DLL to reference for each feature and search for types and methods you can use in your scripts.',
     editor: 'Battle Symbol editor', editorIntro: 'Position and resize the front and side PNGs, then copy the XML into your mod.',
     setup: 'Before you play', order: 'Load order', features: 'Enable features', manual: 'In-game help',
-    orderText: 'Load Device Of Hermes first, followed by B.E.P Fairy Tech Util. Load any compatible content mods after both.',
+    orderText: 'Start the game with mods enabled. Load Device Of Hermes first, then B.E.P Fairy Tech Util. To play with receptions or pages from other mods, load those mods after both.',
     featuresText: 'Press N on the Library floor screen. Open “Feature settings”, select the features you want and restart the game.',
     featureList: 'Find a guide by feature name or ID',
     manualText: 'With Mod manuals enabled, press F1 and select the “B.E.P Mods” tab to read the guides in the game.',
-    sample: 'A reception storyline in practice', sampleText: 'The seven B.E.P Fairy Tech receptions show how to place an entry button, unlock it with a book, and set progression conditions.',
-    viewSample: 'View StoryLines.xml', previous: 'Previous topic', next: 'Next topic', pages: 'Topic navigation',
+    sample: 'Add a reception map to your mod', storyGuide: 'Place an entry button and set unlock conditions',
+    sampleText: 'The included Examples/CustomReceptionLine/StoryLines.xml shows how to unlock receptions in sequence. The file alone does not add any receptions. To adapt it, use the reception IDs, book IDs, image paths and localization keys from your own mod.',
+    viewSample: 'View the included StoryLines.xml on GitHub', previous: 'Previous topic', next: 'Next topic', pages: 'Topic navigation',
     missing: 'Topic not found', back: 'Return to the guide',
     filter: 'Filter by DLL, type or member name', noType: 'No matching types.'
   };
@@ -96,7 +98,7 @@
       if (key === 'features') row.lastElementChild.append(' ', link('#xml-features', text.featureList));
       steps.append(row);
     }
-    container.append(steps, element('h2', text.sample), element('p', text.sampleText),
+    container.append(steps, element('h2', text.sample), link('#xml-story', text.storyGuide), element('p', text.sampleText),
       link(repo + '/blob/main/Modules/CustomReceptionLine/Assets/Examples/CustomReceptionLine/StoryLines.xml', text.viewSample + ' ↗'));
   }
 
