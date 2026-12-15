@@ -500,7 +500,15 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 <li>Use plain text or language elements for <code>Name</code> (required), <code>Description</code> (effect text) and <code>Condition</code> (displayed unlock condition). The loader tries the game’s language, then <code>en</code>, then the first child element. Use <code>jp</code> for Japanese.</li>
 </ul>
 <h3>Custom PNG artwork</h3>
-<p>To give a symbol its own artwork, add <code>&lt;Image path="Images/Stargazer.png"/&gt;</code> inside <code>Symbol</code>. Use a transparent PNG cropped close to the artwork. All paths are relative to <code>Symbols.xml</code>. Place the front view in this example at <code>BEPFTU.CustomBattleSymbol/Images/Stargazer.png</code> in your mod.</p>
+<p>Open the <a href="symbol-editor/index.html?lang=en">Battle Symbol editor</a> to preview both views. Your browser processes the PNGs locally without uploading them.</p>
+<ol>
+<li>Choose the same slot as the <code>Symbol</code> entry’s <code>position</code>. If you set <code>appearanceId</code>, select the same reference ID.</li>
+<li>Load a front PNG and an optional side PNG. Use transparent images cropped close to the artwork. Drag to move and resize each view. Fine-tune <code>scale</code>, <code>x</code> and <code>y</code> as needed.</li>
+<li>Copy the generated <code>&lt;Image .../&gt;</code> directly inside the matching <code>Symbol</code> in <code>Symbols.xml</code>, replacing any existing <code>Image</code>. Copy the PNGs into your mod separately at the paths shown in the XML.</li>
+</ol>
+<p>The guide traces the outline of the base game's head image using its alpha channel. Vertical black ovals mark the centers and heights of the eyes in the normal expression for eye style 0. Use the eye icon to hide the symbol temporarily. Check the final appearance with hair and expressions in game.</p>
+<p>For the Eyes slot, select <strong>Align eyes</strong> to center the PNG between the eyes in front view or on the visible eye in side view. The XML includes these offsets. Zoom and opacity only affect the preview.</p>
+<p>All paths are relative to <code>Symbols.xml</code>. For example, <code>&lt;Image path="Images/Stargazer.png"/&gt;</code> expects the front view at <code>BEPFTU.CustomBattleSymbol/Images/Stargazer.png</code> in your mod.</p>
 <ul>
 <li><code>path</code> is required for the front view. Set <code>side</code> for the side view and <code>icon</code> for the UI icon. Each uses the front image if its path is absent or the file cannot be loaded.</li>
 <li>By default, the image matches the center and width of the reference symbol. <code>scale="1"</code> sets the multiplier for that size. <code>x="0"</code> and <code>y="0"</code> set offsets in units of the reference width. Positive values move the artwork right and up, respectively. For example, <code>y="0.1"</code> moves it up by 10% of that width.</li>

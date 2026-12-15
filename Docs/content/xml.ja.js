@@ -500,7 +500,15 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 <li><code>Name</code>（必須）、<code>Description</code>（効果説明）、<code>Condition</code>（取得条件の表示文）には文字列か言語別の子要素を指定します。言語別の場合はゲームの言語、<code>en</code>、最初の子要素の順に探します。日本語は <code>jp</code> です。</li>
 </ul>
 <h3>表象ごとのPNG画像</h3>
-<p>独自の画像を使うには、<code>Symbol</code> の中に <code>&lt;Image path="Images/Stargazer.png"/&gt;</code> を追加します。背景を透過し、絵の周囲の余白を切り詰めたPNGを用意してください。パスはすべて <code>Symbols.xml</code> からの相対パスです。例の正面画像は提供MODの <code>BEPFTU.CustomBattleSymbol/Images/Stargazer.png</code> に置きます。</p>
+<p>ブラウザーで<a href="symbol-editor/index.html?lang=ja">戦闘表象の位置調整ツール</a>を開くと、正面と横向きの配置を試せます。画像は端末内で処理され、アップロードされません。</p>
+<ol>
+<li><code>Symbol</code> と同じ部位（<code>position</code>）を選びます。<code>appearanceId</code> を指定している場合は、同じIDを設定します。</li>
+<li>余白を切り詰めた正面用の透過PNGを読み込みます。横向きに別の絵を使う場合は、そのPNGも読み込みます。ドラッグで位置と大きさを調整し、必要に応じて <code>scale</code>、<code>x</code>、<code>y</code> で微調整します。</li>
+<li>生成された <code>&lt;Image .../&gt;</code> を <code>Symbols.xml</code> の対象の <code>Symbol</code> 直下に貼り付けます。既に <code>Image</code> がある場合は置き換えます。PNGは別途、出力されたパスに合わせてMOD内に配置してください。</li>
+</ol>
+<p>プレビューの輪郭は本編の頭部画像の透明度から抽出しました。黒い縦長の楕円は通常時の目（ID 0）の中心と高さを示します。目のアイコンで表象を一時的に隠せます。髪や表情を含めた見え方はゲーム内で確認してください。</p>
+<p>装着部位が「目」のときは「目に合わせる」で、PNGの中心を正面では両目の中点、横向きでは片目の中心に移動できます。この移動量はXMLに反映されます。表示用のズームと不透明度はXMLに影響しません。</p>
+<p>パスはすべて <code>Symbols.xml</code> からの相対パスです。例えば <code>&lt;Image path="Images/Stargazer.png"/&gt;</code> の正面画像は提供MODの <code>BEPFTU.CustomBattleSymbol/Images/Stargazer.png</code> に置きます。</p>
 <ul>
 <li><code>path</code> は正面画像（必須）です。横向きの画像は <code>side</code>、一覧などのアイコンは <code>icon</code> で指定できます。省略した場合や読み込めない場合はそれぞれ正面画像を使います。</li>
 <li>初期設定では本編の表象に画像の中心と幅を合わせます。<code>scale="1"</code> はその大きさに対する倍率です。<code>x="0"</code> と <code>y="0"</code> は本編の表象の幅を1とした移動量です。正の値で右、上に動きます。例えば <code>y="0.1"</code> で幅の10%だけ上に移動します。</li>

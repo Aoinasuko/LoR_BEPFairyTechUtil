@@ -10,6 +10,7 @@ RuinaDuel（Workshop ID `3777948888`）を有効にすると、`BEPFTU.RuinaDuel
 
 - [機能説明・ゲーム内の操作](https://aoinasuko.github.io/LoR_BEPFairyTechUtil/?lang=ja#play-start)
 - [ページ探索バトルの遊び方](https://aoinasuko.github.io/LoR_BEPFairyTechUtil/?lang=ja#play-exploration)
+- [戦闘表象の位置調整ツール](https://aoinasuko.github.io/LoR_BEPFairyTechUtil/symbol-editor/index.html?lang=ja) · [Battle Symbol editor](https://aoinasuko.github.io/LoR_BEPFairyTechUtil/symbol-editor/index.html?lang=en)
 - [導入・旧セーブの移行・使用機能設定](Package/README.ja.md)
 - [戦闘録画とスクリーンショットの保存](Package/README.ja.md#戦闘録画)（既定はオフ）。接待のリザルトで録画を保存し、拡張メニューの「録画一覧」で再生できます。
 - [近距離・遠距離・広域攻撃のアニメーション編集とC#出力](Package/README.ja.md#ダイス攻撃アニメーション編集)（既定はオフ）。飛び道具やノックバック、画像の追従・色・角度・[消え方](Package/README.ja.md#画像の消え方)、効果音のピッチを編集し、自分のMODに組み込めます。再生にUtilやDevice Of Hermesは不要です。

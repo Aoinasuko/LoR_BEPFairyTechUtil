@@ -335,7 +335,7 @@ window.BEPDocs["play-en"] = [
 <p>When you <a href="#play-swap-librarian">swap assistant librarians</a>, each assistant keeps their earned symbols, equipped symbols and visibility settings, even across floors.</p>
 <p>The game stores earned and equipped symbols in <code>B.E.P Fairy Tech Util/CustomBattleSymbol/</code>. The main save records the previous base game symbol for that slot if available, or leaves the slot empty. This keeps the main save readable if you remove the mod.</p>
 <p>Back up or transfer this folder alongside your main save. Before disabling the feature or the mod that adds a symbol, bring attribution costs within the limits without the bonus to prevent passives from being removed on load.</p>
-<p>To add symbols to a mod, see the <a href="#xml-symbols">Battle Symbol XML definitions</a> and the <a href="#api-symbols">API for granting symbols, checking ownership and scripting effects</a>.</p>
+<p>To create a symbol for your mod, position its artwork in the <a href="symbol-editor/index.html?lang=en">Battle Symbol editor</a> and copy the result into your <a href="#xml-symbols">symbol XML</a>. Use the <a href="#api-symbols">Battle Symbol API</a> for custom unlock conditions and effects.</p>
 `
   },
   {

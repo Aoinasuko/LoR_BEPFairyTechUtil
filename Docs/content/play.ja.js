@@ -335,7 +335,7 @@ window.BEPDocs["play-ja"] = [
 <p><a href="#play-swap-librarian">司書補の入れ替え</a>では、階をまたいでも獲得した表象と装着・表示設定が本人と一緒に移ります。</p>
 <p>獲得・装着情報は <code>B.E.P Fairy Tech Util/CustomBattleSymbol/</code> に保存します。本編セーブでは、同じ部位に以前装着していた本編の表象があればそれを記録し、なければ空欄にします。MODを外した状態でも本編セーブを読み込めます。</p>
 <p>バックアップや移行の際は、本編セーブとこのフォルダを一緒にコピーしてください。追加元のMODや機能を無効にする前に、帰属コストをボーナスなしの上限まで下げておくと、読み込み時に帰属が解除されるのを防げます。</p>
-<p>MODで表象を追加する場合は、<a href="#xml-symbols">戦闘表象のXML定義</a>と<a href="#api-symbols">獲得・判定・効果のAPI</a>を参照してください。</p>
+<p>MODで表象を追加する場合は、<a href="symbol-editor/index.html?lang=ja">戦闘表象の位置調整ツール</a>で画像を配置し、<a href="#xml-symbols">戦闘表象のXML定義</a>に反映できます。独自の獲得条件や装着効果には<a href="#api-symbols">戦闘表象のAPI</a>を使います。</p>
 `
   },
   {

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200" width="400" height="400">
+  <!-- Head-local units x 100, Y up in Unity. Contour from the front head alpha boundary.
+       Black guide ovals use the centers and heights of the normal eye 0 components. -->
+  <defs>
+    <linearGradient id="fill" x1="0" y1="0" x2="0.5" y2="1"><stop stop-color="#fff9ef"/><stop offset="1" stop-color="#ffe7d2"/></linearGradient>
+    <path id="outline" d="M-13.5 81.5Q-23 81.5 -32.5 79.5Q-42 77.5 -49 73.5Q-56 69.5 -58.5 66.5Q-61 63.5 -60.5 62Q-60 60.5 -60 57.5Q-60 54.5 -61.5 51.5Q-63 48.5 -64 45.5Q-65 42.5 -65 41Q-65 39.5 -67 35.5Q-69 31.5 -69 29.5Q-69 27.5 -69.5 27Q-70 26.5 -70.5 22.5Q-71 18.5 -71.5 18Q-72 17.5 -72.5 11.5Q-73 5.5 -73.5 5Q-74 4.5 -74 -5.5Q-74 -15.5 -73.5 -16Q-73 -16.5 -72.5 -23Q-72 -29.5 -70.5 -32.5Q-69 -35.5 -69 -36.5Q-69 -37.5 -63 -48.5Q-57 -59.5 -55.5 -61Q-54 -62.5 -48 -66.5Q-42 -70.5 -35.5 -73Q-29 -75.5 -21.5 -77.5Q-14 -79.5 -8 -80.5Q-2 -81.5 5.5 -81.5Q13 -81.5 19.5 -80.5Q26 -79.5 32.5 -76Q39 -72.5 39.5 -71.5Q40 -70.5 42 -69.5Q44 -68.5 48.5 -64Q53 -59.5 56.5 -54.5Q60 -49.5 62 -47.5Q64 -45.5 66.5 -41Q69 -36.5 69.5 -33.5Q70 -30.5 72 -25.5Q74 -20.5 74 -7Q74 6.5 69.5 16Q65 25.5 64 28.5Q63 31.5 63.5 32Q64 32.5 63.5 33.5Q63 34.5 63.5 36Q64 37.5 62.5 39.5Q61 41.5 60 44Q59 46.5 55.5 50.5Q52 54.5 46.5 59Q41 63.5 31.5 69Q22 74.5 16.5 76.5Q11 78.5 3.5 80Q-4 81.5 -13.5 81.5Z"/>
+    <clipPath id="inside"><use href="#outline"/></clipPath>
+  </defs>
+  <use href="#outline" fill="url(#fill)"/>
+  <g clip-path="url(#inside)" fill="none">
+    <use href="#outline" stroke="#ecc6ac" stroke-width="13" transform="translate(-1 -2)"/>
+    <use href="#outline" stroke="#36313d" stroke-width="4"/>
+  </g>
+  <ellipse cx="-53.5" cy="30" rx="6.5" ry="14" fill="#000"/>
+  <ellipse cx="6.5" cy="31.5" rx="6.5" ry="13.5" fill="#000"/>
+  <path d="M-33 64.5Q-27.5 66.5-22 64.5" fill="none" stroke="#423537" stroke-width="1.65" stroke-linecap="round"/>
+</svg>

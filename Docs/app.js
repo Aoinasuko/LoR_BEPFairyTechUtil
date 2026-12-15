@@ -16,6 +16,7 @@
     play: '機能説明', playIntro: 'ページ探索バトルの始め方、合成やショップの使い方、戦闘中の操作を調べます。',
     xml: 'XML設定', api: 'C# API', xmlIntro: '独自接待の配置、追加手札、ショップの商品などをXMLで定義します。',
     apiIntro: 'ゲーム内スクリプトから使える型・メソッドと、参照する機能DLLを調べます。',
+    editor: '戦闘表象の位置調整ツール', editorIntro: '正面と横向きのPNGを配置し、位置と大きさをXMLに書き出せます。',
     setup: 'ゲームを始める前に', order: '読み込み順', features: '機能の有効化', manual: 'ゲーム内の解説',
     orderText: 'Device Of Hermes、B.E.P Fairy Tech Utilの順に読み込みます。対応するコンテンツMODも使う場合は、その後に読み込みます。',
     featuresText: '図書館の階層画面で N キーを押して拡張メニューを開きます。「使用機能設定」で使いたい機能を選び、ゲームを再起動します。',
@@ -32,6 +33,7 @@
     play: 'Gameplay features', playIntro: 'Start a Page Exploration Battle, combine pages, visit the shop and learn the battle controls.',
     xml: 'XML configuration', api: 'C# API', xmlIntro: 'Define reception storylines, extra hands, shop products and other content in XML.',
     apiIntro: 'Look up the types and methods available to game scripts and find the feature DLL to reference.',
+    editor: 'Battle Symbol editor', editorIntro: 'Position and resize the front and side PNGs, then copy the XML into your mod.',
     setup: 'Before you play', order: 'Load order', features: 'Enable features', manual: 'In-game help',
     orderText: 'Load Device Of Hermes first, followed by B.E.P Fairy Tech Util. Load any compatible content mods after both.',
     featuresText: 'Press N on the Library floor screen. Open “Feature settings”, select the features you want and restart the game.',
@@ -84,7 +86,9 @@
       card.append(cap, element('p', text[group.key + 'Intro']));
       cards.append(card);
     }
-    container.append(cover, cards, element('h2', text.setup));
+    const editor = element('p', '', 'tip');
+    editor.append(link('symbol-editor/index.html?lang=' + lang, text.editor + ' ↗'), ' ', text.editorIntro);
+    container.append(cover, cards, editor, element('h2', text.setup));
     const steps = element('dl', '', 'setup');
     for (const key of ['order', 'features', 'manual']) {
       const row = element('div');

@@ -95,7 +95,7 @@ kbd { display: inline-block; padding: .03em .38em; font: .88em/1.4 var(--mono); 
 .reference figure a { display: block; width: fit-content; max-width: 100%; }
 .reference figure img { display: block; max-width: 100%; height: auto; border-radius: 4px; }
 .reference figcaption { margin-top: .45rem; color: var(--muted); font-size: .87rem; }
-.reference .tip { border-left: 3px solid #bb9f60; background: #f6f3e7; padding: .85rem 1rem; }
+article .tip { border-left: 3px solid #bb9f60; background: #f6f3e7; padding: .85rem 1rem; }
 .reference .setup dd a { display: inline-block; margin-right: 1.1rem; }
 .reference .setup dd a:last-child { margin-right: 0; }
 code { font: .91em/1.55 var(--mono); padding: .1em .32em; border-radius: 3px; background: #eef0e7; }
