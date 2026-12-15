@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using GameSave;
+using DeviceOfHermes;
 using HarmonyLib;
 using UnityEngine;
 
@@ -67,7 +68,7 @@ namespace BEPPageAppend
             {
                 try
                 {
-                    var field = AccessTools.Field(typeof(SaveManager), "_saveEnable");
+                    var field = typeof(SaveManager).Field("_saveEnable");
                     if (field != null) attempt.Detail("SaveManager._saveEnable", field.GetValue(Singleton<SaveManager>.Instance));
                 }
                 catch (Exception ex) { attempt.Detail("save.stateLookup", ex.Message); }

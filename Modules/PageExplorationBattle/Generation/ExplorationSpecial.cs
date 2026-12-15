@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BEPKeywordSet;
+using DeviceOfHermes;
 using LOR_DiceSystem;
 
 namespace BEPFTU.PageExplorationBattle
@@ -179,7 +180,7 @@ namespace BEPFTU.PageExplorationBattle
             [SpecialAction.Gambit] = new Rule(Trigger.Use, "手元でコストが最も高いページを1枚捨て、そのコストだけこのページの全ダイスの威力増加(最大{0})。手元にページがなければ1枚引く", p =>
             {
                 var hand = p.Owner.allyCardDetail;
-                var discard = hand.GetHand().OrderByDescending(c => c.GetCost()).FirstOrDefault();
+                var discard = hand.Hand().OrderByDescending(c => c.GetCost()).FirstOrDefault();
                 if (discard == null) hand.DrawCards(1);
                 else
                 {
@@ -190,7 +191,7 @@ namespace BEPFTU.PageExplorationBattle
             }, "DrawCard_Keyword"),
             [SpecialAction.HandRefill] = new Rule(Trigger.Use, "手元にページが{0}枚になるまでページを引く", p =>
             {
-                int needed = p.Amount - p.Owner.allyCardDetail.GetHand().Count;
+                int needed = p.Amount - p.Owner.allyCardDetail.Hand().Count;
                 if (needed > 0) p.Owner.allyCardDetail.DrawCards(needed);
             }, "DrawCard_Keyword"),
             [SpecialAction.Insight] = new Rule(Trigger.Use, "ページを1枚引く。次の幕に瞬発を{0}得る", p =>
@@ -205,13 +206,12 @@ namespace BEPFTU.PageExplorationBattle
             }, "WarpCharge", "Energy_Keyword"),
             [SpecialAction.Overdrive] = new Rule(Trigger.Use, "充電を{0}消費してこのページの全ダイスの威力 +{0}。充電が足りなければ代わりに充電を{0}得る", p =>
             {
-                var charge = p.Owner.bufListDetail.GetActivatedBuf(KeywordBuf.WarpCharge) as BattleUnitBuf_warpCharge;
-                if (charge != null && charge.UseStack(p.Amount, true)) p.Power(p.Amount);
+                if (p.Owner.UseCharge(p.Amount, isCard: true)) p.Power(p.Amount);
                 else p.Now(p.Owner, KeywordBuf.WarpCharge, p.Amount);
             }, "WarpCharge"),
             [SpecialAction.Balance] = new Rule(Trigger.Use, "手元のページの枚数が残りの光より多ければ光を{0}回復。そうでなければページを{0}枚引く", p =>
             {
-                if (p.Owner.allyCardDetail.GetHand().Count > p.Owner.PlayPoint) p.Owner.cardSlotDetail.RecoverPlayPoint(p.Amount);
+                if (p.Owner.allyCardDetail.Hand().Count > p.Owner.PlayPoint) p.Owner.cardSlotDetail.RecoverPlayPoint(p.Amount);
                 else p.Owner.allyCardDetail.DrawCards(p.Amount);
             }, "Energy_Keyword", "DrawCard_Keyword"),
             [SpecialAction.Resolve] = new Rule(Trigger.Use, "肯定的な感情コインを{0}枚獲得し、感情レベル+1だけ混乱抵抗値を回復", p =>
@@ -261,7 +261,7 @@ namespace BEPFTU.PageExplorationBattle
             {
                 var allies = p.Allies;
                 foreach (var ally in allies) p.PositiveCoins(ally);
-                allies.OrderBy(unit => unit.allyCardDetail.GetHand().Count).FirstOrDefault()?.allyCardDetail.DrawCards(1);
+                allies.OrderBy(unit => unit.allyCardDetail.Hand().Count).FirstOrDefault()?.allyCardDetail.DrawCards(1);
             }, "DrawCard_Keyword"),
             [SpecialAction.Evasion] = new Rule(Trigger.Use, "次の幕に味方全員が瞬発を{0}得る", p =>
             {
@@ -341,7 +341,7 @@ namespace BEPFTU.PageExplorationBattle
             internal readonly int Amount;
             internal BattleUnitModel Owner => Card.owner;
             internal BattlePlayingCardDataInUnitModel OpposingCard => Target?.currentDiceAction;
-            internal List<BattleUnitModel> Allies => BattleObjectManager.instance.GetAliveList(Owner.faction);
+            internal List<BattleUnitModel> Allies => Owner.faction.GetAlives();
             internal List<BattleUnitModel> Enemies => BattleObjectManager.instance.GetAliveList_opponent(Owner.faction);
 
             internal Play(BattlePlayingCardDataInUnitModel card, BattleUnitModel target, int amount)
@@ -375,9 +375,7 @@ namespace BEPFTU.PageExplorationBattle
                 if (Card.currentBehavior != null) index = Math.Max(index, Card.currentBehavior.Index + 1);
                 foreach (var other in Card.cardBehaviorQueue) index = Math.Max(index, other.Index + 1);
                 var roll = new GeneratedDie { Detail = detail, Min = 1, Max = maximum };
-                var die = new BattleDiceBehavior { behaviourInCard = roll.ToXml() };
-                die.SetIndex(index);
-                Card.AddDice(die);
+                Card.AddDice(Card.CreateBattleDiceBehavior(roll.ToXml(), index));
             }
         }
     }

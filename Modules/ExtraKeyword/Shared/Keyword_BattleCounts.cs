@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 
 namespace BEPKeywordSet
@@ -11,7 +12,7 @@ namespace BEPKeywordSet
         internal static readonly Keyword_BattleCounts Evolutions = new Keyword_BattleCounts();
 
         private static readonly AccessTools.FieldRef<StageController, int> RoundEndStep =
-            AccessTools.FieldRefAccess<StageController, int>("_roundEndDetailPhase");
+            typeof(StageController).FieldRefAccess<int>("_roundEndDetailPhase");
 
         private static int SceneNumber(StageController stage)
         {

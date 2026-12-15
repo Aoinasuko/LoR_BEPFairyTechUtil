@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using System.Text;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using Steamworks;
@@ -63,16 +64,15 @@ namespace BEPFTU.RuinaDuelPatch
             if (!keywords && !selection) return;
 
             var session = Bridge.Type(Session);
-            active = AccessTools.Field(session, "IsActive");
-            battle = AccessTools.Field(session, "InBattle");
-            round = AccessTools.Field(session, "RoundIndex");
-            localCommit = AccessTools.Field(session, "LocalCommitted");
-            peerCommit = AccessTools.Field(session, "PeerCommitted");
-            testing = AccessTools.Field(Bridge.Type("RuinaDuel.TestMode"), "Enabled");
+            active = session.Field("IsActive");
+            battle = session.Field("InBattle");
+            round = session.Field("RoundIndex");
+            localCommit = session.Field("LocalCommitted");
+            peerCommit = session.Field("PeerCommitted");
+            testing = Bridge.Type("RuinaDuel.TestMode").Field("Enabled");
             send = Bridge.Bind<Func<byte, byte[], bool>>(Transport, "SendGame");
             park = Bridge.Bind<Func<byte, byte[], bool>>(Turn, "ParkIfRoundNotReady");
-            var handlers = (Dictionary<byte, Action<SteamId, byte[]>>)AccessTools.Field(
-                Bridge.Type(Transport), "GameHandlers").GetValue(null);
+            var handlers = Bridge.Type(Transport).StaticFieldRefAccess<Dictionary<byte, Action<SteamId, byte[]>>>("GameHandlers");
             if (handlers.ContainsKey(Message)) throw new InvalidOperationException("RuinaDuel message 0x6B already registered.");
 
             if (keywords) InstallKeywords(harmony);
@@ -124,7 +124,7 @@ namespace BEPFTU.RuinaDuelPatch
         // playable hands preserves every existing normal-hand index.
         private static IEnumerable<CodeInstruction> IncludeExtraHands(IEnumerable<CodeInstruction> instructions)
         {
-            var get = AccessTools.Method(typeof(BattleAllyCardDetail), "GetHand");
+            var get = typeof(BattleAllyCardDetail).Method(nameof(BattleAllyCardDetail.GetHand));
             var add = Bridge.Method(Hands, "CardsForEvents");
             bool found = false;
             foreach (var instruction in instructions)
@@ -174,7 +174,7 @@ namespace BEPFTU.RuinaDuelPatch
         private static void AllowMirroredBurn(Unit owner, Card card, ref bool __result)
         {
             if (remoteCard == null || card != remoteCard || owner != remoteOwner) return;
-            __result = owner.allyCardDetail.GetHand().Contains(card) ||
+            __result = owner.allyCardDetail.Hand().Contains(card) ||
                 (canBurnExtra != null && canBurnExtra(owner, card));
         }
 

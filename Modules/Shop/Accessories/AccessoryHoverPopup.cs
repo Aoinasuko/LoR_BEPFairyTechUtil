@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -24,9 +25,7 @@ namespace BEPLibraryShop
             var ownerCanvas = owner.GetComponentInParent<Canvas>().rootCanvas;
             layer.targetDisplay = ownerCanvas.targetDisplay;
             layer.additionalShaderChannels = ownerCanvas.additionalShaderChannels;
-            var group = root.GetComponent<CanvasGroup>();
-            group.interactable = false;
-            group.blocksRaycasts = false;
+            root.GetComponent<CanvasGroup>().Disable();
 
             var detail = AccessoryVisual.Child(root.transform, name);
             detail.anchorMin = detail.anchorMax = Vector2.zero;

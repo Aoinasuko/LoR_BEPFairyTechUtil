@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
@@ -109,8 +110,8 @@ namespace BEPExMenu
 
             scroll = MakeSidebar((RectTransform)sidebarTemplate.transform.parent);
             Tab.ob_content = scroll.gameObject;
-            for (int i = 0; i < categories.Count; i++)
-                AddCategory(sidebarTemplate, categories[i], i + 1);
+            foreach (var (i, category) in categories.Enumerate())
+                AddCategory(sidebarTemplate, category, i + 1);
             // Vanilla expects at least one category when the user selects a tab.
             if (categories.Count == 0) AddCategory(sidebarTemplate, null, 1);
             LinkRows();
@@ -199,9 +200,8 @@ namespace BEPExMenu
                 all.Add(group.selectable);
                 all.AddRange(group.buttons.Select(row => row.selectable));
             }
-            for (int i = 0; i < all.Count; i++)
+            foreach (var (i, select) in all.Enumerate())
             {
-                var select = all[i];
                 select.navigation = new Navigation { mode = Navigation.Mode.Explicit,
                     selectOnUp = i > 0 ? all[i - 1] : null,
                     selectOnDown = i + 1 < all.Count ? all[i + 1] : null };

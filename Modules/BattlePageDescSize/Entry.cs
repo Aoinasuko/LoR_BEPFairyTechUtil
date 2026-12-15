@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using UI;
 using UnityEngine;
@@ -51,8 +52,8 @@ namespace BEPFTU.BattlePageDescSize
     {
         private static IEnumerable<MethodBase> TargetMethods()
         {
-            yield return AccessTools.Method(typeof(BattleDiceCardUI), nameof(BattleDiceCardUI.SetCard));
-            yield return AccessTools.Method(typeof(BattleDiceCardUI), nameof(BattleDiceCardUI.SetEgoCardForPopup));
+            yield return typeof(BattleDiceCardUI).Method(nameof(BattleDiceCardUI.SetCard));
+            yield return typeof(BattleDiceCardUI).Method(nameof(BattleDiceCardUI.SetEgoCardForPopup));
         }
 
         [HarmonyPriority(Priority.First)]
@@ -72,9 +73,9 @@ namespace BEPFTU.BattlePageDescSize
     {
         private static IEnumerable<MethodBase> TargetMethods()
         {
-            yield return AccessTools.Method(typeof(BattleDiceCardUI), nameof(BattleDiceCardUI.ShowDetail));
-            yield return AccessTools.Method(typeof(BattleDiceCardUI), nameof(BattleDiceCardUI.HideDetail));
-            yield return AccessTools.Method(typeof(BattleDiceCardUI), nameof(BattleDiceCardUI.SetDefault));
+            yield return typeof(BattleDiceCardUI).Method(nameof(BattleDiceCardUI.ShowDetail));
+            yield return typeof(BattleDiceCardUI).Method(nameof(BattleDiceCardUI.HideDetail));
+            yield return typeof(BattleDiceCardUI).Method(nameof(BattleDiceCardUI.SetDefault));
         }
 
         [HarmonyPriority(Priority.Last)]

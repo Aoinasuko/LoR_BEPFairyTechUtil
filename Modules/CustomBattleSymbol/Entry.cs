@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using BEPFTU.Base;
+using DeviceOfHermes;
 using HarmonyLib;
 using Mod;
 using UnityEngine;
@@ -66,7 +67,7 @@ namespace BEPFTU.CustomBattleSymbol
     {
         private static IEnumerable<MethodBase> TargetMethods()
         {
-            yield return AccessTools.Method(typeof(GiftModel), nameof(GiftModel.GetName));
+            yield return typeof(GiftModel).Method(nameof(GiftModel.GetName));
             yield return AccessTools.PropertyGetter(typeof(GiftModel), nameof(GiftModel.GiftName));
             yield return AccessTools.PropertyGetter(typeof(GiftModel), nameof(GiftModel.GiftDesc));
             yield return AccessTools.PropertyGetter(typeof(GiftModel), nameof(GiftModel.GiftAcquireCondition));

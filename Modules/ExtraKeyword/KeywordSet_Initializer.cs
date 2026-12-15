@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using BEPFTU.Base;
@@ -28,6 +29,8 @@ namespace BEPKeywordSet
                 game.StartCoroutine(Keyword_EffectSound.Evolution.Load(sounds));
             }
             new Harmony(patchId).PatchAll(typeof(KeywordSet_Initializer).Assembly);
+            StageEvents.BeforeStartBattle -= GroupCombat_Battle.PromoteSurvivingTargets;
+            StageEvents.BeforeStartBattle += GroupCombat_Battle.PromoteSurvivingTargets;
         }
 
         internal static void RegisterHooks()

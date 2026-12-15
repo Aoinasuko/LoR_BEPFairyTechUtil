@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -9,6 +10,15 @@ namespace BEPFTU.BattlePageDescSize
 {
     internal sealed class PagePreview
     {
+        private static readonly AccessTools.FieldRef<UIDetailCardSlot, bool> OnKeyword =
+            typeof(UIDetailCardSlot).FieldRefAccess<bool>("OnKeyword");
+        private static readonly AccessTools.FieldRef<UIDetailCardSlot, GameObject> Ability =
+            typeof(UIDetailCardSlot).FieldRefAccess<GameObject>("ob_selfAbility");
+        private static readonly AccessTools.FieldRef<UIDetailCardSlot, TextMeshProUGUI> AbilityText =
+            typeof(UIDetailCardSlot).FieldRefAccess<TextMeshProUGUI>("txt_selfAbility");
+        private static readonly AccessTools.FieldRef<UIDetailCardSlot, List<UIDetailCardDescSlot>> DiceSlots =
+            typeof(UIDetailCardSlot).FieldRefAccess<List<UIDetailCardDescSlot>>("rightDescSlotList");
+
         private readonly UIDetailCardSlot slot;
         private readonly RectTransform root;
         private readonly GameObject ability;
@@ -26,12 +36,12 @@ namespace BEPFTU.BattlePageDescSize
             root.localScale = Vector3.one * (bounds.rect.height / 288f);
             slot.gameObject.SetActive(true);
             slot.SetActiveSlot(true);
-            AccessTools.Field(typeof(UIDetailCardSlot), "OnKeyword").SetValue(slot, false);
+            OnKeyword(slot) = false;
             // A localized page with a long effect, three dice and separate on-hit text.
             slot.SetData(new DiceCardItemModel(ItemXmlDataList.instance.GetCardItem(new LorId(610008))));
-            ability = (GameObject)AccessTools.Field(typeof(UIDetailCardSlot), "ob_selfAbility").GetValue(slot);
-            self = (TextMeshProUGUI)AccessTools.Field(typeof(UIDetailCardSlot), "txt_selfAbility").GetValue(slot);
-            dice = (List<UIDetailCardDescSlot>)AccessTools.Field(typeof(UIDetailCardSlot), "rightDescSlotList").GetValue(slot);
+            ability = Ability(slot);
+            self = AbilityText(slot);
+            dice = DiceSlots(slot);
             foreach (var graphic in root.GetComponentsInChildren<Graphic>(true)) graphic.raycastTarget = false;
             foreach (var selectable in root.GetComponentsInChildren<Selectable>(true)) selectable.enabled = false;
             var original = Object.Instantiate(root, bounds, false);

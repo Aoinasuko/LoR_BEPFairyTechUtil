@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Reflection;
 using BEPFTU.Base;
 using GameSave;
+using DeviceOfHermes;
 using HarmonyLib;
 
 namespace BEPPageAppend
@@ -15,7 +15,8 @@ namespace BEPPageAppend
         internal const string OriginalRecipes = PageProtection.LegacyAppendId + ".recipes.v1";
         private static readonly string[] DeckKeys = { "deck", "deck2", "deck3", "deck4" };
         private static readonly Dictionary<int, int> UnavailableStock = new Dictionary<int, int>();
-        private static readonly FieldInfo ReversePackages = AccessTools.Field(typeof(SaveManager), "_packageIdTableReverse");
+        private static readonly AccessTools.FieldRef<SaveManager, Dictionary<int, string>> ReversePackages =
+            typeof(SaveManager).FieldRefAccess<Dictionary<int, string>>("_packageIdTableReverse");
 
         internal static void Reset()
         {
@@ -328,7 +329,7 @@ namespace BEPPageAppend
                 if (generatedPid == 0)
                 {
                     // SaveManager initialized its reverse index before LibraryModel's load hook.
-                    var reverse = (Dictionary<int, string>)ReversePackages.GetValue(Singleton<SaveManager>.Instance);
+                    var reverse = ReversePackages(Singleton<SaveManager>.Instance);
                     generatedPid = 1;
                     while (names.ContainsKey(generatedPid) ||
                         (reverse.ContainsKey(generatedPid) && reverse[generatedPid] != PageProtection.AppendId)) generatedPid++;

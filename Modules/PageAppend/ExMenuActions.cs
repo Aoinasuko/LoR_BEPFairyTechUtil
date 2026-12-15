@@ -1,4 +1,5 @@
 using System.Linq;
+using DeviceOfHermes;
 using HarmonyLib;
 using UI;
 
@@ -11,7 +12,7 @@ namespace BEPPageAppend
 
         internal static FontType FontTypeOf(UITextDataLoader loader)
         {
-            return (FontType)AccessTools.Field(typeof(UITextDataLoader), "fontType").GetValue(loader);
+            return (FontType)typeof(UITextDataLoader).Field("fontType").GetValue(loader);
         }
 
         public static bool IsAvailable()

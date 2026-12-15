@@ -1,3 +1,4 @@
+using DeviceOfHermes;
 using HarmonyLib;
 using System.Collections.Generic;
 using System.Reflection.Emit;
@@ -59,8 +60,8 @@ namespace InscribedReceptions
         [HarmonyPriority(Priority.Last)]
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
-            var original = AccessTools.Method(typeof(BookModel), nameof(BookModel.GetPassiveInfoList));
-            var forDisplay = AccessTools.Method(typeof(ChallengeEquipmentDisplay), nameof(DisplayPassives));
+            var original = typeof(BookModel).Method(nameof(BookModel.GetPassiveInfoList));
+            var forDisplay = typeof(ChallengeEquipmentDisplay).Method(nameof(DisplayPassives));
             var code = new List<CodeInstruction>(instructions);
             foreach (var instruction in code)
             {

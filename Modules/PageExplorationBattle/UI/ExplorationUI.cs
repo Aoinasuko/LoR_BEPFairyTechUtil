@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using BEPFTU.Base;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -88,9 +89,9 @@ namespace BEPFTU.PageExplorationBattle
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(UIControlButtonPanel), nameof(UIControlButtonPanel.UpdateButtons));
-                yield return AccessTools.Method(typeof(UIControlButtonPanel), nameof(UIControlButtonPanel.OnPointerEnterPanel));
-                yield return AccessTools.Method(typeof(UIControlButtonPanel), nameof(UIControlButtonPanel.OnPointerExitPanel));
+                yield return typeof(UIControlButtonPanel).Method(nameof(UIControlButtonPanel.UpdateButtons));
+                yield return typeof(UIControlButtonPanel).Method(nameof(UIControlButtonPanel.OnPointerEnterPanel));
+                yield return typeof(UIControlButtonPanel).Method(nameof(UIControlButtonPanel.OnPointerExitPanel));
             }
 
             [HarmonyAfter(ModPaths.PackageId + ".ExtraMenu")]
@@ -155,10 +156,10 @@ namespace BEPFTU.PageExplorationBattle
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(UIControlButtonPanel), nameof(UIControlButtonPanel.OnClickFeedBookButton));
-                yield return AccessTools.Method(typeof(UIControlButtonPanel), nameof(UIControlButtonPanel.OnClickStoryArchivesButton));
-                yield return AccessTools.Method(typeof(UIPassiveSuccessionPopup), nameof(UIPassiveSuccessionPopup.SetData));
-                yield return AccessTools.Method(typeof(UIPassiveSuccessionPopup), nameof(UIPassiveSuccessionPopup.SetDataOnly));
+                yield return typeof(UIControlButtonPanel).Method(nameof(UIControlButtonPanel.OnClickFeedBookButton));
+                yield return typeof(UIControlButtonPanel).Method(nameof(UIControlButtonPanel.OnClickStoryArchivesButton));
+                yield return typeof(UIPassiveSuccessionPopup).Method(nameof(UIPassiveSuccessionPopup.SetData));
+                yield return typeof(UIPassiveSuccessionPopup).Method(nameof(UIPassiveSuccessionPopup.SetDataOnly));
             }
 
             [HarmonyPriority(Priority.First)]
@@ -181,8 +182,8 @@ namespace BEPFTU.PageExplorationBattle
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(UIInvenEquipPageListSlot), nameof(UIInvenEquipPageListSlot.SetBooksData));
-                yield return AccessTools.Method(typeof(UISettingInvenEquipPageListSlot), nameof(UISettingInvenEquipPageListSlot.SetBooksData));
+                yield return typeof(UIInvenEquipPageListSlot).Method(nameof(UIInvenEquipPageListSlot.SetBooksData));
+                yield return typeof(UISettingInvenEquipPageListSlot).Method(nameof(UISettingInvenEquipPageListSlot.SetBooksData));
             }
 
             private static void Postfix(UIStoryKeyData __1, TextMeshProUGUI ___txt_StoryName,
@@ -220,8 +221,8 @@ namespace BEPFTU.PageExplorationBattle
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(BookModel), nameof(BookModel.GetThumbSprite));
-                yield return AccessTools.Method(typeof(BookXmlInfo), nameof(BookXmlInfo.GetThumbSprite));
+                yield return typeof(BookModel).Method(nameof(BookModel.GetThumbSprite));
+                yield return typeof(BookXmlInfo).Method(nameof(BookXmlInfo.GetThumbSprite));
             }
 
             private static bool Prefix(object __instance, ref Sprite __result)

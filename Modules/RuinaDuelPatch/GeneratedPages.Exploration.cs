@@ -5,6 +5,7 @@ using System.IO.Compression;
 using System.Xml;
 using System.Xml.Serialization;
 using GameSave;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 
@@ -24,7 +25,7 @@ namespace BEPFTU.RuinaDuelPatch
             {
                 string key = Key(kind, slot);
                 if (Data.GetData(key) != null) return;
-                var archive = (SaveData)AccessTools.Field(Bridge.Type(Explore + "CampaignCatalog"), "archive").GetValue(null);
+                var archive = (SaveData)Bridge.Type(Explore + "CampaignCatalog").Field("archive").GetValue(null);
                 var row = archive.GetData(key);
                 if (row == null || Data.GetDictionarySelf().Count >= MaxDefinitions)
                     throw new InvalidDataException("Missing exploration page: " + key);
@@ -43,7 +44,7 @@ namespace BEPFTU.RuinaDuelPatch
                     throw new InvalidDataException("Invalid exploration page: " + key);
                 var source = Bridge.Type(Explore + "CampaignCatalog") ??
                     throw new InvalidDataException("Enable Page Exploration Battle to use generated pages.");
-                var format = (XmlSerializer)AccessTools.Field(source, book ? "BookFormat" : "CardFormat").GetValue(null);
+                var format = (XmlSerializer)source.Field(book ? "BookFormat" : "CardFormat").GetValue(null);
                 object page;
                 using (var gzip = new GZipStream(new MemoryStream(Convert.FromBase64String(raw)), CompressionMode.Decompress))
                 using (var reader = XmlReader.Create(gzip, new XmlReaderSettings
@@ -51,8 +52,8 @@ namespace BEPFTU.RuinaDuelPatch
                     XmlResolver = null, DtdProcessing = DtdProcessing.Prohibit, MaxCharactersInDocument = 65536
                 }))
                     page = format.Deserialize(reader);
-                var id = AccessTools.Field(page.GetType(), "Id");
-                int danger = (int)AccessTools.Field(page.GetType(), "Danger").GetValue(page);
+                var id = page.GetType().Field("Id");
+                int danger = (int)page.GetType().Field("Danger").GetValue(page);
                 if ((int)id.GetValue(page) != slot || danger < 1 || danger > 7)
                     throw new InvalidDataException("Invalid exploration roll: " + key);
                 id.SetValue(page, alias);
@@ -78,14 +79,14 @@ namespace BEPFTU.RuinaDuelPatch
 
             private static void ValidateEffect(object source, bool page)
             {
-                var effect = AccessTools.Field(source.GetType(), "Effect").GetValue(source);
+                var effect = source.GetType().Field("Effect").GetValue(source);
                 if (effect != null) Bridge.Method(Explore + "ExplorationEffect", "Validate").Invoke(effect, new object[] { page });
             }
 
             private DiceCardXmlInfo ReadCard(int slot, LorId alias)
             {
                 var roll = Roll('C', slot, alias.id);
-                var dice = (Array)AccessTools.Field(roll.GetType(), "Dice").GetValue(roll);
+                var dice = (Array)roll.GetType().Field("Dice").GetValue(roll);
                 if (dice == null || dice.Length < 1 || dice.Length > 16)
                     throw new InvalidDataException("Invalid generated dice count: " + slot);
                 ValidateEffect(roll, true);

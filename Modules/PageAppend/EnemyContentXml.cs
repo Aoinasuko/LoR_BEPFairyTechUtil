@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Xml;
+using DeviceOfHermes;
 using HarmonyLib;
 using Mod;
 using UnityEngine;
@@ -124,10 +125,10 @@ namespace BEPPageAppend
         {
             private static IEnumerable<MethodBase> TargetMethods() => new MethodBase[]
             {
-                AccessTools.Method(typeof(ItemXmlDataList), nameof(ItemXmlDataList.InitCardInfo)),
-                AccessTools.Method(typeof(PassiveXmlList), nameof(PassiveXmlList.Init)),
-                AccessTools.Method(typeof(BookXmlList), nameof(BookXmlList.Init)),
-                AccessTools.Method(typeof(EnemyUnitClassInfoList), nameof(EnemyUnitClassInfoList.Init))
+                typeof(ItemXmlDataList).Method(nameof(ItemXmlDataList.InitCardInfo)),
+                typeof(PassiveXmlList).Method(nameof(PassiveXmlList.Init)),
+                typeof(BookXmlList).Method(nameof(BookXmlList.Init)),
+                typeof(EnemyUnitClassInfoList).Method(nameof(EnemyUnitClassInfoList.Init))
             };
 
             [HarmonyPriority(Priority.Last)]

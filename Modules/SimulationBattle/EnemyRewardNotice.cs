@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
@@ -125,7 +126,7 @@ namespace BEPFTU.SimulationBattle
         }
 
         private static T Field<T>(Component component, string name) where T : class =>
-            component == null ? null : AccessTools.Field(component.GetType(), name)?.GetValue(component) as T;
+            component == null ? null : component.GetType().Field(name)?.GetValue(component) as T;
 
         private RectTransform Stretch(string name)
         {

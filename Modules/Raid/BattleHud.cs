@@ -104,7 +104,7 @@ namespace BEPRaidBattle
             {
                 if (!RaidBattle.Active) return;
                 var original = __instance.librarian;
-                int count = BattleObjectManager.instance.GetAliveList(Faction.Player).Count;
+                int count = Faction.Player.GetAlives().Count;
                 if (count <= original.Length || original.Length == 0) return;
                 var targets = new List<BattleEmotionCoinUI.BattleEmotionCoinData>(original);
                 var top = original.OrderByDescending(s => s.target.anchoredPosition.y).First();

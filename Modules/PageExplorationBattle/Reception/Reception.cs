@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using UI;
 using UnityEngine;
@@ -111,9 +112,9 @@ namespace BEPFTU.PageExplorationBattle
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(PlatformManager), nameof(PlatformManager.UnlockAchievement));
-                yield return AccessTools.Method(typeof(StageController), nameof(StageController.OnEnemyDropBookForAdded));
-                yield return AccessTools.Method(typeof(StageController), "BonusRewardWithPopup");
+                yield return typeof(PlatformManager).Method(nameof(PlatformManager.UnlockAchievement));
+                yield return typeof(StageController).Method(nameof(StageController.OnEnemyDropBookForAdded));
+                yield return typeof(StageController).Method("BonusRewardWithPopup");
             }
 
             private static bool Prefix() => !Active;
@@ -156,8 +157,8 @@ namespace BEPFTU.PageExplorationBattle
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(GameUI), nameof(GameUI.BackBattlePrepare));
-                yield return AccessTools.Method(typeof(GameUI), nameof(GameUI.OnClickGameEnd));
+                yield return typeof(GameUI).Method(nameof(GameUI.BackBattlePrepare));
+                yield return typeof(GameUI).Method(nameof(GameUI.OnClickGameEnd));
             }
 
             private static bool Prefix(GameUI __instance)

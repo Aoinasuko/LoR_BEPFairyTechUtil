@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using UI;
@@ -115,13 +116,13 @@ namespace BEPKeywordSet
         {
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
             {
-                var snapshot = AccessTools.Method(typeof(BattlePlayingCardDataInUnitModel),
+                var snapshot = typeof(BattlePlayingCardDataInUnitModel).Method(
                     nameof(BattlePlayingCardDataInUnitModel.GetDiceBehaviorList));
-                var range = AccessTools.Method(typeof(BattleSimpleActionUI_Dice), nameof(BattleSimpleActionUI_Dice.SetRangeText),
+                var range = typeof(BattleSimpleActionUI_Dice).Method(nameof(BattleSimpleActionUI_Dice.SetRangeText),
                     new[] { typeof(DiceBehaviour) });
                 return Transpilers.MethodReplacer(
-                    Transpilers.MethodReplacer(instructions, snapshot, AccessTools.Method(typeof(Patch_HeldDice), nameof(VisibleDice))),
-                    range, AccessTools.Method(typeof(Patch_HeldDice), nameof(SetRange)));
+                    Transpilers.MethodReplacer(instructions, snapshot, typeof(Patch_HeldDice).Method(nameof(VisibleDice))),
+                    range, typeof(Patch_HeldDice).Method(nameof(SetRange)));
             }
 
             private static List<BattleDiceBehavior> VisibleDice(BattlePlayingCardDataInUnitModel keepCard)
@@ -151,8 +152,8 @@ namespace BEPKeywordSet
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(BattleDiceCardUI), nameof(BattleDiceCardUI.SetCard));
-                yield return AccessTools.Method(typeof(BattleDiceCardUI), nameof(BattleDiceCardUI.SetEgoCardForPopup));
+                yield return typeof(BattleDiceCardUI).Method(nameof(BattleDiceCardUI.SetCard));
+                yield return typeof(BattleDiceCardUI).Method(nameof(BattleDiceCardUI.SetEgoCardForPopup));
             }
 
             private static void Postfix(BattleDiceCardUI __instance)
@@ -167,8 +168,8 @@ namespace BEPKeywordSet
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(UIDetailCardDescSlot), nameof(UIDetailCardDescSlot.SetBehaviourInfo));
-                yield return AccessTools.Method(typeof(BattleDiceCard_BehaviourDescUI), nameof(BattleDiceCard_BehaviourDescUI.SetBehaviourInfo));
+                yield return typeof(UIDetailCardDescSlot).Method(nameof(UIDetailCardDescSlot.SetBehaviourInfo));
+                yield return typeof(BattleDiceCard_BehaviourDescUI).Method(nameof(BattleDiceCard_BehaviourDescUI.SetBehaviourInfo));
             }
 
             private static void Postfix(DiceBehaviour behaviour, Image ___img_detail, TMPro.TextMeshProUGUI ___txt_range,
@@ -241,8 +242,8 @@ namespace BEPKeywordSet
             private static IEnumerable<MethodBase> TargetMethods()
             {
                 var signature = new[] { typeof(DiceBehaviour) };
-                yield return AccessTools.Method(typeof(BattleFocusActionUI_Dice), "SetDicesColor", signature);
-                yield return AccessTools.Method(typeof(BattleFocusActionUI_Dice), "SetDicesFinalColor", signature);
+                yield return typeof(BattleFocusActionUI_Dice).Method("SetDicesColor", signature);
+                yield return typeof(BattleFocusActionUI_Dice).Method("SetDicesFinalColor", signature);
             }
 
             private static void Postfix(DiceBehaviour behaviour, Image ___img_diceFace, Image ___img_diceFaceSecond,

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -10,14 +11,21 @@ namespace BEPFTU.CustomReceptionLine
 {
     internal sealed partial class Story_Invitation
     {
-        private static readonly FieldInfo SizeRectField = AccessTools.Field(typeof(UIStoryProgressPanel), "sizeRect");
-        private static readonly FieldInfo PositionRectField = AccessTools.Field(typeof(UIStoryProgressPanel), "posRect");
-        private static readonly FieldInfo ViewportField = AccessTools.Field(typeof(UIStoryProgressPanel), "rect_viewPort");
-        private static readonly FieldInfo ScrollField = AccessTools.Field(typeof(UIStoryProgressPanel), "scroll_viewPort");
-        private static readonly FieldInfo SensitivityField = AccessTools.Field(typeof(UIStoryProgressPanel), "sensitivity");
-        private static readonly FieldInfo MovingField = AccessTools.Field(typeof(UIStoryProgressPanel), "isRunningMove");
-        private static readonly FieldInfo ScalingField = AccessTools.Field(typeof(UIStoryProgressPanel), "isRunningScale");
-        private static readonly MethodInfo MoveToIcon = AccessTools.Method(typeof(UIStoryProgressPanel), "MoveIconTarget",
+        private static readonly AccessTools.FieldRef<UIStoryProgressPanel, RectTransform> SizeRect =
+            typeof(UIStoryProgressPanel).FieldRefAccess<RectTransform>("sizeRect");
+        private static readonly AccessTools.FieldRef<UIStoryProgressPanel, RectTransform> PositionRect =
+            typeof(UIStoryProgressPanel).FieldRefAccess<RectTransform>("posRect");
+        private static readonly AccessTools.FieldRef<UIStoryProgressPanel, RectTransform> Viewport =
+            typeof(UIStoryProgressPanel).FieldRefAccess<RectTransform>("rect_viewPort");
+        private static readonly AccessTools.FieldRef<UIStoryProgressPanel, ScrollRect> MapScroll =
+            typeof(UIStoryProgressPanel).FieldRefAccess<ScrollRect>("scroll_viewPort");
+        private static readonly AccessTools.FieldRef<UIStoryProgressPanel, float> Sensitivity =
+            typeof(UIStoryProgressPanel).FieldRefAccess<float>("sensitivity");
+        private static readonly AccessTools.FieldRef<UIStoryProgressPanel, bool> Moving =
+            typeof(UIStoryProgressPanel).FieldRefAccess<bool>("isRunningMove");
+        private static readonly AccessTools.FieldRef<UIStoryProgressPanel, bool> Scaling =
+            typeof(UIStoryProgressPanel).FieldRefAccess<bool>("isRunningScale");
+        private static readonly MethodInfo MoveToIcon = typeof(UIStoryProgressPanel).Method("MoveIconTarget",
             new[] { typeof(Vector2), typeof(bool) });
 
         private readonly Dictionary<RectTransform, RectTransform> mapRects = new Dictionary<RectTransform, RectTransform>();
@@ -34,10 +42,10 @@ namespace BEPFTU.CustomReceptionLine
         private void BuildStoryMap()
         {
             var original = panel.InvCenterStoryPanel;
-            originalScroll = (ScrollRect)ScrollField.GetValue(original);
-            originalPosition = (RectTransform)PositionRectField.GetValue(original);
-            originalSize = (RectTransform)SizeRectField.GetValue(original);
-            var sourceViewport = (RectTransform)ViewportField.GetValue(original);
+            originalScroll = MapScroll(original);
+            originalPosition = PositionRect(original);
+            originalSize = SizeRect(original);
+            var sourceViewport = Viewport(original);
             mapRects.Clear();
             var viewport = MapRect(sourceViewport);
             CopyMapImage(sourceViewport.GetComponent<Image>(), viewport).raycastTarget = true;
@@ -57,11 +65,11 @@ namespace BEPFTU.CustomReceptionLine
             // Only the navigation methods use these fields. This instance has its own camera
             // transforms and never initializes the game's list of receptions or its filters.
             storyCamera = MapRect((RectTransform)original.transform).gameObject.AddComponent<UIStoryProgressPanel>();
-            SizeRectField.SetValue(storyCamera, size);
-            PositionRectField.SetValue(storyCamera, position);
-            ViewportField.SetValue(storyCamera, viewport);
-            ScrollField.SetValue(storyCamera, storyScroll);
-            SensitivityField.SetValue(storyCamera, SensitivityField.GetValue(original));
+            SizeRect(storyCamera) = size;
+            PositionRect(storyCamera) = position;
+            Viewport(storyCamera) = viewport;
+            MapScroll(storyCamera) = storyScroll;
+            Sensitivity(storyCamera) = Sensitivity(original);
             storyScroll.Setup(storyCamera, () => transition == null && CanUseRoute(),
                 () => StopMapMotion(storyCamera, storyScroll));
             BuildStageDismissArea(viewport);
@@ -144,7 +152,7 @@ namespace BEPFTU.CustomReceptionLine
             savedMapScale = originalSize.localScale;
             // A native centering animation temporarily disables inertia and normally
             // re-enables it when it finishes. Preserve a stationary map's own setting.
-            savedMapInertia = originalScroll.inertia || (bool)MovingField.GetValue(panel.InvCenterStoryPanel);
+            savedMapInertia = originalScroll.inertia || Moving(panel.InvCenterStoryPanel);
             savedMapView = true;
             StopMapMotion(panel.InvCenterStoryPanel, originalScroll);
             StopMapMotion(storyCamera, storyScroll);
@@ -165,8 +173,8 @@ namespace BEPFTU.CustomReceptionLine
         private static void StopMapMotion(UIStoryProgressPanel camera, ScrollRect scroll)
         {
             camera.StopAllCoroutines();
-            MovingField.SetValue(camera, false);
-            ScalingField.SetValue(camera, false);
+            Moving(camera) = false;
+            Scaling(camera) = false;
             scroll.StopMovement();
             scroll.inertia = true;
         }

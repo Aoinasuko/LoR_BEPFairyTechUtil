@@ -1,17 +1,20 @@
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
+using HarmonyLib;
 using LOR_DiceSystem;
 
 namespace BEPKeywordSet
 {
     internal static class Choice_Page
     {
-        private const BindingFlags ModelFields = BindingFlags.Instance | BindingFlags.NonPublic;
-        private static readonly FieldInfo LiveData = typeof(BattleDiceCardModel).GetField("_xmlData", ModelFields);
-        private static readonly FieldInfo OriginalData = typeof(BattleDiceCardModel).GetField("_originalXmlData", ModelFields);
-        private static readonly FieldInfo HandAbility = typeof(BattleDiceCardModel).GetField("_script", ModelFields);
+        private static readonly AccessTools.FieldRef<BattleDiceCardModel, DiceCardXmlInfo> LiveData =
+            typeof(BattleDiceCardModel).FieldRefAccess<DiceCardXmlInfo>("_xmlData");
+        private static readonly AccessTools.FieldRef<BattleDiceCardModel, DiceCardXmlInfo> OriginalData =
+            typeof(BattleDiceCardModel).FieldRefAccess<DiceCardXmlInfo>("_originalXmlData");
+        private static readonly AccessTools.FieldRef<BattleDiceCardModel, DiceCardSelfAbilityBase> HandAbility =
+            typeof(BattleDiceCardModel).FieldRefAccess<DiceCardSelfAbilityBase>("_script");
 
         // Keep the return path on this physical card. Other copies of a vanilla or
         // third-party destination still behave exactly as their author configured them.
@@ -88,7 +91,7 @@ namespace BEPKeywordSet
             if (current != null)
             {
                 leaving = new Choice_LoreFace { Owner = current, Book = current.equipment?.book?.ClassInfo,
-                    Live = card.XmlData, Ability = (DiceCardSelfAbilityBase)HandAbility.GetValue(card) };
+                    Live = card.XmlData, Ability = HandAbility(card) };
                 PageInscription_Effects.BindLore(card, null);
                 leaving.Plain = card.XmlData;
             }
@@ -107,8 +110,8 @@ namespace BEPKeywordSet
                     if (resume != null && resume.Matches(leaving, plain) &&
                         PageInscription_Effects.SameLoreSource(card.XmlData, resume.Live))
                     {
-                        LiveData.SetValue(card, resume.Live);
-                        HandAbility.SetValue(card, resume.Ability);
+                        LiveData(card) = resume.Live;
+                        HandAbility(card) = resume.Ability;
                     }
                 }
             }
@@ -120,7 +123,7 @@ namespace BEPKeywordSet
             DiceCardXmlInfo nextPrint, Choice_FlipState state, Choice_LoreFace lore, Choice_InactiveFace saved)
         {
             var currentData = card.XmlData;
-            var original = (DiceCardXmlInfo)OriginalData.GetValue(card);
+            var original = OriginalData(card);
             bool firstFlip = state == null;
             if (firstFlip)
                 state = new Choice_FlipState { GeneratedCycle = Page_Keywords.TryGetNextGeneratedFace(id, out _) };
@@ -133,8 +136,8 @@ namespace BEPKeywordSet
                 : original == null ? null : WithFace(original, activePrint, nextPrint);
             int cost = card.CurCost + (nextData.Spec.Cost - card.GetOriginCost());
 
-            var activeAbility = (DiceCardSelfAbilityBase)HandAbility.GetValue(card);
-            LiveData.SetValue(card, nextData);
+            var activeAbility = HandAbility(card);
+            LiveData(card) = nextData;
             DiceCardSelfAbilityBase nextAbility;
             try
             {
@@ -144,11 +147,11 @@ namespace BEPKeywordSet
             }
             catch
             {
-                LiveData.SetValue(card, currentData);
+                LiveData(card) = currentData;
                 throw;
             }
-            OriginalData.SetValue(card, nextOriginal);
-            HandAbility.SetValue(card, nextAbility);
+            OriginalData(card) = nextOriginal;
+            HandAbility(card) = nextAbility;
             card.SetCurrentCost(cost);
             if (firstFlip)
             {

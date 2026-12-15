@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_Input;
 using TMPro;
@@ -12,6 +13,27 @@ namespace BEPPageAppend
 {
     internal static class KeyPageInspectInput
     {
+        private static readonly AccessTools.FieldRef<UICharacterBookSlot, TextMeshProUGUI> CharacterName =
+            typeof(UICharacterBookSlot).FieldRefAccess<TextMeshProUGUI>("BookName");
+        private static readonly AccessTools.FieldRef<UIPassiveSuccessionBookSlot, TextMeshProUGUI> SourceName =
+            typeof(UIPassiveSuccessionBookSlot).FieldRefAccess<TextMeshProUGUI>("txt_bookname");
+        private static readonly AccessTools.FieldRef<UIBattleSettingLibrarianInfoPanel, TextMeshProUGUI> PreparationName =
+            typeof(UIBattleSettingLibrarianInfoPanel).FieldRefAccess<TextMeshProUGUI>("txt_BookName");
+        private static readonly AccessTools.FieldRef<UIPassiveSuccessionEquipBookSlot, bool> DonorEmpty =
+            typeof(UIPassiveSuccessionEquipBookSlot).FieldRefAccess<bool>("isEmpty");
+        private static readonly AccessTools.FieldRef<UIPassiveEquipBookSlot, CanvasGroup> AttributedRoot =
+            typeof(UIPassiveEquipBookSlot).FieldRefAccess<CanvasGroup>("cg_DataRoot");
+        private static readonly AccessTools.FieldRef<UIPassiveEquipBookSlot, BookModel> AttributedBook =
+            typeof(UIPassiveEquipBookSlot).FieldRefAccess<BookModel>("bookmodel");
+        private static readonly AccessTools.FieldRef<UIEquipPagePreviewPanel, BookModel> PreviewBook =
+            typeof(UIEquipPagePreviewPanel).FieldRefAccess<BookModel>("bookDataModel");
+        private static readonly AccessTools.FieldRef<UIEquipPageModelPreviewPanel, BookModel> ModelBook =
+            typeof(UIEquipPageModelPreviewPanel).FieldRefAccess<BookModel>("bookDataModel");
+        private static readonly AccessTools.FieldRef<UILibrarianEquipBookInfoPanel, UnitDataModel> EquippedUnit =
+            typeof(UILibrarianEquipBookInfoPanel).FieldRefAccess<UnitDataModel>("unitData");
+        private static readonly AccessTools.FieldRef<UIBattleSettingLibrarianInfoPanel, UnitDataModel> PreparationUnit =
+            typeof(UIBattleSettingLibrarianInfoPanel).FieldRefAccess<UnitDataModel>("unitdata");
+
         private static UIPhase openedPhase;
         private static UIPopup openedPopup;
         private static int closedFrame = -1;
@@ -67,27 +89,26 @@ namespace BEPPageAppend
                             return null;
                         return slot.BookDataModel;
                     case UICharacterBookSlot character:
-                        return IsDisplayedName(character, "BookName", character.BookModel) ? character.BookModel : null;
+                        return IsDisplayedName(CharacterName(character), character.BookModel) ? character.BookModel : null;
                     case UIPassiveSuccessionBookSlot source:
-                        return IsDisplayedName(source, "txt_bookname", source.CurrentBookModel) ? source.CurrentBookModel : null;
+                        return IsDisplayedName(SourceName(source), source.CurrentBookModel) ? source.CurrentBookModel : null;
                     case UIPassiveSuccessionEquipBookSlot donor:
-                        return Traverse.Create(donor).Field<bool>("isEmpty").Value ? null : donor.CurrentBookModel;
+                        return DonorEmpty(donor) ? null : donor.CurrentBookModel;
                     case UIPassiveSuccessionCenterEquipBookSlot center:
                         return center.CurrentBookModel;
                     case UIPassiveEquipBookSlot attributed:
-                        var row = Traverse.Create(attributed);
-                        return row.Field<CanvasGroup>("cg_DataRoot").Value.alpha > 0f ? row.Field<BookModel>("bookmodel").Value : null;
+                        return AttributedRoot(attributed).alpha > 0f ? AttributedBook(attributed) : null;
                     case UIPassiveSuccessionPreviewBookPanel attributionPreview:
                         return attributionPreview.CurrentBookModel;
                     case UIEquipPagePreviewPanel preview:
-                        return preview.isActive ? Traverse.Create(preview).Field<BookModel>("bookDataModel").Value : null;
+                        return preview.isActive ? PreviewBook(preview) : null;
                     case UIEquipPageModelPreviewPanel modelPreview:
-                        return modelPreview.isActive ? Traverse.Create(modelPreview).Field<BookModel>("bookDataModel").Value : null;
+                        return modelPreview.isActive ? ModelBook(modelPreview) : null;
                     case UILibrarianEquipBookInfoPanel equipped:
-                        return Traverse.Create(equipped).Field<UnitDataModel>("unitData").Value?.bookItem;
+                        return EquippedUnit(equipped)?.bookItem;
                     case UIBattleSettingLibrarianInfoPanel preparation:
-                        var book = Traverse.Create(preparation).Field<UnitDataModel>("unitdata").Value?.bookItem;
-                        return IsDisplayedName(preparation, "txt_BookName", book) ? book : null;
+                        var book = PreparationUnit(preparation)?.bookItem;
+                        return IsDisplayedName(PreparationName(preparation), book) ? book : null;
                     case UIGachaEquipSlot reward:
                         return reward._book;
                 }
@@ -95,11 +116,8 @@ namespace BEPPageAppend
             return null;
         }
 
-        private static bool IsDisplayedName(Component slot, string field, BookModel book)
-        {
-            return book?.ClassInfo != null &&
-                Traverse.Create(slot).Field<TextMeshProUGUI>(field).Value.text == book.GetName();
-        }
+        private static bool IsDisplayedName(TextMeshProUGUI label, BookModel book) =>
+            book?.ClassInfo != null && label.text == book.GetName();
 
         private static void Close()
         {
@@ -159,9 +177,9 @@ namespace BEPPageAppend
             private static IEnumerable<MethodBase> TargetMethods()
             {
                 foreach (var name in new[] { "OnRBEvent", "OnLBEvent", "OnRTEvent", "OnLTEvent", "OnLeftMenuEvent" })
-                    yield return AccessTools.Method(typeof(UIControlManager), name);
-                yield return AccessTools.Method(typeof(LOR_InputModule), "SendSubmitEventToSelectedObject");
-                yield return AccessTools.Method(typeof(LOR_InputModule), "SendMoveEventToSelectedObject");
+                    yield return typeof(UIControlManager).Method(name);
+                yield return typeof(LOR_InputModule).Method("SendSubmitEventToSelectedObject");
+                yield return typeof(LOR_InputModule).Method("SendMoveEventToSelectedObject");
             }
 
             [HarmonyPriority(Priority.Last)]

@@ -287,9 +287,7 @@ namespace BEPFTU.DevAnimationEditer
                 {
                     if (frameReady)
                     {
-                        var previous = front;
-                        front = back;
-                        back = previous;
+                        Mem.Swap(ref front, ref back);
                         frameReady = false;
                     }
                 }

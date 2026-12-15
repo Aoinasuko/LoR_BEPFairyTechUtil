@@ -69,8 +69,7 @@ namespace BEPFTU.Record
             message.text = T("読み込み中…", "Loading…");
             try
             {
-                player = new GameObject("Playback").AddComponent<VideoPlayer>();
-                player.transform.SetParent(transform, false);
+                player = gameObject.AddChildObject("Playback").AddComponent<VideoPlayer>();
                 player.playOnAwake = false;
                 player.source = VideoSource.Url;
                 player.url = path;
@@ -105,8 +104,7 @@ namespace BEPFTU.Record
         private void UnloadVideo()
         {
             if (!player) return;
-            var old = player;
-            player = null;
+            var old = Mem.Take(ref player);
             old.errorReceived -= PlaybackError;
             old.Stop();
             Destroy(old.gameObject);

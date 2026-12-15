@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 
 namespace BEPRaidBattle
@@ -94,16 +95,16 @@ namespace BEPRaidBattle
     internal static class EmotionPickerGrant
     {
         private static readonly AccessTools.FieldRef<StageLibraryFloorModel, List<EmotionCardXmlInfo>> pickedAbnormalities =
-            AccessTools.FieldRefAccess<StageLibraryFloorModel, List<EmotionCardXmlInfo>>("_selectedList");
+            typeof(StageLibraryFloorModel).FieldRefAccess<List<EmotionCardXmlInfo>>("_selectedList");
         private static readonly AccessTools.FieldRef<StageLibraryFloorModel, List<EmotionEgoXmlInfo>> pickedEgos =
-            AccessTools.FieldRefAccess<StageLibraryFloorModel, List<EmotionEgoXmlInfo>>("_selectedEgoList");
+            typeof(StageLibraryFloorModel).FieldRefAccess<List<EmotionEgoXmlInfo>>("_selectedEgoList");
 
         private static IEnumerable<MethodBase> TargetMethods()
         {
-            yield return AccessTools.Method(typeof(LevelUpUI), nameof(LevelUpUI.OnSelectPassive));
-            yield return AccessTools.Method(typeof(LevelUpUI), nameof(LevelUpUI.OnClickTargetUnit));
-            yield return AccessTools.Method(typeof(LevelUpUI), nameof(LevelUpUI.OnSelectEgo));
-            yield return AccessTools.Method(typeof(LevelUpUI), nameof(LevelUpUI.OnSelectEgoCard));
+            yield return typeof(LevelUpUI).Method(nameof(LevelUpUI.OnSelectPassive));
+            yield return typeof(LevelUpUI).Method(nameof(LevelUpUI.OnClickTargetUnit));
+            yield return typeof(LevelUpUI).Method(nameof(LevelUpUI.OnSelectEgo));
+            yield return typeof(LevelUpUI).Method(nameof(LevelUpUI.OnSelectEgoCard));
         }
 
         private static void PickAbnormality(StageLibraryFloorModel floor, EmotionCardXmlInfo card, BattleUnitModel target)
@@ -158,12 +159,12 @@ namespace BEPRaidBattle
         {
             var replacements = new Dictionary<MethodInfo, MethodInfo>
             {
-                { AccessTools.Method(typeof(StageLibraryFloorModel), nameof(StageLibraryFloorModel.OnPickPassiveCard)),
-                  AccessTools.Method(typeof(EmotionPickerGrant), nameof(PickAbnormality)) },
-                { AccessTools.Method(typeof(StageLibraryFloorModel), nameof(StageLibraryFloorModel.OnPickEgoCard)),
-                  AccessTools.Method(typeof(EmotionPickerGrant), nameof(PickEgo)) },
-                { AccessTools.Method(typeof(StageWaveModel), nameof(StageWaveModel.ApplyEmotionCard)),
-                  AccessTools.Method(typeof(EmotionPickerGrant), nameof(ApplyToWave)) }
+                { typeof(StageLibraryFloorModel).Method(nameof(StageLibraryFloorModel.OnPickPassiveCard)),
+                  typeof(EmotionPickerGrant).Method(nameof(PickAbnormality)) },
+                { typeof(StageLibraryFloorModel).Method(nameof(StageLibraryFloorModel.OnPickEgoCard)),
+                  typeof(EmotionPickerGrant).Method(nameof(PickEgo)) },
+                { typeof(StageWaveModel).Method(nameof(StageWaveModel.ApplyEmotionCard)),
+                  typeof(EmotionPickerGrant).Method(nameof(ApplyToWave)) }
             };
             foreach (var instruction in instructions)
             {

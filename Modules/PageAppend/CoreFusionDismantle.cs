@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using BEPFTU.Base;
 
@@ -21,7 +20,7 @@ namespace BEPPageAppend
                 !Unattributed(material.reservedData) || ExtendedAttribution.Recipient(material) != null ||
                 ExtendedAttribution.AssignedTo(material) || inventory.GetBookByInstanceId(material.instanceId) != material)
                 return false;
-            if (!((List<BookModel>)BookList.GetValue(inventory)).Remove(material)) return false;
+            if (!BookList(inventory).Remove(material)) return false;
             recipe.HeldMaterial = material;
             return true;
         }
@@ -78,7 +77,7 @@ namespace BEPPageAppend
                     // Broken fusions loaded with neutral stats, skin and card restrictions.
                     // Reinitialize the entire book while keeping its identity and decks.
                     if (PageProtection.IsBroken(book.ClassInfo)) SetXmlInfo(book, original);
-                    else Definition.SetValue(book, original);
+                    else Definition(book) = original;
                     if (!PageProtection.IsBroken(original))
                     {
                         book.SetHp(recipe.OriginalHp);
@@ -89,7 +88,7 @@ namespace BEPPageAppend
                 }
                 // The donor was hidden during load. Its deserialized passive rows
                 // still lack the reserved data read by isExistGivePassive().
-                ((List<BookModel>)BookList.GetValue(inventory)).Add(material);
+                BookList(inventory).Add(material);
                 if (recipe.MaterialState == FusionSource.Present) InitializePassiveReservations(material);
                 else undo.Discard(material);
                 Recipes.Remove(book.instanceId);

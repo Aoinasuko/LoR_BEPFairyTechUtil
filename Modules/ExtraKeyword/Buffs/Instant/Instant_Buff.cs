@@ -1,5 +1,5 @@
-using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 
@@ -19,18 +19,15 @@ namespace BEPKeywordSet
         public static void AddNextScene(BattleUnitModel owner, int amount)
         {
             if (owner?.bufListDetail == null || amount <= 0) return;
-            var queued = Find(owner.bufListDetail.GetReadyBufList());
+            // Hermes GetReadyBuf reads the later GetReadyReadyBufList queue.
+            var queued = owner.bufListDetail.GetReadyBufList()?.Find(b => b is Instant_Buff && !b.IsDestroyed());
             if (queued == null)
                 owner.bufListDetail.AddReadyBuf(new Instant_Buff { stack = amount });
             else
                 queued.stack += amount;
         }
 
-        private static Instant_Buff Find(List<BattleUnitBuf> buffs) =>
-            buffs?.Find(b => b is Instant_Buff && !b.IsDestroyed()) as Instant_Buff;
-
-        internal static Instant_Buff Active(BattleUnitModel owner) =>
-            Find(owner?.bufListDetail?.GetActivatedBufList());
+        internal static Instant_Buff Active(BattleUnitModel owner) => owner.GetBuf<Instant_Buff>();
 
         internal static Instant_Buff Source(SpeedDice die)
         {

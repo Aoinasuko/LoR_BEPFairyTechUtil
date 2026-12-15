@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -20,7 +21,7 @@ namespace BEPRaidBattle
         private static class RefreshLibrarians
         {
             private static readonly System.Reflection.MethodInfo RefreshFrame =
-                AccessTools.Method(typeof(UILibrarianCharacterListPanel), "UpdateFrameToSephirahInBattle");
+                typeof(UILibrarianCharacterListPanel).Method("UpdateFrameToSephirahInBattle");
 
             private static bool Prefix(UILibrarianCharacterListPanel __instance, UICharacterList ___CharacterList)
             {

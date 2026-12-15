@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Xml;
 using BEPFTU.Base;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 
@@ -36,11 +37,15 @@ namespace BEPPageAppend
     {
         internal const int CostLimit = 30;
         internal static readonly Dictionary<int, CoreFusionRecipe> Recipes = new Dictionary<int, CoreFusionRecipe>();
-        private static readonly FieldInfo Definition = AccessTools.Field(typeof(BookModel), "_classInfo");
+        private static readonly AccessTools.FieldRef<BookModel, BookXmlInfo> Definition =
+            typeof(BookModel).FieldRefAccess<BookXmlInfo>("_classInfo");
         internal static readonly Action<BookModel, BookXmlInfo> SetXmlInfo =
             AccessTools.MethodDelegate<Action<BookModel, BookXmlInfo>>(AccessTools.DeclaredMethod(typeof(BookModel), "SetXmlInfo"));
-        private static readonly FieldInfo BookList = AccessTools.Field(typeof(BookInventoryModel), "_bookList");
-        private static readonly MethodInfo Clone = AccessTools.Method(typeof(object), "MemberwiseClone");
+        private static readonly AccessTools.FieldRef<BookInventoryModel, List<BookModel>> BookList =
+            typeof(BookInventoryModel).FieldRefAccess<List<BookModel>>("_bookList");
+        private static readonly AccessTools.FieldRef<BookInventoryModel, BookCountCache> CountCache =
+            typeof(BookInventoryModel).FieldRefAccess<BookCountCache>("_countCache");
+        private static readonly MethodInfo Clone = typeof(object).Method("MemberwiseClone");
         private static readonly ConditionalWeakTable<BookXmlInfo, BookXmlInfo> OriginalDefinitions =
             new ConditionalWeakTable<BookXmlInfo, BookXmlInfo>();
         private static readonly ConditionalWeakTable<BookXmlInfo, CoreFusionRecipe> AppliedRecipes =
@@ -199,7 +204,7 @@ namespace BEPPageAppend
             xml.SuccessionPossibleNumber = (int)Math.Max(originalSlots, Math.Min(int.MaxValue, (long)effect.PassiveList.Count + free));
             OriginalDefinitions.Add(xml, original);
             AppliedRecipes.Add(xml, recipe);
-            Definition.SetValue(book, xml);
+            Definition(book) = xml;
             book.SetHp(recipe.Hp);
             if (recipe.Forbidden) book.SetBp(recipe.Break);
             if (recipe.Resistance >= 0) SetResistance(book, recipe.Resistance, recipe.ResistValue);
@@ -393,7 +398,7 @@ namespace BEPPageAppend
                 this.resistance = resistance;
                 if (resistance >= 0) oldResistance = Resistance(basis, resistance);
                 passives = new List<PassiveModel>(basis.GetPassiveModelList());
-                books = (List<BookModel>)BookList.GetValue(library);
+                books = BookList(library);
                 position = books.IndexOf(material);
                 basisPosition = books.IndexOf(basis);
                 if (takesCard) stock = new CreatedPageInventory.Snapshot(CreatedPageInventory.Stock(Singleton<InventoryModel>.Instance));
@@ -415,7 +420,7 @@ namespace BEPPageAppend
             internal void Restore(BookModel basis, BookModel material)
             {
                 if (PageProtection.IsBroken(original)) SetXmlInfo(basis, original);
-                else Definition.SetValue(basis, original);
+                else Definition(basis) = original;
                 basis.SetHp(oldHp);
                 basis.SetBp(oldBreak);
                 if (resistance >= 0) SetResistance(basis, resistance, oldResistance);
@@ -424,8 +429,7 @@ namespace BEPPageAppend
                 rows.AddRange(passives);
                 if (discarded.Count > 0)
                 {
-                    var counts = (BookCountCache)AccessTools.Field(typeof(BookInventoryModel), "_countCache")
-                        .GetValue(Singleton<BookInventoryModel>.Instance);
+                    var counts = CountCache(Singleton<BookInventoryModel>.Instance);
                     foreach (var book in discarded) counts.AddBookCount(book.BookId);
                     if (!books.Contains(basis)) books.Insert(basisPosition, basis);
                 }

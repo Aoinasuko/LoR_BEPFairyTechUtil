@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -15,11 +16,11 @@ namespace BEPPageAppend
         internal static AttributionDraft Draft { get; private set; }
         private static bool openingChoice;
         private static readonly AccessTools.FieldRef<UIPassiveSuccessionPopup, UIPassiveSuccessionList> PassiveList =
-            AccessTools.FieldRefAccess<UIPassiveSuccessionPopup, UIPassiveSuccessionList>("equipPassiveList");
+            typeof(UIPassiveSuccessionPopup).FieldRefAccess<UIPassiveSuccessionList>("equipPassiveList");
         private static readonly AccessTools.FieldRef<UIPassiveSuccessionPopup, TextMeshProUGUI> CostLabel =
-            AccessTools.FieldRefAccess<UIPassiveSuccessionPopup, TextMeshProUGUI>("txt_costContent");
+            typeof(UIPassiveSuccessionPopup).FieldRefAccess<TextMeshProUGUI>("txt_costContent");
         private static readonly AccessTools.FieldRef<UIPassiveSuccessionPopup, TextMeshProUGUI> CostTitle =
-            AccessTools.FieldRefAccess<UIPassiveSuccessionPopup, TextMeshProUGUI>("txt_costTitle");
+            typeof(UIPassiveSuccessionPopup).FieldRefAccess<TextMeshProUGUI>("txt_costTitle");
         private static string previousCostTitle;
         private static string previousCostKey;
 

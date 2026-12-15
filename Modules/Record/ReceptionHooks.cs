@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using UI;
 using GameUI = UI.UIController;
@@ -58,9 +59,9 @@ namespace BEPFTU.Record
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(GameUI), nameof(GameUI.OnClickGameEnd));
-                yield return AccessTools.Method(typeof(GameSceneManager), nameof(GameSceneManager.ActivateTitleScene));
-                yield return AccessTools.Method(typeof(StageController), "InitCommon");
+                yield return typeof(GameUI).Method(nameof(GameUI.OnClickGameEnd));
+                yield return typeof(GameSceneManager).Method(nameof(GameSceneManager.ActivateTitleScene));
+                yield return typeof(StageController).Method("InitCommon");
             }
 
             private static void Prefix() => Leave();

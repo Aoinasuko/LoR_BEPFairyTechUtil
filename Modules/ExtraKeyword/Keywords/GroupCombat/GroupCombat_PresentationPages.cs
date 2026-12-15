@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using DeviceOfHermes;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,7 +16,7 @@ namespace BEPKeywordSet
         }
 
         private static readonly AccessTools.FieldRef<BattleUnitInformationUI, BattleDiceCardUI> Preview =
-            AccessTools.FieldRefAccess<BattleUnitInformationUI, BattleDiceCardUI>("previewCardUI");
+            typeof(BattleUnitInformationUI).FieldRefAccess<BattleDiceCardUI>("previewCardUI");
         private readonly List<Slot> slots = new List<Slot>();
         private ScrollRect scroll;
         private RectTransform content;
@@ -84,7 +86,7 @@ namespace BEPKeywordSet
             var page = Instantiate(source, content);
             page.isProfileCard = true;
             var canvasGroup = page.GetComponent<CanvasGroup>() ?? page.gameObject.AddComponent<CanvasGroup>();
-            canvasGroup.blocksRaycasts = canvasGroup.interactable = false;
+            canvasGroup.Disable();
             float side = ((RectTransform)page.transform).rect.height * 0.31f;
             var portrait = new GroupCombat_PresentationPortrait(page.transform, side);
             var corner = portrait.Root;

@@ -254,8 +254,7 @@ namespace BEPFTU.PageExplorationBattle
                 ApplyAction(Action, Amount, owner, owner);
                 return;
             }
-            var units = BattleObjectManager.instance;
-            var targets = Debuff(Action) ? units.GetAliveList_opponent(owner.faction) : units.GetAliveList(owner.faction);
+            var targets = Debuff(Action) ? BattleObjectManager.instance.GetAliveList_opponent(owner.faction) : owner.faction.GetAlives();
             foreach (var target in targets) ApplyAction(Action, Amount, owner, target);
         }
 

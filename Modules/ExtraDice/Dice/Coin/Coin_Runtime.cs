@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using UnityEngine;
@@ -25,7 +26,7 @@ namespace BEPKeywordSet
         private static readonly ConditionalWeakTable<BattleDiceBehavior, Coin_Event> Tosses =
             new ConditionalWeakTable<BattleDiceBehavior, Coin_Event>();
         private static readonly AccessTools.FieldRef<BattlePlayingCardDataInUnitModel, List<int>> ExcludedDice =
-            AccessTools.FieldRefAccess<BattlePlayingCardDataInUnitModel, List<int>>("_excludedIndies");
+            typeof(BattlePlayingCardDataInUnitModel).FieldRefAccess<List<int>>("_excludedIndies");
         [ThreadStatic] private static BattleDiceBehavior changingResult;
 
         internal static bool TryGetEvent(BattleDiceBehavior die, out Coin_Event result)
@@ -183,8 +184,8 @@ namespace BEPKeywordSet
             {
                 // The numeric roll uses the game's actual min/max and RNG. Capture its face
                 // before passive, emotion and status callbacks can change the raw result.
-                var roll = AccessTools.Method(typeof(DiceStatCalculator), nameof(DiceStatCalculator.MakeDiceResult));
-                var remember = AccessTools.Method(typeof(Patch_Roll), nameof(RememberNumericRoll));
+                var roll = typeof(DiceStatCalculator).Method(nameof(DiceStatCalculator.MakeDiceResult));
+                var remember = typeof(Patch_Roll).Method(nameof(RememberNumericRoll));
                 foreach (var instruction in instructions)
                 {
                     yield return instruction;
@@ -224,8 +225,8 @@ namespace BEPKeywordSet
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(BattleDiceBehavior), nameof(BattleDiceBehavior.GetDiceVanillaMin));
-                yield return AccessTools.Method(typeof(BattleDiceBehavior), nameof(BattleDiceBehavior.GetDiceVanillaMax));
+                yield return typeof(BattleDiceBehavior).Method(nameof(BattleDiceBehavior.GetDiceVanillaMin));
+                yield return typeof(BattleDiceBehavior).Method(nameof(BattleDiceBehavior.GetDiceVanillaMax));
             }
 
             private static void Postfix(BattleDiceBehavior __instance, ref int __result)
@@ -241,8 +242,8 @@ namespace BEPKeywordSet
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(BattleUnitBuf_Jaeheon_Alive), nameof(BattleUnitBuf.ChangeDiceResult));
-                yield return AccessTools.Method(typeof(PassiveAbility_301011), nameof(PassiveAbilityBase.ChangeDiceResult));
+                yield return typeof(BattleUnitBuf_Jaeheon_Alive).Method(nameof(BattleUnitBuf.ChangeDiceResult));
+                yield return typeof(PassiveAbility_301011).Method(nameof(PassiveAbilityBase.ChangeDiceResult));
             }
 
             private static bool Prefix(BattleDiceBehavior behavior) => behavior != changingResult;
@@ -286,9 +287,9 @@ namespace BEPKeywordSet
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
             {
-                var max = AccessTools.Method(typeof(Mathf), nameof(Mathf.Max), new[] { typeof(int), typeof(int) });
-                var clamp = AccessTools.Method(typeof(Patch_Final), nameof(ClampFinal));
-                var add = AccessTools.Method(typeof(Patch_Final), nameof(AddPower));
+                var max = typeof(Mathf).Method(nameof(Mathf.Max), new[] { typeof(int), typeof(int) });
+                var clamp = typeof(Patch_Final).Method(nameof(ClampFinal));
+                var add = typeof(Patch_Final).Method(nameof(AddPower));
                 foreach (var instruction in instructions)
                 {
                     bool addition = instruction.opcode == OpCodes.Add;

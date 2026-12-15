@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using System.Xml;
+using DeviceOfHermes;
 using GameSave;
 using HarmonyLib;
 using LOR_DiceSystem;
@@ -25,7 +25,8 @@ namespace BEPPageAppend
         internal const int Limit = 100;
         private static readonly SortedDictionary<int, Recipe> Recipes = new SortedDictionary<int, Recipe>();
         private static readonly Dictionary<LorId, DiceCardXmlInfo> Registered = new Dictionary<LorId, DiceCardXmlInfo>();
-        private static readonly FieldInfo CardTable = AccessTools.Field(typeof(ItemXmlDataList), "_cardInfoTable");
+        private static readonly AccessTools.FieldRef<ItemXmlDataList, Dictionary<LorId, DiceCardXmlInfo>> NativeCardTable =
+            typeof(ItemXmlDataList).FieldRefAccess<Dictionary<LorId, DiceCardXmlInfo>>("_cardInfoTable");
         private static int lastId;
         internal static int ActiveSlot = 1;
 
@@ -506,9 +507,6 @@ namespace BEPPageAppend
             foreach (var recipe in removed) Recipes.Remove(recipe.Slot);
             return () => { foreach (var recipe in removed) Recipes.Add(recipe.Slot, recipe); };
         }
-
-        private static Dictionary<LorId, DiceCardXmlInfo> NativeCardTable(ItemXmlDataList catalog) =>
-            (Dictionary<LorId, DiceCardXmlInfo>)CardTable.GetValue(catalog);
 
         private static bool IsLookupOnlyPlaceholder(ItemXmlDataList catalog, LorId id, DiceCardXmlInfo page) =>
             page != null && page.isError && page.id == id &&

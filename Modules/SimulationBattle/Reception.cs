@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using GameSave;
+using DeviceOfHermes;
 using HarmonyLib;
 using UI;
 using UnityEngine;
@@ -36,8 +37,8 @@ namespace BEPFTU.SimulationBattle
         private static PlayHistoryModel originalHistory;
         private static PlayHistoryModel practiceHistory;
         private static StageClassInfo previousUIStage;
-        private static readonly FieldInfo HistoryField = AccessTools.Field(typeof(LibraryModel), "_playHistory");
-        private static readonly MethodInfo ShallowCopy = AccessTools.Method(typeof(object), "MemberwiseClone");
+        private static readonly FieldInfo HistoryField = typeof(LibraryModel).Field("_playHistory");
+        private static readonly MethodInfo ShallowCopy = typeof(object).Method("MemberwiseClone");
 
         internal static bool Active => session != null &&
             (opening || ReferenceEquals(Singleton<StageController>.Instance.GetStageModel()?.ClassInfo, session));
@@ -53,7 +54,7 @@ namespace BEPFTU.SimulationBattle
             private static IEnumerable<MethodBase> TargetMethods()
             {
                 foreach (var name in new[] { "GetBookByInstanceId", "GetAllBookByInstanceId", "GetBookByInstanceIdInAllBookEquiped" })
-                    yield return AccessTools.Method(typeof(BookInventoryModel), name);
+                    yield return typeof(BookInventoryModel).Method(name);
             }
 
             private static bool Prefix(int __0, ref BookModel __result)
@@ -391,12 +392,12 @@ namespace BEPFTU.SimulationBattle
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(StageController), "OnEnemyDropBookForAdded");
-                yield return AccessTools.Method(typeof(SaveManager), "SavePlayData");
-                yield return AccessTools.Method(typeof(PlatformManager), "UnlockAchievement");
+                yield return typeof(StageController).Method("OnEnemyDropBookForAdded");
+                yield return typeof(SaveManager).Method("SavePlayData");
+                yield return typeof(PlatformManager).Method("UnlockAchievement");
                 foreach (var name in new[] { "OnStageStart", "OnWaveStart", "OnWinWave", "OnEmotionLevelUp",
                     "OnSelectEmotionCard", "OnUseCard", "OnBreak", "OnGetGift" })
-                    yield return AccessTools.Method(typeof(LibraryQuestManager), name);
+                    yield return typeof(LibraryQuestManager).Method(name);
             }
             private static bool Prefix() => !Active;
         }

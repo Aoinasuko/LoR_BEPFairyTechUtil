@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Xml;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 
@@ -64,8 +65,8 @@ namespace BEPPageAppend
         {
             private static IEnumerable<MethodBase> TargetMethods() => new MethodBase[]
             {
-                AccessTools.Method(typeof(DiceCardItemModel), nameof(DiceCardItemModel.GetName)),
-                AccessTools.Method(typeof(BattleDiceCardModel), nameof(BattleDiceCardModel.GetName))
+                typeof(DiceCardItemModel).Method(nameof(DiceCardItemModel.GetName)),
+                typeof(BattleDiceCardModel).Method(nameof(BattleDiceCardModel.GetName))
             };
 
             [HarmonyPriority(Priority.Last)]

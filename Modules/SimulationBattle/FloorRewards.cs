@@ -47,8 +47,8 @@ namespace BEPFTU.SimulationBattle
         {
             if (!Reception.Active || wave == null) return;
             var team = wave.team;
-            var units = BattleObjectManager.instance.GetAliveList(Faction.Enemy).FindAll(x => !x.IsExtinction());
-            var opposingUnits = BattleObjectManager.instance.GetAliveList(Faction.Player);
+            var units = Faction.Enemy.GetAlives().FindAll(x => !x.IsExtinction());
+            var opposingUnits = Faction.Player.GetAlives();
             if (units.Count == 0 || opposingUnits.Count == 0) return;
             var floor = Reception.Stage;
             var state = ByWave.GetValue(wave, _ => new FloorRewards());
@@ -213,7 +213,7 @@ namespace BEPFTU.SimulationBattle
                 ____self.personalEgoDetail.AddEgoCoolTime(count);
                 var state = Current;
                 if (state == null || state.ego.Count == 0) return;
-                int living = Math.Max(1, BattleObjectManager.instance.GetAliveList(Faction.Enemy).Count);
+                int living = Math.Max(1, Faction.Enemy.GetAlives().Count);
                 foreach (var item in state.ego)
                     if (item.Value == EgoStatus.Recharging) item.Key.AddCoolTime(count / (float)living);
             }

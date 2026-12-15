@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using UI;
 
@@ -8,8 +8,10 @@ namespace BEPPageAppend
 {
     internal sealed class CompositionRemoval
     {
-        private static readonly FieldInfo Floors = AccessTools.Field(typeof(LibraryModel), "_floorList");
-        private static readonly FieldInfo Units = AccessTools.Field(typeof(LibraryFloorModel), "_unitDataList");
+        private static readonly AccessTools.FieldRef<LibraryModel, List<LibraryFloorModel>> Floors =
+            typeof(LibraryModel).FieldRefAccess<List<LibraryFloorModel>>("_floorList");
+        private static readonly AccessTools.FieldRef<LibraryFloorModel, List<UnitDataModel>> Units =
+            typeof(LibraryFloorModel).FieldRefAccess<List<UnitDataModel>>("_unitDataList");
         private readonly List<Action> undo = new List<Action>();
 
         internal static CompositionRemoval Apply(LorId id)
@@ -37,8 +39,8 @@ namespace BEPPageAppend
             foreach (var pair in CoreFusionStore.Recipes.Values)
                 books.Add(pair.HeldMaterial);
             // Native save includes every unit, including librarians outside the currently open floors.
-            foreach (var floor in (List<LibraryFloorModel>)Floors.GetValue(LibraryModel.Instance))
-                foreach (var unit in (List<UnitDataModel>)Units.GetValue(floor))
+            foreach (var floor in Floors(LibraryModel.Instance))
+                foreach (var unit in Units(floor))
                 {
                     books.Add(unit.defaultBook);
                     books.Add(unit.bookItem);

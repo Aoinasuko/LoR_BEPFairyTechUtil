@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
+using DeviceOfHermes;
 using HarmonyLib;
 
 namespace BEPKeywordSet
@@ -13,8 +14,8 @@ namespace BEPKeywordSet
     {
         private static IEnumerable<MethodBase> TargetMethods()
         {
-            yield return AccessTools.Method(typeof(BattleUnitDiceActionUI), nameof(BattleUnitDiceActionUI.UpdateDiceAnimation));
-            yield return AccessTools.Method(typeof(BattleFocusActionUI_Info), "ResetDice");
+            yield return typeof(BattleUnitDiceActionUI).Method(nameof(BattleUnitDiceActionUI.UpdateDiceAnimation));
+            yield return typeof(BattleFocusActionUI_Info).Method("ResetDice");
         }
 
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, MethodBase __originalMethod)
@@ -23,14 +24,14 @@ namespace BEPKeywordSet
             var count = AccessTools.PropertyGetter(focus ? typeof(List<BattleDiceBehavior>) : typeof(List<BattleDiceBehaviourUI>), "Count");
             var pools = focus ? new[] { nameof(BattleFocusActionUI_Info.diceList) } :
                 new[] { "_remainDiceList", "_remainDiceAnimSlotList" };
-            var min = AccessTools.Method(typeof(Math), nameof(Math.Min), new[] { typeof(int), typeof(int) });
+            var min = typeof(Math).Method(nameof(Math.Min), new[] { typeof(int), typeof(int) });
             foreach (var instruction in instructions)
             {
                 yield return instruction;
                 if (!instruction.Calls(count)) continue;
                 foreach (var pool in pools)
                 {
-                    var field = AccessTools.Field(__originalMethod.DeclaringType, pool);
+                    var field = __originalMethod.DeclaringType.Field(pool);
                     yield return new CodeInstruction(OpCodes.Ldarg_0);
                     yield return new CodeInstruction(OpCodes.Ldfld, field);
                     yield return new CodeInstruction(OpCodes.Callvirt, AccessTools.PropertyGetter(field.FieldType, "Count"));

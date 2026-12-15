@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 
@@ -183,15 +184,15 @@ namespace BEPKeywordSet
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(BattlePlayingCardDataInUnitModel), nameof(BattlePlayingCardDataInUnitModel.ResetCardQueue));
-                yield return AccessTools.Method(typeof(BattlePlayingCardDataInUnitModel), nameof(BattlePlayingCardDataInUnitModel.ResetCardQueueWithoutStandby));
-                yield return AccessTools.Method(typeof(BattlePlayingCardDataInUnitModel), nameof(BattlePlayingCardDataInUnitModel.OnStandbyBehaviour));
+                yield return typeof(BattlePlayingCardDataInUnitModel).Method(nameof(BattlePlayingCardDataInUnitModel.ResetCardQueue));
+                yield return typeof(BattlePlayingCardDataInUnitModel).Method(nameof(BattlePlayingCardDataInUnitModel.ResetCardQueueWithoutStandby));
+                yield return typeof(BattlePlayingCardDataInUnitModel).Method(nameof(BattlePlayingCardDataInUnitModel.OnStandbyBehaviour));
             }
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, MethodBase original)
             {
-                var factory = AccessTools.Method(typeof(BattleDiceCardModel), nameof(BattleDiceCardModel.CreateDiceCardBehaviorList));
-                var bind = AccessTools.Method(typeof(Coin_PageOverrides), nameof(Bind));
+                var factory = typeof(BattleDiceCardModel).Method(nameof(BattleDiceCardModel.CreateDiceCardBehaviorList));
+                var bind = typeof(Coin_PageOverrides).Method(nameof(Bind));
                 bool standby = original.Name == nameof(BattlePlayingCardDataInUnitModel.OnStandbyBehaviour);
                 foreach (var instruction in instructions)
                 {

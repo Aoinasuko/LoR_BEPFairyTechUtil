@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -78,13 +79,13 @@ namespace BEPExMenu
 
             var loader = item.text.GetComponent<UITextDataLoader>();
             loader.key = string.Empty;
-            fontType = (FontType)AccessTools.Field(typeof(UITextDataLoader), "fontType").GetValue(loader);
+            fontType = (FontType)typeof(UITextDataLoader).Field("fontType").GetValue(loader);
             item.text.enableAutoSizing = true;
             item.text.enableWordWrapping = false;
             item.text.fontSizeMin = 16f;
             item.text.fontSizeMax = archive.text.fontSize;
 
-            var nativeIcon = (Image)AccessTools.Field(typeof(UIMenuItem), "icon").GetValue(item);
+            var nativeIcon = (Image)typeof(UIMenuItem).Field("icon").GetValue(item);
             if (!icon) icon = ModImage.Load(Entry.ModDirectory, "ArtWork/MenuMore.png", "Library menu");
             // The native icon animator can replace its underlying sprite on hover.
             nativeIcon.overrideSprite = icon;

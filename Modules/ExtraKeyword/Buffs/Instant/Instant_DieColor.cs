@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_BattleUnit_UI;
 using LOR_DiceSystem;
@@ -15,7 +16,7 @@ namespace BEPKeywordSet
         {
             "img_normalFrame", "img_tensNum", "img_unitsNum", "_txtSpeedRange", "_txtSpeedMax", "_rouletteImg",
             "img_breakedFrame", "img_lockedFrame"
-        }, name => AccessTools.Field(typeof(SpeedDiceUI), name));
+        }, name => typeof(SpeedDiceUI).Field(name));
         private Graphic[] graphics;
         private Color[] original;
         private bool tinted;
@@ -57,8 +58,8 @@ namespace BEPKeywordSet
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(SpeedDiceSetter), nameof(SpeedDiceSetter.SetSpeedDicesBeforeRoll));
-                yield return AccessTools.Method(typeof(SpeedDiceSetter), nameof(SpeedDiceSetter.SetSpeedDicesAfterRoll));
+                yield return typeof(SpeedDiceSetter).Method(nameof(SpeedDiceSetter.SetSpeedDicesBeforeRoll));
+                yield return typeof(SpeedDiceSetter).Method(nameof(SpeedDiceSetter.SetSpeedDicesAfterRoll));
             }
 
             private static void Postfix(List<SpeedDice> __0, List<SpeedDiceUI> ____speedDices, BattleUnitView ____view)

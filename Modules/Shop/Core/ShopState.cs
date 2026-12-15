@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using DeviceOfHermes;
 using GameSave;
 using HarmonyLib;
 using UnityEngine;
@@ -163,9 +164,10 @@ namespace BEPLibraryShop
             return state;
         }
 
-        private static readonly FieldInfo Floors = AccessTools.Field(typeof(LibraryModel), "_floorList");
-        private static readonly FieldInfo Units = AccessTools.Field(typeof(LibraryFloorModel), "_unitDataList");
-        private static List<UnitDataModel> AllUnits(LibraryFloorModel floor) => (List<UnitDataModel>)Units.GetValue(floor);
+        private static readonly AccessTools.FieldRef<LibraryModel, List<LibraryFloorModel>> Floors =
+            typeof(LibraryModel).FieldRefAccess<List<LibraryFloorModel>>("_floorList");
+        private static readonly AccessTools.FieldRef<LibraryFloorModel, List<UnitDataModel>> AllUnits =
+            typeof(LibraryFloorModel).FieldRefAccess<List<UnitDataModel>>("_unitDataList");
 
         private static IEnumerable<BookModel> AllBooks()
         {
@@ -173,7 +175,7 @@ namespace BEPLibraryShop
             foreach (var book in inventory.GetBookList_equip()) yield return book;
             foreach (var book in ReservedMaterials()) yield return book;
             yield return inventory.GetBlackSilenceBook();
-            foreach (var floor in (List<LibraryFloorModel>)Floors.GetValue(LibraryModel.Instance))
+            foreach (var floor in Floors(LibraryModel.Instance))
                 foreach (var unit in AllUnits(floor)) yield return unit.defaultBook;
         }
 
@@ -218,10 +220,8 @@ namespace BEPLibraryShop
         {
             if (!Readable) throw new InvalidOperationException("Shop save is unavailable.");
             bool? written = null;
-            var previousObserver = observeWrite;
-            var previousPending = pendingWrite;
-            pendingWrite = next;
-            observeWrite = success => written = success;
+            var previousPending = Mem.Replace(ref pendingWrite, next);
+            var previousObserver = Mem.Replace(ref observeWrite, success => written = success);
             try
             {
                 if (!Singleton<SaveManager>.Instance.SavePlayData(slot) || written == false)

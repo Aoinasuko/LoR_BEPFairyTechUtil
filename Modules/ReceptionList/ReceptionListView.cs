@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UI;
@@ -266,9 +267,9 @@ namespace BEPFTU.ReceptionList
             scroll.StopMovement();
             content.anchoredPosition = new Vector2(0, Mathf.Clamp(offset, 0, Mathf.Max(0, y - viewport.rect.height)));
             // Explicit neighbors keep a keyboard move inside this drawer, including off-screen rows.
-            for (int i = 0; i < buttons.Count; i++)
+            foreach (var (i, button) in buttons.Enumerate())
             {
-                buttons[i].navigation = Links(i > 0 ? buttons[i - 1] : grades[Mathf.Max(0, danger - 1)],
+                button.navigation = Links(i > 0 ? buttons[i - 1] : grades[Mathf.Max(0, danger - 1)],
                     i + 1 < buttons.Count ? buttons[i + 1] : null);
             }
             if (focus != null) focus.Select();

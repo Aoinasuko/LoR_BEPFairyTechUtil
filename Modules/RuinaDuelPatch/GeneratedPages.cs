@@ -5,6 +5,7 @@ using System.IO;
 using System.Reflection;
 using BEPFTU.Base;
 using GameSave;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 
@@ -38,8 +39,8 @@ namespace BEPFTU.RuinaDuelPatch
 
         internal static void Bind()
         {
-            intern = AccessTools.Method(Bridge.Type("RuinaDuel.Battle.Composition").GetNestedType(
-                "PackageIdTables", BindingFlags.NonPublic), "Intern") ?? throw new MissingMethodException("PackageIdTables.Intern");
+            var packages = Bridge.Type("RuinaDuel.Battle.Composition").GetNestedType("PackageIdTables", BindingFlags.NonPublic);
+            intern = packages.Method("Intern") ?? throw new MissingMethodException("PackageIdTables.Intern");
             decodeCard = Bridge.Method("RuinaDuel.Battle.MasterDefinitions", "DecodeCard");
             const string adapter = "BEPKeywordSet.PageInscription_Adapter";
             if (Bridge.Type(adapter) != null)
@@ -54,9 +55,9 @@ namespace BEPFTU.RuinaDuelPatch
             // Util's campaign lookup writes null on a miss, so the duel catalog
             // must resolve the alias after that lookup, never before it.
             var signature = new[] { typeof(LorId), typeof(bool) };
-            harmony.Patch(AccessTools.Method(typeof(ItemXmlDataList), "GetCardItem", signature),
+            harmony.Patch(typeof(ItemXmlDataList).Method("GetCardItem", signature),
                 prefix: new HarmonyMethod(typeof(GeneratedPages), nameof(CardLookup)) { priority = Priority.Last });
-            harmony.Patch(AccessTools.Method(typeof(BookXmlList), "GetData", signature),
+            harmony.Patch(typeof(BookXmlList).Method("GetData", signature),
                 prefix: new HarmonyMethod(typeof(GeneratedPages), nameof(BookLookup)) { priority = Priority.Last });
         }
 

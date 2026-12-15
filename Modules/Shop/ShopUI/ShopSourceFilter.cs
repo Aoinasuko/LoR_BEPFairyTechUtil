@@ -47,7 +47,7 @@ namespace BEPLibraryShop
             // The sale list and the symbol list each remember their own source.
             if (symbols != battleSymbols)
             {
-                (selected, otherSelection) = (otherSelection, selected);
+                Mem.Swap(ref selected, ref otherSelection);
                 symbols = battleSymbols;
             }
             if (names == null)
@@ -60,7 +60,7 @@ namespace BEPLibraryShop
                         names[info.uniqueId] = info.title.Trim();
                 }
                 foreach (var duplicate in names.GroupBy(entry => entry.Value, StringComparer.CurrentCultureIgnoreCase)
-                    .Where(group => group.Count() > 1).SelectMany(group => group).ToArray())
+                    .Where(group => group.Count() > 1).Flatten().ToArray())
                     names[duplicate.Key] = duplicate.Value + " (" + duplicate.Key + ")";
             }
             var ids = new HashSet<string>(stock.Select(item => item.Id.packageId), StringComparer.Ordinal);
@@ -138,13 +138,13 @@ namespace BEPLibraryShop
                 if (prev.interactable) buttons.Add(prev);
                 if (next.interactable) buttons.Add(next);
             }
-            for (int i = 0; i < buttons.Count; i++)
+            foreach (var (i, button) in buttons.Enumerate())
             {
                 var before = buttons[(i + buttons.Count - 1) % buttons.Count];
                 var after = buttons[(i + 1) % buttons.Count];
-                buttons[i].navigation = new Navigation { mode = Navigation.Mode.Explicit,
+                button.navigation = new Navigation { mode = Navigation.Mode.Explicit,
                     selectOnUp = before, selectOnDown = after, selectOnLeft = before, selectOnRight = after };
-                var relay = buttons[i].gameObject.AddComponent<ShopSourceMenuInput>();
+                var relay = button.gameObject.AddComponent<ShopSourceMenuInput>();
                 relay.Cancel = scroll.Cancel;
                 relay.Turn = scroll.Turn;
             }

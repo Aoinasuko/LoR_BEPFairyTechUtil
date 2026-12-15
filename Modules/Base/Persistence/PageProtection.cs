@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 
@@ -134,7 +135,7 @@ namespace BEPFTU.Base
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions) =>
                 instructions.MethodReplacer(AccessTools.PropertyGetter(typeof(BookModel), nameof(BookModel.IsWorkshop)),
-                    AccessTools.Method(typeof(NativeAppearance), nameof(UsesWorkshopSkin)));
+                    typeof(NativeAppearance).Method(nameof(UsesWorkshopSkin)));
         }
     }
 }

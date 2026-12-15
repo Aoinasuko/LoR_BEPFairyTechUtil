@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using UnityEngine;
 
@@ -92,7 +93,7 @@ namespace BEPKeywordSet
         [HarmonyPatch(typeof(BattleUnitTargetArrowManagerUI), nameof(BattleUnitTargetArrowManagerUI.ShowArrowsOf))]
         private static class Patch_ShowIncoming
         {
-            private static readonly MethodInfo Draw = AccessTools.Method(typeof(BattleUnitTargetArrowManagerUI), "DrawArrow");
+            private static readonly MethodInfo Draw = typeof(BattleUnitTargetArrowManagerUI).Method("DrawArrow");
 
             private static void Postfix(BattleUnitTargetArrowManagerUI __instance, BattleUnitModel unit, int diceIdx,
                 bool istargetarrow, List<BattleUnitTargetArrowUI> ___parryingArrowList)
@@ -117,11 +118,11 @@ namespace BEPKeywordSet
             private static IEnumerable<MethodBase> TargetMethods()
             {
                 var type = typeof(BattleUnitTargetArrowUI);
-                yield return AccessTools.Method(type, nameof(BattleUnitTargetArrowUI.InitSelect));
-                yield return AccessTools.Method(type, nameof(BattleUnitTargetArrowUI.InitTargetArrow));
-                yield return AccessTools.Method(type, nameof(BattleUnitTargetArrowUI.InitSwitch));
-                yield return AccessTools.Method(type, nameof(BattleUnitTargetArrowUI.InitParryingSelect));
-                yield return AccessTools.Method(type, nameof(BattleUnitTargetArrowUI.InitParryingSwitch));
+                yield return type.Method(nameof(BattleUnitTargetArrowUI.InitSelect));
+                yield return type.Method(nameof(BattleUnitTargetArrowUI.InitTargetArrow));
+                yield return type.Method(nameof(BattleUnitTargetArrowUI.InitSwitch));
+                yield return type.Method(nameof(BattleUnitTargetArrowUI.InitParryingSelect));
+                yield return type.Method(nameof(BattleUnitTargetArrowUI.InitParryingSwitch));
             }
 
             private static void Postfix(BattleUnitTargetArrowUI __instance, Transform from, Transform to, MethodBase __originalMethod)

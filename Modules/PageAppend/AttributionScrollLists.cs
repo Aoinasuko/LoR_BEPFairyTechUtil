@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using UI;
 using UnityEngine;
@@ -23,9 +24,9 @@ namespace BEPPageAppend
         {
             private static readonly Action<UIPassiveSuccessionList> Navigate =
                 AccessTools.MethodDelegate<Action<UIPassiveSuccessionList>>(
-                    AccessTools.Method(typeof(UIPassiveSuccessionList), "SetSlotsNavigation"));
+                    typeof(UIPassiveSuccessionList).Method("SetSlotsNavigation"));
             private static readonly AccessTools.FieldRef<UIPassiveSuccessionPopup, UIPassiveSuccessionSlot> AnimationSlot =
-                AccessTools.FieldRefAccess<UIPassiveSuccessionPopup, UIPassiveSuccessionSlot>("equipAnimSlot");
+                typeof(UIPassiveSuccessionPopup).FieldRefAccess<UIPassiveSuccessionSlot>("equipAnimSlot");
 
             [HarmonyPriority(Priority.Last)]
             private static void Prefix(UIPassiveSuccessionList __instance, List<PassiveModel> passives,
@@ -85,8 +86,8 @@ namespace BEPPageAppend
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(UIPassiveSuccessionList), nameof(UIPassiveSuccessionList.SetAnimationReveal));
-                yield return AccessTools.Method(typeof(UIPassiveSuccessionList), nameof(UIPassiveSuccessionList.SetEquipAnimationReveal));
+                yield return typeof(UIPassiveSuccessionList).Method(nameof(UIPassiveSuccessionList.SetAnimationReveal));
+                yield return typeof(UIPassiveSuccessionList).Method(nameof(UIPassiveSuccessionList.SetEquipAnimationReveal));
             }
 
             [HarmonyPriority(Priority.Last)]

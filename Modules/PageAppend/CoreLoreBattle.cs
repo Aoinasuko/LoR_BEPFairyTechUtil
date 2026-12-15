@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 
@@ -18,9 +19,12 @@ namespace BEPPageAppend
 
         private static readonly ConditionalWeakTable<BattleDiceCardModel, Binding> Bindings =
             new ConditionalWeakTable<BattleDiceCardModel, Binding>();
-        private static readonly FieldInfo Xml = AccessTools.Field(typeof(BattleDiceCardModel), "_xmlData");
-        private static readonly FieldInfo Original = AccessTools.Field(typeof(BattleDiceCardModel), "_originalXmlData");
-        private static readonly FieldInfo Script = AccessTools.Field(typeof(BattleDiceCardModel), "_script");
+        private static readonly AccessTools.FieldRef<BattleDiceCardModel, DiceCardXmlInfo> Xml =
+            typeof(BattleDiceCardModel).FieldRefAccess<DiceCardXmlInfo>("_xmlData");
+        private static readonly AccessTools.FieldRef<BattleDiceCardModel, DiceCardXmlInfo> Original =
+            typeof(BattleDiceCardModel).FieldRefAccess<DiceCardXmlInfo>("_originalXmlData");
+        private static readonly AccessTools.FieldRef<BattleDiceCardModel, DiceCardSelfAbilityBase> Script =
+            typeof(BattleDiceCardModel).FieldRefAccess<DiceCardSelfAbilityBase>("_script");
 
         internal static void Bind(BattleDiceCardModel card, BattleUnitModel user)
         {
@@ -29,10 +33,10 @@ namespace BEPPageAppend
             if (Bindings.TryGetValue(card, out var previous))
             {
                 if (previous.Actor == user && previous.Source == lore && Effects.HasLore(card.XmlData)) return;
-                Xml.SetValue(card, Effects.WithoutLore(card.XmlData));
-                var saved = (DiceCardXmlInfo)Original.GetValue(card);
-                if (Effects.HasLore(saved)) Original.SetValue(card, Effects.WithoutLore(saved));
-                Script.SetValue(card, previous.PreviousScript);
+                Xml(card) = Effects.WithoutLore(card.XmlData);
+                var saved = Original(card);
+                if (Effects.HasLore(saved)) Original(card) = Effects.WithoutLore(saved);
+                Script(card) = previous.PreviousScript;
                 card.owner = previous.PreviousOwner;
                 Bindings.Remove(card);
             }
@@ -40,13 +44,13 @@ namespace BEPPageAppend
             var binding = new Binding
             {
                 Actor = user, PreviousOwner = card.owner, Source = lore,
-                PreviousScript = (DiceCardSelfAbilityBase)Script.GetValue(card)
+                PreviousScript = Script(card)
             };
-            Xml.SetValue(card, Effects.WithLore(card.XmlData, lore));
+            Xml(card) = Effects.WithLore(card.XmlData, lore);
             card.owner = user;
             // The native hand uses its cached script for cost, targeting and hand callbacks.
             // The play slot makes a fresh script from the same XML when the page is assigned.
-            Script.SetValue(card, card.CreateDiceCardSelfAbilityScript());
+            Script(card) = card.CreateDiceCardSelfAbilityScript();
             Bindings.Add(card, binding);
         }
 
@@ -84,7 +88,7 @@ namespace BEPPageAppend
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, MethodBase original)
             {
                 var factory = AccessTools.DeclaredMethod(typeof(BattleDiceCardModel), nameof(BattleDiceCardModel.CreatePlayingCard));
-                var owner = AccessTools.Field(original.DeclaringType, "_self");
+                var owner = original.DeclaringType.Field("_self");
                 var create = AccessTools.DeclaredMethod(typeof(OwnedFactories), nameof(Create));
                 var code = new List<CodeInstruction>();
                 foreach (var instruction in instructions)

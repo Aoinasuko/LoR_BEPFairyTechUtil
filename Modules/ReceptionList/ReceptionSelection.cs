@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using UI;
 using UnityEngine;
@@ -13,7 +14,7 @@ namespace BEPFTU.ReceptionList
 {
     internal static class ReceptionSelection
     {
-        private static readonly FieldInfo LeftBackground = AccessTools.Field(typeof(UI.UIController), "anim_LeftBg");
+        private static readonly FieldInfo LeftBackground = typeof(UI.UIController).Field("anim_LeftBg");
 
         // Inventory lookup and the game's (potentially modded) recipe resolvers run on Unity's thread.
         // Do not change any slots while searching: closing the list can cancel this coroutine at a yield.

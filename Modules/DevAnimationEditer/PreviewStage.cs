@@ -84,12 +84,7 @@ namespace BEPFTU.DevAnimationEditer
             }
         }
 
-        private GameObject Child(string name)
-        {
-            var child = new GameObject(name) { layer = LayerMask.NameToLayer(LayerName) };
-            child.transform.SetParent(world.transform, false);
-            return child;
-        }
+        private GameObject Child(string name) => world.AddChildObject(name, LayerName);
 
         // Roll once per trigger, never per frame or when scrubbing.
         internal void Reroll()
@@ -301,8 +296,7 @@ namespace BEPFTU.DevAnimationEditer
             internal Actor(GameObject parent, UnitDataModel unit, Role role, KeterStage stage)
             {
                 root = parent.transform;
-                pivot = new GameObject("Pose") { layer = parent.layer }.transform;
-                pivot.SetParent(root, false);
+                pivot = parent.AddChildObject("Pose", LayerName).transform;
                 pivot.gameObject.AddComponent<SortingGroup>().sortingOrder = (int)role;
                 stage.AddShadow(root);
                 try

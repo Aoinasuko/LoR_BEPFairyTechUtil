@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BEPKeywordSet;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 
@@ -142,7 +143,7 @@ namespace BEPFTU.PageExplorationBattle
 
         public override void OnRoundEnd()
         {
-            if (id.id == 39 && owner.allyCardDetail.GetHand().Count <= 2) owner.allyCardDetail.DrawCards(1);
+            if (id.id == 39 && owner.allyCardDetail.Hand().Count <= 2) owner.allyCardDetail.DrawCards(1);
             if (id.id == 41 && Round % 2 == 1) Keyword_Utilities.AddInstantNextScene(owner, 2);
         }
 

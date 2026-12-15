@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 
@@ -20,7 +21,7 @@ namespace BEPKeywordSet
     internal static class DieChange
     {
         private static readonly AccessTools.FieldRef<BattleDiceCardModel, DiceCardXmlInfo> Original =
-            AccessTools.FieldRefAccess<BattleDiceCardModel, DiceCardXmlInfo>("_originalXmlData");
+            typeof(BattleDiceCardModel).FieldRefAccess<DiceCardXmlInfo>("_originalXmlData");
         private static readonly ConditionalWeakTable<BattleDiceBehavior, DiceBehaviour> NextRoll =
             new ConditionalWeakTable<BattleDiceBehavior, DiceBehaviour>();
 

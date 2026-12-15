@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection.Emit;
+using DeviceOfHermes;
 using HarmonyLib;
 
 namespace BEPKeywordSet
 {
     public static class Recollection_Runtime
     {
-        public static Recollection_Buff Get(BattleUnitModel unit) =>
-            unit?.bufListDetail?.GetActivatedBufList().Find(buf => buf is Recollection_Buff && !buf.IsDestroyed()) as Recollection_Buff;
+        public static Recollection_Buff Get(BattleUnitModel unit) => unit.GetBuf<Recollection_Buff>();
 
         public static void Wait(BattleUnitModel unit, BattleDiceCardModel page, int wait)
         {
@@ -75,13 +75,13 @@ namespace BEPKeywordSet
         private static class Patch_OnInstant
         {
             private static readonly AccessTools.FieldRef<BattleDiceCardModel, DiceCardSelfAbilityBase> Script =
-                AccessTools.FieldRefAccess<BattleDiceCardModel, DiceCardSelfAbilityBase>("_script");
+                typeof(BattleDiceCardModel).FieldRefAccess<DiceCardSelfAbilityBase>("_script");
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
             {
-                var check = AccessTools.Method(typeof(BattleDiceCardModel), nameof(BattleDiceCardModel.IsExhaustOnUse));
-                var owner = AccessTools.Field(typeof(BattlePlayingCardSlotDetail), "_self");
-                var resolve = AccessTools.Method(typeof(Patch_OnInstant), nameof(Resolve));
+                var check = typeof(BattleDiceCardModel).Method(nameof(BattleDiceCardModel.IsExhaustOnUse));
+                var owner = typeof(BattlePlayingCardSlotDetail).Field("_self");
+                var resolve = typeof(Patch_OnInstant).Method(nameof(Resolve));
                 foreach (var instruction in instructions)
                 {
                     if (instruction.Calls(check))

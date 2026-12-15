@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 
@@ -88,9 +89,9 @@ namespace InscribedReceptions
             // Preview, battle creation and alternate-deck passives all consult the guest's BookModel.
             return new MethodBase[]
             {
-                AccessTools.Method(typeof(BookModel), "GetCardListFromCurrentDeck"),
-                AccessTools.Method(typeof(BookModel), "GetCardListFromAllDeck"),
-                AccessTools.Method(typeof(BookModel), "GetCardListByIndex")
+                typeof(BookModel).Method("GetCardListFromCurrentDeck"),
+                typeof(BookModel).Method("GetCardListFromAllDeck"),
+                typeof(BookModel).Method("GetCardListByIndex")
             };
         }
 

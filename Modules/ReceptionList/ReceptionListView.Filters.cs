@@ -1,3 +1,4 @@
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -58,7 +59,7 @@ namespace BEPFTU.ReceptionList
             line.raycastTarget = false;
             var page = UI.UIController.Instance.GetUIPanel(UIPanelType.Page);
             var native = page.GetComponentInChildren<UISearchFilterPanel>(true);
-            var icon = native ? AccessTools.Field(typeof(UISearchFilterPanel), "searchImage")?.GetValue(native) as Image : null;
+            var icon = native ? typeof(UISearchFilterPanel).Field("searchImage")?.GetValue(native) as Image : null;
             if (icon) Art(rect, icon.sprite, 6, 7, 28, 28, Gold, true);
             float left = icon ? 39 : 9;
             var area = Box(rect, "Text Area", left, 1, width - left - 8, 38);

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection.Emit;
+using DeviceOfHermes;
 using HarmonyLib;
 
 namespace BEPLibraryShop
@@ -13,8 +14,8 @@ namespace BEPLibraryShop
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
             var code = instructions.ToList();
-            var resultCount = AccessTools.Field(typeof(FinalRewardCardInfo), nameof(FinalRewardCardInfo.num));
-            var constructor = AccessTools.Constructor(typeof(FinalRewardCardInfo));
+            var resultCount = typeof(FinalRewardCardInfo).Field(nameof(FinalRewardCardInfo.num));
+            var constructor = typeof(FinalRewardCardInfo).Ctor();
             int writeCount = code.FindIndex(i => i.StoresField(resultCount));
             int createResult = writeCount > 0
                 ? code.FindLastIndex(writeCount, i => i.opcode == OpCodes.Newobj && Equals(i.operand, constructor))

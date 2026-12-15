@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using BEPFTU.Base;
+using DeviceOfHermes;
 using HarmonyLib;
 
 namespace BEPFTU.CustomBattleSymbol
@@ -12,9 +13,9 @@ namespace BEPFTU.CustomBattleSymbol
         // Ruina saves every slot, including locked librarians on unopened floors.
         // Keep the purchase separate from individual rewards and temporary copies.
         private static readonly AccessTools.FieldRef<LibraryModel, List<LibraryFloorModel>> Floors =
-            AccessTools.FieldRefAccess<LibraryModel, List<LibraryFloorModel>>("_floorList");
+            typeof(LibraryModel).FieldRefAccess<List<LibraryFloorModel>>("_floorList");
         private static readonly AccessTools.FieldRef<LibraryFloorModel, List<UnitDataModel>> Units =
-            AccessTools.FieldRefAccess<LibraryFloorModel, List<UnitDataModel>>("_unitDataList");
+            typeof(LibraryFloorModel).FieldRefAccess<List<UnitDataModel>>("_unitDataList");
         private static readonly ConditionalWeakTable<LibraryModel, HashSet<LorId>> Purchases =
             new ConditionalWeakTable<LibraryModel, HashSet<LorId>>();
         private static IEnumerable<UnitDataModel> Roster => Floors(LibraryModel.Instance).SelectMany(floor => Units(floor));

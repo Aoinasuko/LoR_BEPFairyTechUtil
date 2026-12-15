@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DeviceOfHermes;
 using LOR_DiceSystem;
 
 namespace BEPFTU.SimulationBattle
@@ -138,7 +139,7 @@ namespace BEPFTU.SimulationBattle
             var keys = page.Keywords;
             if (keys != null)
             {
-                if (keys.Contains("DrawCard_Keyword")) points += owner.allyCardDetail.GetHand().Count < 5 ? 3.2 : 0.8;
+                if (keys.Contains("DrawCard_Keyword")) points += owner.allyCardDetail.Hand().Count < 5 ? 3.2 : 0.8;
                 if (keys.Contains("Energy_Keyword")) points += owner.PlayPoint < owner.cardSlotDetail.GetMaxPlayPoint() ? 3.5 : 1.2;
                 if (keys.Contains("Strength_Keyword") || keys.Contains("Endurance_Keyword"))
                     points += friendly ? target.speedDiceResult.Count * 2.5 : 2;

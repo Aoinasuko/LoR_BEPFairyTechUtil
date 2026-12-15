@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using UnityEngine;
@@ -69,13 +70,13 @@ namespace BEPKeywordSet
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(BattleDiceCardUI), nameof(BattleDiceCardUI.SetCard));
-                yield return AccessTools.Method(typeof(BattleDiceCardUI), nameof(BattleDiceCardUI.ShowDetail));
+                yield return typeof(BattleDiceCardUI).Method(nameof(BattleDiceCardUI.SetCard));
+                yield return typeof(BattleDiceCardUI).Method(nameof(BattleDiceCardUI.ShowDetail));
             }
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions) =>
-                Transpilers.MethodReplacer(instructions, AccessTools.Method(typeof(BattleDiceCardModel), nameof(BattleDiceCardModel.GetBehaviourList)),
-                    AccessTools.Method(typeof(Coin_ActionPreview), nameof(DisplayDice), new[] { typeof(BattleDiceCardModel) }));
+                Transpilers.MethodReplacer(instructions, typeof(BattleDiceCardModel).Method(nameof(BattleDiceCardModel.GetBehaviourList)),
+                    typeof(Coin_ActionPreview).Method(nameof(DisplayDice), new[] { typeof(BattleDiceCardModel) }));
         }
 
         [HarmonyPatch(typeof(BattleDiceCardUI), nameof(BattleDiceCardUI.SetCard))]
@@ -113,16 +114,16 @@ namespace BEPKeywordSet
         }
 
         private static readonly AccessTools.FieldRef<BattleFocusActionUI_Info, BattlePlayingCardDataInUnitModel> FocusAction =
-            AccessTools.FieldRefAccess<BattleFocusActionUI_Info, BattlePlayingCardDataInUnitModel>("_playingCard");
+            typeof(BattleFocusActionUI_Info).FieldRefAccess<BattlePlayingCardDataInUnitModel>("_playingCard");
 
         [HarmonyPatch]
         private static class Patch_ActionScope
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(PreviewDataUI), nameof(PreviewDataUI.SetCardData));
-                yield return AccessTools.Method(typeof(BattleFocusActionUI_Info), "ResetCard");
-                yield return AccessTools.Method(typeof(BattleUnitInformationUI), nameof(BattleUnitInformationUI.OpenUnitInformationByDice));
+                yield return typeof(PreviewDataUI).Method(nameof(PreviewDataUI.SetCardData));
+                yield return typeof(BattleFocusActionUI_Info).Method("ResetCard");
+                yield return typeof(BattleUnitInformationUI).Method(nameof(BattleUnitInformationUI.OpenUnitInformationByDice));
             }
 
             private static void Prefix(object __instance, object[] __args, out BattlePlayingCardDataInUnitModel __state)

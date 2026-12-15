@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -21,7 +22,7 @@ namespace BEPLibraryShop
         private static ShopWindow current;
         internal static bool IsOpen => current != null;
         private static readonly AccessTools.FieldRef<UI.UIController, UIPopup[]> LibraryPopups =
-            AccessTools.FieldRefAccess<UI.UIController, UIPopup[]>("allpopup");
+            typeof(UI.UIController).FieldRefAccess<UIPopup[]>("allpopup");
 
         private UI.UIController controller;
         private GameObject previousSelection;
@@ -348,8 +349,7 @@ namespace BEPLibraryShop
             int token = session;
             ClearTip();
             string prompt = ShopText.Get("BulkSaleConfirm", quote.TotalCount, quote.TotalPP);
-            shopControls.interactable = false;
-            shopControls.blocksRaycasts = false;
+            shopControls.Disable();
             bool shown = confirmation.Show(prompt, yes => FinishBulkSale(quote, token, yes));
             if (!shown) FinishBulkSale(quote, token, false);
         }
@@ -361,8 +361,7 @@ namespace BEPLibraryShop
                 ShopEconomy.CancelBulkSale(quote);
                 if (!this || !isActiveAndEnabled || current != this || session != token) return;
             }
-            shopControls.interactable = true;
-            shopControls.blocksRaycasts = true;
+            shopControls.Enable();
             if (yes && selling)
             {
                 bool sold = ShopEconomy.TryConfirmBulkSale(quote, out var error);

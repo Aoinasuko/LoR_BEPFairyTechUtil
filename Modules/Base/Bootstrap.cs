@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using DeviceOfHermes;
 using DeviceOfHermes.Boot;
 using DeviceOfHermes.Resource;
 using Mod;
@@ -20,9 +21,8 @@ namespace BEPFTU.Base
             {
                 Features.Initialize(Path.Combine(ModPaths.ModRoot, "BEPFTU.Base", "Features.xml"), Path.Combine(ModPaths.SaveFolder("Base"), "Features.xml"));
                 var manager = Singleton<AssemblyManager>.Instance;
-                var register = typeof(AssemblyManager).GetMethod("LoadTypesFromAssembly", BindingFlags.Instance | BindingFlags.NonPublic);
-                var table = (Dictionary<string, List<Assembly>>)typeof(AssemblyManager)
-                    .GetField("_assemblyDict", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(manager);
+                var register = typeof(AssemblyManager).Method("LoadTypesFromAssembly", new[] { typeof(Assembly) });
+                var table = (Dictionary<string, List<Assembly>>)typeof(AssemblyManager).Field("_assemblyDict").GetValue(manager);
                 var list = new List<Assembly>();
                 table[ModPaths.PackageId] = list;
                 list.Add(typeof(Bootstrap).Assembly);
@@ -74,7 +74,7 @@ namespace BEPFTU.Base
             // SetActiveContents clears ModContentInfo.activated and then loads mods one by one.
             // When Hermes runs first, only its preloader has the complete current selection.
             var preloader = typeof(HermesInitializer).Assembly.GetType("DeviceOfHermes.Boot.HermesPreloader");
-            var field = preloader?.GetField("ActiveMods", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+            var field = preloader?.Field("ActiveMods");
             if (!(field?.GetValue(null) is IEnumerable<ModContentInfo> mods))
             {
                 Debug.LogWarning("[BEPFTU] Hermes mod selection unavailable. Skipping mod-dependent features.");

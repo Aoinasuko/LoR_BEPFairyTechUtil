@@ -4,9 +4,11 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using BEPFTU.Base;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using UI;
+using ClearStageInfo = StageClearInfoListModel.StageInfo;
 
 namespace BEPFTU.PageExplorationBattle
 {
@@ -14,11 +16,20 @@ namespace BEPFTU.PageExplorationBattle
     // Those methods reset shop, story and page composition data in other DLLs.
     internal sealed class LibrarySession
     {
-        private static readonly FieldInfo Library = AccessTools.Field(typeof(LibraryModel), "_instance");
-        private static readonly FieldInfo Floors = AccessTools.Field(typeof(LibraryModel), "_floorList");
-        private static readonly FieldInfo Units = AccessTools.Field(typeof(LibraryFloorModel), "_unitDataList");
-        private static readonly FieldInfo DefaultBook = AccessTools.Field(typeof(UnitDataModel), "_defaultBook");
-        private static readonly MethodInfo Clone = AccessTools.Method(typeof(object), "MemberwiseClone");
+        private static readonly FieldInfo Library = typeof(LibraryModel).Field("_instance");
+        private static readonly MethodInfo Clone = typeof(object).Method("MemberwiseClone");
+        private static readonly AccessTools.FieldRef<LibraryModel, List<LibraryFloorModel>> Floors =
+            typeof(LibraryModel).FieldRefAccess<List<LibraryFloorModel>>("_floorList");
+        private static readonly AccessTools.FieldRef<LibraryFloorModel, List<UnitDataModel>> Units =
+            typeof(LibraryFloorModel).FieldRefAccess<List<UnitDataModel>>("_unitDataList");
+        private static readonly AccessTools.FieldRef<UnitDataModel, BookModel> DefaultBook =
+            typeof(UnitDataModel).FieldRefAccess<BookModel>("_defaultBook");
+        private static readonly AccessTools.FieldRef<LibraryModel, List<string>> Stories =
+            typeof(LibraryModel).FieldRefAccess<List<string>>("_storySeeInfo");
+        private static readonly AccessTools.FieldRef<StageClearInfoListModel, Dictionary<LorId, ClearStageInfo>> Stages =
+            typeof(StageClearInfoListModel).FieldRefAccess<Dictionary<LorId, ClearStageInfo>>("_stageInfoList");
+        private static readonly AccessTools.FieldRef<StageClearInfoListModel, HashSet<LorId>> Unlocked =
+            typeof(StageClearInfoListModel).FieldRefAccess<HashSet<LorId>>("_stageUnlocked");
 
         private readonly LibraryModel original = LibraryModel.Instance;
         private readonly StageModel previousBattle = Singleton<StageController>.Instance.GetStageModel();
@@ -45,28 +56,25 @@ namespace BEPFTU.PageExplorationBattle
             PreviousUnit = ui.CurrentUnit;
             PreviousStage = ui.CurrentStageInfo;
             library = (LibraryModel)Clone.Invoke(original, null);
-            Floors.SetValue(library, new List<LibraryFloorModel>());
+            Floors(library) = new List<LibraryFloorModel>();
             var history = (PlayHistoryModel)Clone.Invoke(original.PlayHistory, null);
             history.Start_EndContents = history.Start_TheBlueReverberationPrimaryBattle = 0;
             foreach (var flag in typeof(PlayHistoryModel).GetFields())
                 if (flag.Name.StartsWith("tutorial_", StringComparison.Ordinal) && flag.FieldType == typeof(int)) flag.SetValue(history, 1);
             history.Tutorial_GetFirstCoreBook = 1;
-            Set("_playHistory", history);
-            Set("_customStorage", new CustomSaveStorageModel());
+            typeof(LibraryModel).Field("_playHistory").SetValue(library, history);
+            typeof(LibraryModel).Field("_customStorage").SetValue(library, new CustomSaveStorageModel());
             opened = new HashSet<SephirahType>(original.GetOpenedSephirahList());
-            Set("_openedSephirah", opened);
-            Set("_openedChapterPrologue", new HashSet<int>());
-            Set("_storySeeInfo", new List<string>((List<string>)AccessTools.Field(typeof(LibraryModel), "_storySeeInfo").GetValue(original)));
+            typeof(LibraryModel).Field("_openedSephirah").SetValue(library, opened);
+            typeof(LibraryModel).Field("_openedChapterPrologue").SetValue(library, new HashSet<int>());
+            Stories(library) = new List<string>(Stories(original));
             // Clear info is read by UI locks. Give it an independent copy, without
             // serializing LorIds through the global save manager's package table.
             var clear = new StageClearInfoListModel();
-            var stages = AccessTools.Field(typeof(StageClearInfoListModel), "_stageInfoList");
-            var unlocked = AccessTools.Field(typeof(StageClearInfoListModel), "_stageUnlocked");
-            var source = (Dictionary<LorId, StageClearInfoListModel.StageInfo>)stages.GetValue(original.ClearInfo);
-            stages.SetValue(clear, source.ToDictionary(x => x.Key, x => new StageClearInfoListModel.StageInfo {
-                stageId = x.Key, clearCount = x.Value.clearCount }));
-            unlocked.SetValue(clear, new HashSet<LorId>((HashSet<LorId>)unlocked.GetValue(original.ClearInfo)));
-            Set("_clearInfo", clear);
+            Stages(clear) = Stages(original.ClearInfo).ToDictionary(x => x.Key, x => new ClearStageInfo {
+                stageId = x.Key, clearCount = x.Value.clearCount });
+            Unlocked(clear) = new HashSet<LorId>(Unlocked(original.ClearInfo));
+            typeof(LibraryModel).Field("_clearInfo").SetValue(library, clear);
             Isolate<InventoryModel>();
             Isolate<BookInventoryModel>();
             Isolate<CustomCoreBookInventoryModel>();
@@ -75,11 +83,9 @@ namespace BEPFTU.PageExplorationBattle
             Isolate<LibraryQuestManager>();
         }
 
-        private void Set(string field, object value) => AccessTools.Field(typeof(LibraryModel), field).SetValue(library, value);
-
         private void Isolate<T>() where T : class, new()
         {
-            var field = AccessTools.Field(typeof(Singleton<T>), "_instance");
+            var field = typeof(Singleton<T>).Field("_instance");
             T main = Singleton<T>.Instance, separate = new T();
             switches.Add(active => field.SetValue(null, active ? separate : main));
         }
@@ -95,7 +101,7 @@ namespace BEPFTU.PageExplorationBattle
         {
             var controller = Singleton<StageController>.Instance;
             if (!IsGenerated(controller.GetStageModel()?.ClassInfo?.id)) return;
-            AccessTools.Field(typeof(StageController), "_stageModel").SetValue(controller, previousBattle);
+            typeof(StageController).Field("_stageModel").SetValue(controller, previousBattle);
             controller.SetCurrentSephirah(previousBattleFloor);
             controller.SetCurrentWave(previousWave);
         }
@@ -131,15 +137,15 @@ namespace BEPFTU.PageExplorationBattle
                     .SelectMany(x => Enumerable.Repeat(-x.id.id, 2)).Take(9).ToList();
             if (basics.Count != 9) throw new InvalidDataException("Basic librarian deck unavailable.");
 
-            foreach (var source in (List<LibraryFloorModel>)Floors.GetValue(original))
+            foreach (var source in Floors(original))
             {
                 var floor = new LibraryFloorModel();
                 floor.Init(source.Sephirah);
                 floor.SetLevel(source.Level);
                 floor.SetOpenedUnitCount(5);
-                ((List<LibraryFloorModel>)Floors.GetValue(library)).Add(floor);
+                Floors(library).Add(floor);
                 if (!opened.Contains(source.Sephirah)) continue;
-                var originals = (List<UnitDataModel>)Units.GetValue(source);
+                var originals = Units(source);
                 var units = floor.GetUnitDataList();
                 for (int i = 0; i < units.Count; i++)
                 {
@@ -168,7 +174,7 @@ namespace BEPFTU.PageExplorationBattle
                     home.SetBasicBookOwner(unit);
                     home.TryGainUniquePassive();
                     Fill(home, row.Default.Deck);
-                    DefaultBook.SetValue(unit, home);
+                    DefaultBook(unit) = home;
                     unit.EquipBook(row.Equipped == 0 ? null : owned[row.Equipped], isEnemySetting: true, force: true);
                     librarians.Add(info.id.id, unit);
                 }

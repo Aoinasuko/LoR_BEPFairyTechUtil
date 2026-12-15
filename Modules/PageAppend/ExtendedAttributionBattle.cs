@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using UnityEngine;
 
@@ -14,7 +14,8 @@ namespace BEPPageAppend
         private const int RequiredEmotion = 3;
         private static readonly ConditionalWeakTable<BattleUnitPassiveDetail, Loadout> Loadouts =
             new ConditionalWeakTable<BattleUnitPassiveDetail, Loadout>();
-        private static readonly FieldInfo PassiveList = AccessTools.Field(typeof(BattleUnitPassiveDetail), "_passiveList");
+        private static readonly AccessTools.FieldRef<BattleUnitPassiveDetail, List<PassiveAbilityBase>> PassiveList =
+            typeof(BattleUnitPassiveDetail).FieldRefAccess<List<PassiveAbilityBase>>("_passiveList");
 
         private sealed class Slot
         {
@@ -72,7 +73,7 @@ namespace BEPPageAppend
                     }
                     if (!slot.Ability.destroyed) abilities.Add(slot.Ability);
                 }
-                PassiveList.SetValue(unit.passiveDetail, abilities);
+                PassiveList(unit.passiveDetail) = abilities;
                 foreach (var ability in added)
                 {
                     try { ability.Init(unit); }
@@ -180,7 +181,7 @@ namespace BEPPageAppend
             {
                 // The level is assigned before max Light is calculated and refilled. Waiting
                 // for OnLevelUpEmotion would miss that refill for max-Light passives.
-                var level = AccessTools.Field(typeof(BattleUnitEmotionDetail), "_emotionLevel");
+                var level = typeof(BattleUnitEmotionDetail).Field("_emotionLevel");
                 var result = new List<CodeInstruction>();
                 foreach (var instruction in instructions)
                 {

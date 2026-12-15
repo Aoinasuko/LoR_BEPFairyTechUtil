@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -13,6 +14,8 @@ namespace BEPFTU.PageExplorationBattle
     // never hand out another copy of the rewards or repeat the PP transaction.
     internal sealed class PageResult : IDisposable
     {
+        private static readonly AccessTools.FieldRef<UIDropPageList, List<UIGachaSlot>> ResultSlots =
+            typeof(UIDropPageList).FieldRefAccess<List<UIGachaSlot>>("_gachaSlotList");
         private readonly List<BookDropResult> rewards = new List<BookDropResult>();
         private readonly string message;
         private Action restoreTitle;
@@ -73,7 +76,7 @@ namespace BEPFTU.PageExplorationBattle
             // Its normal grouping, stack counts, portraits and scroll behavior still apply.
             if (slots == null)
             {
-                slots = (List<UIGachaSlot>)AccessTools.Field(typeof(UIDropPageList), "_gachaSlotList").GetValue(list);
+                slots = ResultSlots(list);
                 originalCount = slots.Count;
                 var template = slots[0];
                 int required = rewards.Select(page => page.id).Distinct().Count();

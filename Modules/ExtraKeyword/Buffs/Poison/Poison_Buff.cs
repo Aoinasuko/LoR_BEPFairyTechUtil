@@ -1,4 +1,5 @@
 using System;
+using DeviceOfHermes;
 
 namespace BEPKeywordSet
 {
@@ -8,17 +9,13 @@ namespace BEPKeywordSet
         protected override string keywordIconId => keywordId;
         public override BufPositiveType positiveType => BufPositiveType.Negative;
 
-        internal static Poison_Buff Active(BattleUnitModel unit) =>
-            unit?.bufListDetail?.GetActivatedBufList()?.Find(b => b is Poison_Buff && !b.IsDestroyed()) as Poison_Buff;
-
         internal static void Add(BattleUnitModel unit, int amount)
         {
             var buffs = unit?.bufListDetail;
             if (buffs == null || amount <= 0) return;
 
-            var current = Active(unit);
             var incoming = new Poison_Buff { stack = amount };
-            if (current == null)
+            if (!unit.TryGetBuf<Poison_Buff>(out var current))
                 buffs.AddBuf(incoming);
             else if (buffs.CanAddBuf(incoming))
                 current.stack = (int)Math.Min(int.MaxValue, (long)current.stack + amount);

@@ -1,3 +1,4 @@
+using DeviceOfHermes;
 using HarmonyLib;
 using UI;
 using UnityEngine;
@@ -8,13 +9,13 @@ namespace BEPKeywordSet
     internal sealed class GroupCombat_PresentationPortrait
     {
         private static readonly AccessTools.FieldRef<BattleUnitInformationUI, RawImage> NativePortrait =
-            AccessTools.FieldRefAccess<BattleUnitInformationUI, RawImage>("rawImg_portrait");
+            typeof(BattleUnitInformationUI).FieldRefAccess<RawImage>("rawImg_portrait");
         private static readonly AccessTools.FieldRef<BattleUnitInformationUI, Image> NativeFrame =
-            AccessTools.FieldRefAccess<BattleUnitInformationUI, Image>("img_PortraitFrame");
+            typeof(BattleUnitInformationUI).FieldRefAccess<Image>("img_PortraitFrame");
         private static readonly AccessTools.FieldRef<BattleUnitInformationUI, Color> Ally =
-            AccessTools.FieldRefAccess<BattleUnitInformationUI, Color>("colorAlly");
+            typeof(BattleUnitInformationUI).FieldRefAccess<Color>("colorAlly");
         private static readonly AccessTools.FieldRef<BattleUnitInformationUI, Color> Enemy =
-            AccessTools.FieldRefAccess<BattleUnitInformationUI, Color>("colorEnemy");
+            typeof(BattleUnitInformationUI).FieldRefAccess<Color>("colorEnemy");
         private readonly RawImage portrait;
         private readonly Image frame, team;
         internal readonly RectTransform Root;

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 
 namespace BEPKeywordSet
@@ -25,11 +26,11 @@ namespace BEPKeywordSet
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(BattleDiceBehavior), nameof(BattleDiceBehavior.OnEventDiceAbility));
-                yield return AccessTools.Method(typeof(BattleDiceBehavior), nameof(BattleDiceBehavior.GiveDamage));
-                yield return AccessTools.Method(typeof(BattleDiceBehavior), nameof(BattleDiceBehavior.OnEndFarAreaBehaviourAtk));
-                yield return AccessTools.Method(typeof(BattleDiceBehavior), nameof(BattleDiceBehavior.DestroyDice));
-                yield return AccessTools.Method(typeof(BattleDiceBehavior), nameof(BattleDiceBehavior.UpdateDiceFinalValue));
+                yield return typeof(BattleDiceBehavior).Method(nameof(BattleDiceBehavior.OnEventDiceAbility));
+                yield return typeof(BattleDiceBehavior).Method(nameof(BattleDiceBehavior.GiveDamage));
+                yield return typeof(BattleDiceBehavior).Method(nameof(BattleDiceBehavior.OnEndFarAreaBehaviourAtk));
+                yield return typeof(BattleDiceBehavior).Method(nameof(BattleDiceBehavior.DestroyDice));
+                yield return typeof(BattleDiceBehavior).Method(nameof(BattleDiceBehavior.UpdateDiceFinalValue));
             }
 
             // A script can write the public list directly. Keep the native methods
@@ -47,8 +48,8 @@ namespace BEPKeywordSet
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(BattleDiceBehavior), nameof(BattleDiceBehavior.GetDiceMin));
-                yield return AccessTools.Method(typeof(BattleDiceBehavior), nameof(BattleDiceBehavior.GetDiceMax));
+                yield return typeof(BattleDiceBehavior).Method(nameof(BattleDiceBehavior.GetDiceMin));
+                yield return typeof(BattleDiceBehavior).Method(nameof(BattleDiceBehavior.GetDiceMax));
             }
 
             [HarmonyPriority(Priority.Last)]
@@ -63,9 +64,9 @@ namespace BEPKeywordSet
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(BattleUnitPassiveDetail), nameof(BattleUnitPassiveDetail.ChangeDiceResult));
-                yield return AccessTools.Method(typeof(BattleUnitEmotionDetail), nameof(BattleUnitEmotionDetail.ChangeDiceResult));
-                yield return AccessTools.Method(typeof(BattleUnitBufListDetail), nameof(BattleUnitBufListDetail.ChangeDiceResult));
+                yield return typeof(BattleUnitPassiveDetail).Method(nameof(BattleUnitPassiveDetail.ChangeDiceResult));
+                yield return typeof(BattleUnitEmotionDetail).Method(nameof(BattleUnitEmotionDetail.ChangeDiceResult));
+                yield return typeof(BattleUnitBufListDetail).Method(nameof(BattleUnitBufListDetail.ChangeDiceResult));
             }
 
             // RollDice passes its raw field by reference to these three groups in

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
+using DeviceOfHermes;
 using HarmonyLib;
 
 namespace BEPFTU.SimulationBattle
@@ -12,26 +13,26 @@ namespace BEPFTU.SimulationBattle
     [HarmonyPatch]
     internal static class FloorRewardPerspective
     {
-        private static readonly FieldInfo Emotion = AccessTools.Field(typeof(EmotionCardAbilityBase), "_emotionCard");
-        private static readonly FieldInfo BufOwner = AccessTools.Field(typeof(BattleUnitBuf), "_owner");
+        private static readonly AccessTools.FieldRef<EmotionCardAbilityBase, BattleEmotionCardModel> Emotion =
+            typeof(EmotionCardAbilityBase).FieldRefAccess<BattleEmotionCardModel>("_emotionCard");
 
         private static IEnumerable<MethodBase> TargetMethods()
         {
-            yield return AccessTools.Method(typeof(EmotionCardAbility_bossbird6), "GetAliveCreature");
-            yield return AccessTools.Method(typeof(EmotionCardAbility_bluestar2), "OnRoundEndTheLast");
-            yield return AccessTools.Method(typeof(EmotionCardAbility_snowwhite1), "OnRoundStart");
-            yield return AccessTools.Method(typeof(EmotionCardAbility_alriune3), "OnRoundStart");
-            yield return AccessTools.Method(typeof(EmotionCardAbility_servantofwrath2), "OnKill");
-            yield return AccessTools.Method(typeof(EmotionCardAbility_servantofwrath2), "GetAliveFriend");
-            yield return AccessTools.Method(typeof(EmotionCardAbility_servantofwrath3), "OnSelectEmotion");
-            yield return AccessTools.Method(typeof(EmotionCardAbility_servantofwrath3), "OnRoundStart");
-            yield return AccessTools.Method(typeof(EmotionCardAbility_freischutz1), "GetAliveTarget");
-            yield return AccessTools.Method(typeof(EmotionCardAbility_freischutz3), "OnRoundStart");
-            yield return AccessTools.Method(typeof(EmotionCardAbility_singingMachine2.BattleUnitBuf_Emotion_SingingMachine_Rhythm), "Ability");
-            yield return AccessTools.Method(typeof(DiceCardAbility_scarecrowEgoDice), "BeforeRollDice");
-            yield return AccessTools.Method(typeof(DiceCardAbility_homeEgo), "OnSucceedAttack");
-            yield return AccessTools.Method(typeof(DiceCardAbility_ozmaEgoDice), "OnSucceedAttack");
-            yield return AccessTools.Method(typeof(DiceCardSelfAbility_wizardEgoDice), "OnUseCard");
+            yield return typeof(EmotionCardAbility_bossbird6).Method("GetAliveCreature");
+            yield return typeof(EmotionCardAbility_bluestar2).Method("OnRoundEndTheLast");
+            yield return typeof(EmotionCardAbility_snowwhite1).Method("OnRoundStart");
+            yield return typeof(EmotionCardAbility_alriune3).Method("OnRoundStart");
+            yield return typeof(EmotionCardAbility_servantofwrath2).Method("OnKill");
+            yield return typeof(EmotionCardAbility_servantofwrath2).Method("GetAliveFriend");
+            yield return typeof(EmotionCardAbility_servantofwrath3).Method("OnSelectEmotion");
+            yield return typeof(EmotionCardAbility_servantofwrath3).Method("OnRoundStart");
+            yield return typeof(EmotionCardAbility_freischutz1).Method("GetAliveTarget");
+            yield return typeof(EmotionCardAbility_freischutz3).Method("OnRoundStart");
+            yield return typeof(EmotionCardAbility_singingMachine2.BattleUnitBuf_Emotion_SingingMachine_Rhythm).Method("Ability");
+            yield return typeof(DiceCardAbility_scarecrowEgoDice).Method("BeforeRollDice");
+            yield return typeof(DiceCardAbility_homeEgo).Method("OnSucceedAttack");
+            yield return typeof(DiceCardAbility_ozmaEgoDice).Method("OnSucceedAttack");
+            yield return typeof(DiceCardSelfAbility_wizardEgoDice).Method("OnUseCard");
         }
 
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
@@ -57,11 +58,12 @@ namespace BEPFTU.SimulationBattle
         {
             if (!Reception.Active) return side;
             BattleUnitModel owner = null;
-            if (effect is EmotionCardAbilityBase ability) owner = (Emotion.GetValue(ability) as BattleEmotionCardModel)?.Owner;
+            if (effect is EmotionCardAbilityBase ability) owner = Emotion(ability)?.Owner;
             else if (effect is DiceCardAbilityBase dice) owner = dice.card?.owner;
             else if (effect is DiceCardSelfAbilityBase page) owner = page.card?.owner;
-            else if (effect is BattleUnitBuf buf) owner = (BattleUnitModel)BufOwner.GetValue(buf);
-            return Reception.IsOpponent(owner) ? (side == Faction.Player ? Faction.Enemy : Faction.Player) : side;
+            // C# 7.3 calls the Hermes extension property's getter directly.
+            else if (effect is BattleUnitBuf buf) owner = System.Extension.get_Owner(buf);
+            return Reception.IsOpponent(owner) ? side.FaceTo() : side;
         }
     }
 }

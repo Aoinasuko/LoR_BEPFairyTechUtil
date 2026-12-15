@@ -34,9 +34,8 @@ namespace BEPFTU.SwapLibrarian
         // SavePlayData reports dispatch success even if the platform fails to write.
         internal static bool Write()
         {
-            var previous = observe;
             bool? written = null;
-            observe = success => written = success;
+            var previous = Mem.Replace(ref observe, success => written = success);
             try { return Singleton<SaveManager>.Instance.SavePlayData(slot) && written != false; }
             finally { observe = previous; }
         }

@@ -7,6 +7,7 @@ using System.Reflection;
 using System.Reflection.Emit;
 using System.Xml;
 using DeviceOfHermes.Resource;
+using DeviceOfHermes;
 using HarmonyLib;
 using Mod;
 using UI;
@@ -305,14 +306,14 @@ namespace BEPFTU.CustomReceptionLine
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(UI.UIController), nameof(UI.UIController.PrepareBattle));
-                yield return AccessTools.Method(typeof(UI.UIController), nameof(UI.UIController.OnClickGameEnd));
+                yield return typeof(UI.UIController).Method(nameof(UI.UIController.PrepareBattle));
+                yield return typeof(UI.UIController).Method(nameof(UI.UIController.OnClickGameEnd));
             }
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
             {
-                var get = AccessTools.Method(typeof(StageClearInfoListModel), nameof(StageClearInfoListModel.GetClearCount), new[] { typeof(LorId) });
-                var read = AccessTools.Method(typeof(CutsceneCounts), nameof(Read));
+                var get = typeof(StageClearInfoListModel).Method(nameof(StageClearInfoListModel.GetClearCount), new[] { typeof(LorId) });
+                var read = typeof(CutsceneCounts).Method(nameof(Read));
                 foreach (var instruction in instructions)
                 {
                     if (instruction.Calls(get))

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -9,6 +10,11 @@ namespace BEPRaidBattle
 {
     internal sealed class PrepRows
     {
+        private static readonly AccessTools.FieldRef<UIBattleSettingLibrarianInfoPanel, UICharacterStatInfoPanel> Stats =
+            typeof(UIBattleSettingLibrarianInfoPanel).FieldRefAccess<UICharacterStatInfoPanel>("StatsInfo");
+        private static readonly AccessTools.FieldRef<UIBattleSettingPanel, TextMeshProUGUI> UnitCount =
+            typeof(UIBattleSettingPanel).FieldRefAccess<TextMeshProUGUI>("txt_AvailableUnitNumberText");
+
         private readonly UICharacterList list;
         private readonly RectTransform subRow;
         private readonly UICharacterSlot[] slots;
@@ -45,7 +51,7 @@ namespace BEPRaidBattle
             var background = info.transform.Find("[Rect]Frame");
             Offset(info.transform.Find("[Rect]UpperStatInfo"), drop);
             Offset(info.transform.Find("[Rect]Clicked"), drop);
-            Offset(Traverse.Create(info).Field<UICharacterStatInfoPanel>("StatsInfo").Value.transform, drop);
+            Offset(Stats(info).transform, drop);
             if (background != null)
             {
                 Offset(background.Find("[Image]BgFrame"), drop);
@@ -73,7 +79,7 @@ namespace BEPRaidBattle
             info.equipPageSelectable.SetNavigationObject(NavigationDir.Down, info.BattlePageSelectable);
             info.BattlePageSelectable.SetNavigationObject(NavigationDir.Up, info.equipPageSelectable);
 
-            var source = Traverse.Create(panel).Field<TextMeshProUGUI>("txt_AvailableUnitNumberText").Value;
+            var source = UnitCount(panel);
             originalCount = source.transform.parent.gameObject;
             countWasActive = originalCount.activeSelf;
             originalCount.SetActive(false);

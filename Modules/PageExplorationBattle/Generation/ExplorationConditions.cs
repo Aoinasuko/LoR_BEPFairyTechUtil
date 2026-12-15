@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using BEPKeywordSet;
+using DeviceOfHermes;
 using LOR_DiceSystem;
 
 namespace BEPFTU.PageExplorationBattle
@@ -51,8 +52,7 @@ namespace BEPFTU.PageExplorationBattle
 
         private static bool Outnumbered(BattleUnitModel owner)
         {
-            var units = BattleObjectManager.instance;
-            return units.GetAliveList(owner.faction).Count < units.GetAliveList_opponent(owner.faction).Count;
+            return owner.faction.GetAlives().Count < BattleObjectManager.instance.GetAliveList_opponent(owner.faction).Count;
         }
 
         private static readonly Dictionary<EffectCondition, Rule> Rules = new Dictionary<EffectCondition, Rule>
@@ -63,11 +63,11 @@ namespace BEPFTU.PageExplorationBattle
             [EffectCondition.Singleton] = new Rule("「唯一」状態なら、",
                 c => c.owner.allyCardDetail?.IsHighlander() == true, "OnlyOne_Keyword"),
             [EffectCondition.LowHand] = new Rule("手元のページが2枚以下なら、",
-                c => c.owner.allyCardDetail?.GetHand().Count <= 2),
+                c => c.owner.allyCardDetail?.Hand().Count <= 2),
             [EffectCondition.LargeHand] = new Rule("手元のページが4枚以上なら、",
-                c => c.owner.allyCardDetail?.GetHand().Count >= 4),
+                c => c.owner.allyCardDetail?.Hand().Count >= 4),
             [EffectCondition.LowDeck] = new Rule("山札のページが2枚以下なら、",
-                c => c.owner.allyCardDetail?.GetDeck().Count <= 2),
+                c => c.owner.allyCardDetail?.Deck().Count <= 2),
             [EffectCondition.LowLight] = new Rule("残りの光が1以下なら、", c => c.owner.PlayPoint <= 1),
             [EffectCondition.SpareLight] = new Rule("残りの光が2以上なら、", c => c.owner.PlayPoint >= 2),
             [EffectCondition.FullHealth] = new Rule("体力が最大値なら、", c => c.owner.hp >= c.owner.MaxHp),
@@ -81,7 +81,7 @@ namespace BEPFTU.PageExplorationBattle
             [EffectCondition.OddScene] = new Rule("奇数幕なら、", c => Scene % 2 == 1),
             [EffectCondition.EvenScene] = new Rule("偶数幕なら、", c => Scene % 2 == 0),
             [EffectCondition.FewAllies] = new Rule("生存している味方が自分を含めて2名以下なら、",
-                c => BattleObjectManager.instance.GetAliveList(c.owner.faction).Count <= 2),
+                c => c.owner.faction.GetAlives().Count <= 2),
             [EffectCondition.Outnumbered] = new Rule("生存している味方の数が敵より少なければ、", c => Outnumbered(c.owner)),
             [EffectCondition.Debuffed] = new Rule("自分に状態異常があれば、",
                 c => c.owner.bufListDetail?.GetNegativeBufTypeCount() > 0),

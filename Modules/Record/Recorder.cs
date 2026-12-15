@@ -52,7 +52,7 @@ namespace BEPFTU.Record
             try
             {
                 var store = new RecordingStore(RecordingStore.Root, DateTime.Now);
-                var executable = Path.Combine(Path.GetDirectoryName(typeof(Recorder).Assembly.Location), "RecordEncoder.exe");
+                var executable = Path.Combine(typeof(Recorder).GetAsmDirectory(), "RecordEncoder.exe");
                 float scale = Mathf.Min(1f, 1280f / Screen.width, 720f / Screen.height);
                 int w = Mathf.Max(16, (int)(Screen.width * scale / 2) * 2);
                 int h = Mathf.Max(16, (int)(Screen.height * scale / 2) * 2);

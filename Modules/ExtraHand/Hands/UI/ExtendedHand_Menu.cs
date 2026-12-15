@@ -88,8 +88,7 @@ namespace BEPKeywordSet
         {
             var frame = Rect("Frame", rect, HexWidth, HexHeight).gameObject.AddComponent<ExtendedHand_Frame>();
             frame.sprite = ExtendedHand_Catalog.FrameIcon;
-            var icon = Rect("Icon", rect, 34f, 34f).gameObject.AddComponent<Image>();
-            icon.sprite = glyph;
+            var icon = Rect("Icon", rect).gameObject.SetImage(glyph, new Vector2(34f, 34f));
             icon.preserveAspect = true;
             icon.raycastTarget = false;
             Button(rect, frame, click);

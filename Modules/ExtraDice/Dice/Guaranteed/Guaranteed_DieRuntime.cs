@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection.Emit;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using Decision = BattleParryingManager.ParryingDecisionResult;
@@ -69,8 +70,8 @@ namespace BEPKeywordSet
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
             {
-                var bonus = AccessTools.Method(typeof(BattleUnitModel), nameof(BattleUnitModel.GetTakenGuardBreakDamageAdder));
-                var clamp = AccessTools.Method(typeof(Patch_DeflectDamage), nameof(ClampRebound));
+                var bonus = typeof(BattleUnitModel).Method(nameof(BattleUnitModel.GetTakenGuardBreakDamageAdder));
+                var clamp = typeof(Patch_DeflectDamage).Method(nameof(ClampRebound));
                 bool afterBonus = false;
                 foreach (var instruction in instructions)
                 {

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
+using DeviceOfHermes;
 using HarmonyLib;
 
 namespace BEPRaidBattle
@@ -13,9 +14,9 @@ namespace BEPRaidBattle
         [ThreadStatic] private static SephirahType source;
 
         internal static readonly MethodInfo Abnormalities =
-            AccessTools.Method(typeof(StageLibraryFloorModel), "CreateSelectableList");
+            typeof(StageLibraryFloorModel).Method("CreateSelectableList");
         internal static readonly MethodInfo Egos =
-            AccessTools.Method(typeof(StageLibraryFloorModel), "CreateSelectableEgoList");
+            typeof(StageLibraryFloorModel).Method("CreateSelectableEgoList");
 
         internal static T Draw<T>(SephirahType floor, Func<T> draw)
         {
@@ -97,8 +98,8 @@ namespace BEPRaidBattle
         // Keep the game's ordering, empty-pool handling, and level/point accounting intact.
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
-            var abnormalities = AccessTools.Method(typeof(EmotionRewardOffers), nameof(Abnormalities));
-            var egos = AccessTools.Method(typeof(EmotionRewardOffers), nameof(Egos));
+            var abnormalities = typeof(EmotionRewardOffers).Method(nameof(Abnormalities));
+            var egos = typeof(EmotionRewardOffers).Method(nameof(Egos));
             foreach (var instruction in instructions)
             {
                 if (Equals(instruction.operand, EmotionRewardSource.Abnormalities))

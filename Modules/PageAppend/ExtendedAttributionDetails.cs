@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using UI;
 using UnityEngine;
@@ -20,13 +21,13 @@ namespace BEPPageAppend
     internal static class ExtendedAttributionDetails
     {
         private static readonly AccessTools.FieldRef<UILibrarianEquipInfoSlot, Image> Frame =
-            AccessTools.FieldRefAccess<UILibrarianEquipInfoSlot, Image>("Frame");
+            typeof(UILibrarianEquipInfoSlot).FieldRefAccess<Image>("Frame");
         private static readonly AccessTools.FieldRef<UISetInfoSlotListSc, List<UILibrarianEquipInfoSlot>> Slots =
-            AccessTools.FieldRefAccess<UISetInfoSlotListSc, List<UILibrarianEquipInfoSlot>>("_slotList");
+            typeof(UISetInfoSlotListSc).FieldRefAccess<List<UILibrarianEquipInfoSlot>>("_slotList");
         private static readonly Action<UISetInfoSlotListSc> Resize = AccessTools.MethodDelegate<Action<UISetInfoSlotListSc>>(
-            AccessTools.Method(typeof(UISetInfoSlotListSc), "SetScrollSize"));
+            typeof(UISetInfoSlotListSc).Method("SetScrollSize"));
         private static readonly Action<UISetInfoSlotListSc> Navigate = AccessTools.MethodDelegate<Action<UISetInfoSlotListSc>>(
-            AccessTools.Method(typeof(UISetInfoSlotListSc), "SetSlotsNavigation"));
+            typeof(UISetInfoSlotListSc).Method("SetSlotsNavigation"));
         private static readonly ConditionalWeakTable<UISetInfoSlotListSc, ExtraRows> Pools =
             new ConditionalWeakTable<UISetInfoSlotListSc, ExtraRows>();
 
@@ -98,8 +99,8 @@ namespace BEPPageAppend
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(UISetInfoSlotListSc), nameof(UISetInfoSlotListSc.SetDefaultInLibrary));
-                yield return AccessTools.Method(typeof(UISetInfoSlotListSc), nameof(UISetInfoSlotListSc.SetUnknown));
+                yield return typeof(UISetInfoSlotListSc).Method(nameof(UISetInfoSlotListSc.SetDefaultInLibrary));
+                yield return typeof(UISetInfoSlotListSc).Method(nameof(UISetInfoSlotListSc.SetUnknown));
             }
 
             [HarmonyPriority(Priority.Last)]

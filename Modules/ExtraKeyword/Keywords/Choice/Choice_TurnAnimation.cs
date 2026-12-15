@@ -1,3 +1,4 @@
+using DeviceOfHermes;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,7 +9,7 @@ namespace BEPKeywordSet
     {
         private const float Duration = 0.24f;
         private static readonly System.Reflection.FieldInfo VisualRoot =
-            AccessTools.Field(typeof(BattleDiceCardUI), "vibeRect");
+            typeof(BattleDiceCardUI).Field("vibeRect");
 
         private BattleDiceCardUI view;
         private BattleDiceCardModel model;

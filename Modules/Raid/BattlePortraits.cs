@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
+using DeviceOfHermes;
 using HarmonyLib;
 using UI;
 using UnityEngine;
@@ -66,11 +67,11 @@ namespace BEPRaidBattle
             private static IEnumerable<MethodBase> TargetMethods()
             {
                 var type = typeof(UICharacterRenderer);
-                yield return AccessTools.Method(type, nameof(UICharacterRenderer.SetCharacter));
-                yield return AccessTools.Method(type, nameof(UICharacterRenderer.GetRenderTextureByIndex));
-                yield return AccessTools.Method(type, nameof(UICharacterRenderer.GetRenderTextureByIndexAndSize));
-                yield return AccessTools.Method(type, nameof(UICharacterRenderer.GetUICharacterByIndex));
-                yield return AccessTools.Method(type, nameof(UICharacterRenderer.Redraw));
+                yield return type.Method(nameof(UICharacterRenderer.SetCharacter));
+                yield return type.Method(nameof(UICharacterRenderer.GetRenderTextureByIndex));
+                yield return type.Method(nameof(UICharacterRenderer.GetRenderTextureByIndexAndSize));
+                yield return type.Method(nameof(UICharacterRenderer.GetUICharacterByIndex));
+                yield return type.Method(nameof(UICharacterRenderer.Redraw));
             }
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
@@ -82,7 +83,7 @@ namespace BEPRaidBattle
                         instruction.opcode = OpCodes.Ldarg_0;
                         instruction.operand = null;
                         yield return instruction;
-                        yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(BattlePortraits), nameof(Capacity)));
+                        yield return new CodeInstruction(OpCodes.Call, typeof(BattlePortraits).Method(nameof(Capacity)));
                     }
                     else yield return instruction;
                 }

@@ -1,21 +1,33 @@
+using System;
 using System.Collections.Generic;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using TMPro;
 using UI;
 using UnityEngine;
 using UnityEngine.UI;
+using Object = UnityEngine.Object;
 
 namespace BEPPageAppend
 {
     internal static class NativeCardPreview
     {
-        private static readonly System.Reflection.FieldInfo NameField = AccessTools.Field(typeof(UIOriginCardSlot), "txt_cardName");
-        [System.ThreadStatic] private static DiceCardXmlInfo renderingDraft;
+        private static readonly AccessTools.FieldRef<UIOriginCardSlot, TextMeshProUGUI> NameField =
+            typeof(UIOriginCardSlot).FieldRefAccess<TextMeshProUGUI>("txt_cardName");
+        private static readonly AccessTools.FieldRef<UIDetailCardSlot, bool> OnKeyword =
+            typeof(UIDetailCardSlot).FieldRefAccess<bool>("OnKeyword");
+        private static readonly AccessTools.FieldRef<UIDetailCardSlot, List<UIDetailCardDescSlot>> EffectRows =
+            typeof(UIDetailCardSlot).FieldRefAccess<List<UIDetailCardDescSlot>>("rightDescSlotList");
+        private static readonly AccessTools.FieldRef<UIDetailCardSlot, TextMeshProUGUI> SelfText =
+            typeof(UIDetailCardSlot).FieldRefAccess<TextMeshProUGUI>("txt_selfAbility");
+        private static readonly AccessTools.FieldRef<UIDetailCardSlot, GameObject> SelfRow =
+            typeof(UIDetailCardSlot).FieldRefAccess<GameObject>("ob_selfAbility");
+        [ThreadStatic] private static DiceCardXmlInfo renderingDraft;
 
         internal static TextMeshProUGUI TitleOf(UIOriginCardSlot slot)
         {
-            return (TextMeshProUGUI)NameField.GetValue(slot);
+            return NameField(slot);
         }
 
         internal static TextMeshProUGUI Show(RectTransform bounds, DiceCardXmlInfo card, TMP_FontAsset font, bool isDraft)
@@ -55,7 +67,7 @@ namespace BEPPageAppend
             root.anchoredPosition = Vector2.zero;
             slot.gameObject.SetActive(true);
             slot.SetActiveSlot(true);
-            AccessTools.Field(typeof(UIDetailCardSlot), "OnKeyword").SetValue(slot, false);
+            OnKeyword(slot) = false;
             slot.SetData(new DiceCardItemModel(card));
             var name = TitleOf(slot);
             if (card.workshopID == Entry.PackageId) name.richText = false;
@@ -79,11 +91,7 @@ namespace BEPPageAppend
                 // The stock detail prefab can show its graphics while its root CanvasGroup
                 // blocks pointer input. Only the new viewport and scrollbar have raycast targets.
                 var input = slot.GetComponent<CanvasGroup>();
-                if (input != null)
-                {
-                    input.blocksRaycasts = true;
-                    input.interactable = true;
-                }
+                if (input != null) input.Enable();
                 var hint = Child(bounds, "ScrollHint").gameObject.AddComponent<TextMeshProUGUI>();
                 hint.font = font;
                 hint.text = L10n.Get("UiScrollEffects");
@@ -117,11 +125,11 @@ namespace BEPPageAppend
 
         private static bool FitEffectRows(UIDetailCardSlot slot, DiceCardXmlInfo card)
         {
-            var rows = (List<UIDetailCardDescSlot>)AccessTools.Field(typeof(UIDetailCardSlot), "rightDescSlotList").GetValue(slot);
+            var rows = EffectRows(slot);
             var group = rows[0].transform.parent.GetComponent<VerticalLayoutGroup>();
             var list = (RectTransform)group.transform;
-            var selfText = (TextMeshProUGUI)AccessTools.Field(typeof(UIDetailCardSlot), "txt_selfAbility").GetValue(slot);
-            var selfRow = (RectTransform)((GameObject)AccessTools.Field(typeof(UIDetailCardSlot), "ob_selfAbility").GetValue(slot)).transform;
+            var selfText = SelfText(slot);
+            var selfRow = (RectTransform)SelfRow(slot).transform;
             // The stock frame fits five dice. Extra dice from mods use the very same native row.
             for (int i = rows.Count; i < card.DiceBehaviourList.Count; i++)
             {

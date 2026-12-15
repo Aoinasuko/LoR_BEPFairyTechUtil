@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using SubTarget = BattlePlayingCardDataInUnitModel.SubTarget;
@@ -150,8 +151,8 @@ namespace BEPKeywordSet
         {
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
             {
-                var canRedirect = AccessTools.Method(typeof(BattleUnitModel), nameof(BattleUnitModel.CanChangeAttackTarget));
-                var self = AccessTools.Field(typeof(BattlePlayingCardSlotDetail), "_self");
+                var canRedirect = typeof(BattleUnitModel).Method(nameof(BattleUnitModel.CanChangeAttackTarget));
+                var self = typeof(BattlePlayingCardSlotDetail).Field("_self");
                 foreach (var instruction in instructions)
                 {
                     yield return instruction;
@@ -162,7 +163,7 @@ namespace BEPKeywordSet
                     yield return new CodeInstruction(OpCodes.Ldarg_3);          // targetSlot
                     yield return new CodeInstruction(OpCodes.Ldarg_0);
                     yield return new CodeInstruction(OpCodes.Ldfld, self);
-                    yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Patch_AutomaticRedirect), nameof(AllowRedirect)));
+                    yield return new CodeInstruction(OpCodes.Call, typeof(Patch_AutomaticRedirect).Method(nameof(AllowRedirect)));
                 }
             }
 

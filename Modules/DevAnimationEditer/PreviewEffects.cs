@@ -103,8 +103,8 @@ namespace BEPFTU.DevAnimationEditer
                 if (visual == null || age >= visual.Clip.length) continue;
                 if (used == pool.Count)
                 {
-                    var node = new GameObject("Attack effect preview") { layer = layer };
-                    node.transform.SetParent(parent, false);
+                    var node = parent.gameObject.AddChildObject("Attack effect preview");
+                    node.layer = layer;
                     var renderer = node.AddComponent<SpriteRenderer>();
                     renderer.sortingOrder = 3;
                     pool.Add(renderer);

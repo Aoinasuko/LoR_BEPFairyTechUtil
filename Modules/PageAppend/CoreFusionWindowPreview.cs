@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using System.Linq;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using TMPro;
@@ -20,7 +21,7 @@ namespace BEPPageAppend
             UIBookStatsIconType.BRSlash, UIBookStatsIconType.BRPenetrate, UIBookStatsIconType.BRHit
         };
         private static readonly AccessTools.FieldRef<UIAlarmPopup, TextMeshProUGUI> ConfirmationText =
-            AccessTools.FieldRefAccess<UIAlarmPopup, TextMeshProUGUI>("txt_alarm");
+            typeof(UIAlarmPopup).FieldRefAccess<TextMeshProUGUI>("txt_alarm");
 
         private string fusionName = "";
         private TMP_InputField fusionNameInput;
@@ -190,7 +191,8 @@ namespace BEPPageAppend
         {
             confirming = open;
             var controls = sheet.GetComponent<CanvasGroup>() ?? sheet.gameObject.AddComponent<CanvasGroup>();
-            controls.interactable = controls.blocksRaycasts = !open;
+            if (open) controls.Disable();
+            else controls.Enable();
         }
 
         private void AskToFuse()

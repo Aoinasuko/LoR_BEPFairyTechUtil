@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 
 namespace BEPKeywordSet
@@ -15,14 +16,14 @@ namespace BEPKeywordSet
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(RencounterManager), "Update");
+                yield return typeof(RencounterManager).Method("Update");
                 // Fast playback enters these states directly in the same Update that
                 // revealed the enemy or librarian result. Both are retried by Update.
-                yield return AccessTools.Method(typeof(RencounterManager), "WaitLibrarian");
-                yield return AccessTools.Method(typeof(RencounterManager), "PrintActivatedAbility");
+                yield return typeof(RencounterManager).Method("WaitLibrarian");
+                yield return typeof(RencounterManager).Method("PrintActivatedAbility");
                 // Area combat uses live rolls: stopping this tick also postpones the
                 // attack effect, GiveDamage and all hit callbacks until after the punch.
-                yield return AccessTools.Method(typeof(BattleFarAreaPlayManager), nameof(BattleFarAreaPlayManager.FixedUpdate));
+                yield return typeof(BattleFarAreaPlayManager).Method(nameof(BattleFarAreaPlayManager.FixedUpdate));
             }
 
             private static bool Prefix() => !Coin_ScoreHud.IsResonanceImpactPending;

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using TMPro;
@@ -42,8 +43,8 @@ namespace BEPKeywordSet
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(UIDetailCardDescSlot), "SetText");
-                yield return AccessTools.Method(typeof(BattleDiceCard_BehaviourDescUI), "SetText");
+                yield return typeof(UIDetailCardDescSlot).Method("SetText");
+                yield return typeof(BattleDiceCard_BehaviourDescUI).Method("SetText");
             }
 
             private static void Postfix(DiceBehaviour behaviour, TextMeshProUGUI ___txt_range) => SetRange(___txt_range, behaviour);
@@ -129,8 +130,8 @@ namespace BEPKeywordSet
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(BattleUnitDiceActionUI), nameof(BattleUnitDiceActionUI.SetDice));
-                yield return AccessTools.Method(typeof(BattleUnitDiceActionUI), nameof(BattleUnitDiceActionUI.SetDiceNew));
+                yield return typeof(BattleUnitDiceActionUI).Method(nameof(BattleUnitDiceActionUI.SetDice));
+                yield return typeof(BattleUnitDiceActionUI).Method(nameof(BattleUnitDiceActionUI.SetDiceNew));
             }
 
             private static void Postfix(BattleUnitDiceActionUI __instance, bool isResultDice)
@@ -177,7 +178,7 @@ namespace BEPKeywordSet
         }
 
         internal static readonly AccessTools.FieldRef<BattleUnitDiceActionUI, List<BattleSimpleActionUI_Dice>> Slots =
-            AccessTools.FieldRefAccess<BattleUnitDiceActionUI, List<BattleSimpleActionUI_Dice>>("_remainDiceList");
+            typeof(BattleUnitDiceActionUI).FieldRefAccess<List<BattleSimpleActionUI_Dice>>("_remainDiceList");
 
         private static void StartArea(BattlePlayingCardDataInUnitModel card, bool all)
         {
@@ -248,9 +249,9 @@ namespace BEPKeywordSet
         private static readonly AccessTools.FieldRef<BattleFocusActionUI_Dice, Image> FocusTens = FocusImage("img_tensPlaces");
         private static readonly AccessTools.FieldRef<BattleFocusActionUI_Dice, Image> FocusUnits = FocusImage("img_unitsPlaces");
         private static readonly AccessTools.FieldRef<BattleFocusActionUI_Info, BattlePlayingCardDataInUnitModel> FocusCard =
-            AccessTools.FieldRefAccess<BattleFocusActionUI_Info, BattlePlayingCardDataInUnitModel>("_playingCard");
+            typeof(BattleFocusActionUI_Info).FieldRefAccess<BattlePlayingCardDataInUnitModel>("_playingCard");
         private static AccessTools.FieldRef<BattleFocusActionUI_Dice, Image> FocusImage(string field) =>
-            AccessTools.FieldRefAccess<BattleFocusActionUI_Dice, Image>(field);
+            typeof(BattleFocusActionUI_Dice).FieldRefAccess<Image>(field);
 
         private static Coin_Flip Focus(BattleFocusActionUI_Dice slot)
         {
@@ -277,8 +278,8 @@ namespace BEPKeywordSet
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(BattleFocusActionUI_Dice), nameof(BattleFocusActionUI_Dice.SetVanillaValue));
-                yield return AccessTools.Method(typeof(BattleFocusActionUI_Dice), nameof(BattleFocusActionUI_Dice.SetFinalValue));
+                yield return typeof(BattleFocusActionUI_Dice).Method(nameof(BattleFocusActionUI_Dice.SetVanillaValue));
+                yield return typeof(BattleFocusActionUI_Dice).Method(nameof(BattleFocusActionUI_Dice.SetFinalValue));
             }
 
             private static void Prefix(BattleFocusActionUI_Dice __instance, ref int value, out int __state)

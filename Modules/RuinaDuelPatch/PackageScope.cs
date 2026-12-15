@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
+using DeviceOfHermes;
 using GameSave;
 using HarmonyLib;
 
@@ -13,27 +13,29 @@ namespace BEPFTU.RuinaDuelPatch
     // conversion, including fingerprinting and local battle-copy construction.
     internal sealed class PackageScope : IDisposable
     {
-        private static readonly FieldInfo Forward = AccessTools.Field(typeof(SaveManager), "_packageIdTable");
-        private static readonly FieldInfo Reverse = AccessTools.Field(typeof(SaveManager), "_packageIdTableReverse");
-        private static readonly FieldInfo Index = AccessTools.Field(typeof(SaveManager), "_packageIdIndex");
+        private static readonly AccessTools.FieldRef<SaveManager, Dictionary<string, int>> Forward =
+            typeof(SaveManager).FieldRefAccess<Dictionary<string, int>>("_packageIdTable");
+        private static readonly AccessTools.FieldRef<SaveManager, Dictionary<int, string>> Reverse =
+            typeof(SaveManager).FieldRefAccess<Dictionary<int, string>>("_packageIdTableReverse");
+        private static readonly AccessTools.FieldRef<SaveManager, int> Index =
+            typeof(SaveManager).FieldRefAccess<int>("_packageIdIndex");
         private readonly SaveManager manager = Singleton<SaveManager>.Instance;
-        private readonly object forward, reverse, index;
+        private readonly Dictionary<string, int> forward;
+        private readonly Dictionary<int, string> reverse;
+        private readonly int index;
 
         internal PackageScope()
         {
-            forward = Forward.GetValue(manager);
-            reverse = Reverse.GetValue(manager);
-            index = Index.GetValue(manager);
-            Forward.SetValue(manager, new Dictionary<string, int>());
-            Reverse.SetValue(manager, new Dictionary<int, string>());
-            Index.SetValue(manager, 1);
+            forward = Mem.Replace(ref Forward(manager), new Dictionary<string, int>());
+            reverse = Mem.Replace(ref Reverse(manager), new Dictionary<int, string>());
+            index = Mem.Replace(ref Index(manager), 1);
         }
 
         public void Dispose()
         {
-            Forward.SetValue(manager, forward);
-            Reverse.SetValue(manager, reverse);
-            Index.SetValue(manager, index);
+            Forward(manager) = forward;
+            Reverse(manager) = reverse;
+            Index(manager) = index;
         }
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using BEPPageAppend;
 using GameSave;
+using DeviceOfHermes;
 using HarmonyLib;
 using UnityEngine;
 
@@ -26,7 +27,7 @@ namespace BEPFTU.Base
                 Reset();
                 // Ruina reuses CustomStorage across libraries and merges keys on load.
                 // Clear only our own links, even when the corresponding DLL is off.
-                var storage = (Dictionary<string, SaveData>)AccessTools.Field(typeof(CustomSaveStorageModel), "_storage")
+                var storage = (Dictionary<string, SaveData>)typeof(CustomSaveStorageModel).Field("_storage")
                     .GetValue(__instance.CustomStorage);
                 foreach (string key in new[] { Key, OldKey, SaveProjection.LegacyRecipes, SaveProjection.OriginalRecipes,
                     "bep.fairytechutil.exploration.v1", "bep.fairytechutil.exploration.campaign.v1",

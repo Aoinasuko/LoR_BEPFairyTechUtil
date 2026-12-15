@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
+using DeviceOfHermes;
 using HarmonyLib;
 
 namespace BEPFTU.SimulationBattle
@@ -11,9 +12,10 @@ namespace BEPFTU.SimulationBattle
     [HarmonyPatch(typeof(BattleUnitEmotionDetail), "ApplyEmotionCard")]
     internal static class FloorRewardAbility
     {
-        private static readonly MethodInfo Copy = AccessTools.Method(typeof(object), "MemberwiseClone");
-        private static readonly FieldInfo Xml = AccessTools.Field(typeof(BattleEmotionCardModel), "_xmlInfo");
-        private static readonly ConstructorInfo Constructor = AccessTools.Constructor(typeof(BattleEmotionCardModel),
+        private static readonly MethodInfo Copy = typeof(object).Method("MemberwiseClone");
+        private static readonly AccessTools.FieldRef<BattleEmotionCardModel, EmotionCardXmlInfo> Xml =
+            typeof(BattleEmotionCardModel).FieldRefAccess<EmotionCardXmlInfo>("_xmlInfo");
+        private static readonly ConstructorInfo Constructor = typeof(BattleEmotionCardModel).Ctor(
             new[] { typeof(EmotionCardXmlInfo), typeof(BattleUnitModel) });
 
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
@@ -23,7 +25,7 @@ namespace BEPFTU.SimulationBattle
                 if (ins.opcode == OpCodes.Newobj && Equals(ins.operand, Constructor))
                 {
                     ins.opcode = OpCodes.Call;
-                    ins.operand = AccessTools.Method(typeof(FloorRewardAbility), nameof(Create));
+                    ins.operand = typeof(FloorRewardAbility).Method(nameof(Create));
                 }
                 yield return ins;
             }
@@ -47,7 +49,7 @@ namespace BEPFTU.SimulationBattle
             constructorInfo.Script = scripts;
             var result = new BattleEmotionCardModel(constructorInfo, owner);
             // OnSelect callbacks and duplicate checks see the original catalog entry.
-            Xml.SetValue(result, info);
+            Xml(result) = info;
             return result;
         }
     }

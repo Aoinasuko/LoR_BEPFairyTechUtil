@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using System.Reflection.Emit;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
@@ -13,7 +13,8 @@ namespace BEPPageAppend
     internal static class ExtendedAttributionBattleUI
     {
         private const string FrameName = "PageAppend Extended Passive Frame";
-        private static readonly FieldInfo SelectedUnit = AccessTools.Field(typeof(BattleUnitInformationUI), "_currentUnit");
+        private static readonly AccessTools.FieldRef<BattleUnitInformationUI, BattleUnitModel> SelectedUnit =
+            typeof(BattleUnitInformationUI).FieldRefAccess<BattleUnitModel>("_currentUnit");
 
         [HarmonyPatch(typeof(BattleUnitInformationUI_PassiveList), nameof(BattleUnitInformationUI_PassiveList.SetData))]
         private static class BattleRows
@@ -23,7 +24,7 @@ namespace BEPPageAppend
                 List<PassiveSlot> ___passiveSlotList)
             {
                 var panel = __instance.GetComponentInParent<BattleUnitInformationUI>();
-                if (panel != null && ExtendedAttributionBattle.TryGet((BattleUnitModel)SelectedUnit.GetValue(panel), out var state))
+                if (panel != null && ExtendedAttributionBattle.TryGet(SelectedUnit(panel), out var state))
                     passivelist = state.Display(passivelist);
                 if (passivelist.Count <= ___passiveSlotList.Count || ___passiveSlotList.Count == 0) return;
 
@@ -55,8 +56,8 @@ namespace BEPPageAppend
                 // Keep the real rarity visible to other mods. Only the two native array
                 // reads need a fallback if no custom renderer handles this rarity.
                 var code = instructions.ToList();
-                var rare = AccessTools.Field(typeof(PassiveAbilityBase), nameof(PassiveAbilityBase.rare));
-                var color = AccessTools.Method(typeof(ExtendedAttributionBattleUI), nameof(NativeIconColor));
+                var rare = typeof(PassiveAbilityBase).Field(nameof(PassiveAbilityBase.rare));
+                var color = typeof(ExtendedAttributionBattleUI).Method(nameof(NativeIconColor));
                 for (int i = 0; i + 1 < code.Count; i++)
                 {
                     if (code[i].opcode != OpCodes.Ldfld || !Equals(code[i].operand, rare) ||

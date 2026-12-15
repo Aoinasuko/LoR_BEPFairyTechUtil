@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using DeviceOfHermes;
 using UnityEngine;
 
 namespace BEPFTU.SimulationBattle
@@ -62,7 +63,7 @@ namespace BEPFTU.SimulationBattle
                         restore();
                         var units = BattleObjectManager.instance.GetAliveList();
                         var actor = units.First(u => u.faction == Faction.Enemy && u.index == t.Unit);
-                        var card = actor.allyCardDetail.GetHand()[t.Slot];
+                        var card = actor.allyCardDetail.Hand()[t.Slot];
                         var before = new Observation(actor, card, units);
                         if (!InteractionDiscovery.Invoke(t.Key, actor, card)) continue;
                         var middle = new Observation(actor, card, units);
@@ -102,7 +103,7 @@ namespace BEPFTU.SimulationBattle
                             restore();
                             var units = BattleObjectManager.instance.GetAliveList();
                             var actor = units.First(u => u.faction == Faction.Enemy && u.index == row.Unit);
-                            var card = actor.allyCardDetail.GetHand()[row.Slot];
+                            var card = actor.allyCardDetail.Hand()[row.Slot];
                             var before = new Observation(actor, card, units);
                             if (!InteractionDiscovery.Invoke(first.Key, actor, card) || actor.IsDead()) continue;
                             var middle = new Observation(actor, card, units);

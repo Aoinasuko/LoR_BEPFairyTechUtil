@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
+using DeviceOfHermes;
 using HarmonyLib;
 
 namespace BEPLibraryShop
@@ -12,8 +13,8 @@ namespace BEPLibraryShop
     {
         private static IEnumerable<MethodBase> TargetMethods()
         {
-            yield return AccessTools.Method(typeof(LibraryModel), nameof(LibraryModel.OnClearStage));
-            yield return AccessTools.Method(typeof(StageController), "BonusRewardWithPopup");
+            yield return typeof(LibraryModel).Method(nameof(LibraryModel.OnClearStage));
+            yield return typeof(StageController).Method("BonusRewardWithPopup");
         }
 
         private static int AllowedAmount(LorId id, int requested) =>
@@ -22,7 +23,7 @@ namespace BEPLibraryShop
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
             var code = instructions.ToList();
-            var addCard = AccessTools.Method(typeof(InventoryModel), nameof(InventoryModel.AddCard), new[] { typeof(LorId), typeof(int) });
+            var addCard = typeof(InventoryModel).Method(nameof(InventoryModel.AddCard), new[] { typeof(LorId), typeof(int) });
             int grant = code.FindIndex(i => i.Calls(addCard));
             int stage = grant >= 0 ? code.FindLastIndex(grant, i => i.LoadsConstant(30008)) : -1;
             if (stage < 0 || grant < stage + 7 || !(code[stage + 2].operand is Label skipReward) ||
@@ -38,7 +39,7 @@ namespace BEPLibraryShop
             code.InsertRange(grant - 3, new[] {
                 new CodeInstruction(loadId.opcode, loadId.operand),
                 new CodeInstruction(loadCount.opcode, loadCount.operand),
-                new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(CombatPageBonusReward), nameof(AllowedAmount))),
+                new CodeInstruction(OpCodes.Call, typeof(CombatPageBonusReward).Method(nameof(AllowedAmount))),
                 new CodeInstruction(storeCount.opcode, storeCount.operand),
                 new CodeInstruction(loadCount.opcode, loadCount.operand),
                 new CodeInstruction(OpCodes.Brfalse, skipReward)

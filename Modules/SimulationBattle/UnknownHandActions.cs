@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
@@ -21,7 +22,7 @@ namespace BEPFTU.SimulationBattle
             internal bool Same()
             {
                 if (Owner.IsDead() || Light != Owner.PlayPoint - Owner.cardSlotDetail.ReservedPlayPoint ||
-                    !Cards.SequenceEqual(Owner.allyCardDetail.GetHand())) return false;
+                    !Cards.SequenceEqual(Owner.allyCardDetail.Hand())) return false;
                 for (int i = 0; i < Cards.Count; i++)
                     if (Cards[i].GetCost() != Costs[i] || Cards[i].GetID() != Faces[i]) return false;
                 return true;
@@ -51,8 +52,9 @@ namespace BEPFTU.SimulationBattle
                     scene = __instance.RoundTurn;
                     var keys = InteractionDiscovery.Keys.Distinct().ToArray();
                     if (keys.Length == 0) return true;
-                    foreach (var unit in BattleObjectManager.instance.GetAliveList(Faction.Enemy).Where(Reception.IsOpponent))
+                    foreach (var unit in Faction.Enemy.GetAlives().Where(Reception.IsOpponent))
                     {
+                        // Keep a snapshot to detect changes while the trial player is running.
                         var cards = unit.allyCardDetail.GetHand();
                         if (cards.Count == 0 || unit.IsBreakLifeZero() || unit.IsKnockout()) continue;
                         hands[unit.index] = new Hand { Owner = unit, Cards = cards, Faces = cards.Select(c => c.GetID()).ToList(),

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using UI;
@@ -69,8 +70,8 @@ namespace BEPKeywordSet
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(BattleDiceCardUI), nameof(BattleDiceCardUI.SetCard));
-                yield return AccessTools.Method(typeof(BattleDiceCardUI), nameof(BattleDiceCardUI.SetEgoCardForPopup));
+                yield return typeof(BattleDiceCardUI).Method(nameof(BattleDiceCardUI.SetCard));
+                yield return typeof(BattleDiceCardUI).Method(nameof(BattleDiceCardUI.SetEgoCardForPopup));
             }
 
             [HarmonyPriority(Priority.First)]
@@ -86,8 +87,8 @@ namespace BEPKeywordSet
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(UIDetailCardDescSlot), nameof(UIDetailCardDescSlot.SetBehaviourInfo));
-                yield return AccessTools.Method(typeof(BattleDiceCard_BehaviourDescUI), nameof(BattleDiceCard_BehaviourDescUI.SetBehaviourInfo));
+                yield return typeof(UIDetailCardDescSlot).Method(nameof(UIDetailCardDescSlot.SetBehaviourInfo));
+                yield return typeof(BattleDiceCard_BehaviourDescUI).Method(nameof(BattleDiceCard_BehaviourDescUI.SetBehaviourInfo));
             }
 
             [HarmonyPriority(Priority.First)]

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 
@@ -22,8 +23,8 @@ namespace BEPLibraryShop
         // Mod initializers can run after the base catalog or before another mod registers its pages.
         private static IEnumerable<MethodBase> TargetMethods()
         {
-            yield return AccessTools.Method(typeof(ItemXmlDataList), nameof(ItemXmlDataList.InitCardInfo));
-            yield return AccessTools.Method(typeof(ItemXmlDataList), nameof(ItemXmlDataList.AddCardInfoByMod));
+            yield return typeof(ItemXmlDataList).Method(nameof(ItemXmlDataList.InitCardInfo));
+            yield return typeof(ItemXmlDataList).Method(nameof(ItemXmlDataList.AddCardInfoByMod));
         }
 
         private static void Postfix(List<DiceCardXmlInfo> list) => RaiseDefaultLimits(list);

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
+using DeviceOfHermes;
 using HarmonyLib;
 using UI;
 using UnityEngine;
@@ -37,9 +38,9 @@ namespace BEPLibraryShop
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
             var oldTime = AccessTools.PropertyGetter(typeof(Time), nameof(Time.deltaTime));
-            var oldWait = AccessTools.Field(typeof(YieldCache), nameof(YieldCache.waitFixedUpdate));
-            var time = AccessTools.Method(typeof(LibraryCardPreviewTiming), nameof(FrameTime));
-            var wait = AccessTools.Method(typeof(LibraryCardPreviewTiming), nameof(NextFrame));
+            var oldWait = typeof(YieldCache).Field(nameof(YieldCache.waitFixedUpdate));
+            var time = typeof(LibraryCardPreviewTiming).Method(nameof(FrameTime));
+            var wait = typeof(LibraryCardPreviewTiming).Method(nameof(NextFrame));
             foreach (var instruction in instructions)
             {
                 if (instruction.Calls(oldTime)) instruction.operand = time;

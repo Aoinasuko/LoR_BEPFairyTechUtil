@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
+using DeviceOfHermes;
 using HarmonyLib;
 using UI;
 using UnityEngine;
@@ -11,12 +12,12 @@ namespace BEPPageAppend
     [HarmonyPatch]
     internal static class ForbiddenKeyPageStyle
     {
-        private static readonly MethodInfo Palette = AccessTools.Method(typeof(UIColorManager), nameof(UIColorManager.GetEquipRarityColor));
+        private static readonly MethodInfo Palette = typeof(UIColorManager).Method(nameof(UIColorManager.GetEquipRarityColor));
         private static readonly MethodInfo RarityProperty = AccessTools.PropertyGetter(typeof(BookModel), nameof(BookModel.Rarity));
-        private static readonly MethodInfo RarityMethod = AccessTools.Method(typeof(BookModel), nameof(BookModel.GetRarity));
-        private static readonly FieldInfo XmlRarity = AccessTools.Field(typeof(BookXmlInfo), nameof(BookXmlInfo.Rarity));
-        private static readonly MethodInfo BookColor = AccessTools.Method(typeof(ForbiddenKeyPageStyle), nameof(TintBook));
-        private static readonly MethodInfo XmlColor = AccessTools.Method(typeof(ForbiddenKeyPageStyle), nameof(TintDefinition));
+        private static readonly MethodInfo RarityMethod = typeof(BookModel).Method(nameof(BookModel.GetRarity));
+        private static readonly FieldInfo XmlRarity = typeof(BookXmlInfo).Field(nameof(BookXmlInfo.Rarity));
+        private static readonly MethodInfo BookColor = typeof(ForbiddenKeyPageStyle).Method(nameof(TintBook));
+        private static readonly MethodInfo XmlColor = typeof(ForbiddenKeyPageStyle).Method(nameof(TintDefinition));
 
         private static Color TintBook(Color native, BookModel book) => TintDefinition(native, book?.ClassInfo);
         private static Color TintDefinition(Color native, BookXmlInfo info) =>

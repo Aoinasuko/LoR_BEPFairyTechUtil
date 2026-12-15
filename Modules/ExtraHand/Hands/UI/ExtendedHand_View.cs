@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection.Emit;
+using DeviceOfHermes;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.UI;
@@ -114,7 +115,7 @@ namespace BEPKeywordSet
             pageIndex = Mathf.Clamp(pageIndex, 0, pages - 1);
             if (menu == null)
                 menu = ExtendedHand_Menu.Create(ego, hand.GetCardUIList()[0].txt_cardName, Select, ChangePage);
-            menu.Show(choices, counts, selected, ego.isOn, owner.allyCardDetail.GetHand().Count, pageIndex, pages);
+            menu.Show(choices, counts, selected, ego.isOn, DeckExtension.Hand(owner.allyCardDetail).Count, pageIndex, pages);
         }
 
         private void Select(ExtendedHand_Definition type)

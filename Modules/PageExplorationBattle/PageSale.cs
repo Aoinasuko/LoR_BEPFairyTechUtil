@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BEPFTU.Base;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -11,9 +12,9 @@ namespace BEPFTU.PageExplorationBattle
     internal static class PageSale
     {
         private static readonly AccessTools.FieldRef<UIAlarmPopup, TextMeshProUGUI> AlarmText =
-            AccessTools.FieldRefAccess<UIAlarmPopup, TextMeshProUGUI>("txt_alarm");
+            typeof(UIAlarmPopup).FieldRefAccess<TextMeshProUGUI>("txt_alarm");
         private static readonly AccessTools.FieldRef<UIAlarmPopup, UICustomSelectable> NoButton =
-            AccessTools.FieldRefAccess<UIAlarmPopup, UICustomSelectable>("noButton");
+            typeof(UIAlarmPopup).FieldRefAccess<UICustomSelectable>("noButton");
         private static bool pressingYes;
 
         // Ruina's generic close button can also invoke ConfirmEvent(true).

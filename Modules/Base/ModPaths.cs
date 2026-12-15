@@ -7,7 +7,7 @@ namespace BEPFTU.Base
     public static class ModPaths
     {
         public const string PackageId = "bep.fairytechutil";
-        public static string ModRoot { get; } = new FileInfo(typeof(ModPaths).Assembly.Location).Directory.Parent.Parent.FullName;
+        public static string ModRoot { get; } = new DirectoryInfo(typeof(ModPaths).GetAsmDirectory()).Parent.Parent.FullName;
 
         internal static string FileName(string value)
         {

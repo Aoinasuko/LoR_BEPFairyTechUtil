@@ -4,8 +4,8 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Xml;
-using HarmonyLib;
 using BEPFTU.Base;
+using DeviceOfHermes;
 using Mod;
 using UnityEngine;
 
@@ -56,7 +56,7 @@ namespace BEPExMenu
     {
         private static readonly Dictionary<string, List<MenuButton>> byDirectory =
             new Dictionary<string, List<MenuButton>>(StringComparer.OrdinalIgnoreCase);
-        private static readonly FieldInfo assemblyDictionary = AccessTools.Field(typeof(AssemblyManager), "_assemblyDict");
+        private static readonly FieldInfo assemblyDictionary = typeof(AssemblyManager).Field("_assemblyDict");
 
         internal static List<MenuButton> Buttons()
         {

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using Card = BattlePlayingCardDataInUnitModel;
@@ -9,9 +10,9 @@ namespace BEPKeywordSet
 {
     internal static partial class GroupCombat_Battle
     {
-        private static readonly MethodInfo EndClash = AccessTools.Method(typeof(BattleParryingManager), "EndParrying");
-        private static readonly MethodInfo EndAttack = AccessTools.Method(typeof(BattleOneSidePlayManager), "EndCardAction");
-        private static readonly MethodInfo RemoveUsed = AccessTools.Method(typeof(StageController), "RemoveUsedCardData");
+        private static readonly MethodInfo EndClash = typeof(BattleParryingManager).Method("EndParrying");
+        private static readonly MethodInfo EndAttack = typeof(BattleOneSidePlayManager).Method("EndCardAction");
+        private static readonly MethodInfo RemoveUsed = typeof(StageController).Method("RemoveUsedCardData");
 
         private sealed class Encounter
         {

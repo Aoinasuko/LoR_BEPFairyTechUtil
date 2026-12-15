@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
+using DeviceOfHermes;
 using HarmonyLib;
 using UI;
 using UnityEngine;
@@ -17,12 +18,12 @@ namespace BEPPageAppend
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(UIPassiveSuccessionPopup), nameof(UIPassiveSuccessionPopup.SetData));
-                yield return AccessTools.Method(typeof(UIPassiveSuccessionPopup), nameof(UIPassiveSuccessionPopup.SetDataOnly));
-                yield return AccessTools.Method(typeof(UIPassiveSuccessionPopup), nameof(UIPassiveSuccessionPopup.SetLeftEquipBooks));
-                yield return AccessTools.Method(typeof(UIPassiveSuccessionBookListPanel), nameof(UIPassiveSuccessionBookListPanel.ApplyFilter));
-                yield return AccessTools.Method(typeof(UIPassiveSuccessionBookListPanel), "SetBooksData");
-                yield return AccessTools.Method(typeof(UIPassiveSuccessionCenterPassiveSlot), nameof(UIPassiveSuccessionCenterPassiveSlot.SetData));
+                yield return typeof(UIPassiveSuccessionPopup).Method(nameof(UIPassiveSuccessionPopup.SetData));
+                yield return typeof(UIPassiveSuccessionPopup).Method(nameof(UIPassiveSuccessionPopup.SetDataOnly));
+                yield return typeof(UIPassiveSuccessionPopup).Method(nameof(UIPassiveSuccessionPopup.SetLeftEquipBooks));
+                yield return typeof(UIPassiveSuccessionBookListPanel).Method(nameof(UIPassiveSuccessionBookListPanel.ApplyFilter));
+                yield return typeof(UIPassiveSuccessionBookListPanel).Method("SetBooksData");
+                yield return typeof(UIPassiveSuccessionCenterPassiveSlot).Method(nameof(UIPassiveSuccessionCenterPassiveSlot.SetData));
             }
 
             [HarmonyPriority(Priority.Last)]
@@ -30,11 +31,11 @@ namespace BEPPageAppend
             {
                 var calls = new Dictionary<MethodInfo, MethodInfo>
                 {
-                    { AccessTools.Method(typeof(BookModel), nameof(BookModel.GetEquipedBookList)), View(nameof(DisplayDonors)) },
-                    { AccessTools.Method(typeof(BookInventoryModel), nameof(BookInventoryModel.GetBookList_PassiveEquip)), View(nameof(AvailableDonors)) },
-                    { AccessTools.Method(typeof(BookModel), nameof(BookModel.CanToGivePassiveBook)), View(nameof(AvailableInRightList)) },
-                    { AccessTools.Method(typeof(BookModel), nameof(BookModel.GetPassiveModelList)), View(nameof(DisplayPassives)) },
-                    { AccessTools.Method(typeof(BookModel), nameof(BookModel.CanSuccessionPassive)), View(nameof(CanSelectInCenter)) }
+                    { typeof(BookModel).Method(nameof(BookModel.GetEquipedBookList)), View(nameof(DisplayDonors)) },
+                    { typeof(BookInventoryModel).Method(nameof(BookInventoryModel.GetBookList_PassiveEquip)), View(nameof(AvailableDonors)) },
+                    { typeof(BookModel).Method(nameof(BookModel.CanToGivePassiveBook)), View(nameof(AvailableInRightList)) },
+                    { typeof(BookModel).Method(nameof(BookModel.GetPassiveModelList)), View(nameof(DisplayPassives)) },
+                    { typeof(BookModel).Method(nameof(BookModel.CanSuccessionPassive)), View(nameof(CanSelectInCenter)) }
                 };
                 var result = new List<CodeInstruction>(instructions);
                 foreach (var instruction in result)

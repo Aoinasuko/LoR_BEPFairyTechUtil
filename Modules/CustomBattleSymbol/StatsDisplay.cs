@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using UI;
@@ -48,9 +49,9 @@ namespace BEPFTU.CustomBattleSymbol
             private static IEnumerable<MethodBase> TargetMethods()
             {
                 var type = typeof(UICharacterStatInfoPanel);
-                yield return AccessTools.Method(type, nameof(UICharacterStatInfoPanel.SetData), new[] { typeof(BookModel) });
-                yield return AccessTools.Method(type, nameof(UICharacterStatInfoPanel.SetData), new[] { typeof(UnitDataModel) });
-                yield return AccessTools.Method(type, nameof(UICharacterStatInfoPanel.SetDataCalculated));
+                yield return type.Method(nameof(UICharacterStatInfoPanel.SetData), new[] { typeof(BookModel) });
+                yield return type.Method(nameof(UICharacterStatInfoPanel.SetData), new[] { typeof(UnitDataModel) });
+                yield return type.Method(nameof(UICharacterStatInfoPanel.SetDataCalculated));
             }
 
             private static void Postfix(UICharacterStatInfoPanel __instance, object __0)

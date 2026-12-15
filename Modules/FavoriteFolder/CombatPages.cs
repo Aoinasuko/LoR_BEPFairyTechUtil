@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using UI;
 using UnityEngine;
@@ -20,9 +21,9 @@ namespace BEPFTU.FavoriteFolder
         private static readonly ConditionalWeakTable<UIInvenCardListScroll, View> Views =
             new ConditionalWeakTable<UIInvenCardListScroll, View>();
         private static readonly AccessTools.FieldRef<UIInvenCardListScroll, List<DiceCardItemModel>> Filtered =
-            AccessTools.FieldRefAccess<UIInvenCardListScroll, List<DiceCardItemModel>>("_currentCardListForFilter");
+            typeof(UIInvenCardListScroll).FieldRefAccess<List<DiceCardItemModel>>("_currentCardListForFilter");
         private static readonly AccessTools.FieldRef<UIInvenCardListScroll, UICustomScrollBar> ScrollBar =
-            AccessTools.FieldRefAccess<UIInvenCardListScroll, UICustomScrollBar>("scrollBar");
+            typeof(UIInvenCardListScroll).FieldRefAccess<UICustomScrollBar>("scrollBar");
 
         internal static bool IsFolder(GameObject hit)
         {
@@ -91,9 +92,9 @@ namespace BEPFTU.FavoriteFolder
             private static IEnumerable<MethodBase> TargetMethods()
             {
                 var type = typeof(UIInvenCardListScroll);
-                yield return AccessTools.Method(type, "GetMaxRow");
-                yield return AccessTools.Method(type, nameof(UIInvenCardListScroll.GetCurrentPageList));
-                yield return AccessTools.Method(type, nameof(UIInvenCardListScroll.OnSelectDownSelectableObject));
+                yield return type.Method("GetMaxRow");
+                yield return type.Method(nameof(UIInvenCardListScroll.GetCurrentPageList));
+                yield return type.Method(nameof(UIInvenCardListScroll.OnSelectDownSelectableObject));
             }
 
             private static List<DiceCardItemModel> Visible(UIInvenCardListScroll list)
@@ -105,8 +106,8 @@ namespace BEPFTU.FavoriteFolder
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
             {
-                var field = AccessTools.Field(typeof(UIInvenCardListScroll), "_currentCardListForFilter");
-                var visible = AccessTools.Method(typeof(Grid), nameof(Visible));
+                var field = typeof(UIInvenCardListScroll).Field("_currentCardListForFilter");
+                var visible = typeof(Grid).Method(nameof(Visible));
                 foreach (var code in instructions)
                 {
                     if (code.LoadsField(field))

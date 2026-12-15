@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
@@ -11,7 +12,7 @@ namespace BEPKeywordSet
     internal sealed class ExtendedHand_PageDisplay : MonoBehaviour
     {
         private static readonly AccessTools.FieldRef<BattleUnitBottomStatUI, TextMeshProUGUI> HpText =
-            AccessTools.FieldRefAccess<BattleUnitBottomStatUI, TextMeshProUGUI>("_txtHp");
+            typeof(BattleUnitBottomStatUI).FieldRefAccess<TextMeshProUGUI>("_txtHp");
         private readonly List<ExtendedHand_Tint> tints = new List<ExtendedHand_Tint>();
         private readonly Vector3[] corners = new Vector3[4];
         private ExtendedHand_PageVisual visual;

@@ -61,7 +61,7 @@ namespace BEPKeywordSet
             }
         }
 
-        private static void PromoteSurvivingTargets()
+        internal static void PromoteSurvivingTargets()
         {
             foreach (var group in Groups)
             {
@@ -75,12 +75,6 @@ namespace BEPKeywordSet
                 card.targetSlotOrder = next.targetSlotOrder;
                 group.Value.Remove(next);
             }
-        }
-
-        [HarmonyPatch(typeof(StageController), "ActivateStartBattleEffectPhase")]
-        private static class Patch_MainBeforeStartEffects
-        {
-            private static void Prefix() => PromoteSurvivingTargets();
         }
 
         [HarmonyPatch(typeof(StageController), "SetCurrentDiceActionPhase")]

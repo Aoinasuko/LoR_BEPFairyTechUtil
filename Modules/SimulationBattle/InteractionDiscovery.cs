@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
+using DeviceOfHermes;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -71,13 +72,15 @@ namespace BEPFTU.SimulationBattle
 
         private static void InspectTarget(MethodInfo target)
         {
-            var info = Harmony.GetPatchInfo(target);
-            var callbacks = info.Prefixes.Concat(info.Postfixes).Concat(info.Transpilers).Concat(info.Finalizers)
-                .Where(x => x.owner != PatchId && x.PatchMethod.DeclaringType?.Assembly != typeof(InteractionDiscovery).Assembly).ToArray();
+            var callbacks = target.GetPatches()
+                .Where(x => x.Owner != PatchId && x.Method?.DeclaringType != null &&
+                    x.Method.DeclaringType.Assembly != typeof(InteractionDiscovery).Assembly).ToArray();
             if (callbacks.Length == 0) return;
-            var assemblies = new HashSet<Assembly>(callbacks.Select(x => x.PatchMethod.DeclaringType.Assembly));
+            var assemblies = new HashSet<Assembly>(callbacks.Select(x => x.Method.DeclaringType.Assembly));
             var inputs = new Inputs();
-            var pending = new Queue<MethodInfo>(info.Prefixes.Concat(info.Postfixes).Where(x => callbacks.Contains(x)).Select(x => x.PatchMethod));
+            var pending = new Queue<MethodInfo>(callbacks.Where(x =>
+                x.PatchType == HarmonyExtension.PatchType.Prefix || x.PatchType == HarmonyExtension.PatchType.Postfix)
+                .Select(x => x.Method));
             var body = PatchProcessor.GetCurrentInstructions(target);
             // Imported methods in the patched body may be the handler themselves, e.g. a replacement
             // of the game's GetKeyDown(Tab). In that case the key constant is at its native call site.
@@ -330,7 +333,7 @@ namespace BEPFTU.SimulationBattle
         private static MethodInfo Replacement(CodeInstruction ins, bool native)
         {
             if (ins.opcode == OpCodes.Ldfld && ins.operand is FieldInfo f && f.DeclaringType == typeof(BattleUnitModel) && f.Name == "faction")
-                return AccessTools.Method(typeof(InteractionDiscovery), nameof(Perspective));
+                return typeof(InteractionDiscovery).Method(nameof(Perspective));
             if ((ins.opcode != OpCodes.Call && ins.opcode != OpCodes.Callvirt) || !(ins.operand is MethodInfo call)) return null;
             string name = null;
             if (call.DeclaringType == typeof(Input))

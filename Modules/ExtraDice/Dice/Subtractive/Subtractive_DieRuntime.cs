@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
+using DeviceOfHermes;
 using HarmonyLib;
 using Team = BattleParryingManager.ParryingTeam;
 
@@ -11,24 +12,24 @@ namespace BEPKeywordSet
     public sealed class BEPExtraDice_Subtractive : BEPExtraDice_Base
     {
         private static readonly AccessTools.FieldRef<BattleParryingManager, Team> Winner =
-            AccessTools.FieldRefAccess<BattleParryingManager, Team>("_currentWinnerTeam");
+            typeof(BattleParryingManager).FieldRefAccess<Team>("_currentWinnerTeam");
         private static readonly AccessTools.FieldRef<BattleParryingManager, Team> Loser =
-            AccessTools.FieldRefAccess<BattleParryingManager, Team>("_currentLoserTeam");
+            typeof(BattleParryingManager).FieldRefAccess<Team>("_currentLoserTeam");
         private static readonly AccessTools.FieldRef<BattleDiceBehavior, int> FinalRoll =
-            AccessTools.FieldRefAccess<BattleDiceBehavior, int>("_diceFinalResultValue");
+            typeof(BattleDiceBehavior).FieldRefAccess<int>("_diceFinalResultValue");
 
         private static IEnumerable<MethodBase> TargetMethods()
         {
-            yield return AccessTools.Method(typeof(BattleParryingManager), "ActionPhaseAtkVSAtk");
-            yield return AccessTools.Method(typeof(BattleParryingManager), "ActionPhaseAtkVSDfn");
+            yield return typeof(BattleParryingManager).Method("ActionPhaseAtkVSAtk");
+            yield return typeof(BattleParryingManager).Method("ActionPhaseAtkVSDfn");
         }
 
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
-            var hit = AccessTools.Method(typeof(BattleDiceBehavior), nameof(BattleDiceBehavior.GiveDamage));
-            var guard = AccessTools.Method(typeof(BattleDiceBehavior), nameof(BattleDiceBehavior.SetDamageRedution));
-            var clashHit = AccessTools.Method(typeof(BEPExtraDice_Subtractive), nameof(GiveClashDamage));
-            var guardHit = AccessTools.Method(typeof(BEPExtraDice_Subtractive), nameof(ApplyGuardReduction));
+            var hit = typeof(BattleDiceBehavior).Method(nameof(BattleDiceBehavior.GiveDamage));
+            var guard = typeof(BattleDiceBehavior).Method(nameof(BattleDiceBehavior.SetDamageRedution));
+            var clashHit = typeof(BEPExtraDice_Subtractive).Method(nameof(GiveClashDamage));
+            var guardHit = typeof(BEPExtraDice_Subtractive).Method(nameof(ApplyGuardReduction));
             foreach (var instruction in instructions)
             {
                 if (instruction.Calls(hit))

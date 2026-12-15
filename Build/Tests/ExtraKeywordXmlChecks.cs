@@ -5,6 +5,7 @@ using System.Linq;
 using System.Xml;
 using BEPFTU.Base;
 using BEPKeywordSet;
+using DeviceOfHermes;
 using LOR_DiceSystem;
 using UnityEngine;
 using Action = BEPKeywordSet.Hand_PageActions.Hand_Action;
@@ -61,6 +62,8 @@ internal static class ExtraKeywordXmlChecks
             CheckOverrides();
             CheckCallbacks();
             CheckActions();
+            CheckBuffTiming();
+            CheckPersonalRecollection();
             Program.Require(Warnings.Count == 0, string.Join(Environment.NewLine, Warnings));
             CheckInvalid();
         }
@@ -69,7 +72,7 @@ internal static class ExtraKeywordXmlChecks
             Page_Keywords.Catalog = previous;
             directory.Delete(true);
         }
-        Console.WriteLine("PASS ExtraKeyword XML, li arguments, compatibility, tooltips, Tab, Shift and A callbacks.");
+        Console.WriteLine("PASS ExtraKeyword XML, li arguments, compatibility, tooltips, key actions, buff timing and personal E.G.O. copies.");
     }
 
     private static LorId Read(int number, string list, string other = "")
@@ -180,6 +183,55 @@ internal static class ExtraKeywordXmlChecks
             Pick(KeyCode.RightShift, true, burnKey: KeyCode.LeftShift) == Action.Discard &&
             Pick(KeyCode.A, burnKey: KeyCode.A) == Action.Discard &&
             Pick(KeyCode.Tab, burnKey: KeyCode.A) == Action.Flip, "Key remapping failed.");
+    }
+
+    private static void CheckBuffTiming()
+    {
+        var unit = new BattleUnitModel(1);
+        var buffs = unit.bufListDetail;
+        var active = buffs.GetActivatedBufList();
+        var expired = new Instant_Buff();
+        expired.Destroy();
+        active.Add(expired);
+        var next = new Instant_Buff { stack = 2 };
+        var later = new Instant_Buff { stack = 7 };
+        buffs.GetReadyBufList().Add(next);
+        buffs.GetReadyReadyBufList().Add(later);
+        Keyword_Utilities.AddInstantNextScene(unit, 3);
+        Program.Require(next.stack == 5 && later.stack == 7 && buffs.GetReadyBufList().Count == 1 &&
+            !Keyword_Utilities.HasInstant(unit), "Instant crossed Scene queues.");
+        var instant = new Instant_Buff { stack = 4 };
+        active.Add(instant);
+        Program.Require(Instant_Buff.Active(unit) == instant && Keyword_Utilities.HasInstantAtLeast(unit, 4) &&
+            !Keyword_Utilities.HasInstantAtLeast(unit, 5), "Instant must use only active, surviving stacks.");
+
+        var poison = new Poison_Buff { stack = int.MaxValue - 1 };
+        active.Add(poison);
+        Keyword_Utilities.AddPoison(unit, 3);
+        Program.Require(Keyword_Utilities.GetPoison(unit) == int.MaxValue, "Active Poison stacks overflowed.");
+        poison.Destroy();
+        Program.Require(!Keyword_Utilities.HasPoison(unit) && Keyword_Utilities.GetPoison(null) == 0,
+            "Destroyed Poison or a missing owner supplied stacks.");
+    }
+
+    private static void CheckPersonalRecollection()
+    {
+        var unit = new BattleUnitModel(1);
+        unit.allyCardDetail.Init(new List<DiceCardXmlInfo>());
+        var personal = unit.personalEgoDetail;
+        personal.Init();
+        var info = new DiceCardXmlInfo(new LorId("test.extrakeyword", 12));
+        info.optionList.Add(CardOption.EgoPersonal);
+        var page = BattleDiceCardModel.CreatePlayingCard(info);
+        var other = BattleDiceCardModel.CreatePlayingCard(info);
+        var piles = new[] { DeckExtension.All(personal), DeckExtension.Hand(personal),
+            DeckExtension.Reserved(personal), DeckExtension.Uses(personal) };
+        foreach (var pile in piles) pile.AddRange(new[] { page, other });
+        unit.bufListDetail.GetActivatedBufList().Add(new Recollection_Buff());
+        Keyword_Utilities.ReturnCard(unit, page, 2);
+        Program.Require(Keyword_Utilities.TryGetRecollectionRemaining(unit, page, out int turns) && turns == 2 &&
+            piles.All(pile => pile.Count == 1 && pile[0] == other) && other.XmlData.IsPersonal() && !page.XmlData.IsPersonal(),
+            "Reminiscence must detach only the waiting physical copy from every personal E.G.O. pile.");
     }
 
     private static void CheckInvalid()

@@ -30,8 +30,7 @@ namespace BEPFTU.DevAnimationEditer
             var sky = scenery.FirstOrDefault(s => s.name.StartsWith("BG", StringComparison.Ordinal));
             if (sky != null)
             {
-                skyline = new GameObject("Keter skyline").transform;
-                skyline.SetParent(world, false);
+                skyline = world.gameObject.AddChildObject("Keter skyline").transform;
                 skyHeight = sky.sprite.bounds.size.y;
                 foreach (var layer in scenery.Where(s => s.transform.parent == sky.transform.parent))
                 {
@@ -41,8 +40,7 @@ namespace BEPFTU.DevAnimationEditer
                 }
             }
 
-            road = new GameObject("Keter floor").transform;
-            road.SetParent(world, false);
+            road = world.gameObject.AddChildObject("Keter floor").transform;
             // Project the foreshortened walkable plane and its vertical front
             // edge separately. Positions are expressed in character heights.
             foreach (var layer in scenery)
@@ -66,8 +64,8 @@ namespace BEPFTU.DevAnimationEditer
 
         private void Place(Transform parent, Sprite sprite, int order, Vector3 position, Vector3 scale)
         {
-            var go = new GameObject(sprite.name) { layer = world.gameObject.layer };
-            go.transform.SetParent(parent, false);
+            var go = parent.gameObject.AddChildObject(sprite.name);
+            go.layer = world.gameObject.layer;
             go.transform.localPosition = position;
             go.transform.localScale = scale;
             var renderer = go.AddComponent<SpriteRenderer>();

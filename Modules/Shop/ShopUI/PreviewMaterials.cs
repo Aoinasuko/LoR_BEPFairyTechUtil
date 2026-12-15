@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
@@ -89,7 +90,7 @@ namespace BEPLibraryShop
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
             {
-                var register = AccessTools.Method(typeof(PreviewMaterials), nameof(Register));
+                var register = typeof(PreviewMaterials).Method(nameof(Register));
                 foreach (var instruction in instructions)
                 {
                     yield return instruction;

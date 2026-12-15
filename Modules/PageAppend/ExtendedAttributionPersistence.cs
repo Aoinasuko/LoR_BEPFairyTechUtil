@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using DeviceOfHermes;
 using GameSave;
 using HarmonyLib;
 
@@ -8,7 +9,8 @@ namespace BEPPageAppend
     internal static partial class ExtendedAttribution
     {
         private static SaveData pending;
-        private static readonly System.Reflection.FieldInfo AllUnits = AccessTools.Field(typeof(LibraryFloorModel), "_unitDataList");
+        private static readonly AccessTools.FieldRef<LibraryFloorModel, List<UnitDataModel>> AllUnits =
+            typeof(LibraryFloorModel).FieldRefAccess<List<UnitDataModel>>("_unitDataList");
 
         internal static void Reset()
         {
@@ -29,7 +31,7 @@ namespace BEPPageAppend
         {
             var floor = LibraryModel.Instance.GetFloor(sephirah);
             // Use the full saved list, even when a floor temporarily has fewer active librarians.
-            return floor == null ? null : (List<UnitDataModel>)AllUnits.GetValue(floor);
+            return floor == null ? null : AllUnits(floor);
         }
 
         private static SaveData EncodeBook(BookModel book)

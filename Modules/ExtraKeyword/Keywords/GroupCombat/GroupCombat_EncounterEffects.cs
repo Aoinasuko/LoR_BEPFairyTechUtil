@@ -1,5 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 
 namespace BEPKeywordSet
@@ -57,13 +58,13 @@ namespace BEPKeywordSet
         }
 
         private static readonly AccessTools.FieldRef<RencounterManager, BattleUnitView> Enemy =
-            AccessTools.FieldRefAccess<RencounterManager, BattleUnitView>("_enemy");
+            typeof(RencounterManager).FieldRefAccess<BattleUnitView>("_enemy");
         private static readonly AccessTools.FieldRef<RencounterManager, BattleUnitView> Librarian =
-            AccessTools.FieldRefAccess<RencounterManager, BattleUnitView>("_librarian");
+            typeof(RencounterManager).FieldRefAccess<BattleUnitView>("_librarian");
         private static readonly AccessTools.FieldRef<RencounterManager, BattleCardBehaviourResult> EnemyResult =
-            AccessTools.FieldRefAccess<RencounterManager, BattleCardBehaviourResult>("_currentEnemyBehaviourResult");
+            typeof(RencounterManager).FieldRefAccess<BattleCardBehaviourResult>("_currentEnemyBehaviourResult");
         private static readonly AccessTools.FieldRef<RencounterManager, BattleCardBehaviourResult> LibrarianResult =
-            AccessTools.FieldRefAccess<RencounterManager, BattleCardBehaviourResult>("_currentLibrarianBehaviourResult");
+            typeof(RencounterManager).FieldRefAccess<BattleCardBehaviourResult>("_currentLibrarianBehaviourResult");
 
         // These synchronous native methods emit the actual page/skin effects, damage and
         // emotion text, blood, recovery, and ability callbacks for the supplied result pair.

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -12,9 +13,9 @@ namespace BEPPageAppend
     internal static class AttributionChoice
     {
         private static readonly AccessTools.FieldRef<UIAlarmPopup, TextMeshProUGUI> Message =
-            AccessTools.FieldRefAccess<UIAlarmPopup, TextMeshProUGUI>("txt_alarm");
+            typeof(UIAlarmPopup).FieldRefAccess<TextMeshProUGUI>("txt_alarm");
         private static readonly AccessTools.FieldRef<UIAlarmPopup, UICustomSelectable> Second =
-            AccessTools.FieldRefAccess<UIAlarmPopup, UICustomSelectable>("noButton");
+            typeof(UIAlarmPopup).FieldRefAccess<UICustomSelectable>("noButton");
         private static readonly List<Action> RestoreLabels = new List<Action>();
         private static readonly List<Action> RefreshLabels = new List<Action>();
         private static bool choosing;

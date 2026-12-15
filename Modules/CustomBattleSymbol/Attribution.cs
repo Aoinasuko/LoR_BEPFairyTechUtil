@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 using BEPFTU.Base;
+using DeviceOfHermes;
 using HarmonyLib;
 using UI;
 
@@ -140,8 +141,8 @@ namespace BEPFTU.CustomBattleSymbol
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(UILibrarianInfoInCardPhase), nameof(UILibrarianInfoInCardPhase.OnClickReleaseToggle));
-                yield return AccessTools.Method(typeof(UIBattleSettingLibrarianInfoPanel), nameof(UIBattleSettingLibrarianInfoPanel.OnClickReleaseToggle));
+                yield return typeof(UILibrarianInfoInCardPhase).Method(nameof(UILibrarianInfoInCardPhase.OnClickReleaseToggle));
+                yield return typeof(UIBattleSettingLibrarianInfoPanel).Method(nameof(UIBattleSettingLibrarianInfoPanel.OnClickReleaseToggle));
             }
 
             private static bool Prefix(object __instance, UnitDataModel ___unitdata)

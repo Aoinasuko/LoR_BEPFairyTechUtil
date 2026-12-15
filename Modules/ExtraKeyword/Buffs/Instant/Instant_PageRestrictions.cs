@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
+using DeviceOfHermes;
 using HarmonyLib;
 
 namespace BEPKeywordSet
@@ -12,8 +13,8 @@ namespace BEPKeywordSet
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(BattleUnitModel), nameof(BattleUnitModel.CheckCardAvailable));
-                yield return AccessTools.Method(typeof(BattleUnitModel), nameof(BattleUnitModel.CheckCardAvailableForPlayer));
+                yield return typeof(BattleUnitModel).Method(nameof(BattleUnitModel.CheckCardAvailable));
+                yield return typeof(BattleUnitModel).Method(nameof(BattleUnitModel.CheckCardAvailableForPlayer));
             }
 
             private static void Postfix(BattleUnitModel __instance, BattleDiceCardModel card, ref bool __result)
@@ -83,7 +84,7 @@ namespace BEPKeywordSet
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
             {
-                var findSlot = AccessTools.Method(typeof(List<BattlePlayingCardDataInUnitModel>), "FindIndex",
+                var findSlot = typeof(List<BattlePlayingCardDataInUnitModel>).Method("FindIndex",
                     new[] { typeof(System.Predicate<BattlePlayingCardDataInUnitModel>) });
                 foreach (var instruction in instructions)
                 {
@@ -92,8 +93,8 @@ namespace BEPKeywordSet
                     // An empty restricted slot must not swallow the next normal slot's AI assignment.
                     yield return new CodeInstruction(OpCodes.Ldarg_0);
                     yield return new CodeInstruction(OpCodes.Ldfld,
-                        AccessTools.Field(typeof(BattlePlayingCardSlotDetail), "_self"));
-                    yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(Patch_AssignPage), nameof(EnemySlot)));
+                        typeof(BattlePlayingCardSlotDetail).Field("_self"));
+                    yield return new CodeInstruction(OpCodes.Call, typeof(Patch_AssignPage).Method(nameof(EnemySlot)));
                 }
             }
 

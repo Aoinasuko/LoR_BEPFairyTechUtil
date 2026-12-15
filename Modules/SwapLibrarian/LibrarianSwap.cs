@@ -1,5 +1,6 @@
 using System;
 using BEPFTU.Base;
+using DeviceOfHermes;
 using HarmonyLib;
 using UnityEngine;
 
@@ -8,7 +9,7 @@ namespace BEPFTU.SwapLibrarian
     internal static class LibrarianSwap
     {
         private static readonly AccessTools.FieldRef<UnitDataModel, SephirahType> Owner =
-            AccessTools.FieldRefAccess<UnitDataModel, SephirahType>("_ownerSephirah");
+            typeof(UnitDataModel).FieldRefAccess<SephirahType>("_ownerSephirah");
         private static readonly Action<BookModel, BookXmlInfo> SetPage =
             AccessTools.MethodDelegate<Action<BookModel, BookXmlInfo>>(
                 AccessTools.DeclaredMethod(typeof(BookModel), "SetXmlInfo"));

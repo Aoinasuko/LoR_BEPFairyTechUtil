@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection.Emit;
+using DeviceOfHermes;
 using HarmonyLib;
 
 namespace BEPLibraryShop
@@ -10,7 +11,7 @@ namespace BEPLibraryShop
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
             var body = new List<CodeInstruction>(instructions);
-            var hasLimit = AccessTools.Field(typeof(BookDropResult), nameof(BookDropResult.hasLimit));
+            var hasLimit = typeof(BookDropResult).Field(nameof(BookDropResult.hasLimit));
             // Keep the game's inventory-plus-equipped count and the book's drop-box bookkeeping.
             for (int i = 0; i + 4 < body.Count; i++)
             {

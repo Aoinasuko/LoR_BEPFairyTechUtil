@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using DeviceOfHermes;
 using HarmonyLib;
 using UnityEngine;
 
@@ -26,7 +27,7 @@ namespace BEPKeywordSet
         private static readonly List<Participant> Participants = new List<Participant>();
         private static bool started, ending, closing;
         private static readonly AccessTools.FieldRef<RencounterManager, bool> Paused =
-            AccessTools.FieldRefAccess<RencounterManager, bool>("_bPause");
+            typeof(RencounterManager).FieldRefAccess<bool>("_bPause");
 
         [HarmonyPatch(typeof(RencounterManager), nameof(RencounterManager.StartRencounter))]
         private static class Patch_Start

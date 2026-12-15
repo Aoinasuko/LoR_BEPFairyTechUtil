@@ -1,3 +1,4 @@
+using System;
 using HarmonyLib;
 using UnityEngine;
 
@@ -7,12 +8,8 @@ namespace BEPFTU.CustomBattleSymbol
     // Separate renderers avoid mutating shared prefabs or inheriting a prefab's animator.
     internal sealed class SymbolAppearance : GiftAppearance
     {
-        private SpriteRenderer Child(string label)
-        {
-            var child = new GameObject(label);
-            child.transform.SetParent(transform, false);
-            return child.AddComponent<SpriteRenderer>();
-        }
+        private SpriteRenderer Child(string label) =>
+            gameObject.AddChildObject(label).AddComponent<SpriteRenderer>();
 
         private void SetArt(GiftAppearance template, SymbolArtwork art, Sprite front)
         {
@@ -74,8 +71,7 @@ namespace BEPFTU.CustomBattleSymbol
                 var current = old as SymbolAppearance;
                 if (current == null || current.GiftID != symbol.Info.id)
                 {
-                    var root = new GameObject("BEPFTU Symbol " + symbol.Info.Name);
-                    root.transform.SetParent(__instance.transform, false);
+                    var root = __instance.gameObject.AddChildObject("BEPFTU Symbol " + symbol.Info.Name);
                     current = root.AddComponent<SymbolAppearance>();
                     current.SetResourceName(root.name);
                     current.SetArt(Resources.Load<GiftAppearance>(resPath), art, front);

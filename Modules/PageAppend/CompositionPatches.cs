@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection.Emit;
 using GameSave;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 
@@ -112,8 +113,8 @@ namespace BEPPageAppend
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
             // Most callers use the public getter. This equip check alone reads its backing field.
-            var originals = AccessTools.Field(typeof(BookModel), "_onlyCards");
-            var getter = AccessTools.Method(typeof(BookModel), nameof(BookModel.GetOnlyCards));
+            var originals = typeof(BookModel).Field("_onlyCards");
+            var getter = typeof(BookModel).Method(nameof(BookModel.GetOnlyCards));
             // An iterator type referencing Harmony prevents Ruina from discovering this mod
             // when it scans our assembly before the localization manager's HarmonyX.
             var result = new List<CodeInstruction>(instructions);

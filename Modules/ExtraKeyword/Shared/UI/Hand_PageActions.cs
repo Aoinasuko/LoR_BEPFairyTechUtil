@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using DeviceOfHermes;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -12,8 +13,8 @@ namespace BEPKeywordSet
         // Tab press can fall through to cycling the speed-die target.
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
-            var keyDown = AccessTools.Method(typeof(Input), nameof(Input.GetKeyDown), new[] { typeof(KeyCode) });
-            var switchTarget = AccessTools.Method(typeof(Hand_PageActions), nameof(ShouldSwitchTarget));
+            var keyDown = typeof(Input).Method(nameof(Input.GetKeyDown), new[] { typeof(KeyCode) });
+            var switchTarget = typeof(Hand_PageActions).Method(nameof(ShouldSwitchTarget));
             foreach (var instruction in instructions)
             {
                 if (instruction.Calls(keyDown))
@@ -88,7 +89,7 @@ namespace BEPKeywordSet
             RectTransform hit = null;
             var view = selected != null ? selected : HoveredCard(position, out hit);
             if (view == null || view.CardModel == null || hand.GetCardUIList()?.Contains(view) != true ||
-                (!librarian.allyCardDetail.GetHand().Contains(view.CardModel) &&
+                (!DeckExtension.Hand(librarian.allyCardDetail).Contains(view.CardModel) &&
                 BattleFeatureHooks.GetHandId(librarian, view.CardModel) == null))
                 return false;
 

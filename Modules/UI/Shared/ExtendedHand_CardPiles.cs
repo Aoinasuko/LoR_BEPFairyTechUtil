@@ -1,8 +1,9 @@
 using System.Collections.Generic;
-using System.Reflection;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
+using FloorPages = System.Collections.Generic.Dictionary<SephirahType, System.Collections.Generic.List<BattleDiceCardModel>>;
 
 namespace BEPKeywordSet
 {
@@ -11,7 +12,7 @@ namespace BEPKeywordSet
         private static readonly ConditionalWeakTable<BattleDiceCardModel, object> Ordinary =
             new ConditionalWeakTable<BattleDiceCardModel, object>();
         private static readonly AccessTools.FieldRef<BattleDiceCardModel, DiceCardXmlInfo> Original =
-            AccessTools.FieldRefAccess<BattleDiceCardModel, DiceCardXmlInfo>("_originalXmlData");
+            typeof(BattleDiceCardModel).FieldRefAccess<DiceCardXmlInfo>("_originalXmlData");
 
         internal static void UseOrdinaryPiles(BattleUnitModel owner, BattleDiceCardModel page)
         {
@@ -33,29 +34,37 @@ namespace BEPKeywordSet
 
         // E.G.O. cooldown tables keep the physical card. Removing by ID would also
         // remove other copies with the same print.
-        private static readonly FieldInfo[] Personal = Fields(typeof(BattlePersonalEgoCardDetail), "_cardsAll", "_cardInHand", "_cardInReserved", "_cardInUse");
-        private static readonly FieldInfo[] Floor = Fields(typeof(SpecialCardListModel), "_cardInHand", "_cardInReserved", "_cardInUse");
-        private static readonly FieldInfo[] ByFloor = Fields(typeof(SpecialCardListModel), "_cardSelectedDataByFloor", "_cardHandedDataByFloor");
+        private static readonly AccessTools.FieldRef<SpecialCardListModel, List<BattleDiceCardModel>>[] Floor =
+            FloorFields<List<BattleDiceCardModel>>("_cardInHand", "_cardInReserved", "_cardInUse");
+        private static readonly AccessTools.FieldRef<SpecialCardListModel, FloorPages>[] ByFloor =
+            FloorFields<FloorPages>("_cardSelectedDataByFloor", "_cardHandedDataByFloor");
 
-        private static FieldInfo[] Fields(System.Type type, params string[] names) =>
-            System.Array.ConvertAll(names, name => AccessTools.Field(type, name));
-
-        private static void Remove(object detail, FieldInfo[] fields, BattleDiceCardModel page)
-        {
-            foreach (var field in fields) ((List<BattleDiceCardModel>)field.GetValue(detail))?.RemoveAll(other => other == page);
-        }
+        private static AccessTools.FieldRef<SpecialCardListModel, T>[] FloorFields<T>(params string[] names) =>
+            System.Array.ConvertAll<string, AccessTools.FieldRef<SpecialCardListModel, T>>(names,
+                name => typeof(SpecialCardListModel).FieldRefAccess<T>(name));
 
         internal static void RemoveSpecial(BattleUnitModel owner, BattleDiceCardModel page)
         {
-            if (page.XmlData.IsPersonal() && owner.personalEgoDetail != null) Remove(owner.personalEgoDetail, Personal, page);
-            if (!page.XmlData.IsFloorEgo()) return;
+            var personal = page.XmlData.IsPersonal() ? owner.personalEgoDetail : null;
+            bool floorEgo = page.XmlData.IsFloorEgo();
+            if (personal == null && !floorEgo) return;
+
+            System.Predicate<BattleDiceCardModel> samePage = other => other == page;
+            if (personal != null)
+            {
+                DeckExtension.All(personal)?.RemoveAll(samePage);
+                DeckExtension.Hand(personal)?.RemoveAll(samePage);
+                DeckExtension.Reserved(personal)?.RemoveAll(samePage);
+                DeckExtension.Uses(personal)?.RemoveAll(samePage);
+            }
+            if (!floorEgo) return;
             var floor = Singleton<SpecialCardListModel>.Instance;
-            Remove(floor, Floor, page);
+            foreach (var field in Floor) field(floor)?.RemoveAll(samePage);
             foreach (var field in ByFloor)
             {
-                var byFloor = (Dictionary<SephirahType, List<BattleDiceCardModel>>)field.GetValue(floor);
+                var byFloor = field(floor);
                 if (byFloor == null) continue;
-                foreach (var pages in byFloor.Values) pages?.RemoveAll(other => other == page);
+                foreach (var pages in byFloor.Values) pages?.RemoveAll(samePage);
             }
         }
     }

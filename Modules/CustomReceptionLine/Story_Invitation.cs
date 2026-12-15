@@ -2,6 +2,7 @@ using System.Linq;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -101,8 +102,8 @@ namespace BEPFTU.CustomReceptionLine
             // which is inactive while the alternate map owns the invitation screen.
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(UIControlManager), nameof(UIControlManager.OnLBEvent));
-                yield return AccessTools.Method(typeof(UIControlManager), nameof(UIControlManager.OnRBEvent));
+                yield return typeof(UIControlManager).Method(nameof(UIControlManager.OnLBEvent));
+                yield return typeof(UIControlManager).Method(nameof(UIControlManager.OnRBEvent));
             }
 
             private static bool Prefix() => activeView == null || !activeView.OwnsInput || !activeView.CanUseRoute();

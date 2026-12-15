@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using UnityEngine;
@@ -152,8 +153,8 @@ namespace BEPPageAppend
             [HarmonyPriority(Priority.Last)]
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
             {
-                var original = AccessTools.Method(typeof(BattlePlayingCardDataInUnitModel), nameof(BattlePlayingCardDataInUnitModel.OnSucceedAttack));
-                var replacement = AccessTools.Method(typeof(Effects), nameof(NotifyPageHit));
+                var original = typeof(BattlePlayingCardDataInUnitModel).Method(nameof(BattlePlayingCardDataInUnitModel.OnSucceedAttack));
+                var replacement = typeof(Effects).Method(nameof(NotifyPageHit));
                 var result = new List<CodeInstruction>();
                 foreach (var ins in instructions)
                 {

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -37,7 +38,7 @@ namespace BEPFTU.SimulationBattle
                     Manager.ui_unitCardsInHand = Hand;
                     Manager.ui_unitInformation = Manager.ui_unitInformationPlayer = Root.AddComponent<BattleUnitInformationUI>();
                     var slots = new List<BattleDiceCardUI>();
-                    foreach (var card in actor.allyCardDetail.GetHand())
+                    foreach (var card in actor.allyCardDetail.Hand())
                     {
                         var widget = new GameObject("Hand page", typeof(RectTransform));
                         widget.transform.SetParent(Root.transform, false);
@@ -97,7 +98,7 @@ namespace BEPFTU.SimulationBattle
         private static readonly Dictionary<string, FieldInfo> Fields = new Dictionary<string, FieldInfo>();
         private static void Field(object target, string name, object value)
         {
-            if (!Fields.TryGetValue(name, out var field)) Fields[name] = field = AccessTools.Field(target.GetType(), name);
+            if (!Fields.TryGetValue(name, out var field)) Fields[name] = field = target.GetType().Field(name);
             field.SetValue(target, value);
         }
 
@@ -109,7 +110,7 @@ namespace BEPFTU.SimulationBattle
             Discover();
             if (!Gestures.ContainsKey(key)) ImportComponent(key);
             if (current != null || !Gestures.TryGetValue(key, out var gesture) || actor == null || card == null ||
-                actor.allyCardDetail == null || !actor.allyCardDetail.GetHand().Contains(card)) return false;
+                actor.allyCardDetail == null || !actor.allyCardDetail.Hand().Contains(card)) return false;
             using (var view = new InteractionView(gesture, actor, card))
             {
                 current = view;

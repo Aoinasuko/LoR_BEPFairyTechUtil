@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using UI;
@@ -18,9 +20,9 @@ namespace BEPPageAppend
         private DiceCardXmlInfo previewCard;
         private readonly Vector3[] anchorCorners = new Vector3[4];
         private static readonly AccessTools.FieldRef<UIEquipPagePreviewPanel, Image> PreviewPortrait =
-            AccessTools.FieldRefAccess<UIEquipPagePreviewPanel, Image>("img_Portrait");
+            typeof(UIEquipPagePreviewPanel).FieldRefAccess<Image>("img_Portrait");
         private static readonly AccessTools.FieldRef<UISetInfoSlotListSc, ScrollRect> PassiveScroll =
-            AccessTools.FieldRefAccess<UISetInfoSlotListSc, ScrollRect>("scroll");
+            typeof(UISetInfoSlotListSc).FieldRefAccess<ScrollRect>("scroll");
 
         private void ShowIngredientPreview(RectTransform anchor, BookModel book, DiceCardXmlInfo card)
         {
@@ -29,7 +31,7 @@ namespace BEPPageAppend
             {
                 ingredientPreview = Box(sheet, "Ingredient preview", 0, 0, 0, 0);
                 var group = ingredientPreview.gameObject.AddComponent<CanvasGroup>();
-                group.interactable = group.blocksRaycasts = false;
+                group.Disable();
             }
             ingredientPreview.gameObject.SetActive(true);
             ingredientPreview.SetAsLastSibling();
@@ -95,7 +97,7 @@ namespace BEPPageAppend
 
         private static readonly MethodInfo CloneBook = AccessTools.DeclaredMethod(typeof(object), "MemberwiseClone");
         private static readonly AccessTools.FieldRef<BookModel, List<PassiveModel>> PreviewPassives =
-            AccessTools.FieldRefAccess<BookModel, List<PassiveModel>>("_activatedAllPassives");
+            typeof(BookModel).FieldRefAccess<List<PassiveModel>>("_activatedAllPassives");
 
         internal static BookModel IngredientDisplayBook(BookModel book)
         {
@@ -129,7 +131,7 @@ namespace BEPPageAppend
             foreach (var group in root.GetComponentsInChildren<CanvasGroup>(true))
             {
                 group.ignoreParentGroups = false;
-                group.interactable = group.blocksRaycasts = false;
+                group.Disable();
             }
             foreach (var selectable in root.GetComponentsInChildren<Selectable>(true))
                 selectable.enabled = false;

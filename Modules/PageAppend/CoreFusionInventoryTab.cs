@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -13,11 +14,11 @@ namespace BEPPageAppend
     internal sealed class CoreFusionInventoryTab : MonoBehaviour
     {
         private static readonly AccessTools.FieldRef<UIEquipPageScrollList, UIBookListSortPanel> SortPanel =
-            AccessTools.FieldRefAccess<UIEquipPageScrollList, UIBookListSortPanel>("bookSortFilter");
+            typeof(UIEquipPageScrollList).FieldRefAccess<UIBookListSortPanel>("bookSortFilter");
         private static readonly AccessTools.FieldRef<UIBookListSortPanel, UICustomTabsController> TabController =
-            AccessTools.FieldRefAccess<UIBookListSortPanel, UICustomTabsController>("bookListFilterTabsController");
+            typeof(UIBookListSortPanel).FieldRefAccess<UICustomTabsController>("bookListFilterTabsController");
         private static readonly AccessTools.FieldRef<UIAlarmPopup, TextMeshProUGUI> AlarmText =
-            AccessTools.FieldRefAccess<UIAlarmPopup, TextMeshProUGUI>("txt_alarm");
+            typeof(UIAlarmPopup).FieldRefAccess<TextMeshProUGUI>("txt_alarm");
         private UICustomTabButton tab;
         private UICustomTabsController controller;
         private UIEquipPageScrollList list;

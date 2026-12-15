@@ -1,7 +1,9 @@
+using System;
 using TMPro;
 using UI;
 using UnityEngine;
 using UnityEngine.UI;
+using Object = UnityEngine.Object;
 
 namespace BEPLibraryShop
 {
@@ -71,7 +73,7 @@ namespace BEPLibraryShop
             paper.gameObject.SetActive(true);
             face.gameObject.SetActive(true);
             var faceGroup = face.GetComponent<CanvasGroup>();
-            if (faceGroup != null) faceGroup.alpha = 1;
+            if (faceGroup != null) faceGroup.Show();
             var frame = face.Find("[Rect]NormalFrame");
             frame.gameObject.SetActive(true);
             Color baseColor = UIColorManager.Manager.GetCardRarityColor(def.Rarity);

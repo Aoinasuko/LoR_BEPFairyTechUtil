@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -61,7 +62,7 @@ namespace BEPLibraryShop
             input = ShopSkin.TextField(rect, native != null ? height : 12, 12, TextAlignmentOptions.MidlineLeft);
             if (native != null)
             {
-                var source = (Image)AccessTools.Field(typeof(UISearchFilterPanel), "searchImage").GetValue(native);
+                var source = (Image)typeof(UISearchFilterPanel).Field("searchImage").GetValue(native);
                 var icon = ShopSkin.Box(rect, "Search icon", 4, 5, height - 14, height - 14).gameObject.AddComponent<Image>();
                 icon.sprite = source.sprite;
                 icon.preserveAspect = true;

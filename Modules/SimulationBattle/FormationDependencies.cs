@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using BEPFTU.Base;
+using DeviceOfHermes;
 using HarmonyLib;
 using Mod;
 
@@ -40,7 +41,7 @@ namespace BEPFTU.SimulationBattle
         }
 
         private static Dictionary<string, List<Assembly>> Assemblies =>
-            AccessTools.Field(typeof(AssemblyManager), "_assemblyDict")?.GetValue(Singleton<AssemblyManager>.Instance)
+            typeof(AssemblyManager).Field("_assemblyDict")?.GetValue(Singleton<AssemblyManager>.Instance)
                 as Dictionary<string, List<Assembly>>;
 
         // Include dependencies on other active mod assemblies even when the provider supplies
@@ -78,9 +79,9 @@ namespace BEPFTU.SimulationBattle
         {
             if (string.IsNullOrEmpty(script)) return;
             var manager = Singleton<AssemblyManager>.Instance;
-            var table = AccessTools.Field(typeof(AssemblyManager), dictionary)?.GetValue(manager);
+            var table = typeof(AssemblyManager).Field(dictionary)?.GetValue(manager);
             if (table == null) return;
-            var entries = AccessTools.Field(table.GetType(), "_dict")?.GetValue(table) as Dictionary<string, Type>;
+            var entries = table.GetType().Field("_dict")?.GetValue(table) as Dictionary<string, Type>;
             if (entries == null || !entries.TryGetValue(script, out var type) || type.Assembly == typeof(AssemblyManager).Assembly) return;
             TrackAssembly(type.Assembly, require);
         }
@@ -108,7 +109,7 @@ namespace BEPFTU.SimulationBattle
         {
             if (info?.Script == null) return;
             var factory = AccessTools.TypeByName("DeviceOfHermes.EmotionAbilityFactory");
-            var registered = factory == null ? null : AccessTools.Field(factory, "abilities")?.GetValue(null) as Dictionary<string, Type>;
+            var registered = factory == null ? null : factory.Field("abilities")?.GetValue(null) as Dictionary<string, Type>;
             foreach (var script in info.Script)
             {
                 if (string.IsNullOrWhiteSpace(script)) continue;

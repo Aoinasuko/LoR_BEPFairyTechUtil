@@ -5,6 +5,7 @@ using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
 using GameSave;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using UnityEngine;
@@ -49,8 +50,8 @@ namespace BEPFTU.RuinaDuelPatch
             restoreSlots = Bridge.Bind<Action<BookModel, SaveData>>(Duel, "RestorePassiveSlots");
             isHost = Bridge.Bind<Func<bool>>("RuinaDuel.Net.SteamLobby", "get_IsHost");
             signature = Bridge.Bind<Func<DiceCardXmlInfo, string>>(Masters, "CardSignature");
-            problems = (List<string>)AccessTools.Field(Bridge.Type(Duel), "LastRebuildProblems").GetValue(null);
-            shared = (HashSet<string>)AccessTools.Field(Bridge.Type("RuinaDuel.Net.P2PTransport"),
+            problems = (List<string>)Bridge.Type(Duel).Field("LastRebuildProblems").GetValue(null);
+            shared = (HashSet<string>)Bridge.Type("RuinaDuel.Net.P2PTransport").Field(
                 "AllowedPackages").GetValue(null);
 
             harmony.Patch(Bridge.Method(Duel, "SnapshotLocal"), prefix: Hook(nameof(Reset)));
@@ -84,7 +85,7 @@ namespace BEPFTU.RuinaDuelPatch
                 {
                     yield return new CodeInstruction(OpCodes.Ldloc_S, checked((byte)unit.LocalIndex));
                     yield return new CodeInstruction(OpCodes.Ldarg_0);
-                    instruction.operand = AccessTools.Method(typeof(Composition), nameof(WriteUnit));
+                    instruction.operand = typeof(Composition).Method(nameof(WriteUnit));
                     count++;
                 }
                 yield return instruction;
@@ -186,10 +187,10 @@ namespace BEPFTU.RuinaDuelPatch
         {
             var code = instructions.ToList();
             int index = code.FindIndex(i => i.Calls(Bridge.Method(Duel, "RestorePassiveSlots")));
-            if (index < 2 || !code[index - 1].Calls(AccessTools.Method(typeof(SaveData), nameof(SaveData.GetData))) ||
+            if (index < 2 || !code[index - 1].Calls(typeof(SaveData).Method(nameof(SaveData.GetData))) ||
                 code[index - 2].opcode != OpCodes.Ldstr || (string)code[index - 2].operand != "passiveSlots")
                 throw new InvalidOperationException("Unsupported RuinaDuel peer reconstruction layout.");
-            code[index].operand = AccessTools.Method(typeof(Composition), nameof(RestoreBook));
+            code[index].operand = typeof(Composition).Method(nameof(RestoreBook));
             code.RemoveRange(index - 2, 2);
             return code;
         }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -40,12 +41,14 @@ namespace BEPFTU.PageExplorationBattle
         [HarmonyPatch(typeof(UIEquipPageScrollList), nameof(UIEquipPageScrollList.OpenInit))]
         private static class AddField
         {
+            private static readonly AccessTools.FieldRef<UIBookListSortPanel, UICustomTabsController> FilterTabs =
+                typeof(UIBookListSortPanel).FieldRefAccess<UICustomTabsController>("bookListFilterTabsController");
+
             private static void Postfix(UIBookListSortPanel ___bookSortFilter)
             {
                 if (!Exploration.Active) return;
                 Close();
-                var tabs = Traverse.Create(___bookSortFilter)
-                    .Field<UICustomTabsController>("bookListFilterTabsController").Value.CustomTabs;
+                var tabs = FilterTabs(___bookSortFilter).CustomTabs;
                 var parent = (RectTransform)tabs[0].transform.parent;
                 foreach (var tab in tabs)
                     if (tab && tab.gameObject.activeSelf) hiddenTabs.Add(tab.gameObject);

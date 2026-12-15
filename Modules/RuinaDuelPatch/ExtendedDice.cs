@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 
@@ -58,8 +59,7 @@ namespace BEPFTU.RuinaDuelPatch
             resonance = Bridge.Bind<Func<DiceBehaviour, bool>>(Coin, "IsResonance");
             setCoin = Bridge.Bind<Action<DiceBehaviour, int, bool>>(Coin, "SetDefinition");
             markExternal = Bridge.Bind<Action<DiceBehaviour>>(Dice, "MarkNonStandardDie");
-            external = (ConditionalWeakTable<DiceBehaviour, object>)AccessTools.Field(
-                Bridge.Type(Dice), "ExternalDieTypes").GetValue(null);
+            external = (ConditionalWeakTable<DiceBehaviour, object>)Bridge.Type(Dice).Field("ExternalDieTypes").GetValue(null);
             hash = Bridge.Bind<Func<string, string>>(Masters, "Hash");
             syncedNow = Bridge.Bind<Func<bool>>(Rng, "get_SyncedNow");
             contextUnit = Bridge.Bind<Func<BattleUnitModel>>(Rng, "get_CurrentContextUnit");
@@ -103,7 +103,7 @@ namespace BEPFTU.RuinaDuelPatch
         // The shim falls back to RandomUtil outside the duel.
         internal static IEnumerable<CodeInstruction> SyncCoin(IEnumerable<CodeInstruction> instructions)
         {
-            var range = AccessTools.Method(typeof(RandomUtil), "Range", new[] { typeof(int), typeof(int) });
+            var range = typeof(RandomUtil).Method("Range", new[] { typeof(int), typeof(int) });
             var synced = Bridge.Method("RuinaDuel.Battle.RngShims", "RandomRangeInclusive");
             bool found = false;
             foreach (var instruction in instructions)

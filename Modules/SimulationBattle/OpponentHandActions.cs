@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using UnityEngine;
@@ -90,9 +91,9 @@ namespace BEPFTU.SimulationBattle
             var visited = new HashSet<LorId> { card.GetID() };
             var id = (LorId)args[1];
             var state = args[2];
-            bool generated = state != null ? (bool)AccessTools.Field(state.GetType(), "GeneratedCycle").GetValue(state)
+            bool generated = state != null ? (bool)state.GetType().Field("GeneratedCycle").GetValue(state)
                 : IsGenerated != null && (bool)IsGenerated.Invoke(null, new object[] { card.GetID() });
-            var saved = state == null ? null : AccessTools.Field(state.GetType(), "Faces")?.GetValue(state) as IDictionary;
+            var saved = state == null ? null : state.GetType().Field("Faces")?.GetValue(state) as IDictionary;
             var currentPrint = ItemXmlDataList.instance.GetCardItem(card.GetID(), true);
             while (id != null && visited.Add(id) && visited.Count <= 32)
             {
@@ -103,7 +104,7 @@ namespace BEPFTU.SimulationBattle
                 if (generated && saved != null && saved.Contains(id))
                 {
                     var inactive = saved[id];
-                    yield return AccessTools.Field(inactive.GetType(), "Data")?.GetValue(inactive) as DiceCardXmlInfo ?? page;
+                    yield return inactive.GetType().Field("Data")?.GetValue(inactive) as DiceCardXmlInfo ?? page;
                 }
                 else if (!generated && WithFace != null && currentPrint != null)
                     yield return (DiceCardXmlInfo)WithFace.Invoke(null, new object[] { card.XmlData, currentPrint, page });
@@ -142,7 +143,7 @@ namespace BEPFTU.SimulationBattle
 
         internal static bool CommitBurn(BattleUnitModel owner, BattleDiceCardModel card, int cost)
         {
-            if (Busy() || !owner.allyCardDetail.GetHand().Contains(card) || owner.IsDead() ||
+            if (Busy() || !owner.allyCardDetail.Hand().Contains(card) || owner.IsDead() ||
                 owner.PlayPoint - owner.cardSlotDetail.ReservedPlayPoint < cost) return false;
             if (cost > 0 && !membershipInstalled)
             {
@@ -156,7 +157,7 @@ namespace BEPFTU.SimulationBattle
             {
                 bool committed = (bool)Resolve.Invoke(null, new object[] { owner, card, card.GetID(), cost });
                 if (committed) Debug.Log("[BEPFTU.SimulationBattle.AI] commit Burn " + Id(card) + " cost=" + cost +
-                    " hand=" + owner.allyCardDetail.GetHand().Count + " light=" + owner.PlayPoint);
+                    " hand=" + owner.allyCardDetail.Hand().Count + " light=" + owner.PlayPoint);
                 return committed;
             }
             finally { committingBurn = previous; }
@@ -166,7 +167,7 @@ namespace BEPFTU.SimulationBattle
         private static void Admission(BattleUnitModel owner, BattleDiceCardModel card, ref bool __result)
         {
             if (!__result && committingBurn != null && ReferenceEquals(owner, committingBurn))
-                __result = owner.allyCardDetail.GetHand().Contains(card);
+                __result = owner.allyCardDetail.Hand().Contains(card);
         }
     }
 }

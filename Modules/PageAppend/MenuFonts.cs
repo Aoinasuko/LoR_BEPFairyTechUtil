@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -17,8 +18,8 @@ namespace BEPPageAppend
             var fonts = SingletonBehavior<LocalizedFontSetter>.Instance;
             if (primary == null || fonts == null) return primary;
             if (scopedFonts.TryGetValue(primary, out var cached)) return cached;
-            var japaneseBody = (TMP_FontAsset)AccessTools.Field(typeof(LocalizedFontSetter), "jpFont_ShipporiMincho").GetValue(fonts);
-            var japaneseHeading = (TMP_FontAsset)AccessTools.Field(typeof(LocalizedFontSetter), "jpFont_logoTypeGothic").GetValue(fonts);
+            var japaneseBody = (TMP_FontAsset)typeof(LocalizedFontSetter).Field("jpFont_ShipporiMincho").GetValue(fonts);
+            var japaneseHeading = (TMP_FontAsset)typeof(LocalizedFontSetter).Field("jpFont_logoTypeGothic").GetValue(fonts);
             if (primary == japaneseBody || primary == japaneseHeading) return primary;
 
             var fallbacks = primary.fallbackFontAssetTable == null

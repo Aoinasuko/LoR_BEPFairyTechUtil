@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,13 +12,13 @@ namespace BEPKeywordSet
     internal sealed class GroupCombat_RollUI : MonoBehaviour
     {
         private static readonly AccessTools.FieldRef<BattleUnitDiceActionUI, List<BattleSimpleActionUI_Dice>> Dice =
-            AccessTools.FieldRefAccess<BattleUnitDiceActionUI, List<BattleSimpleActionUI_Dice>>("_remainDiceList");
+            typeof(BattleUnitDiceActionUI).FieldRefAccess<List<BattleSimpleActionUI_Dice>>("_remainDiceList");
         private static readonly AccessTools.FieldRef<BattleUnitDiceActionUI, Image> Top =
-            AccessTools.FieldRefAccess<BattleUnitDiceActionUI, Image>("_frame");
+            typeof(BattleUnitDiceActionUI).FieldRefAccess<Image>("_frame");
         private static readonly AccessTools.FieldRef<BattleUnitDiceActionUI, Image> FirstDieFrame =
-            AccessTools.FieldRefAccess<BattleUnitDiceActionUI, Image>("_frame2");
+            typeof(BattleUnitDiceActionUI).FieldRefAccess<Image>("_frame2");
         private static readonly AccessTools.FieldRef<BattleUnitDiceActionUI, Image> Artwork =
-            AccessTools.FieldRefAccess<BattleUnitDiceActionUI, Image>("img_artwork");
+            typeof(BattleUnitDiceActionUI).FieldRefAccess<Image>("img_artwork");
         private static readonly Vector3[] Corners = new Vector3[4];
         private static GroupCombat_RollUI active;
         private readonly List<Stack> stacks = new List<Stack>();
@@ -309,21 +310,21 @@ namespace BEPKeywordSet
             private static IEnumerable<MethodBase> TargetMethods()
             {
                 var type = typeof(RencounterManager);
-                yield return AccessTools.Method(type, "PrintEnemyVanillaDice");
-                yield return AccessTools.Method(type, "PrintEnemyResultDice");
-                yield return AccessTools.Method(type, "WaitLibrarian");
-                yield return AccessTools.Method(type, "PrintLibrarianVanillaDice");
-                yield return AccessTools.Method(type, "PrintLibrarianResultDice");
+                yield return type.Method("PrintEnemyVanillaDice");
+                yield return type.Method("PrintEnemyResultDice");
+                yield return type.Method("WaitLibrarian");
+                yield return type.Method("PrintLibrarianVanillaDice");
+                yield return type.Method("PrintLibrarianResultDice");
             }
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
             {
                 var type = typeof(BattleUnitDiceActionUI);
                 return Transpilers.MethodReplacer(Transpilers.MethodReplacer(instructions,
-                    AccessTools.Method(type, nameof(BattleUnitDiceActionUI.SetDiceNew)),
-                    AccessTools.Method(typeof(Patch_NativeRolls), nameof(ShowNumber))),
-                    AccessTools.Method(type, nameof(BattleUnitDiceActionUI.RollRoulette)),
-                    AccessTools.Method(typeof(Patch_NativeRolls), nameof(ShowRoulette)));
+                    type.Method(nameof(BattleUnitDiceActionUI.SetDiceNew)),
+                    typeof(Patch_NativeRolls).Method(nameof(ShowNumber))),
+                    type.Method(nameof(BattleUnitDiceActionUI.RollRoulette)),
+                    typeof(Patch_NativeRolls).Method(nameof(ShowRoulette)));
             }
 
             private static void ShowNumber(BattleUnitDiceActionUI view, int face, int value, bool final, BattleDiceValueColor color)

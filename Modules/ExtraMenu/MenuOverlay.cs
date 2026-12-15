@@ -188,8 +188,8 @@ namespace BEPExMenu
                 () => { page++; focusRow = 0; Draw(); }) : null;
             var first = entries.Count == 0 ? back : entries[0];
             var last = entries.Count == 0 ? back : entries[entries.Count - 1];
-            for (int i = 0; i < entries.Count; i++)
-                Navigate(entries[i], i == 0 ? back : entries[i - 1], i + 1 == entries.Count ? back : entries[i + 1], null, null);
+            foreach (var (i, entry) in entries.Enumerate())
+                Navigate(entry, i == 0 ? back : entries[i - 1], i + 1 == entries.Count ? back : entries[i + 1], null, null);
             Navigate(back, last, first, prev, next);
             if (prev != null) Navigate(prev, last, first, null, back);
             if (next != null) Navigate(next, last, first, back, null);

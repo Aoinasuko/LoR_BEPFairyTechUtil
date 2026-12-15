@@ -1,3 +1,4 @@
+using DeviceOfHermes;
 using HarmonyLib;
 using UI;
 using UnityEngine;
@@ -9,7 +10,7 @@ namespace BEPKeywordSet
         private enum Library_PreviewMode { None, Evolution, Choice }
 
         private static readonly AccessTools.FieldRef<UIOriginCardSlot, DiceCardItemModel> SlotModel =
-            AccessTools.FieldRefAccess<UIOriginCardSlot, DiceCardItemModel>("_cardModel");
+            typeof(UIOriginCardSlot).FieldRefAccess<DiceCardItemModel>("_cardModel");
 
         private UIOriginCardSlot slot;
         private DiceCardItemModel source;

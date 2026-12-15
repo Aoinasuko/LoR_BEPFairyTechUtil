@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 
 namespace BEPFTU.CustomBattleSymbol
@@ -101,19 +102,19 @@ namespace BEPFTU.CustomBattleSymbol
                 // Init on the native list runs before enterTheBattle is set. Bind
                 // at the first registered unit event, after all native initializers.
                 case nameof(PassiveAbilityBase.Init):
-                    return AccessTools.Method(typeof(BattleUnitPassiveDetail), nameof(BattleUnitPassiveDetail.OnUnitCreated));
+                    return typeof(BattleUnitPassiveDetail).Method(nameof(BattleUnitPassiveDetail.OnUnitCreated));
                 // These are list maintenance passes, not events for every passive.
                 case nameof(PassiveAbilityBase.OnCreated):
                 case nameof(PassiveAbilityBase.OnDestroyed):
                     return null;
                 case nameof(PassiveAbilityBase.OnEndBattlePhase):
-                    return AccessTools.Method(typeof(BattleObjectManager), nameof(BattleObjectManager.Clear));
+                    return typeof(BattleObjectManager).Method(nameof(BattleObjectManager.Clear));
                 case nameof(PassiveAbilityBase.OnStartOneSidePlay):
                     name = nameof(BattleUnitPassiveDetail.OnStartOneSideAction);
                     break;
                 case nameof(PassiveAbilityBase.OnEndParrying):
                     // The same detail method calls both overloads, parameterless first.
-                    return AccessTools.Method(typeof(BattleUnitPassiveDetail), name);
+                    return typeof(BattleUnitPassiveDetail).Method(name);
                 default:
                     if (!name.StartsWith("On", StringComparison.Ordinal) &&
                         !name.StartsWith("Before", StringComparison.Ordinal) &&

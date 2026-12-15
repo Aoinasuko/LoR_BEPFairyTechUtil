@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using DeviceOfHermes;
 using LOR_DiceSystem;
 
 namespace BEPSaveBattleFormation
@@ -40,8 +41,6 @@ namespace BEPSaveBattleFormation
         // names here and use its own validated draft and commit for all forward changes.
         private sealed class Binding
         {
-            private const BindingFlags Flags = BindingFlags.NonPublic | BindingFlags.Public |
-                BindingFlags.Static | BindingFlags.Instance;
             internal readonly FieldInfo Assigned, Donors;
             internal readonly MethodInfo Begin, Commit, Recipient, AddDonor, RemoveDonor, Select, GetPassives;
             internal readonly MethodInfo GetStorageWarning, GetCreatedPages;
@@ -69,9 +68,9 @@ namespace BEPSaveBattleFormation
             }
 
             private static FieldInfo Field(Type type, string name) =>
-                type.GetField(name, Flags) ?? throw new MissingFieldException(type.FullName, name);
+                type.Field(name) ?? throw new MissingFieldException(type.FullName, name);
             private static MethodInfo Method(Type type, string name, params Type[] args) =>
-                type.GetMethod(name, Flags, null, args, null) ?? throw new MissingMethodException(type.FullName, name);
+                type.Method(name, args) ?? throw new MissingMethodException(type.FullName, name);
             internal IDictionary Assignments => (IDictionary)Assigned.GetValue(null);
             internal List<BookModel> DraftDonors(object draft) => (List<BookModel>)Donors.GetValue(draft);
             internal string Warning => (string)GetStorageWarning.Invoke(null, null);

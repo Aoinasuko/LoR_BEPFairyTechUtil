@@ -1,5 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using UI;
 using UnityEngine;
@@ -15,7 +16,7 @@ namespace BEPPageAppend
         // Use the native frame setters and cached palette so hovering, greying out and
         // reusing a slot continue to follow the game's own selection rules.
         private static Action<T, Color> FrameSetter<T>(string method) =>
-            (Action<T, Color>)AccessTools.Method(typeof(T), method, new[] { typeof(Color) })
+            (Action<T, Color>)typeof(T).Method(method, new[] { typeof(Color) })
                 .CreateDelegate(typeof(Action<T, Color>));
 
         [HarmonyPatch(typeof(UIOriginCardSlot), nameof(UIOriginCardSlot.SetData))]

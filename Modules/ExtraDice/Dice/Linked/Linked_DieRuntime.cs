@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 
 namespace BEPKeywordSet
@@ -127,8 +128,8 @@ namespace BEPKeywordSet
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(StageController), nameof(StageController.StartBattle));
-                yield return AccessTools.Method(typeof(StageController), nameof(StageController.EndBattle));
+                yield return typeof(StageController).Method(nameof(StageController.StartBattle));
+                yield return typeof(StageController).Method(nameof(StageController.EndBattle));
             }
 
             private static void Prefix() => Reset();

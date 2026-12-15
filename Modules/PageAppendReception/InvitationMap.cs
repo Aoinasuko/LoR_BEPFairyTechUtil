@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
+using DeviceOfHermes;
+using DeviceOfHermes.Resource;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -17,13 +19,10 @@ namespace InscribedReceptions
         {
             if (icon != null) return icon;
             var path = Path.Combine(Entry.ModDirectory, "ArtWork", "makaizou.png");
-            var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-            if (!ImageConversion.LoadImage(texture, File.ReadAllBytes(path)))
-                throw new InvalidDataException("Cannot decode " + path);
-            texture.name = "Inscribed Receptions";
-            texture.wrapMode = TextureWrapMode.Clamp;
-            var sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(.5f, .5f));
-            sprite.name = texture.name;
+            var sprite = Artwork.CreateSprite(path, 100f);
+            if (sprite == null) throw new InvalidDataException("Cannot decode " + path);
+            sprite.name = sprite.texture.name = "Inscribed Receptions";
+            sprite.texture.wrapMode = TextureWrapMode.Clamp;
             icon = new UIIconManager.IconSet { type = Entry.PackageId, icon = sprite, iconGlow = sprite };
             return icon;
         }
@@ -31,7 +30,9 @@ namespace InscribedReceptions
 
     internal sealed class InvitationNode : MonoBehaviour
     {
-        private static readonly MethodInfo SetIcon = AccessTools.Method(typeof(UIStoryProgressIconSlot), "SetIcon");
+        private static readonly MethodInfo SetIcon = typeof(UIStoryProgressIconSlot).Method("SetIcon");
+        private static readonly AccessTools.FieldRef<UIStoryProgressIconSlot, List<GameObject>> Connections =
+            typeof(UIStoryProgressIconSlot).FieldRefAccess<List<GameObject>>("connectLineList");
         internal StageClassInfo Stage { get; private set; }
         internal UIStoryProgressIconSlot Slot { get; private set; }
         private TextMeshProUGUI caption;
@@ -42,7 +43,7 @@ namespace InscribedReceptions
             Slot.Initialized(panel);
             Slot.currentStory = UIStoryLine.None;
             // Cloning a native slot also copies references to its original story's lines.
-            AccessTools.Field(typeof(UIStoryProgressIconSlot), "connectLineList").SetValue(Slot, new List<GameObject>());
+            Connections(Slot) = new List<GameObject>();
             var go = new GameObject("Reception title", typeof(RectTransform));
             go.transform.SetParent(transform, false);
             caption = go.AddComponent<TextMeshProUGUI>();

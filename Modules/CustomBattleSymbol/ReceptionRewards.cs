@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using BEPFTU.Base;
+using DeviceOfHermes;
 using HarmonyLib;
 using UI;
 using UnityEngine;
@@ -113,8 +114,8 @@ namespace BEPFTU.CustomBattleSymbol
         internal static class CollectionCount
         {
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions) =>
-                instructions.MethodReplacer(AccessTools.Method(typeof(GiftInventory), nameof(GiftInventory.GetGifts)),
-                    AccessTools.Method(typeof(CollectionCount), nameof(NativeGifts)));
+                instructions.MethodReplacer(typeof(GiftInventory).Method(nameof(GiftInventory.GetGifts)),
+                    typeof(CollectionCount).Method(nameof(NativeGifts)));
 
             internal static List<GiftModel> NativeGifts(GiftInventory inventory)
             {

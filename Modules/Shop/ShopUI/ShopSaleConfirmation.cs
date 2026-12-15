@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -11,11 +12,11 @@ namespace BEPLibraryShop
     internal sealed class ShopSaleConfirmation : MonoBehaviour
     {
         private static readonly AccessTools.FieldRef<UIAlarmPopup, TextMeshProUGUI> AlarmText =
-            AccessTools.FieldRefAccess<UIAlarmPopup, TextMeshProUGUI>("txt_alarm");
+            typeof(UIAlarmPopup).FieldRefAccess<TextMeshProUGUI>("txt_alarm");
         private static readonly AccessTools.FieldRef<UIAlarmPopup, UICustomSelectable> NoButton =
-            AccessTools.FieldRefAccess<UIAlarmPopup, UICustomSelectable>("noButton");
+            typeof(UIAlarmPopup).FieldRefAccess<UICustomSelectable>("noButton");
         private static readonly AccessTools.FieldRef<UIAlarmPopup, ConfirmEvent> Callback =
-            AccessTools.FieldRefAccess<UIAlarmPopup, ConfirmEvent>("_confirmEvent");
+            typeof(UIAlarmPopup).FieldRefAccess<ConfirmEvent>("_confirmEvent");
         private static ShopSaleConfirmation active;
         private ConfirmEvent nativeCallback;
         private Action<bool> finished;
@@ -54,10 +55,9 @@ namespace BEPLibraryShop
 
         private void Finish(bool confirmed)
         {
-            var callback = finished;
+            var callback = Mem.Take(ref finished);
             if (callback == null) return;
             active = null;
-            finished = null;
             var popup = UIAlarmPopup.instance;
             if (popup && Callback(popup) == nativeCallback) Callback(popup) = null;
             nativeCallback = null;
@@ -72,9 +72,9 @@ namespace BEPLibraryShop
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(UIAlarmPopup), nameof(UIAlarmPopup.OnYesButton));
-                yield return AccessTools.Method(typeof(UIAlarmPopup), nameof(UIAlarmPopup.OnNoButton));
-                yield return AccessTools.Method(typeof(UIAlarmPopup), nameof(UIAlarmPopup.ButtonClose));
+                yield return typeof(UIAlarmPopup).Method(nameof(UIAlarmPopup.OnYesButton));
+                yield return typeof(UIAlarmPopup).Method(nameof(UIAlarmPopup.OnNoButton));
+                yield return typeof(UIAlarmPopup).Method(nameof(UIAlarmPopup.ButtonClose));
             }
 
             private static void Prefix(UIAlarmPopup __instance, MethodBase __originalMethod, out ShopSaleConfirmation __state)

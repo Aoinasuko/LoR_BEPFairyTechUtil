@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using UnityEngine;
 
@@ -55,7 +56,7 @@ namespace BEPKeywordSet
                 {
                     var target = slot != null ? slot.CardModel : null;
                     if (target == null || !arrivals.TryGetValue(target, out var original) ||
-                        !slot.isActiveAndEnabled || !owner.allyCardDetail.GetHand().Contains(target)) continue;
+                        !slot.isActiveAndEnabled || !DeckExtension.Hand(owner.allyCardDetail).Contains(target)) continue;
                     if (!Evolution_Effect.IsOnScreen(slot) || Incineration_EffectSlot.IsHidden(slot)) continue;
                     // Consume before the native renderer is asked to draw the old face.
                     // A synchronous UI rebuild must not start the same reveal a second time.

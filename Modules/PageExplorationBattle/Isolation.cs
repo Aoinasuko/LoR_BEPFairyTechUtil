@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using UI;
@@ -116,8 +117,8 @@ namespace BEPFTU.PageExplorationBattle
             }
 
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions) =>
-                instructions.MethodReplacer(AccessTools.Method(typeof(UIFloorPanel), nameof(UIFloorPanel.CheckOpenFloor)),
-                    AccessTools.Method(typeof(CampaignFloorUnlock), nameof(CheckCampaignFloor)));
+                instructions.MethodReplacer(typeof(UIFloorPanel).Method(nameof(UIFloorPanel.CheckOpenFloor)),
+                    typeof(CampaignFloorUnlock).Method(nameof(CheckCampaignFloor)));
         }
 
         // Late campaign equipment locks and floor quests belong to the main library.
@@ -126,17 +127,17 @@ namespace BEPFTU.PageExplorationBattle
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(UnitDataModel), nameof(UnitDataModel.IsBinahChangeItemLock));
-                yield return AccessTools.Method(typeof(UnitDataModel), nameof(UnitDataModel.IsBlackSilenceChangeItemLock));
-                yield return AccessTools.Method(typeof(UnitDataModel), nameof(UnitDataModel.IsLockUnit));
-                yield return AccessTools.Method(typeof(LibraryModel), nameof(LibraryModel.IsBinahLockedInLibrary));
-                yield return AccessTools.Method(typeof(LibraryModel), nameof(LibraryModel.IsBinahLockedInStage));
-                yield return AccessTools.Method(typeof(UIFloorPanel), nameof(UIFloorPanel.CheckOpenFloor));
-                yield return AccessTools.Method(typeof(UIFloorPanel), nameof(UIFloorPanel.EndBattleInBlueButton));
-                yield return AccessTools.Method(typeof(UIFloorPanel), nameof(UIFloorPanel.InitBluePrimaryBattleButton));
-                yield return AccessTools.Method(typeof(UI.UIController), nameof(UI.UIController.PrepareBattleBluePrimary));
-                yield return AccessTools.Method(typeof(UI.UIController), nameof(UI.UIController.PrepareBattleEndContents));
-                yield return AccessTools.Method(typeof(UI.UIController), nameof(UI.UIController.OnClickStartCreatureStage));
+                yield return typeof(UnitDataModel).Method(nameof(UnitDataModel.IsBinahChangeItemLock));
+                yield return typeof(UnitDataModel).Method(nameof(UnitDataModel.IsBlackSilenceChangeItemLock));
+                yield return typeof(UnitDataModel).Method(nameof(UnitDataModel.IsLockUnit));
+                yield return typeof(LibraryModel).Method(nameof(LibraryModel.IsBinahLockedInLibrary));
+                yield return typeof(LibraryModel).Method(nameof(LibraryModel.IsBinahLockedInStage));
+                yield return typeof(UIFloorPanel).Method(nameof(UIFloorPanel.CheckOpenFloor));
+                yield return typeof(UIFloorPanel).Method(nameof(UIFloorPanel.EndBattleInBlueButton));
+                yield return typeof(UIFloorPanel).Method(nameof(UIFloorPanel.InitBluePrimaryBattleButton));
+                yield return typeof(UI.UIController).Method(nameof(UI.UIController.PrepareBattleBluePrimary));
+                yield return typeof(UI.UIController).Method(nameof(UI.UIController.PrepareBattleEndContents));
+                yield return typeof(UI.UIController).Method(nameof(UI.UIController.OnClickStartCreatureStage));
             }
 
             private static bool Prefix() => !Exploration.Active;

@@ -18,7 +18,29 @@ internal static class ExplorationBehaviorChecks
         CheckWin(Find(SpecialAction.DestroyRest), true);
         CheckReuse(Find(SpecialAction.Reuse));
         CheckAppendedDice(Find(SpecialAction.Rearguard), Find(SpecialAction.Mirror), Find(SpecialAction.Counterblow));
+        CheckPileConditions();
         CheckPairedEffects(effects);
+    }
+
+    private static void CheckPileConditions()
+    {
+        var owner = new BattleUnitModel(1) { faction = Faction.Enemy };
+        InitializeUnit(owner);
+        var play = new BattlePlayingCardDataInUnitModel { owner = owner };
+        var pile = owner.allyCardDetail;
+        var page = new GeneratedCard { Id = 1, Dice = new[] { Die(BehaviourDetail.Slash, 3) } }.ToXml();
+        pile.AddCardToDeck(Enumerable.Range(0, 5).Select(_ => BattleDiceCardModel.CreatePlayingCard(page)).ToList());
+        bool Matches(EffectCondition condition) => ExplorationConditions.Matches(condition, play, null);
+
+        pile.DrawCards(2);
+        Program.Require(Matches(EffectCondition.LowHand) && !Matches(EffectCondition.LowDeck),
+            "Two pages in hand and three in the deck should only satisfy LowHand.");
+        pile.DrawCards(1);
+        Program.Require(!Matches(EffectCondition.LowHand) && !Matches(EffectCondition.LargeHand) &&
+            Matches(EffectCondition.LowDeck), "Drawing a third page should switch from LowHand to LowDeck.");
+        pile.DrawCards(1);
+        Program.Require(Matches(EffectCondition.LargeHand) && pile.GetHand().Count == 4 && pile.GetDeck().Count == 1,
+            "LargeHand must read the updated hand without moving any pages.");
     }
 
     private static void CheckPairedEffects(ExplorationEffect[] effects)

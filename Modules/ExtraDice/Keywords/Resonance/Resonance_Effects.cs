@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using UnityEngine;
 
@@ -93,9 +94,9 @@ namespace BEPKeywordSet
         {
             private static IEnumerable<MethodBase> TargetMethods()
             {
-                yield return AccessTools.Method(typeof(BattlePlayingCardDataInUnitModel), nameof(BattlePlayingCardDataInUnitModel.OnWinParryingAttack));
-                yield return AccessTools.Method(typeof(BattlePlayingCardDataInUnitModel), nameof(BattlePlayingCardDataInUnitModel.OnWinParryingDefense));
-                yield return AccessTools.Method(typeof(BattlePlayingCardDataInUnitModel), nameof(BattlePlayingCardDataInUnitModel.OnLoseParrying));
+                yield return typeof(BattlePlayingCardDataInUnitModel).Method(nameof(BattlePlayingCardDataInUnitModel.OnWinParryingAttack));
+                yield return typeof(BattlePlayingCardDataInUnitModel).Method(nameof(BattlePlayingCardDataInUnitModel.OnWinParryingDefense));
+                yield return typeof(BattlePlayingCardDataInUnitModel).Method(nameof(BattlePlayingCardDataInUnitModel.OnLoseParrying));
             }
 
             private static void Prefix(BattlePlayingCardDataInUnitModel __instance, MethodBase __originalMethod, out Resonance_Context __state)

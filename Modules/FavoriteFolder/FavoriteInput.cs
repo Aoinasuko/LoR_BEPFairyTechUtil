@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_Input;
 using TMPro;
@@ -117,12 +118,12 @@ namespace BEPFTU.FavoriteFolder
     {
         private static IEnumerable<MethodBase> TargetMethods()
         {
-            yield return AccessTools.Method(typeof(UILibrarianInfoPanel), nameof(UILibrarianInfoPanel.Update));
-            yield return AccessTools.Method(typeof(UIBattleSettingPanel), "Update");
-            yield return AccessTools.Method(typeof(LOR_InputModule), "SendSubmitEventToSelectedObject");
-            yield return AccessTools.Method(typeof(LOR_InputModule), "SendMoveEventToSelectedObject");
+            yield return typeof(UILibrarianInfoPanel).Method(nameof(UILibrarianInfoPanel.Update));
+            yield return typeof(UIBattleSettingPanel).Method("Update");
+            yield return typeof(LOR_InputModule).Method("SendSubmitEventToSelectedObject");
+            yield return typeof(LOR_InputModule).Method("SendMoveEventToSelectedObject");
             foreach (var name in new[] { "OnRBEvent", "OnLBEvent", "OnRTEvent", "OnLTEvent", "OnLeftMenuEvent" })
-                yield return AccessTools.Method(typeof(UIControlManager), name);
+                yield return typeof(UIControlManager).Method(name);
         }
 
         [HarmonyPriority(Priority.First)]

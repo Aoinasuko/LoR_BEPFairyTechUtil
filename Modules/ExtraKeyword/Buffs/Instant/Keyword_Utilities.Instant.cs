@@ -1,3 +1,5 @@
+using DeviceOfHermes;
+
 namespace BEPKeywordSet
 {
     public static partial class Keyword_Utilities
@@ -13,7 +15,7 @@ namespace BEPKeywordSet
         public static bool HasInstantAtLeast(BattleUnitModel unit, int minimumStacks)
         {
             if (unit?.bufListDetail == null) return false;
-            int stacks = Instant_Buff.Active(unit)?.stack ?? 0;
+            int stacks = unit.GetBufStack<Instant_Buff>() ?? 0;
             return stacks >= minimumStacks;
         }
     }

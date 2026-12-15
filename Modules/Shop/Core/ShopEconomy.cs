@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Reflection;
 using BEPFTU.Base;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using UnityEngine;
@@ -43,9 +43,12 @@ namespace BEPLibraryShop
 
     internal static class ShopEconomy
     {
-        private static readonly FieldInfo Cards = AccessTools.Field(typeof(InventoryModel), "_cardList");
-        private static readonly FieldInfo Skins = AccessTools.Field(typeof(CustomCoreBookInventoryModel), "CustomCoreBookIdListV2");
-        private static readonly FieldInfo NextBook = AccessTools.Field(typeof(BookInventoryModel), "_nextInstanceId");
+        private static readonly AccessTools.FieldRef<InventoryModel, List<DiceCardItemModel>> Cards =
+            typeof(InventoryModel).FieldRefAccess<List<DiceCardItemModel>>("_cardList");
+        private static readonly AccessTools.FieldRef<CustomCoreBookInventoryModel, List<int>> Skins =
+            typeof(CustomCoreBookInventoryModel).FieldRefAccess<List<int>>("CustomCoreBookIdListV2");
+        private static readonly AccessTools.FieldRef<BookInventoryModel, int> NextBook =
+            typeof(BookInventoryModel).FieldRefAccess<int>("_nextInstanceId");
         private static bool busy;
         private static int lastToken;
         private static TradeSession session;
@@ -53,7 +56,7 @@ namespace BEPLibraryShop
         private static BookInventoryModel Books => Singleton<BookInventoryModel>.Instance;
         // Read the rows that Ruina actually saves. Other mods may expose virtual copies
         // through the public inventory listing.
-        private static List<DiceCardItemModel> Stock => (List<DiceCardItemModel>)Cards.GetValue(Inventory);
+        private static List<DiceCardItemModel> Stock => Cards(Inventory);
         private static TradeSession OpenTrade => session != null && !session.Detached ? session : null;
         internal static ShopState VisibleState => OpenTrade?.State ?? ShopSave.Current;
         internal static int Balance => VisibleState.Points;
@@ -545,14 +548,14 @@ namespace BEPLibraryShop
         private static void ApplyBooks(Dictionary<LorId, int> purchases, Stack<Action> undo)
         {
             var before = new HashSet<BookModel>(Books.GetBookList_equip());
-            var unlocked = (List<int>)Skins.GetValue(Singleton<CustomCoreBookInventoryModel>.Instance);
+            var unlocked = Skins(Singleton<CustomCoreBookInventoryModel>.Instance);
             var skins = unlocked.ToArray();
-            int nextInstance = (int)NextBook.GetValue(Books);
+            int nextInstance = NextBook(Books);
             undo.Push(() => {
                 foreach (var book in Books.GetBookList_equip().Where(book => !before.Contains(book))) Books.RemoveBook(book);
                 unlocked.Clear();
                 unlocked.AddRange(skins);
-                NextBook.SetValue(Books, nextInstance);
+                NextBook(Books) = nextInstance;
             });
             foreach (var purchase in purchases)
             {

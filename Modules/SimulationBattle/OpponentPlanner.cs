@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using UnityEngine;
@@ -74,8 +74,10 @@ namespace BEPFTU.SimulationBattle
         }
 
         private static readonly ConditionalWeakTable<BattleUnitModel, RoundActions> History = new ConditionalWeakTable<BattleUnitModel, RoundActions>();
-        private static readonly FieldInfo DrawLimit = AccessTools.Field(typeof(BattleAllyCardDetail), "_maxDrawHand");
-        private static readonly FieldInfo CardPrint = AccessTools.Field(typeof(BattleDiceCardModel), "_xmlData");
+        private static readonly AccessTools.FieldRef<BattleAllyCardDetail, int> DrawLimit =
+            typeof(BattleAllyCardDetail).FieldRefAccess<int>("_maxDrawHand");
+        private static readonly AccessTools.FieldRef<BattleDiceCardModel, DiceCardXmlInfo> CardPrint =
+            typeof(BattleDiceCardModel).FieldRefAccess<DiceCardXmlInfo>("_xmlData");
         private readonly BattleUnitModel owner;
         private readonly int slot;
         private readonly List<int> openDice = new List<int>();
@@ -221,7 +223,7 @@ namespace BEPFTU.SimulationBattle
             {
                 // An unknown gesture may create an entirely new page, not draw from this deck.
                 var piles = owner.allyCardDetail.GetDeck();
-                piles.AddRange(owner.allyCardDetail.GetDiscarded());
+                piles.AddRange(owner.allyCardDetail.Discard());
                 foreach (var id in effect.GainedPages)
                 {
                     int pos = piles.FindIndex(c => c.GetID() == id);
@@ -235,13 +237,14 @@ namespace BEPFTU.SimulationBattle
                     if (print == null) continue;
                     var draft = new BattleDiceCardModel();
                     // A trial-only printed page requires no user mod constructor or draw callbacks.
-                    CardPrint.SetValue(draft, print);
+                    CardPrint(draft) = print;
                     draft.SetCurrentCost(print.Spec.Cost);
                     draftPages.Add(draft);
                     after.Add(draft);
                 }
                 return effect.GainedPages.Length;
             }
+            // This trial reshuffles copies. DeckExtension.Deck/Discard expose the live piles.
             var deck = owner.allyCardDetail.GetDeck();
             var discarded = owner.allyCardDetail.GetDiscarded();
             if (effect.Discard && !effect.Exile) discarded.Add(card);
@@ -257,7 +260,7 @@ namespace BEPFTU.SimulationBattle
                 deck.InsertRange(0, discarded);
             }
             int draw = Math.Max(0, Math.Min(effect.Draw, Math.Min(deck.Count,
-                (int)DrawLimit.GetValue(owner.allyCardDetail) - after.Count)));
+                DrawLimit(owner.allyCardDetail) - after.Count)));
             for (int i = 0; i < draw; i++) after.Add(deck[deck.Count - 1 - i]);
             return draw;
         }

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using Card = BattlePlayingCardDataInUnitModel;
@@ -403,19 +404,19 @@ namespace BEPKeywordSet
         }
 
         private static Pair resolving;
-        private static readonly FieldInfo EnemyTeam = AccessTools.Field(typeof(BattleParryingManager), "_teamEnemy");
-        private static readonly FieldInfo LibrarianTeam = AccessTools.Field(typeof(BattleParryingManager), "_teamLibrarian");
-        private static readonly FieldInfo EnemyLog = AccessTools.Field(typeof(BattleParryingManager), "_enemyCardBehavioursResult");
-        private static readonly FieldInfo LibrarianLog = AccessTools.Field(typeof(BattleParryingManager), "_librarianCardBehavioursResult");
-        private static readonly FieldInfo GuardReduction = AccessTools.Field(typeof(BattleDiceBehavior), "_damageReductionByGuard");
-        private static readonly FieldInfo OpponentDie = AccessTools.Field(typeof(BattleDiceBehavior), "_targetDice");
-        private static readonly FieldInfo DieFinal = AccessTools.Field(typeof(BattleDiceBehavior), "_diceFinalResultValue");
-        private static readonly FieldInfo DieVanilla = AccessTools.Field(typeof(BattleDiceBehavior), "_diceResultValue");
-        private static readonly MethodInfo Decide = AccessTools.Method(typeof(BattleParryingManager), "Decision");
-        private static readonly MethodInfo WriteResult = AccessTools.Method(typeof(BattleParryingManager), "SetBehaviourResultData");
-        private static readonly MethodInfo WriteAttack = AccessTools.Method(typeof(BattleOneSidePlayManager), "SetBehaviourResultData");
-        private static readonly MethodInfo BeforeRollAbilities = AccessTools.Method(typeof(BattleParryingManager), "SetAbilityDataBeforeRoll");
-        private static readonly MethodInfo AfterRollAbilities = AccessTools.Method(typeof(BattleParryingManager), "SetAbilityDataAfterRoll");
+        private static readonly FieldInfo EnemyTeam = typeof(BattleParryingManager).Field("_teamEnemy");
+        private static readonly FieldInfo LibrarianTeam = typeof(BattleParryingManager).Field("_teamLibrarian");
+        private static readonly FieldInfo EnemyLog = typeof(BattleParryingManager).Field("_enemyCardBehavioursResult");
+        private static readonly FieldInfo LibrarianLog = typeof(BattleParryingManager).Field("_librarianCardBehavioursResult");
+        private static readonly FieldInfo GuardReduction = typeof(BattleDiceBehavior).Field("_damageReductionByGuard");
+        private static readonly FieldInfo OpponentDie = typeof(BattleDiceBehavior).Field("_targetDice");
+        private static readonly FieldInfo DieFinal = typeof(BattleDiceBehavior).Field("_diceFinalResultValue");
+        private static readonly FieldInfo DieVanilla = typeof(BattleDiceBehavior).Field("_diceResultValue");
+        private static readonly MethodInfo Decide = typeof(BattleParryingManager).Method("Decision");
+        private static readonly MethodInfo WriteResult = typeof(BattleParryingManager).Method("SetBehaviourResultData");
+        private static readonly MethodInfo WriteAttack = typeof(BattleOneSidePlayManager).Method("SetBehaviourResultData");
+        private static readonly MethodInfo BeforeRollAbilities = typeof(BattleParryingManager).Method("SetAbilityDataBeforeRoll");
+        private static readonly MethodInfo AfterRollAbilities = typeof(BattleParryingManager).Method("SetAbilityDataAfterRoll");
 
         // Let the game's normal decision, emotion-coin, hit, block, evasion, ranged and clash callbacks
         // run. The outer group owns the roll and advancement of a die shared by multiple decisions.

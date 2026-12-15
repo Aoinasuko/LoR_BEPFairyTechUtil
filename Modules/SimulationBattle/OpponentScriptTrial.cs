@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
+using DeviceOfHermes;
 using HarmonyLib;
 
 namespace BEPFTU.SimulationBattle
@@ -15,8 +16,8 @@ namespace BEPFTU.SimulationBattle
         private readonly HandActionState start;
         private int light, stagger, draws, budget = 384;
         private bool exile;
-        private static readonly FieldInfo Registry = AccessTools.Field(typeof(AssemblyManager), "_diceCardSelfAbilityDict");
-        private static readonly FieldInfo Entries = AccessTools.Field(Registry.FieldType, "_dict");
+        private static readonly FieldInfo Registry = typeof(AssemblyManager).Field("_diceCardSelfAbilityDict");
+        private static readonly FieldInfo Entries = Registry.FieldType.Field("_dict");
         private static readonly Dictionary<MethodInfo, List<CodeInstruction>> Programs = new Dictionary<MethodInfo, List<CodeInstruction>>();
 
         private OpponentScriptTrial(HandActionState state, int cost)
@@ -37,10 +38,10 @@ namespace BEPFTU.SimulationBattle
                 foreach (string script in scripts ?? Array.Empty<string>())
                 {
                     if (!registry.TryGetValue(script, out var type)) return false;
-                    var method = AccessTools.Method(type, "OnIncinerate");
+                    var method = type.Method("OnIncinerate");
                     if (method == null)
                     {
-                        method = AccessTools.Method(type, "OnUseCard");
+                        method = type.Method("OnUseCard");
                         trial.Run(method, new object[] { Token.Ability }, 0);
                     }
                     else trial.Run(method, new object[] { Token.Ability, Token.Owner, Token.Card }, 0);

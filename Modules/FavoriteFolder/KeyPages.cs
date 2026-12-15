@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -101,9 +102,9 @@ namespace BEPFTU.FavoriteFolder
         private static class FolderHeading
         {
             private static readonly AccessTools.FieldRef<UIInvenEquipPageSlot, Image> Bookmark =
-                AccessTools.FieldRefAccess<UIInvenEquipPageSlot, Image>("img_bookmarkbuttonIcon");
+                typeof(UIInvenEquipPageSlot).FieldRefAccess<Image>("img_bookmarkbuttonIcon");
             private static readonly AccessTools.FieldRef<UISettingInvenEquipPageSlot, Image> BattleBookmark =
-                AccessTools.FieldRefAccess<UISettingInvenEquipPageSlot, Image>("img_bookmarkbuttonIcon");
+                typeof(UISettingInvenEquipPageSlot).FieldRefAccess<Image>("img_bookmarkbuttonIcon");
 
             // Rows are recycled between favorite and ordinary story groups as the user scrolls.
             private sealed class OriginalTitle { internal bool RichText, ParseEscapes, Wrap; }

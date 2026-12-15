@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using HarmonyLib;
+using DeviceOfHermes;
 using TMPro;
 using UI;
 using UnityEngine;
@@ -123,7 +123,7 @@ namespace BEPFTU.CustomReceptionLine
             var receptions = new List<StageClassInfo>();
             for (int i = 0; i < node.status.Length; i++)
                 receptions.Add(line.GetStage(first + i));
-            AccessTools.Field(typeof(UIStoryProgressIconSlot), "storyData").SetValue(storyNode, receptions);
+            typeof(UIStoryProgressIconSlot).Field("storyData").SetValue(storyNode, receptions);
             var closedGroup = node.closed = (RectTransform)storyNode.transform.Find("[Rect]Close");
             var stages = node.levels = (RectTransform)storyNode.transform.Find("[Rect]Open");
             stages.name = prefix + "Stages";
@@ -132,7 +132,7 @@ namespace BEPFTU.CustomReceptionLine
             // map already supplies a clipped dismiss area and the native viewport gestures.
             stages.Find("[Rect]Frame/[Image]RaycastTarget").gameObject.SetActive(false);
             closedGroup.GetComponent<Animator>().enabled = false;
-            closedGroup.GetComponent<CanvasGroup>().alpha = 1;
+            closedGroup.GetComponent<CanvasGroup>().Show();
             closedGroup.Find("[Image]highlighted (1)").gameObject.SetActive(false);
             var closedIcon = closedGroup.Find("[Rect]Icon");
             closedIcon.Find("[Image]Icon_Frame").gameObject.SetActive(false);
@@ -200,7 +200,7 @@ namespace BEPFTU.CustomReceptionLine
             target.navigation = new Navigation { mode = Navigation.Mode.Explicit };
             ResetStageEvents(target);
             // Our cancel callback chooses the new focus after collapsing the slot.
-            AccessTools.Field(typeof(UICustomSelectable), "CanelToParentEvent").SetValue(target, false);
+            typeof(UICustomSelectable).Field("CanelToParentEvent").SetValue(target, false);
             target.GetComponent<Image>().raycastTarget = true;
             target.interactable = true;
             BindStoryMapGestures(target.gameObject);
@@ -236,7 +236,7 @@ namespace BEPFTU.CustomReceptionLine
 
         private void ShowStageNodes(bool returning)
         {
-            var setIcon = AccessTools.Method(typeof(UIStoryProgressIconSlot), "SetIcon");
+            var setIcon = typeof(UIStoryProgressIconSlot).Method("SetIcon");
             currentNode = receptions[0];
             foreach (var node in receptions)
             {

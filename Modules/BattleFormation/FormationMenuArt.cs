@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -207,7 +208,7 @@ namespace BEPSaveBattleFormation
                 baseFont = primary;
                 if (bilingualFont) Destroy(bilingualFont);
                 bilingualFont = null;
-                var jp = AccessTools.Field(typeof(LocalizedFontSetter), "jpFont_ShipporiMincho")?
+                var jp = typeof(LocalizedFontSetter).Field("jpFont_ShipporiMincho")?
                     .GetValue(SingletonBehavior<LocalizedFontSetter>.Instance) as TMP_FontAsset;
                 if (primary && jp && primary != jp && primary.fallbackFontAssetTable?.Contains(jp) != true)
                 {

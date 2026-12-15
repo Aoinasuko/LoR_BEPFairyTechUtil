@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BEPFTU.Base;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -15,11 +16,11 @@ namespace BEPFTU.PageExplorationBattle
     internal static class InventorySales
     {
         private static readonly AccessTools.FieldRef<UIEquipPageScrollList, List<BookModel>> Books =
-            AccessTools.FieldRefAccess<UIEquipPageScrollList, List<BookModel>>("currentBookModelList");
+            typeof(UIEquipPageScrollList).FieldRefAccess<List<BookModel>>("currentBookModelList");
         private static readonly AccessTools.FieldRef<UIEquipPageScrollList, UIStoryGradeFilter> Grades =
-            AccessTools.FieldRefAccess<UIEquipPageScrollList, UIStoryGradeFilter>("GradeFilter");
+            typeof(UIEquipPageScrollList).FieldRefAccess<UIStoryGradeFilter>("GradeFilter");
         private static readonly AccessTools.FieldRef<UIInvenCardListScroll, List<DiceCardItemModel>> Cards =
-            AccessTools.FieldRefAccess<UIInvenCardListScroll, List<DiceCardItemModel>>("_currentCardListForFilter");
+            typeof(UIInvenCardListScroll).FieldRefAccess<List<DiceCardItemModel>>("_currentCardListForFilter");
 
         [HarmonyPriority(Priority.Last)]
         [HarmonyAfter(ModPaths.PackageId + ".pageappend")]

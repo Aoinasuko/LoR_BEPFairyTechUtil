@@ -114,7 +114,7 @@ namespace BEPPageAppend
             slot.SetHighlighted(book == basis || book == material);
             foreach (var graphic in slot.GetComponentsInChildren<Graphic>(true)) graphic.raycastTarget = false;
             var group = slot.GetComponent<CanvasGroup>() ?? slot.gameObject.AddComponent<CanvasGroup>();
-            group.interactable = group.blocksRaycasts = false;
+            group.Disable();
             Hit(cell, book.GetName(), book, null, () =>
             {
                 if ((kind == IngredientKind.Basis ? basis : material) == book) return;

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
+using DeviceOfHermes;
 using GameSave;
 using HarmonyLib;
 using LOR_DiceSystem;
@@ -13,11 +14,11 @@ namespace BEPPageAppend
     {
         // InventoryModel.GetSaveData serializes this field. Mods can change what
         // GetCardCount and GetCardListOrigin report without changing the saved stock.
-        private static readonly FieldInfo CardList = AccessTools.Field(typeof(InventoryModel), "_cardList");
-        private static readonly MethodInfo AddCard = AccessTools.Method(typeof(InventoryModel),
+        private static readonly AccessTools.FieldRef<InventoryModel, List<DiceCardItemModel>> CardList =
+            typeof(InventoryModel).FieldRefAccess<List<DiceCardItemModel>>("_cardList");
+        private static readonly MethodInfo AddCard = typeof(InventoryModel).Method(
             nameof(InventoryModel.AddCard), new[] { typeof(LorId), typeof(int) });
-        internal static List<DiceCardItemModel> Stock(InventoryModel inventory) =>
-            (List<DiceCardItemModel>)CardList.GetValue(inventory);
+        internal static List<DiceCardItemModel> Stock(InventoryModel inventory) => CardList(inventory);
 
         internal sealed class Snapshot
         {
@@ -204,15 +205,15 @@ namespace BEPPageAppend
         {
             private static IEnumerable<MethodBase> TargetMethods() => new MethodBase[]
             {
-                AccessTools.Method(typeof(DeckModel), nameof(DeckModel.MoveCardToInventory)),
-                AccessTools.Method(typeof(DeckModel), "AddCardForLoading")
+                typeof(DeckModel).Method(nameof(DeckModel.MoveCardToInventory)),
+                typeof(DeckModel).Method("AddCardForLoading")
             };
 
             [HarmonyPriority(Priority.Last)]
             private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
             {
-                var add = AccessTools.Method(typeof(InventoryModel), nameof(InventoryModel.AddCard), new[] { typeof(LorId), typeof(int) });
-                var guarded = AccessTools.Method(typeof(CreatedPageInventory), nameof(AddFromGame));
+                var add = typeof(InventoryModel).Method(nameof(InventoryModel.AddCard), new[] { typeof(LorId), typeof(int) });
+                var guarded = typeof(CreatedPageInventory).Method(nameof(AddFromGame));
                 var result = new List<CodeInstruction>(instructions);
                 foreach (var instruction in result)
                     if (instruction.Calls(add))

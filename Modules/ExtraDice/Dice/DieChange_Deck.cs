@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 
@@ -32,7 +33,7 @@ namespace BEPKeywordSet
 
         private static void Bind(BattleAllyCardDetail detail)
         {
-            var cards = detail.GetDeck();
+            var cards = DeckExtension.Deck(detail);
             if (cards.Count == 0) return;
             var owner = cards[0].owner;
             // Temporary replacement decks are initialized before they are equipped.
@@ -55,7 +56,7 @@ namespace BEPKeywordSet
 
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
-            var shuffle = AccessTools.Method(typeof(BattleAllyCardDetail), nameof(BattleAllyCardDetail.Shuffle));
+            var shuffle = typeof(BattleAllyCardDetail).Method(nameof(BattleAllyCardDetail.Shuffle));
             foreach (var instruction in instructions)
             {
                 if (instruction.Calls(shuffle))

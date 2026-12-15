@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_BattleUnit_UI;
 using LOR_DiceSystem;
@@ -107,9 +108,9 @@ namespace BEPFTU.SubTargetSelect
             private static IEnumerable<MethodBase> TargetMethods()
             {
                 var hand = typeof(BattleUnitCardsInHandUI);
-                yield return AccessTools.Method(hand, nameof(BattleUnitCardsInHandUI.SetSelectedCardUI));
-                yield return AccessTools.Method(hand, nameof(BattleUnitCardsInHandUI.Deactivate));
-                yield return AccessTools.Method(hand, nameof(BattleUnitCardsInHandUI.SetCloseStartBattle));
+                yield return hand.Method(nameof(BattleUnitCardsInHandUI.SetSelectedCardUI));
+                yield return hand.Method(nameof(BattleUnitCardsInHandUI.Deactivate));
+                yield return hand.Method(nameof(BattleUnitCardsInHandUI.SetCloseStartBattle));
             }
 
             private static void Postfix()

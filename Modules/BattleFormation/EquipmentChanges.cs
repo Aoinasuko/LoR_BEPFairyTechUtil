@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
+using DeviceOfHermes;
+using HarmonyLib;
 
 namespace BEPSaveBattleFormation
 {
@@ -9,8 +10,10 @@ namespace BEPSaveBattleFormation
     // open menus and the key-page references that PageAppend uses for reservations.
     internal sealed class EquipmentChanges
     {
-        private static readonly FieldInfo Worn = typeof(UnitDataModel).GetField("_bookItem", BindingFlags.NonPublic | BindingFlags.Instance);
-        private static readonly FieldInfo Appearance = typeof(UnitDataModel).GetField("_CustomBookItem", BindingFlags.NonPublic | BindingFlags.Instance);
+        private static readonly AccessTools.FieldRef<UnitDataModel, BookModel> Worn =
+            typeof(UnitDataModel).FieldRefAccess<BookModel>("_bookItem");
+        private static readonly AccessTools.FieldRef<UnitDataModel, BookModel> Appearance =
+            typeof(UnitDataModel).FieldRefAccess<BookModel>("_CustomBookItem");
         private readonly HashSet<UnitDataModel> units = new HashSet<UnitDataModel>();
         private readonly HashSet<BookModel> books = new HashSet<BookModel>();
         private readonly List<Action> undo = new List<Action>();
@@ -34,12 +37,12 @@ namespace BEPSaveBattleFormation
         internal void Track(UnitDataModel unit)
         {
             if (unit == null || !units.Add(unit)) return;
-            var worn = Worn.GetValue(unit);
-            var appearance = Appearance.GetValue(unit);
+            var worn = Worn(unit);
+            var appearance = Appearance(unit);
             undo.Add(() =>
             {
-                Worn.SetValue(unit, worn);
-                Appearance.SetValue(unit, appearance);
+                Worn(unit) = worn;
+                Appearance(unit) = appearance;
             });
             Track(unit.bookItem);
         }

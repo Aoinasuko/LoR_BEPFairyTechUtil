@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DeviceOfHermes;
 using HarmonyLib;
 using TMPro;
 using UI;
@@ -128,7 +129,7 @@ namespace BEPLibraryShop
             slot.gameObject.SetActive(true);
             slot.SetActiveSlot(true);
             if (detail)
-                AccessTools.Field(typeof(UIDetailCardSlot), "OnKeyword").SetValue(slot, false);
+                typeof(UIDetailCardSlot).Field("OnKeyword").SetValue(slot, false);
             try { slot.SetData(model); }
             catch (Exception e) when ((e is IndexOutOfRangeException || e is ArgumentOutOfRangeException)
                 && (model.GetRarity() < Rarity.Common || model.GetRarity() > Rarity.Unique))
@@ -155,7 +156,7 @@ namespace BEPLibraryShop
             panel.gameObject.SetActive(true);
             panel.Initialized();
             panel.SetData(book);
-            panel.cg.alpha = 1f;
+            panel.cg.Show();
             panel.rect_Arrow.gameObject.SetActive(false);
             var root = (RectTransform)panel.transform;
             var background = (RectTransform)root.Find("[Rect]Content/[Rect]Frame/[Image]BlackBg");
@@ -209,8 +210,7 @@ namespace BEPLibraryShop
                 selectable.transition = Selectable.Transition.None;
                 selectable.enabled = false;
             }
-            var group = content.gameObject.AddComponent<CanvasGroup>();
-            group.interactable = group.blocksRaycasts = false;
+            content.gameObject.AddComponent<CanvasGroup>().Disable();
         }
     }
 }

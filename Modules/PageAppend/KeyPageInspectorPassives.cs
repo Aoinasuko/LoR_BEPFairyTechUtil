@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using DeviceOfHermes;
 using HarmonyLib;
 using LOR_DiceSystem;
 using TMPro;
@@ -11,7 +12,7 @@ namespace BEPPageAppend
     internal sealed partial class KeyPageInspector
     {
         private static readonly AccessTools.FieldRef<UILibrarianEquipInfoSlot, Image> PassiveFrame =
-            AccessTools.FieldRefAccess<UILibrarianEquipInfoSlot, Image>("Frame");
+            typeof(UILibrarianEquipInfoSlot).FieldRefAccess<Image>("Frame");
 
         private enum PassiveGroup { All, Core, Attributed, Extended }
 

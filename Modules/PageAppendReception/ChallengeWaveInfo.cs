@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
-using HarmonyLib;
+using DeviceOfHermes;
 
 namespace InscribedReceptions
 {
     // Native waves are renumbered after each win. Store the actual challenge act with its guests.
     internal sealed class ChallengeWaveInfo : StageWaveInfo
     {
-        private static readonly MethodInfo ShallowCopy = AccessTools.Method(typeof(object), "MemberwiseClone");
+        private static readonly MethodInfo ShallowCopy = typeof(object).Method("MemberwiseClone");
         private static readonly int[] AdditionalGuests = { 5, 10, 20, 30 };
         private static readonly int[] SpeedIIIUnlocks = { 3, 9, 15, 26, 36 };
         private readonly int act;
