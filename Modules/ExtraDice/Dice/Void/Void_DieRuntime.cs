@@ -4,7 +4,7 @@ using HarmonyLib;
 
 namespace BEPKeywordSet
 {
-    internal static class Void_DieRuntime
+    public sealed class BEPExtraDice_Void : BEPExtraDice_Base
     {
         internal static void ClearAbilities(BattleDiceBehavior die)
         {

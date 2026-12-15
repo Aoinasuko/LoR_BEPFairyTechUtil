@@ -38,9 +38,9 @@ namespace BEPKeywordSet
         internal static void RegisterHooks()
         {
             BattleFeatureHooks.Dice = new DiceApi();
-            BattleFeatureHooks.CreateDefense = Retained_DieRuntime.CreateDefense;
-            BattleFeatureHooks.BeginClashCard = Retained_DieRuntime.BeginClashCard;
-            BattleFeatureHooks.OrderReserve = Retained_DieRuntime.OrderReserve;
+            BattleFeatureHooks.CreateDefense = BEPExtraDice_Retained.CreateDefense;
+            BattleFeatureHooks.BeginClashCard = BEPExtraDice_Retained.BeginClashCard;
+            BattleFeatureHooks.OrderReserve = BEPExtraDice_Retained.OrderReserve;
         }
         [HarmonyPatch(typeof(BattleCardAbilityDescXmlList), nameof(BattleCardAbilityDescXmlList.GetAbilityKeywords))]
         private static class Patch_PageTooltips
@@ -49,22 +49,9 @@ namespace BEPKeywordSet
             {
                 var id = card.id;
                 var displayDice = Coin_ActionPreview.DisplayDice(card, card.DiceBehaviourList);
-                if (displayDice.Exists(Void_Die.IsVoid) && !__result.Contains("BEPVoidDie"))
-                    __result.Add("BEPVoidDie");
                 if (Coin_BasePowerDescription.TryGet(id, out _) && !__result.Contains("BEPBasePower"))
                     __result.Add("BEPBasePower");
-                if (card.DiceBehaviourList.Exists(Linked_Die.IsLinked) && !__result.Contains("BEPLinkedDie"))
-                    __result.Add("BEPLinkedDie");
-                if (card.DiceBehaviourList.Exists(Guaranteed_Die.IsGuaranteed) && !__result.Contains("BEPGuaranteedDie"))
-                    __result.Add("BEPGuaranteedDie");
-                if (card.DiceBehaviourList.Exists(Retained_Die.IsRetained) && !__result.Contains("BEPRetainedDie"))
-                    __result.Add("BEPRetainedDie");
-                if (card.DiceBehaviourList.Exists(Subtractive_Die.IsSubtractive) && !__result.Contains("BEPSubtractiveDie"))
-                    __result.Add("BEPSubtractiveDie");
-                if (displayDice.Exists(Coin_Die.IsCoin) && !__result.Contains("BEPCoinDie"))
-                    __result.Add("BEPCoinDie");
-                if (displayDice.Exists(Coin_Die.IsResonance) && !__result.Contains("BEPResonanceCoin"))
-                    __result.Add("BEPResonanceCoin");
+                foreach (var die in displayDice) DieDefinitions.AddKeywords(die, __result);
             }
         }
     }

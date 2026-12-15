@@ -18,6 +18,14 @@ namespace BEPKeywordSet
 
         internal static string Signed(int value) => value.ToString("+0;-0;0", CultureInfo.InvariantCulture);
 
+        // A numeric die can use the flip animation without rolling a coin. A coin
+        // using another face still needs the delta, large values and resonance HUD.
+        private static bool UsesFlip(DiceBehaviour die) =>
+            DieDefinitions.CoinStyle(die) != null || Coin_Die.IsCoin(die);
+
+        private static bool VisualOnly(DiceBehaviour die) =>
+            DieDefinitions.CoinStyle(die) != null && !Coin_Die.IsCoin(die);
+
         internal static bool TryForRoll(object roll, out Coin_Event outcome)
         {
             if (roll is BattleCardBehaviourResult entry) return Results.TryGetValue(entry, out outcome);
@@ -47,15 +55,16 @@ namespace BEPKeywordSet
         {
             private static void Postfix(BattleSimpleActionUI_Dice __instance, DiceBehaviour behaviour)
             {
-                bool coin = Coin_Die.IsCoin(behaviour);
-                // All native combat slot bindings write the next die's range before this hook.
-                // An unrolled coin shows only its face. Card descriptions keep their printed power.
-                if (coin) __instance.txt_diceRange.text = string.Empty;
+                bool coin = Coin_Die.TryGet(behaviour, out int power);
+                // A coin face replaces the range. Other styles keep the signed power visible.
+                if (coin)
+                    __instance.txt_diceRange.text = DieDefinitions.CoinStyle(behaviour) != null ? string.Empty : Signed(power);
                 var flip = __instance.GetComponent<Coin_Flip>();
-                if ((coin || flip != null) && __instance.GetComponentInParent<BattleUnitKeepedDiceUI>() != null)
+                if ((flip != null || coin || DieDefinitions.CoinStyle(behaviour) != null) &&
+                    __instance.GetComponentInParent<BattleUnitKeepedDiceUI>() != null)
                     Preview(__instance, behaviour);
                 // Area attacks rebind the native range while showing the rolled value.
-                if (coin && flip?.Roll != null)
+                if (flip?.Roll != null && UsesFlip(behaviour))
                     __instance.txt_diceRange.enabled = false;
             }
         }
@@ -79,7 +88,7 @@ namespace BEPKeywordSet
 
         internal static void Preview(BattleSimpleActionUI_Dice slot, DiceBehaviour die)
         {
-            if (Coin_Die.IsCoin(die)) Simple(slot).Preview(die);
+            if (UsesFlip(die)) Simple(slot).Preview(die);
             else slot.GetComponent<Coin_Flip>()?.ResetSlot();
         }
 
@@ -93,7 +102,8 @@ namespace BEPKeywordSet
             {
                 if (__0 is List<BattleCardBehaviourResult> log && log.Count != 0)
                 {
-                    if (Results.TryGetValue(log[0], out _)) Simple(__instance).Begin(log[0]);
+                    if (Results.TryGetValue(log[0], out _) || VisualOnly(log[0].behaviourRawData))
+                        Simple(__instance).Begin(log[0]);
                     else Preview(__instance, log[0].behaviourRawData);
                 }
                 else if (__0 is BattleDiceBehavior live)
@@ -127,8 +137,11 @@ namespace BEPKeywordSet
             {
                 if (!isResultDice || __instance.currentDice == null) return;
                 var flip = __instance.currentDice.GetComponent<Coin_Flip>();
-                if (flip != null && flip.IsRolling && flip.Roll is BattleCardBehaviourResult entry && Results.TryGetValue(entry, out var result))
+                if (flip != null && flip.IsRolling && flip.Roll is BattleCardBehaviourResult entry)
+                {
+                    Results.TryGetValue(entry, out var result);
                     flip.ShowOutcome(result);
+                }
             }
         }
 
@@ -158,8 +171,9 @@ namespace BEPKeywordSet
 
         private static void ShowLive(Coin_Flip flip, BattleDiceBehavior die)
         {
-            if (flip != null && ReferenceEquals(flip.Roll, die) && Coin_Runtime.TryGetEvent(die, out var outcome))
-                flip.ShowOutcome(outcome);
+            if (flip == null || !ReferenceEquals(flip.Roll, die)) return;
+            Coin_Runtime.TryGetEvent(die, out var outcome);
+            flip.ShowOutcome(outcome);
         }
 
         internal static readonly AccessTools.FieldRef<BattleUnitDiceActionUI, List<BattleSimpleActionUI_Dice>> Slots =
@@ -175,10 +189,10 @@ namespace BEPKeywordSet
             for (int i = 0; i < count; i++)
             {
                 var slot = slots[i];
-                if (Coin_Runtime.TryGetEvent(dice[i], out var outcome))
+                if (Coin_Runtime.TryGetEvent(dice[i], out var outcome) || VisualOnly(dice[i].behaviourInCard))
                 {
                     var flip = Simple(slot);
-                    if (ReferenceEquals(flip.ShownEvent, outcome)) continue;
+                    if (outcome != null && ReferenceEquals(flip.ShownEvent, outcome)) continue;
                     flip.ResetSlot();
                     flip.Begin(dice[i]);
                 }
@@ -206,19 +220,20 @@ namespace BEPKeywordSet
         {
             private static void Postfix(List<BattleDiceBehavior> behaviourList, List<BattleSimpleActionUI_Dice> ____remainDiceList)
             {
-                if (behaviourList == null || !behaviourList.Exists(die => Coin_Die.IsCoin(die.behaviourInCard))) return;
+                if (behaviourList == null || !behaviourList.Exists(die => UsesFlip(die.behaviourInCard))) return;
                 for (int i = 0; i < Math.Min(behaviourList.Count, ____remainDiceList.Count); i++)
                 {
                     var slot = ____remainDiceList[i];
                     // SetAllDice repeatedly writes slot zero's range while displaying the rest.
-                    if (i == 0 || Coin_Die.IsCoin(behaviourList[i].behaviourInCard)) slot.SetRangeText(behaviourList[i].behaviourInCard);
-                    if (!Coin_Runtime.TryGetEvent(behaviourList[i], out var outcome))
+                    var die = behaviourList[i].behaviourInCard;
+                    if (i == 0 || UsesFlip(die)) slot.SetRangeText(die);
+                    if (!Coin_Runtime.TryGetEvent(behaviourList[i], out var outcome) && !VisualOnly(die))
                     {
-                        if (Coin_Die.IsCoin(behaviourList[i].behaviourInCard)) slot.OffDiceValue();
+                        if (Coin_Die.IsCoin(die)) slot.OffDiceValue();
                         continue;
                     }
                     var flip = Simple(slot);
-                    if (ReferenceEquals(flip.ShownEvent, outcome)) continue;
+                    if (outcome != null && ReferenceEquals(flip.ShownEvent, outcome)) continue;
                     if (flip.ShownEvent != null) flip.ResetSlot();
                     flip.Begin(behaviourList[i]);
                     flip.ShowOutcome(outcome);
@@ -252,7 +267,7 @@ namespace BEPKeywordSet
             {
                 var flip = __instance.GetComponent<Coin_Flip>();
                 if (flip != null && ReferenceEquals(flip.Roll, diceBehaviour)) return;
-                if (Coin_Die.IsCoin(diceBehaviour?.behaviourInCard)) Focus(__instance).Preview(diceBehaviour.behaviourInCard);
+                if (UsesFlip(diceBehaviour?.behaviourInCard)) Focus(__instance).Preview(diceBehaviour.behaviourInCard);
                 else flip?.ResetSlot();
             }
         }
@@ -299,7 +314,7 @@ namespace BEPKeywordSet
                 if (slot == null) return;
                 slot.GetComponent<Coin_Flip>()?.ResetSlot();
                 var die = ____playingCard?.currentBehavior;
-                if (!Coin_Die.IsCoin(die?.behaviourInCard)) return;
+                if (!UsesFlip(die?.behaviourInCard)) return;
                 var flip = Focus(slot);
                 flip.Begin(die);
                 flip.HideRoulette(__instance.rollingImage);

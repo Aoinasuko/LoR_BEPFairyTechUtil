@@ -18,7 +18,7 @@ internal static class ExtraDiceChecks
         try
         {
             var assembly = typeof(DiceUtilities).Assembly;
-            foreach (string name in new[] { "Void_Die", "Void_DieRuntime" })
+            foreach (string name in new[] { "Void_Die", "BEPExtraDice_Void", "DieDefinitions" })
                 foreach (var type in assembly.GetType("BEPKeywordSet." + name, true).GetNestedTypes(BindingFlags.NonPublic))
                     if (type.Name == "Patch_DieAbilities")
                     {
@@ -32,6 +32,9 @@ internal static class ExtraDiceChecks
                 transpiler: new HarmonyMethod(typeof(ExtraDiceChecks), nameof(SkipAnimation)));
             harmony.Patch(AccessTools.Method(typeof(DiceStatCalculator), nameof(DiceStatCalculator.MakeDiceResult)),
                 prefix: new HarmonyMethod(typeof(ExtraDiceChecks), nameof(Roll)));
+            harmony.Patch(AccessTools.Method(typeof(BattleDiceBehavior), "SaveBeforeRollDiceStateForAchievements"),
+                prefix: new HarmonyMethod(typeof(ExtraDiceChecks), nameof(SkipAchievements)));
+            ExtraDiceXmlChecks.Run();
             CheckVoid();
             CheckPageIcons(harmony);
         }
@@ -100,6 +103,8 @@ internal static class ExtraDiceChecks
             AccessTools.Method(typeof(ExtraDiceChecks), nameof(NoAnimation)));
 
     private static void NoAnimation(BattlePlayingCardDataInUnitModel page, int index, List<DiceBehaviour> destination) { }
+
+    private static bool SkipAchievements() => false;
 
     private static bool Roll(int diceMin, int diceFace, ref int __result)
     {

@@ -12,6 +12,8 @@ window.BEPDocs["xml-en"] = [
 <tr><td><code>BEPFTU.ExtraMenu/Buttons.xml</code></td><td>Extra Menu buttons</td></tr>
 <tr><td><code>BEPFTU.ExtraManual/Manual.xml</code></td><td>F1 manual categories and pages</td></tr>
 <tr><td><code>BEPFTU.ExtraHand/ExtendedHands.xml</code></td><td>Extended hand types</td></tr>
+<tr><td><code>BEPFTU.ExtraKeyword/ExtraKeywords.xml</code></td><td><a href="#xml-keywords">Combat Page keyword definitions and shortcuts</a></td></tr>
+<tr><td><code>BEPFTU.ExtraDice/ExtraDice.xml</code></td><td><a href="#xml-dice">Special die types, colors, animations and effects</a></td></tr>
 <tr><td>Combat Page XML (e.g. <code>Data/CardInfo.xml</code>)</td><td><a href="#xml-hands">Hand assignment</a>, <a href="#xml-keywords">keywords and Group Combat</a>, <a href="#xml-dice">dice and coins</a>, <a href="#xml-animation">attack animations</a></td></tr>
 <tr><td>Guest deck XML (e.g. <code>Data/Deck.xml</code>)</td><td><a href="#xml-pages">Inscribed pages</a> and <a href="#xml-accessories">accessories</a></td></tr>
 <tr><td><code>BEPFTU.CustomReceptionLine/StoryLines.xml</code></td><td>Chapter switch buttons and reception maps</td></tr>
@@ -166,7 +168,7 @@ window.BEPDocs["xml-en"] = [
 <h3>Child of a combat page</h3>
 <pre><code>&lt;ExtendedHand Type="archive" Pid="example.mod"/&gt;</code></pre>
 <p>Use a local <code>Id</code> without a colon. Its API identifier is <code>example.mod:archive</code>. Omit <code>Pid</code> when the page and hand belong to the same mod. <code>Tint</code> accepts <code>#RRGGBB</code> or <code>#RRGGBBAA</code> and defaults to white. <code>Icon</code> is an optional relative image path. The local ID serves as the fallback name.</p>
-<p><code>CanPlay</code> defaults to true. <code>CanChoose</code> (switch a Choice face) and <code>CanIncinerate</code> default to <code>CanPlay</code>. Optional <code>&lt;Script&gt;Archive&lt;/Script&gt;</code> resolves a public concrete <code>BEPExtraHand_Archive</code> subclass of <code>BEPKeywordSet.BEPExtraHand_Base</code> with a public parameterless constructor. Use the <code>Recollection</code> keyword for Reminiscence timers.</p>
+<p><code>CanPlay</code> defaults to true. <code>CanChoose</code> (switch a Choice face) and <code>CanIncinerate</code> default to <code>CanPlay</code>. Optional <code>&lt;Script&gt;Archive&lt;/Script&gt;</code> resolves a public concrete <code>BEPExtraHand_Archive</code> subclass of <code>BEPKeywordSet.BEPExtraHand_Base</code> with a public parameterless constructor. Use the <code>Reminiscence</code> keyword for Reminiscence timers.</p>
 <p>The Archive hand in this example allows play and Incineration and disables Choice. To disable burning too, add <code>CanIncinerate="false"</code> to <code>Hand</code>. These flags control which actions are available. Define the <a href="#xml-keywords">keywords on the page</a> to grant those actions. The Reminiscence waiting hand is reserved and cannot be assigned through <code>ExtendedHand</code>.</p>
 `
   },
@@ -174,33 +176,50 @@ window.BEPDocs["xml-en"] = [
     id: "xml-keywords",
     title: "Combat page keywords",
     html: `
-<p>ExtraKeyword reads <code>/DiceCardXmlRoot/Card</code> in the combat page XML registered with the game, commonly <code>Data/CardInfo.xml</code>. Add an element directly to the existing <code>Card ID="…"</code>.</p>
+<p>Add <code>BEPExtraKeyword</code> directly under <code>Card</code> in the Combat Page XML (e.g. <code>Data/CardInfo.xml</code>). Write one keyword ID per <code>li</code>. This Banned page returns to your hand in the next Scene after you play it.</p>
+<pre><code>&lt;BEPExtraKeyword&gt;
+  &lt;li&gt;Banned&lt;/li&gt;
+  &lt;li&gt;Reminiscence&lt;/li&gt;
+&lt;/BEPExtraKeyword&gt;</code></pre>
+<p>Pass arguments as attributes, e.g. <code>&lt;li Wait="2"&gt;Reminiscence&lt;/li&gt;</code>, or as named child elements, e.g. <code>&lt;li&gt;Reminiscence&lt;Wait&gt;2&lt;/Wait&gt;&lt;/li&gt;</code>.</p>
 <table>
-<thead><tr><th scope="col">Element</th><th scope="col">Effect</th></tr></thead>
+<thead><tr><th scope="col">Example</th><th scope="col">Effect</th></tr></thead>
 <tbody>
-<tr><td><code>&lt;Recollection Wait="2"/&gt;</code></td><td>Returns the played copy at the start of the Scene two Scenes later. Wait must be positive. Enable ExtraHand to inspect the waiting copies in the Reminiscence hand.</td></tr>
-<tr><td><code>&lt;Choice ID="102"/&gt;</code></td><td>Tab switches to the referenced page face. Give the other face a Choice back to the original for a two-way switch.</td></tr>
-<tr><td><code>&lt;Incineration Cost="1" Script="Burn"/&gt;</code></td><td>Pay Light and discard the page to trigger the specified self ability. Cost is non-negative and defaults to 0. Script is an optional self-ability ID.</td></tr>
-<tr><td><code>&lt;Evolution Uses="3" ID="103"/&gt;</code></td><td>After the same copy is played Uses times, its evolved form enters the hand at the start of the next Scene. Uses must be positive.</td></tr>
-<tr><td><code>&lt;GroupCombat Count="1"/&gt;</code></td><td>Engages the main target and up to Count additional opponents. Count must be positive.</td></tr>
-<tr><td><code>&lt;Banned/&gt;</code></td><td>Marks a Banned page. A deck can hold one Banned combat page in total. The native Keyword element also accepts BEPBanned.</td></tr>
+<tr><td><code>&lt;li Wait="2"&gt;Reminiscence&lt;/li&gt;</code></td><td>Returns the played copy at the start of the Scene two Scenes later. Wait must be positive and defaults to 1. Enable ExtraHand to inspect waiting copies in the Reminiscence hand.</td></tr>
+<tr><td><code>&lt;li ID="102"&gt;Choice&lt;/li&gt;</code></td><td>Switches to the referenced page face. Give the other face a Choice back to the original for a two-way switch.</td></tr>
+<tr><td><code>&lt;li Cost="1" Script="Burn"&gt;Incineration&lt;/li&gt;</code></td><td>Pay Light and discard the page to trigger the specified self ability. Cost is non-negative and defaults to 0. Script is an optional self-ability ID.</td></tr>
+<tr><td><code>&lt;li Uses="3" ID="103"&gt;Evolution&lt;/li&gt;</code></td><td>After the same copy is played Uses times, its evolved form enters the hand at the start of the next Scene. Uses must be positive.</td></tr>
+<tr><td><code>&lt;li Count="1"&gt;GroupCombat&lt;/li&gt;</code></td><td>Engages the main target and up to Count additional opponents. Count must be positive.</td></tr>
+<tr><td><code>&lt;li&gt;Banned&lt;/li&gt;</code></td><td>A deck can hold one Banned Combat Page in total. The native Keyword element also accepts BEPBanned.</td></tr>
 </tbody>
 </table>
+<p>Legacy tags such as <code>&lt;Recollection Wait="2"/&gt;</code> still work. The new ID for Recollection is <code>Reminiscence</code>. For the same effect, the new entry takes precedence. Keep <a href="#xml-dice"><code>BasePower</code></a> directly under <code>Card</code> for Coins.</p>
+<h3>Define a keyword and choose a hand shortcut</h3>
+<p>Add definitions to <code>BEPFTU.ExtraKeyword/ExtraKeywords.xml</code> in your mod. With this definition, a Combat Page with <code>&lt;li ID="102"&gt;MyChoice&lt;/li&gt;</code> switches to page 102 when you press <kbd>A</kbd> in the battle hand.</p>
+<pre><code>&lt;ExtraKeywords&gt;
+  &lt;Keyword Id="MyChoice" Effect="Choice" Key="A"
+           Tooltip="ChangePageChoice" TooltipA="ChangePageChoiceA"/&gt;
+&lt;/ExtraKeywords&gt;</code></pre>
+<p>Choose an <code>Id</code> unique across active mods. Built-in definitions take precedence. Specify at least one of <code>Tooltip</code> and <code>Effect</code>. <code>Tooltip</code> is a game keyword ID. Use <code>TooltipA</code> and <code>TooltipShift</code> for key-specific tooltip IDs. For an <a href="#api-keywords">effect class</a> named <code>BEPExtraKeyword_Name</code>, set <code>Effect="Name"</code>. Other attributes supply default arguments that <code>li</code> can override.</p>
+<p>For <code>Choice</code> and <code>Incineration</code>, set <code>Key</code> to <code>Tab</code>, <code>Shift</code> or <code>A</code>. Press <kbd>Shift</kbd> on its own when assigned. To set the shortcut on one page, use <code>&lt;li ID="102" Key="A"&gt;Choice&lt;/li&gt;</code>.</p>
+<p>Explicit bindings take priority over defaults. If both actions omit <code>Key</code> or both use <code>Tab</code>, <kbd>Tab</kbd> burns the page and <kbd>Shift</kbd>+<kbd>Tab</kbd> switches its face. Deck previews always keep their original controls.</p>
 <h3>Combine keywords on a page</h3>
-<p>Put each setting directly under <code>Card</code> once. For <code>Choice</code> and <code>Evolution</code>, use a non-negative <code>ID</code> that resolves to a different registered page. Optional <code>Pid</code> defaults to the authoring mod. Use <code>@origin</code> for the base game. These lines belong to page 101.</p>
-<pre><code>&lt;Choice ID="102"/&gt;
-&lt;Evolution Uses="3" ID="103"/&gt;
-&lt;Incineration Cost="1" Script="ArchiveBurn"/&gt;</code></pre>
+<p>List each keyword ID and each built-in effect only once per page. For <code>Choice</code> and <code>Evolution</code>, use a non-negative <code>ID</code> that resolves to a different registered page. Optional <code>Pid</code> defaults to the authoring mod. Use <code>@origin</code> for the base game. These lines belong to page 101.</p>
+<pre><code>&lt;BEPExtraKeyword&gt;
+  &lt;li ID="102"&gt;Choice&lt;/li&gt;
+  &lt;li Uses="3" ID="103"&gt;Evolution&lt;/li&gt;
+  &lt;li Cost="1" Script="ArchiveBurn"&gt;Incineration&lt;/li&gt;
+&lt;/BEPExtraKeyword&gt;</code></pre>
 <p>In deck building, hold <kbd>Tab</kbd> to preview evolution 103 or <kbd>Shift</kbd>+<kbd>Tab</kbd> to preview face 102. In battle, hover over page 101 in hand and press <kbd>Tab</kbd> to burn it or <kbd>Shift</kbd>+<kbd>Tab</kbd> to switch to 102. Burning spends 1 Light and discards the page without advancing its use count for Evolution.</p>
 <p><code>Script="ArchiveBurn"</code> calls <code>DiceCardSelfAbility_ArchiveBurn</code>. A subclass of <a href="#api-keywords"><code>Incineration_Ability</code></a> receives <code>OnIncinerate(owner, page)</code>. Other self abilities receive <code>OnUseCard()</code>. No attack target or active die exists during a burn. Playing the page normally or discarding it through another effect skips this burn script.</p>
 <h3>Choose secondary targets for Group Combat and Mass Attacks</h3>
 <p><code>ExtraKeyword</code> provides Group Combat on pages with <code>Range="Near"</code> or <code>Range="Far"</code>. It excludes <code>TeamNear</code> and Mass Attacks. In this example, each die rolls once and the result applies to the main opponent and then up to two more opponents.</p>
 <pre><code>&lt;Spec Range="Near" Cost="2"/&gt;
-&lt;GroupCombat Count="2"/&gt;</code></pre>
+&lt;BEPExtraKeyword&gt;&lt;li Count="2"&gt;GroupCombat&lt;/li&gt;&lt;/BEPExtraKeyword&gt;</code></pre>
 <p>Enable <a href="#play-targets"><code>SubTargetSelect</code></a> to let players <kbd>Shift</kbd>+click one Speed die per opponent before assigning the main target. For Group Combat, picking beyond <code>Count</code> replaces the oldest choice. Available opponents fill any unused places automatically. After assignment, players can hover over the user’s Speed die and press <kbd>Tab</kbd> to cycle through combinations.</p>
 <p>Mass Attacks with <code>FarArea</code> (Summation) or <code>FarAreaEach</code> (Individual) support this shortcut with <code>SubTargetSelect</code> alone. No additional XML is required. The game determines which units are affected. The shortcut changes only the Speed dice chosen for those units.</p>
 <h3>Show Instant and Poison descriptions</h3>
-<p>Add <code>&lt;Keyword&gt;BEPInstant&lt;/Keyword&gt;</code> or <code>&lt;Keyword&gt;BEPPoison&lt;/Keyword&gt;</code> to display the corresponding tooltip. Apply stacks through the <a href="#api-keywords">keyword API</a>. For example, <code>Keyword_Utilities.AddInstantNextScene(owner, 2)</code> grants 2 Instant next Scene and <code>Keyword_Utilities.AddPoison(target, 5)</code> immediately adds 5 Poison to the target.</p>
+<p>Add <code>&lt;li&gt;Instant&lt;/li&gt;</code> or <code>&lt;li&gt;Poison&lt;/li&gt;</code> inside <code>BEPExtraKeyword</code> to display the corresponding tooltip. Apply stacks through the <a href="#api-keywords">keyword API</a>. For example, <code>Keyword_Utilities.AddInstantNextScene(owner, 2)</code> grants 2 Instant next Scene and <code>Keyword_Utilities.AddPoison(target, 5)</code> immediately adds 5 Poison to the target.</p>
 <h3>Add a tooltip to a custom page ability</h3>
 <p><code>UI</code> reads <code>Keywords</code> from a mod’s self ability. Put <code>&lt;Script&gt;ArchiveInstant&lt;/Script&gt;</code> directly under <code>Card</code> and add this class to your mod’s DLL. The call that grants Instant requires a <a href="#api-integration">reference to <code>BEPFTU.ExtraKeyword.dll</code></a>.</p>
 <pre><code>public sealed class DiceCardSelfAbility_ArchiveInstant : DiceCardSelfAbilityBase
@@ -218,37 +237,51 @@ window.BEPDocs["xml-en"] = [
     id: "xml-dice",
     title: "Dice and coins",
     html: `
-<p>ExtraDice reads attributes on <code>BehaviourList/Behaviour</code> of a registered combat page. The following fragment belongs inside <code>Card</code>. Its first Coin starts at Base Power 5, giving 8 on heads or 5 on tails before Power modifiers.</p>
+<p>Set <code>BEPExtraDice</code> to one special die ID per <code>BehaviourList/Behaviour</code> on a Combat Page. The following fragment belongs inside <code>Card</code>. Its first Coin starts at Base Power 5, giving 8 on heads or 5 on tails before Power modifiers.</p>
 <pre><code>&lt;BasePower Value="5"/&gt;
 &lt;BehaviourList&gt;
-  &lt;Behaviour Min="1" Dice="6" Type="Atk" Detail="Slash" Motion="J" Coin="+3"/&gt;
-  &lt;Behaviour Min="2" Dice="5" Type="Def" Detail="Guard" Motion="G" Retain="true"/&gt;
+  &lt;Behaviour Min="1" Dice="6" Type="Atk" Detail="Slash" Motion="J" BEPExtraDice="BEPCoin" BEPExtraDicePower="+3"/&gt;
+  &lt;Behaviour Min="2" Dice="5" Type="Def" Detail="Guard" Motion="G" BEPExtraDice="BEPRetained"/&gt;
 &lt;/BehaviourList&gt;</code></pre>
+<p><code>BEPExtraDicePower</code> passes a signed integer to the effect. It defaults to the die definition’s <code>Power</code>, or 0 if both are omitted. Use <code>Script</code> for ordinary die abilities as usual.</p>
 <table>
-<thead><tr><th scope="col">Attribute</th><th scope="col">Applies to / meaning</th></tr></thead>
+<thead><tr><th scope="col">BEPExtraDice</th><th scope="col">Effect</th><th scope="col">Legacy example</th></tr></thead>
 <tbody>
-<tr><td><code>Retain="true"</code></td><td>Attack or defense. A clash win or a hit retains the die for a later clash or incoming one-sided attack that Scene.</td></tr>
-<tr><td><code>Linked="true"</code></td><td>Later allied Linked dice inherit abilities from previously rolled allied Linked dice that Scene.</td></tr>
-<tr><td><code>Guaranteed="true"</code></td><td>Wins a clash against an ordinary die regardless of roll. Two Guaranteed dice and Mass Attacks use the usual checks.</td></tr>
-<tr><td><code>Subtract="true"</code></td><td>Attack dice. On a clash win, subtract the opposing roll for the hit, with a minimum of 1.</td></tr>
-<tr><td><code>Void="true"</code></td><td>Overrides all other special die attributes. A Void die always rolls 1 after modifiers and cannot carry die abilities. Page and unit effects still apply.</td></tr>
-<tr><td><code>Coin="-2"</code></td><td>Signed integer. Heads adds that value and tails adds 0. The starting value is the previous unmodified roll, or 0 with no previous die.</td></tr>
-<tr><td><code>Coin="+2" Resonance="true"</code></td><td>Marks a Resonance Coin, which uses the Power accumulated by your side’s normal Coin heads that Scene.</td></tr>
+<tr><td><code>BEPRetained</code></td><td>Attack or defense. A clash win or a hit retains the die for a later clash or incoming one-sided attack that Scene.</td><td><code>Retain="true"</code></td></tr>
+<tr><td><code>BEPLinked</code></td><td>Later allied Linked dice inherit abilities from previously rolled allied Linked dice that Scene.</td><td><code>Linked="true"</code></td></tr>
+<tr><td><code>BEPGuaranteed</code></td><td>Wins a clash against an ordinary die regardless of roll. Two Guaranteed dice and Mass Attacks use the usual checks.</td><td><code>Guaranteed="true"</code></td></tr>
+<tr><td><code>BEPSubtractive</code></td><td>Attack dice. On a clash win, subtract the opposing roll for the hit, with a minimum of 1.</td><td><code>Subtract="true"</code></td></tr>
+<tr><td><code>BEPVoid</code></td><td>A Void die always rolls 1 after modifiers and cannot carry die abilities. Page and unit effects still apply.</td><td><code>Void="true"</code></td></tr>
+<tr><td><code>BEPCoin</code></td><td>Heads adds the specified Power. Tails adds 0.</td><td><code>Coin="+3"</code></td></tr>
+<tr><td><code>BEPResonanceCoin</code></td><td>A Resonance Coin uses the Power accumulated by your side’s normal Coin heads that Scene.</td><td><code>Coin="+2" Resonance="true"</code></td></tr>
 </tbody>
 </table>
-<h3>Combine attributes on one die</h3>
-<p>Use lowercase <code>true</code> for die flags. For example, <code>Retain="true" Linked="true"</code> on <code>Type="Atk"</code> gives the die both properties. <code>Retain</code> applies to <code>Atk</code> and <code>Def</code>. <code>Subtract</code> applies only to <code>Atk</code>. <code>Void="true"</code> overrides all other extra attributes. <code>Resonance="true"</code> requires <code>Coin</code> on the same die.</p>
+<p>Legacy attributes still work for one special type per die. Together, <code>Coin</code> and <code>Resonance="true"</code> count as one Resonance Coin. <code>BEPExtraDice</code> takes precedence when both formats are present.</p>
+<h3>Define a special die</h3>
+<p>Add one <code>Die</code> per type to <code>BEPFTU.ExtraDice/ExtraDice.xml</code> in your mod. This example creates a blue Linked die with sparkles. Use <code>BEPExtraDice="MyBlue"</code> on the Combat Page.</p>
+<pre><code>&lt;ExtraDice&gt;
+  &lt;Die Id="MyBlue" Type="Atk,Def" Color="#3388FF" Glow="#88CCFF"
+       Animation="Sparkles" Effect="Linked" Keywords="BEPLinkedDie"/&gt;
+&lt;/ExtraDice&gt;</code></pre>
+<ul>
+<li>Choose a case-sensitive <code>Id</code> unique across all active mods. Built-in definitions take precedence.</li>
+<li><code>Type</code> specifies which dice can use this definition. It defaults to <code>Any</code>. To restrict it, list one or more of <code>Atk</code>, <code>Def</code> and <code>Standby</code>, separated by commas.</li>
+<li>Use <code>#RRGGBB</code> for colors. <code>Color</code> defaults to white. <code>Glow</code> and <code>IconColor</code> default to <code>Color</code>, except that the glyph on a coin defaults to white.</li>
+<li>Choose <code>None</code> (default), <code>Retained</code> (counter icon), <code>Subtractive</code> (subtractive icon), <code>Sparkles</code>, <code>Fade</code> or <code>Coin</code> for <code>Animation</code>. Use <code>Color</code> for heads, <code>CoinTails</code> for tails, <code>Glow</code> for the rim and <code>CoinDark</code> for the rim shadow. <code>Animation="Coin"</code> alone keeps the numeric roll. Use <code>Effect="Coin"</code> or <code>Effect="ResonanceCoin"</code> to determine the result with a coin toss.</li>
+<li>For a class named <code>BEPExtraDice_Name</code>, set <code>Effect="Name"</code>. For built-in effects, drop the initial <code>BEP</code> from the IDs above. Omit <code>Effect</code> to change only the appearance. See <a href="#api-dice">how to add a custom effect in C#</a>.</li>
+<li>Optionally list the keyword IDs to show on the page in <code>Keywords</code>, separated by commas.</li>
+</ul>
 <h3>Chain two coin flips</h3>
 <p>Put <code>BasePower</code> directly under <code>Card</code>. Its integer <code>Value</code> sets the base of the first Coin flipped on that page, even if a normal die rolled first. Later Coins carry over the previous die’s unmodified roll, floored at 0. A destroyed or skipped previous die contributes 0.</p>
 <pre><code>&lt;BasePower Value="5"/&gt;
 &lt;BehaviourList&gt;
-  &lt;Behaviour Min="1" Dice="6" Type="Atk" Detail="Slash" Motion="J" Coin="+3"/&gt;
-  &lt;Behaviour Min="1" Dice="6" Type="Atk" Detail="Slash" Motion="J" Coin="+2" Resonance="true"/&gt;
+  &lt;Behaviour Min="1" Dice="6" Type="Atk" Detail="Slash" Motion="J" BEPExtraDice="BEPCoin" BEPExtraDicePower="+3"/&gt;
+  &lt;Behaviour Min="1" Dice="6" Type="Atk" Detail="Slash" Motion="J" BEPExtraDice="BEPResonanceCoin" BEPExtraDicePower="+2"/&gt;
 &lt;/BehaviourList&gt;</code></pre>
 <p>Suppose your side has flipped no other Coins this Scene. Heads on the first die rolls 8 and stores 3 Power for your side. Heads on the second adds its printed 2 and the stored 3 to 8, giving 13 before modifiers and spending all stored Power. Tails on the second leaves the roll at 8 and keeps the 3 stored Power.</p>
 <p>Only positive values on ordinary Coin heads build stored Power. The heads count exposed by the <a href="#api-dice">Resonance API</a> includes Resonance Coin heads and stays intact when Power is spent. Both totals reset per side each Scene. See <a href="#play-dice">Additional Dice</a> for the odds of heads and Emotion Coin rules.</p>
 <h3>Turn an opposing page’s dice into Void dice on hit</h3>
-<p>The Void Claw test page uses <code>Script="BEPVoidClaw"</code> on its Slash die. A hit turns every die on the opposing page into a Void die for the rest of the reception. On a one-sided hit, only the page assigned to the targeted Speed die can change. An empty slot has no effect. Leave <code>Void="true"</code> off the Slash die itself so it keeps its on-hit ability.</p>
+<p>The Void Claw test page uses <code>Script="BEPVoidClaw"</code> on its Slash die. A hit turns every die on the opposing page into a Void die for the rest of the reception. On a one-sided hit, only the page assigned to the targeted Speed die can change. An empty slot has no effect. Leave <code>BEPExtraDice="BEPVoid"</code> off the Slash die itself so it keeps its on-hit ability.</p>
 <pre><code>&lt;Spec Range="Near" Cost="0"/&gt;
 &lt;BehaviourList&gt;
   &lt;Behaviour Min="3" Dice="5" Type="Atk" Detail="Slash" Motion="J" Script="BEPVoidClaw"/&gt;

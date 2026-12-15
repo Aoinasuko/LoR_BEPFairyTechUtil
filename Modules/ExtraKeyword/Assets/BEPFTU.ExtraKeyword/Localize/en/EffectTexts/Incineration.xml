@@ -5,5 +5,13 @@
       <Name>Incineration</Name>
       <Desc>Hover over this page in your hand and press Tab to pay the indicated Light cost, discard the page, and activate its effect.</Desc>
     </BattleEffectText>
+    <BattleEffectText ID="BEPIncinerationA">
+      <Name>Incineration</Name>
+      <Desc>Select or hover over this page in your hand and press A to pay the indicated Light cost, discard the page, and activate its effect.</Desc>
+    </BattleEffectText>
+    <BattleEffectText ID="BEPIncinerationShift">
+      <Name>Incineration</Name>
+      <Desc>Select or hover over this page in your hand and press Shift to pay the indicated Light cost, discard the page, and activate its effect.</Desc>
+    </BattleEffectText>
   </effectTextList>
 </BattleEffectTextRoot>

@@ -64,6 +64,18 @@ window.BEPDocs["api-en"] = [
         &amp;&amp; heads;
 }</code></pre>
 <p><code>MarkNonStandardDie(LOR_DiceSystem.DiceBehaviour definition)</code> marks a custom definition and its future native copies. <code>IsNonStandardDie(BattleDiceBehavior die)</code> checks a live die, including counter dice and the special types recognized by Util.</p>
+<h3>Add a special die effect</h3>
+<p>Add a public subclass of <code>BEPExtraDice_Base</code> with a public parameterless constructor to your mod’s DLL. This example adds the specified Power before the die rolls.</p>
+<pre><code>public sealed class BEPExtraDice_MyBoost : BEPKeywordSet.BEPExtraDice_Base
+{
+    public override void BeforeRollDice(BattleDiceBehavior die, int power)
+    {
+        die.ApplyDiceStatBonus(new DiceStatBonus { power = power });
+    }
+}</code></pre>
+<p>Omit the <code>BEPExtraDice_</code> prefix from the class name in the <a href="#xml-dice">die definition XML</a>. With this definition, setting <code>BEPExtraDice="MyAmber"</code> on a Combat Page adds 2 Power.</p>
+<pre><code>&lt;Die Id="MyAmber" Color="#FFAA44" Effect="MyBoost" Power="2"/&gt;</code></pre>
+<p>Override <code>AfterRollDice(BattleDiceBehavior die, int power)</code> to act after the roll. For both methods, <code>BEPExtraDicePower</code> on the page overrides the default <code>power</code>. All dice using the same definition share one instance, so keep per-die state separate.</p>
 <h3>Change die types during a reception</h3>
 <p><code>DiceUtilities.TryChangeDieType</code> changes the dice on one copy of a page for the rest of the reception. The change persists when you draw that copy again. Other pages with the same ID are unaffected. Pass <code>0</code> for the first printed die or <code>-1</code> for all dice.</p>
 <pre><code>public static bool MakeAllDiceVoid(BattlePlayingCardDataInUnitModel page)
@@ -85,6 +97,21 @@ window.BEPDocs["api-en"] = [
 <tr><td>Incineration</td><td><code>CanIncinerate(owner, page)</code> also checks ownership/hand and available Light. For Evolution and Incineration counts, choose <code>Scene</code>, <code>Wave</code> or <code>Reception</code> and a scope of <code>Self</code> or <code>All</code>.</td></tr>
 <tr><td>Poison</td><td><code>AddPoison(unit, 5)</code> immediately adds 5 stacks of Poison. <code>GetPoison(unit)</code> returns the current stack count or 0 if absent. <code>HasPoison(unit)</code> checks for any Poison. <code>HasPoisonAtLeast(unit, 3)</code> checks for 3 or more stacks.</td></tr>
 <tr><td>Other queries</td><td><code>IsBannedPage</code> checks restrictions. <code>AddInstantNextScene</code> schedules Instant for the next Scene. <code>Page_Keywords</code> also queries Choice targets, Incineration cost, base power and Group Combat count.</td></tr></tbody></table>
+<h3>Add a hand shortcut</h3>
+<p>Add a public subclass of <code>BEPExtraKeyword_Base</code> to your mod. Give it a unique name and a public parameterless constructor. In this example, hovering over an Evolution page in hand and pressing <kbd>A</kbd> advances that copy by one use.</p>
+<pre><code>using BEPKeywordSet;
+
+public sealed class BEPExtraKeyword_Advance : BEPExtraKeyword_Base
+{
+    public override bool OnA(ExtraKeywordContext context)
+    {
+        if (context.IsSelected) return false;
+        return Keyword_Utilities.AdvanceEvolutionInHand(context.Owner, context.Card);
+    }
+}</code></pre>
+<p>In the <a href="#xml-keywords">keyword definition XML</a>, add <code>&lt;Keyword Id="MyAdvance" Effect="Advance"/&gt;</code> under <code>ExtraKeywords</code>. Add <code>&lt;li&gt;MyAdvance&lt;/li&gt;</code> alongside <code>Evolution</code> in the page’s <code>BEPExtraKeyword</code> list.</p>
+<p>The battle hand calls <code>OnTab</code>, <code>OnShift</code> or <code>OnA</code> for the pressed key in <code>li</code> order. The first handler to return <code>true</code> consumes the input, skipping later handlers and the normal action. Return <code>false</code> to pass the input along.</p>
+<p>Pages sharing a keyword ID share one instance. <code>ExtraKeywordContext</code> exposes the keyword <code>Id</code>, <code>Card</code>, <code>Owner</code>, <code>IsSelected</code> and <code>ShiftHeld</code>. <code>GetArgument(name)</code> returns the argument as a string or <code>null</code> if absent.</p>
 <h3>Ability hooks</h3>
 <p>A <code>Recollection_Ability</code> subclass can override <code>UnconfiguredWait</code> as a fallback for a page without an XML wait. Call the base use hook at the point where a conditional ability should start its wait. Active passives can implement <code>Recollection_IWaitModifier.AdditionalRecollectionWait(page)</code> to adjust the scripted countdown. Subclass <code>Incineration_Ability</code> and implement <code>OnIncinerate(owner, page)</code> to run an XML-selected burn effect.</p>
 <p>For a generated page, <code>Page_Keywords.SetGeneratedPageKeywords(id, wait, nextFace)</code> records its wait and Choice target. Clear this registration with <code>(id, 0, null)</code> when the generated definition is removed. The <code>Keyword_Utilities</code> extra-hand and dice forwarding methods need ExtraHand or ExtraDice active for those features to work.</p>`

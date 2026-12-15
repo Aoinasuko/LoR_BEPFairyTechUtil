@@ -19,9 +19,9 @@ Click the hexagon above the E.G.O toggle and choose Reminiscence to see the time
       <Page>
         <Text>
           <jp>ページ割り当て中、手札の択一ページにカーソルを合わせて Tab を押すと、次の面に切り替わります。2面ならもう一度押すと元に戻ります。付与済みの効果やコスト増減は引き継ぎ、選んだ面の能力とダイスを使います。
-デッキ編成では Tab を押している間、別の面を確認できます。現在の面に焼却もある場合、戦闘中に面を替える操作は Shift＋Tab です。</jp>
+デッキ編成では Tab を押している間、別の面を確認できます。現在の面に焼却もある場合、戦闘中の択一は通常 Shift＋Tab です。ページの説明に A または Shift と書かれている場合は、そのキーを押してください。</jp>
           <en>During page assignment, hover over a Choice page in your hand and press Tab to switch faces. Press it again on a two-sided page to switch back. The new face supplies its abilities and dice, keeping applied effects and cost changes.
-In deck building, hold Tab to preview the other face. If the current face also has Incineration, use Shift+Tab in battle to change faces.</en>
+In deck building, hold Tab to preview the other face. If the current face also has Incineration, the default for Choice in battle is Shift+Tab. If the tooltip specifies A or Shift, press that key instead.</en>
         </Text>
         <Image>BEPFTU.ExtraManual/ManualImages/Choice.png</Image>
       </Page>
@@ -31,9 +31,9 @@ In deck building, hold Tab to preview the other face. If the current face also h
       <Page>
         <Text>
           <jp>ページ割り当て中、手札の［焼却 X］のページを選ぶか、カーソルを合わせて Tab を押します。燃え尽きると光をX支払ってそのページを捨て、記載の焼却効果が発動します。図の「火種」は光0で焼却して1枚引けます。
-割り当て済みのページに使う光は予約されています。残りの光が足りなければページは手札に残ります。通常使用や別の効果による破棄では焼却効果は発動しません。</jp>
+ページの説明に A または Shift と書かれている場合は、そのキーで焼却します。割り当て済みのページに使う光は予約されています。残りの光が足りなければページは手札に残ります。通常使用や別の効果による破棄では焼却効果は発動しません。</jp>
           <en>During page assignment, select or hover over a page with [Incineration X] and press Tab. When it burns away, pay X Light, discard it and resolve its Incineration effect. The pictured Kindling costs 0 Light to burn and draws a page.
-Light reserved for assigned pages is unavailable. If you cannot pay the cost, the page stays in hand. Playing it normally or discarding it through another effect does not trigger Incineration.</en>
+If the tooltip specifies A or Shift, use that key to burn the page. Light reserved for assigned pages is unavailable. If you cannot pay the cost, the page stays in hand. Playing it normally or discarding it through another effect does not trigger Incineration.</en>
         </Text>
         <Image>BEPFTU.ExtraManual/ManualImages/Incineration.png</Image>
       </Page>

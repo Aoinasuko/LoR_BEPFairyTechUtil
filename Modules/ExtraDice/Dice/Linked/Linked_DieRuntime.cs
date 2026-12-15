@@ -4,7 +4,7 @@ using HarmonyLib;
 
 namespace BEPKeywordSet
 {
-    internal static class Linked_DieRuntime
+    public sealed class BEPExtraDice_Linked : BEPExtraDice_Base
     {
         private sealed class Contribution
         {
@@ -47,7 +47,7 @@ namespace BEPKeywordSet
 
         internal static void Prepare(BattleDiceBehavior die)
         {
-            if (!Linked_Die.IsLinked(die?.behaviourInCard) || die.card?.owner == null ||
+            if (die.card?.owner == null ||
                 die.DiceDestroyed || die.card.isDestroyed || die.abilityList == null) return;
 
             if (!Dice.TryGetValue(die.abilityList, out var state))
@@ -77,16 +77,11 @@ namespace BEPKeywordSet
             Enemy.Clear();
         }
 
-        [HarmonyPatch(typeof(BattleDiceBehavior), nameof(BattleDiceBehavior.BeforeRollDice))]
-        private static class Patch_BeforeRoll
+        public override void BeforeRollDice(BattleDiceBehavior die, int power)
         {
-            private static void Prefix(BattleDiceBehavior __instance)
-            {
-                var card = __instance.card;
-                // All three combat managers assign the rolling unit's log before rolling.
-                // This also covers mass-summation defense, where currentBehavior can be null.
-                if (card != null && card.owner?.battleCardResultLog?.playingCard == card) Prepare(__instance);
-            }
+            var card = die.card;
+            // Mass-summation defense also has a playingCard, even when currentBehavior is null.
+            if (card != null && card.owner?.battleCardResultLog?.playingCard == card) Prepare(die);
         }
 
         [HarmonyPatch(typeof(BattleDiceBehavior), nameof(BattleDiceBehavior.AddAbility))]

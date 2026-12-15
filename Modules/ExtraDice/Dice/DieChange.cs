@@ -24,24 +24,11 @@ namespace BEPKeywordSet
         private static readonly ConditionalWeakTable<BattleDiceBehavior, DiceBehaviour> NextRoll =
             new ConditionalWeakTable<BattleDiceBehavior, DiceBehaviour>();
 
-        internal static DiceBehaviour Replace(DiceBehaviour source, ExtraDieType type, int power, bool resonance)
+        internal static DiceBehaviour Replace(DiceBehaviour source, DieDefinition definition, int power)
         {
             var die = source.Copy();
-            Void_Die.Unmark(die);
-            Retained_Die.Unmark(die);
-            Linked_Die.Unmark(die);
-            Guaranteed_Die.Unmark(die);
-            Subtractive_Die.Unmark(die);
-            Coin_Die.Unmark(die);
-            switch (type)
-            {
-                case ExtraDieType.Retained: Retained_Die.Mark(die); break;
-                case ExtraDieType.Linked: Linked_Die.Mark(die); break;
-                case ExtraDieType.Guaranteed: Guaranteed_Die.Mark(die); break;
-                case ExtraDieType.Subtractive: Subtractive_Die.Mark(die); break;
-                case ExtraDieType.Coin: Coin_Die.SetDefinition(die, power, resonance); break;
-                case ExtraDieType.Void: Void_Die.Mark(die); break;
-            }
+            DieDefinitions.Clear(die);
+            if (definition != null) DieDefinitions.Bind(die, definition, power);
             return die;
         }
 
@@ -49,7 +36,7 @@ namespace BEPKeywordSet
         {
             bool restore = DiceUtilities.IsVoidDie(die) && !Void_Die.IsVoid(next);
             die.behaviourInCard = next;
-            if (Void_Die.IsVoid(next)) Void_DieRuntime.ClearAbilities(die);
+            if (Void_Die.IsVoid(next)) BEPExtraDice_Void.ClearAbilities(die);
             else if (restore && !string.IsNullOrEmpty(next.Script))
             {
                 var ability = Singleton<AssemblyManager>.Instance.CreateInstance_DiceCardAbility(next.Script);
@@ -78,6 +65,9 @@ namespace BEPKeywordSet
                 index < -1 || index >= printed.Count || (uint)type > (uint)ExtraDieType.Void ||
                 (resonance && type != ExtraDieType.Coin)) return false;
 
+            var definition = type == ExtraDieType.Normal ? null :
+                DieDefinitions.Catalog.Find(resonance ? "BEPResonanceCoin" : "BEP" + type);
+            if (type != ExtraDieType.Normal && definition == null) return false;
             var before = new List<DiceBehaviour>(printed);
             var after = new List<DiceBehaviour>(printed);
             bool changed = false;
@@ -85,12 +75,10 @@ namespace BEPKeywordSet
             {
                 if (index >= 0 && i != index) continue;
                 var die = printed[i];
-                if (die == null || (type == ExtraDieType.Subtractive && die.Type != BehaviourType.Atk) ||
-                    (type == ExtraDieType.Retained && die.Type != BehaviourType.Atk && die.Type != BehaviourType.Def))
-                    return false;
+                if (die == null || (definition != null && !definition.Accepts(die))) return false;
                 before[i] = Coin_PageOverrides.EffectiveDie(page, i, die);
-                if (type == ExtraDieType.Void && Void_Die.IsVoid(die)) continue;
-                after[i] = Replace(die, type, power, resonance);
+                if (definition?.Effect is BEPExtraDice_Void && DieDefinitions.Find<BEPExtraDice_Void>(die)?.Definition == definition) continue;
+                after[i] = Replace(die, definition, power);
                 changed = true;
             }
             if (!changed) return true;
@@ -100,7 +88,7 @@ namespace BEPKeywordSet
             var action = hit == null && page.currentBehavior?.isUsed == true && Coin_Scene.IsLivePage(page)
                 ? page.owner.battleCardResultLog : null;
             if (hit != null || action != null) DieChange_Presentation.Defer(page, index, before);
-            DieChange_Deck.Remember(model, index, type, power, resonance);
+            DieChange_Deck.Remember(model, index, definition, power);
             model.XmlData.DiceBehaviourList = after;
             var original = Original(model);
             if (original != null && original != model.XmlData)
@@ -109,7 +97,7 @@ namespace BEPKeywordSet
                 var reset = new List<DiceBehaviour>(original.DiceBehaviourList);
                 for (int i = 0; i < reset.Count; i++)
                     if ((index == -1 || i == index) && reset[i] != null)
-                        reset[i] = Replace(reset[i], type, power, resonance);
+                        reset[i] = Replace(reset[i], definition, power);
                 original.DiceBehaviourList = reset;
             }
 
@@ -118,12 +106,12 @@ namespace BEPKeywordSet
             foreach (var die in live)
             {
                 if (die?.behaviourInCard == null || (index >= 0 && die.Index != index)) continue;
-                var next = Replace(die.behaviourInCard, type, power, resonance);
+                var next = Replace(die.behaviourInCard, definition, power);
                 NextRoll.Remove(die);
                 if (die.isUsed && die == page.currentBehavior)
                 {
                     // EndAction still needs the face and result of the completed roll.
-                    if (type == ExtraDieType.Void) Void_DieRuntime.ClearAbilities(die);
+                    if (Void_Die.IsVoid(next)) BEPExtraDice_Void.ClearAbilities(die);
                     NextRoll.Add(die, next);
                 }
                 else SetLive(die, next);

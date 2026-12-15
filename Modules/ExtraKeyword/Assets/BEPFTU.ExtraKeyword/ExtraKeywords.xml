@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ExtraKeywords>
+  <Keyword Id="Banned" Effect="Banned" Tooltip="BEPBanned" />
+  <Keyword Id="Reminiscence" Effect="Reminiscence" Tooltip="BEPReturnCard" Wait="1" />
+  <Keyword Id="Choice" Effect="Choice" Tooltip="ChangePageChoice"
+           TooltipA="ChangePageChoiceA" TooltipShift="ChangePageChoiceShift" />
+  <Keyword Id="Incineration" Effect="Incineration" Tooltip="BEPIncineration" Cost="0"
+           TooltipA="BEPIncinerationA" TooltipShift="BEPIncinerationShift" />
+  <Keyword Id="Evolution" Effect="Evolution" Tooltip="BEPEvolution" />
+  <Keyword Id="GroupCombat" Effect="GroupCombat" Tooltip="BEPGroupCombat" />
+  <Keyword Id="Instant" Tooltip="BEPInstant" />
+  <Keyword Id="Poison" Tooltip="BEPPoison" />
+</ExtraKeywords>

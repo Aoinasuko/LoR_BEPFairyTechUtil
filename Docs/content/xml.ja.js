@@ -12,6 +12,8 @@ window.BEPDocs["xml-ja"] = [
 <tr><td><code>BEPFTU.ExtraMenu/Buttons.xml</code></td><td>拡張メニューのボタン</td></tr>
 <tr><td><code>BEPFTU.ExtraManual/Manual.xml</code></td><td>F1マニュアルのカテゴリとページ</td></tr>
 <tr><td><code>BEPFTU.ExtraHand/ExtendedHands.xml</code></td><td>追加手札の種類</td></tr>
+<tr><td><code>BEPFTU.ExtraKeyword/ExtraKeywords.xml</code></td><td><a href="#xml-keywords">バトルページのキーワード定義と操作キー</a></td></tr>
+<tr><td><code>BEPFTU.ExtraDice/ExtraDice.xml</code></td><td><a href="#xml-dice">特殊ダイスの種類・色・演出・効果</a></td></tr>
 <tr><td>バトルページXML（例 <code>Data/CardInfo.xml</code>）</td><td><a href="#xml-hands">手札の指定</a>、<a href="#xml-keywords">追加キーワードと対群</a>、<a href="#xml-dice">ダイス属性とコイン</a>、<a href="#xml-animation">攻撃演出</a></td></tr>
 <tr><td>敵デッキXML（例 <code>Data/Deck.xml</code>）</td><td><a href="#xml-pages">追記ページの採用</a>、<a href="#xml-accessories">装備品の指定</a></td></tr>
 <tr><td><code>BEPFTU.CustomReceptionLine/StoryLines.xml</code></td><td>章の切り替えボタンと独自接待マップ</td></tr>
@@ -166,7 +168,7 @@ window.BEPDocs["xml-ja"] = [
 <h3>バトルページ内の指定</h3>
 <pre><code>&lt;ExtendedHand Type="archive" Pid="example.mod"/&gt;</code></pre>
 <p><code>Id</code> はコロンを含まないローカル名です。APIで参照するIDは <code>example.mod:archive</code>。ページと手札が同じMODなら <code>Pid</code> は省略できます。<code>Tint</code> は <code>#RRGGBB</code> / <code>#RRGGBBAA</code>（既定は白）、<code>Icon</code> は任意の画像パスです。<code>Name</code> を省くとローカル名を表示します。</p>
-<p><code>CanPlay</code>（使用）は既定で真。<code>CanChoose</code>（択一）と <code>CanIncinerate</code>（焼却）は省略時に <code>CanPlay</code> を継承します。<code>&lt;Script&gt;Archive&lt;/Script&gt;</code> を追加すると、<code>BEPKeywordSet.BEPExtraHand_Base</code> を継承する公開具象型 <code>BEPExtraHand_Archive</code>（引数なしの公開コンストラクター）を解決します。追憶の待機には次項の <code>Recollection</code> を使います。</p>
+<p><code>CanPlay</code>（使用）は既定で真。<code>CanChoose</code>（択一）と <code>CanIncinerate</code>（焼却）は省略時に <code>CanPlay</code> を継承します。<code>&lt;Script&gt;Archive&lt;/Script&gt;</code> を追加すると、<code>BEPKeywordSet.BEPExtraHand_Base</code> を継承する公開具象型 <code>BEPExtraHand_Archive</code>（引数なしの公開コンストラクター）を解決します。追憶の待機には次項の <code>Reminiscence</code> を使います。</p>
 <p>上の例では手札「記録」から通常使用と焼却ができ、択一は使えません。焼却も禁止する場合は <code>Hand</code> に <code>CanIncinerate="false"</code> を加えます。これらは操作の許可設定です。焼却や択一の能力は<a href="#xml-keywords">ページ側</a>に付けます。追憶の待機用手札は予約済みなので、<code>ExtendedHand</code> の移動先には指定できません。</p>
 `
   },
@@ -174,33 +176,50 @@ window.BEPDocs["xml-ja"] = [
     id: "xml-keywords",
     title: "バトルページのキーワード",
     html: `
-<p>ExtraKeywordは、ゲームに登録したバトルページXML（例 <code>Data/CardInfo.xml</code>）の <code>/DiceCardXmlRoot/Card</code> を読みます。以下を既存の <code>Card ID="…"</code> の直下に追加します。</p>
+<p>バトルページXML（例 <code>Data/CardInfo.xml</code>）の <code>Card</code> 直下に <code>BEPExtraKeyword</code> を置き、キーワードのIDを1つずつ <code>li</code> に書きます。次の例では、禁書ページを使用すると次の幕に手札に戻ります。</p>
+<pre><code>&lt;BEPExtraKeyword&gt;
+  &lt;li&gt;Banned&lt;/li&gt;
+  &lt;li&gt;Reminiscence&lt;/li&gt;
+&lt;/BEPExtraKeyword&gt;</code></pre>
+<p>引数は <code>&lt;li Wait="2"&gt;Reminiscence&lt;/li&gt;</code> のような属性でも、<code>&lt;li&gt;Reminiscence&lt;Wait&gt;2&lt;/Wait&gt;&lt;/li&gt;</code> のような子要素でも指定できます。</p>
 <table>
 <thead><tr><th scope="col">指定例</th><th scope="col">動作</th></tr></thead>
 <tbody>
-<tr><td><code>&lt;Recollection Wait="2"/&gt;</code></td><td>使用した1枚が2幕後の幕開始時に戻ります。Waitは正の整数。追加手札を有効にすると追憶手札で待機を確認できます。</td></tr>
-<tr><td><code>&lt;Choice ID="102"/&gt;</code></td><td>択一。Tabで指定したページ面へ切り替えます。双方向にするには相手側にも元ページへのChoiceを指定します。</td></tr>
-<tr><td><code>&lt;Incineration Cost="1" Script="Burn"/&gt;</code></td><td>焼却時に光を支払って捨て、指定した自己能力を実行します。Costは0以上（既定0）、Scriptは任意の自己能力名。</td></tr>
-<tr><td><code>&lt;Evolution Uses="3" ID="103"/&gt;</code></td><td>同じ1枚を指定回数使うと、次の幕の開始時に指定した進化先が手札に入ります。Usesは正の整数。</td></tr>
-<tr><td><code>&lt;GroupCombat Count="1"/&gt;</code></td><td>メイン対象に加えて最大Count体の相手と交戦します。Countは正の整数。</td></tr>
-<tr><td><code>&lt;Banned/&gt;</code></td><td>禁書属性。各デッキに装着できる禁書バトルページは合計1枚です。ゲームのKeyword要素にBEPBannedを指定する方法もあります。</td></tr>
+<tr><td><code>&lt;li Wait="2"&gt;Reminiscence&lt;/li&gt;</code></td><td>追憶。使用した1枚が2幕後の幕開始時に戻ります。Waitは正の整数で、既定は1です。追加手札を有効にすると追憶手札で待機を確認できます。</td></tr>
+<tr><td><code>&lt;li ID="102"&gt;Choice&lt;/li&gt;</code></td><td>択一。指定したページ面へ切り替えます。双方向にするには相手側にも元ページへのChoiceを指定します。</td></tr>
+<tr><td><code>&lt;li Cost="1" Script="Burn"&gt;Incineration&lt;/li&gt;</code></td><td>焼却時に光を支払って捨て、指定した自己能力を実行します。Costは0以上（既定0）、Scriptは任意の自己能力名。</td></tr>
+<tr><td><code>&lt;li Uses="3" ID="103"&gt;Evolution&lt;/li&gt;</code></td><td>同じ1枚を指定回数使うと、次の幕の開始時に指定した進化先が手札に入ります。Usesは正の整数。</td></tr>
+<tr><td><code>&lt;li Count="1"&gt;GroupCombat&lt;/li&gt;</code></td><td>主対象に加えて最大Count体の相手と交戦します。Countは正の整数。</td></tr>
+<tr><td><code>&lt;li&gt;Banned&lt;/li&gt;</code></td><td>禁書。各デッキに装着できる禁書バトルページは合計1枚です。ゲームのKeyword要素にBEPBannedを指定する方法もあります。</td></tr>
 </tbody>
 </table>
+<p>旧形式の <code>&lt;Recollection Wait="2"/&gt;</code> なども引き続き使えます。追憶の新しいIDは <code>Reminiscence</code> です。同じ効果を新旧両方で指定した場合は新形式が優先されます。コインの <a href="#xml-dice"><code>BasePower</code></a> は従来どおり <code>Card</code> 直下に置きます。</p>
+<h3>キーワードの定義と手札の操作キー</h3>
+<p>自作MODの <code>BEPFTU.ExtraKeyword/ExtraKeywords.xml</code> にキーワードを追加できます。次の例では、バトルページに <code>&lt;li ID="102"&gt;MyChoice&lt;/li&gt;</code> を指定すると、戦闘中の手札で <kbd>A</kbd> を押してページ102に切り替えられます。</p>
+<pre><code>&lt;ExtraKeywords&gt;
+  &lt;Keyword Id="MyChoice" Effect="Choice" Key="A"
+           Tooltip="ChangePageChoice" TooltipA="ChangePageChoiceA"/&gt;
+&lt;/ExtraKeywords&gt;</code></pre>
+<p><code>Id</code> は有効なMOD全体で重複しない名前にします。Util本体の定義が優先されます。<code>Tooltip</code> はゲームのキーワード説明ID、<code>Effect</code> は<a href="#api-keywords">処理クラス</a> <code>BEPExtraKeyword_○○</code> の <code>○○</code> です。少なくとも一方を指定してください。<code>TooltipA</code> と <code>TooltipShift</code> でキー別の説明IDを指定できます。その他の属性は引数の既定値です。<code>li</code> に同名の引数があれば、そちらを使います。</p>
+<p><code>Choice</code> と <code>Incineration</code> では <code>Key</code> に <code>Tab</code>、<code>Shift</code>、<code>A</code> のいずれか1キーを指定できます。<code>Shift</code> は単独で押します。ページごとに設定する場合は <code>&lt;li ID="102" Key="A"&gt;Choice&lt;/li&gt;</code> のように書きます。</p>
+<p>指定したキーは既定の操作より優先されます。両方の <code>Key</code> を省略した場合や両方に <code>Tab</code> を割り当てた場合は、<kbd>Tab</kbd> で焼却、<kbd>Shift</kbd>＋<kbd>Tab</kbd> で択一です。デッキ編成時のプレビュー操作は変わりません。</p>
 <h3>同じページに複数のキーワードを付ける</h3>
-<p>各設定は <code>Card</code> 直下に1回ずつ書きます。<code>Choice</code> と <code>Evolution</code> の <code>ID</code> は0以上で、元のページと異なる登録済みのページを指定します。<code>Pid</code> は省略時に提供MOD、本編なら <code>@origin</code> です。次はページ101の設定例です。</p>
-<pre><code>&lt;Choice ID="102"/&gt;
-&lt;Evolution Uses="3" ID="103"/&gt;
-&lt;Incineration Cost="1" Script="ArchiveBurn"/&gt;</code></pre>
+<p>同じキーワードIDや同じ組み込み効果は、1ページに1回ずつ指定します。<code>Choice</code> と <code>Evolution</code> の <code>ID</code> は0以上で、元のページと異なる登録済みのページを指定します。<code>Pid</code> は省略時に提供MOD、本編なら <code>@origin</code> です。次はページ101の設定例です。</p>
+<pre><code>&lt;BEPExtraKeyword&gt;
+  &lt;li ID="102"&gt;Choice&lt;/li&gt;
+  &lt;li Uses="3" ID="103"&gt;Evolution&lt;/li&gt;
+  &lt;li Cost="1" Script="ArchiveBurn"&gt;Incineration&lt;/li&gt;
+&lt;/BEPExtraKeyword&gt;</code></pre>
 <p>デッキ編成で <kbd>Tab</kbd> を押している間は進化先の103、<kbd>Shift</kbd>＋<kbd>Tab</kbd> では択一先の102を確認できます。戦闘中に手札の101にカーソルを合わせると、<kbd>Tab</kbd> で焼却、<kbd>Shift</kbd>＋<kbd>Tab</kbd> で102に切り替えます。焼却を使うと光を1支払って捨てるため、進化の使用回数は増えません。</p>
 <p><code>Script="ArchiveBurn"</code> は <code>DiceCardSelfAbility_ArchiveBurn</code> を呼び出します。<a href="#api-keywords"><code>Incineration_Ability</code></a> を継承すると <code>OnIncinerate(owner, page)</code>、通常の自己能力なら <code>OnUseCard()</code> が実行されます。焼却時に攻撃対象や使用中のダイスはありません。通常使用や他の効果による破棄では、この焼却スクリプトは実行されません。</p>
 <h3>対群と広域のサブターゲットを選択する</h3>
 <p>対群は <code>ExtraKeyword</code> の機能です。<code>Range="Near"</code> または <code>Range="Far"</code> のページで使えます。<code>TeamNear</code> と広域ページは対象外です。次の例では主対象1人と追加で最大2人に、各ダイスを1回振った結果を順に適用します。</p>
 <pre><code>&lt;Spec Range="Near" Cost="2"/&gt;
-&lt;GroupCombat Count="2"/&gt;</code></pre>
+&lt;BEPExtraKeyword&gt;&lt;li Count="2"&gt;GroupCombat&lt;/li&gt;&lt;/BEPExtraKeyword&gt;</code></pre>
 <p><a href="#play-targets"><code>SubTargetSelect</code></a> を有効にすると、主対象を決める前に <kbd>Shift</kbd>＋クリックで相手ごとに速度ダイスを1個指定できます。対群では指定数が <code>Count</code> を超えると最も古い指定が外れ、空きは候補があれば自動で埋まります。配置後も使用者の速度ダイスにカーソルを合わせて <kbd>Tab</kbd> で組み合わせを変更できます。</p>
 <p>広域・合算（<code>FarArea</code>）と広域・個別（<code>FarAreaEach</code>）では <code>SubTargetSelect</code> だけで同じ操作が使えます。追加のXML設定は不要です。ゲームが決めた対象のうち、指定した相手の速度ダイスだけを変更します。</p>
 <h3>瞬発と毒の説明を表示する</h3>
-<p>ページに <code>&lt;Keyword&gt;BEPInstant&lt;/Keyword&gt;</code> または <code>&lt;Keyword&gt;BEPPoison&lt;/Keyword&gt;</code> を追加すると、該当する説明が表示されます。実際の付与には<a href="#api-keywords">キーワードAPI</a>を使います。<code>Keyword_Utilities.AddInstantNextScene(owner, 2)</code> は次の幕に瞬発2、<code>Keyword_Utilities.AddPoison(target, 5)</code> は対象に直ちに毒5を付与します。</p>
+<p><code>BEPExtraKeyword</code> に <code>&lt;li&gt;Instant&lt;/li&gt;</code> または <code>&lt;li&gt;Poison&lt;/li&gt;</code> を追加すると、該当する説明が表示されます。実際の付与には<a href="#api-keywords">キーワードAPI</a>を使います。<code>Keyword_Utilities.AddInstantNextScene(owner, 2)</code> は次の幕に瞬発2、<code>Keyword_Utilities.AddPoison(target, 5)</code> は対象に直ちに毒5を付与します。</p>
 <h3>自作の自己能力に説明を付ける</h3>
 <p><code>UI</code>（UI拡張）は、MODの自己能力が返す <code>Keywords</code> を説明欄に加えます。例として <code>Card</code> 直下に <code>&lt;Script&gt;ArchiveInstant&lt;/Script&gt;</code> を置き、提供MODのDLLに次のクラスを追加します。瞬発の付与には <a href="#api-integration"><code>BEPFTU.ExtraKeyword.dll</code> への参照</a>が必要です。</p>
 <pre><code>public sealed class DiceCardSelfAbility_ArchiveInstant : DiceCardSelfAbilityBase
@@ -218,37 +237,51 @@ window.BEPDocs["xml-ja"] = [
     id: "xml-dice",
     title: "追加ダイスとコイン",
     html: `
-<p>ExtraDiceでは、登録済みのバトルページの <code>BehaviourList/Behaviour</code> に属性を付けます。次は <code>Card</code> の子要素の例です。最初のコインは基礎威力5から始まり、表なら補正前8、裏なら5です。</p>
+<p>バトルページの <code>BehaviourList/Behaviour</code> に <code>BEPExtraDice</code> で特殊ダイスのIDを1つ指定します。次は <code>Card</code> の子要素の例です。最初のコインは基礎威力5から始まり、表なら補正前8、裏なら5です。</p>
 <pre><code>&lt;BasePower Value="5"/&gt;
 &lt;BehaviourList&gt;
-  &lt;Behaviour Min="1" Dice="6" Type="Atk" Detail="Slash" Motion="J" Coin="+3"/&gt;
-  &lt;Behaviour Min="2" Dice="5" Type="Def" Detail="Guard" Motion="G" Retain="true"/&gt;
+  &lt;Behaviour Min="1" Dice="6" Type="Atk" Detail="Slash" Motion="J" BEPExtraDice="BEPCoin" BEPExtraDicePower="+3"/&gt;
+  &lt;Behaviour Min="2" Dice="5" Type="Def" Detail="Guard" Motion="G" BEPExtraDice="BEPRetained"/&gt;
 &lt;/BehaviourList&gt;</code></pre>
+<p><code>BEPExtraDicePower</code> で効果に渡す符号付き整数を指定します。省略時はダイス定義の <code>Power</code> を使い、どちらもなければ0です。通常のダイス能力は従来どおり <code>Script</code> で指定します。</p>
 <table>
-<thead><tr><th scope="col">属性</th><th scope="col">適用と意味</th></tr></thead>
+<thead><tr><th scope="col">BEPExtraDice</th><th scope="col">効果</th><th scope="col">旧形式の例</th></tr></thead>
 <tbody>
-<tr><td><code>Retain="true"</code></td><td>攻撃・防御ダイス。マッチ勝利または攻撃的中後に保持され、同じ幕の後続のマッチ・被一方攻撃で使います。</td></tr>
-<tr><td><code>Linked="true"</code></td><td>同じ幕に後から振る味方の連結ダイスが、それまでに振った味方の連結ダイスの効果を引き継ぎます。</td></tr>
-<tr><td><code>Guaranteed="true"</code></td><td>通常の相手とのマッチに出目に関わらず勝利します。必勝同士や広域攻撃では通常の判定です。</td></tr>
-<tr><td><code>Subtract="true"</code></td><td>攻撃ダイス。マッチに勝つと相手の出目を引いた値（最低1）で的中します。</td></tr>
-<tr><td><code>Void="true"</code></td><td>虚無ダイス。他の特殊ダイス属性より優先されます。出目は補正後も1で、ダイス効果は付与できません。ページや使用者自身の効果は有効です。</td></tr>
-<tr><td><code>Coin="-2"</code></td><td>符号付き整数。表は指定値を加算、裏は0を加算。基準は直前の補正前の出目で、前のダイスがなければ0です。</td></tr>
-<tr><td><code>Coin="+2" Resonance="true"</code></td><td>共鳴コイン。通常コインの表で同じ幕に自陣営が蓄積した威力を利用します。</td></tr>
+<tr><td><code>BEPRetained</code></td><td>攻撃・防御ダイス。マッチ勝利または攻撃的中後に保持され、同じ幕の後続のマッチ・被一方攻撃で使います。</td><td><code>Retain="true"</code></td></tr>
+<tr><td><code>BEPLinked</code></td><td>同じ幕に後から振る味方の連結ダイスが、それまでに振った味方の連結ダイスの効果を引き継ぎます。</td><td><code>Linked="true"</code></td></tr>
+<tr><td><code>BEPGuaranteed</code></td><td>通常の相手とのマッチに出目に関わらず勝利します。必勝同士や広域攻撃では通常の判定です。</td><td><code>Guaranteed="true"</code></td></tr>
+<tr><td><code>BEPSubtractive</code></td><td>攻撃ダイス。マッチに勝つと相手の出目を引いた値（最低1）で的中します。</td><td><code>Subtract="true"</code></td></tr>
+<tr><td><code>BEPVoid</code></td><td>虚無ダイス。出目は補正後も1で、ダイス効果は付与できません。ページや使用者自身の効果は有効です。</td><td><code>Void="true"</code></td></tr>
+<tr><td><code>BEPCoin</code></td><td>表なら指定した威力を加算し、裏なら0を加算します。</td><td><code>Coin="+3"</code></td></tr>
+<tr><td><code>BEPResonanceCoin</code></td><td>共鳴コイン。通常コインの表で同じ幕に自陣営が蓄積した威力を利用します。</td><td><code>Coin="+2" Resonance="true"</code></td></tr>
 </tbody>
 </table>
-<h3>同じダイスに付けられる属性</h3>
-<p>真偽属性は小文字の <code>true</code> で指定します。例えば <code>Type="Atk"</code> に <code>Retain="true" Linked="true"</code> を付けると、保持と連結の両方が働きます。<code>Retain</code> は <code>Atk</code> と <code>Def</code>、<code>Subtract</code> は <code>Atk</code> のみ有効です。<code>Void="true"</code> があると他の追加属性はすべて無視されます。<code>Resonance="true"</code> は同じダイスに <code>Coin</code> が必要です。</p>
+<p>旧形式も1ダイスにつき1種類まで使えます。<code>Coin</code> と <code>Resonance="true"</code> は合わせて共鳴コイン1種類です。新旧が混在する場合は <code>BEPExtraDice</code> が優先されます。</p>
+<h3>特殊ダイスを定義する</h3>
+<p>自作MODの <code>BEPFTU.ExtraDice/ExtraDice.xml</code> に、特殊ダイス1種類につき1つの <code>Die</code> を追加します。次は青く輝く連結ダイスの例です。バトルページでは <code>BEPExtraDice="MyBlue"</code> と指定します。</p>
+<pre><code>&lt;ExtraDice&gt;
+  &lt;Die Id="MyBlue" Type="Atk,Def" Color="#3388FF" Glow="#88CCFF"
+       Animation="Sparkles" Effect="Linked" Keywords="BEPLinkedDie"/&gt;
+&lt;/ExtraDice&gt;</code></pre>
+<ul>
+<li><code>Id</code> は大文字と小文字を区別します。有効なMOD全体で重複しない名前を使ってください。Util本体の定義が優先されます。</li>
+<li><code>Type</code> は適用できるダイスの種類です。既定は <code>Any</code> です。制限するには <code>Atk</code>、<code>Def</code>、<code>Standby</code> から選び、複数ならカンマで区切ります。</li>
+<li>色は <code>#RRGGBB</code> で指定します。<code>Color</code> の既定は白です。発光色 <code>Glow</code> とアイコン色 <code>IconColor</code> は省略すると <code>Color</code> と同色になります。コインの中央の紋章だけは <code>IconColor</code> の既定が白です。</li>
+<li><code>Animation</code> は <code>None</code>（既定）、<code>Retained</code>（反撃アイコン）、<code>Subtractive</code>（減算アイコン）、<code>Sparkles</code>（星の輝き）、<code>Fade</code>（明滅）、<code>Coin</code>（コインの回転）から選びます。コインの表は <code>Color</code>、裏は <code>CoinTails</code>、縁は <code>Glow</code>、縁の影は <code>CoinDark</code> で指定します。<code>Animation="Coin"</code> だけでは出目の計算は変わりません。コイントスで出目を決めるには <code>Effect="Coin"</code> または <code>Effect="ResonanceCoin"</code> を指定します。</li>
+<li><code>Effect</code> に処理クラス <code>BEPExtraDice_○○</code> の <code>○○</code> を指定します。標準の効果名は上表のIDから先頭の <code>BEP</code> を除いた部分です。省略すると外観だけを変えられます。<a href="#api-dice">独自の効果をC#で追加する例</a>も参照してください。</li>
+<li><code>Keywords</code> にはページに表示したいキーワードのIDをカンマ区切りで指定できます。</li>
+</ul>
 <h3>コインを連続で振る例</h3>
 <p><code>BasePower</code> を <code>Card</code> 直下に置くと、そのページで最初に振ったコインだけが整数の <code>Value</code> から始まります。通常ダイスを先に振った場合も同じです。それ以降のコインは直前のダイスの補正前の出目（最低0）を引き継ぎます。直前のダイスが破壊されるなどして振られなかった場合は0から始まります。</p>
 <pre><code>&lt;BasePower Value="5"/&gt;
 &lt;BehaviourList&gt;
-  &lt;Behaviour Min="1" Dice="6" Type="Atk" Detail="Slash" Motion="J" Coin="+3"/&gt;
-  &lt;Behaviour Min="1" Dice="6" Type="Atk" Detail="Slash" Motion="J" Coin="+2" Resonance="true"/&gt;
+  &lt;Behaviour Min="1" Dice="6" Type="Atk" Detail="Slash" Motion="J" BEPExtraDice="BEPCoin" BEPExtraDicePower="+3"/&gt;
+  &lt;Behaviour Min="1" Dice="6" Type="Atk" Detail="Slash" Motion="J" BEPExtraDice="BEPResonanceCoin" BEPExtraDicePower="+2"/&gt;
 &lt;/BehaviourList&gt;</code></pre>
 <p>この幕に味方がまだコインを振っていない場合、1個目が表なら出目は8、陣営の蓄積威力は3です。2個目も表なら、8に印字の2と蓄積した3を足して補正前13になり、蓄積威力を使い切ります。2個目が裏なら出目は8で、蓄積威力3は残ります。</p>
 <p>蓄積するのは通常コインが表のときの正の値だけです。<a href="#api-dice">共鳴のAPI</a>で参照する「表の回数」には共鳴コインの表も含まれ、蓄積威力を消費しても減りません。どちらも陣営別に幕ごとにリセットされます。表の確率と感情コインの扱いは<a href="#play-dice">追加ダイス</a>を参照してください。</p>
 <h3>的中時に相手のダイスを虚無ダイスに変える</h3>
-<p>テスト用ページ「虚無の爪」は、斬撃ダイスに <code>Script="BEPVoidClaw"</code> を指定します。的中すると、相手のページのダイスがすべて、この接待の間だけ虚無ダイスになります。一方攻撃では狙った速度ダイスにセットされたページが対象で、空きダイスなら変更はありません。斬撃自体に <code>Void="true"</code> を付けると的中時の効果も失われます。</p>
+<p>テスト用ページ「虚無の爪」は、斬撃ダイスに <code>Script="BEPVoidClaw"</code> を指定します。的中すると、相手のページのダイスがすべて、この接待の間だけ虚無ダイスになります。一方攻撃では狙った速度ダイスにセットされたページが対象で、空きダイスなら変更はありません。斬撃自体に <code>BEPExtraDice="BEPVoid"</code> を付けると的中時の効果も失われます。</p>
 <pre><code>&lt;Spec Range="Near" Cost="0"/&gt;
 &lt;BehaviourList&gt;
   &lt;Behaviour Min="3" Dice="5" Type="Atk" Detail="Slash" Motion="J" Script="BEPVoidClaw"/&gt;

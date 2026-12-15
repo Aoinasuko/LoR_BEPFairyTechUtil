@@ -24,16 +24,15 @@ namespace BEPKeywordSet
 
         private const int SampleSize = 192;
         private static readonly Dictionary<BehaviourDetail, Glyph> Glyphs = new Dictionary<BehaviourDetail, Glyph>();
-        private static readonly Dictionary<(BehaviourDetail, bool, bool, bool, bool), Sprite> Faces =
-            new Dictionary<(BehaviourDetail, bool, bool, bool, bool), Sprite>();
+        private static readonly Dictionary<(BehaviourDetail, DieStyle, bool, bool, bool), Sprite> Faces =
+            new Dictionary<(BehaviourDetail, DieStyle, bool, bool, bool), Sprite>();
         private static Sprite clear;
 
-        internal static Sprite Side(DiceBehaviour die, bool heads, bool active, bool page = false)
+        internal static Sprite Side(BehaviourDetail detail, DieStyle style, bool heads, bool active, bool page = false)
         {
-            bool resonance = Coin_Die.IsResonance(die);
-            var key = (die.Detail, heads, resonance, active, page);
+            var key = (detail, style, heads, active, page);
             if (!Faces.TryGetValue(key, out var sprite) || sprite == null)
-                Faces[key] = sprite = Mint(heads, resonance, active, page, GlyphFor(die.Detail));
+                Faces[key] = sprite = Mint(style, heads, active, page, GlyphFor(detail));
             return sprite;
         }
 
@@ -98,7 +97,7 @@ namespace BEPKeywordSet
             }
         }
 
-        private static Sprite Mint(bool heads, bool resonance, bool active, bool page, Glyph glyph)
+        private static Sprite Mint(DieStyle style, bool heads, bool active, bool page, Glyph glyph)
         {
             const int size = 128;
             // Padding scales just the visible page icon, leaving its slot, text, and spacing intact.
@@ -106,11 +105,9 @@ namespace BEPKeywordSet
             int canvas = size + 2 * pad;
             var texture = new Texture2D(canvas, canvas, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
             var pixels = new Color32[canvas * canvas];
-            Color rimDark = resonance ? new Color32(112, 67, 9, 255) : new Color32(110, 25, 34, 255);
-            Color rim = resonance ? new Color32(255, 205, 48, 255) : new Color32(232, 67, 61, 255);
-            Color surface = resonance
-                ? (heads ? new Color32(206, 157, 28, 255) : new Color32(112, 92, 62, 255))
-                : (heads ? new Color32(188, 42, 46, 255) : new Color32(100, 61, 67, 255));
+            Color rimDark = style.CoinDark;
+            Color rim = style.Glow;
+            Color surface = heads ? style.Face : style.CoinTails;
             for (int y = 0; y < size; y++)
                 for (int x = 0; x < size; x++)
                 {
@@ -136,7 +133,7 @@ namespace BEPKeywordSet
                         float gx = glyph.Left + (x + .5f) * glyph.Width / width - .5f;
                         float gy = glyph.Bottom + (y + .5f) * glyph.Height / height - .5f;
                         int i = (y0 + y) * canvas + x0 + x;
-                        pixels[i] = Color.Lerp(pixels[i], Color.white, glyph.Alpha(gx, gy));
+                        pixels[i] = Color.Lerp(pixels[i], style.IconColor, glyph.Alpha(gx, gy));
                     }
             }
             texture.SetPixels32(pixels);

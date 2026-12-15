@@ -5,5 +5,13 @@
       <Name>択一</Name>
       <Desc>手札のこのページをカーソルに合わせてTabを押すと、付与された効果を引き継いで次の面に切り替わる。</Desc>
     </BattleEffectText>
+    <BattleEffectText ID="ChangePageChoiceA">
+      <Name>択一</Name>
+      <Desc>手札のこのページを選択するか、カーソルを合わせてAキーを押すと、付与された効果を引き継いで次の面に切り替わる。</Desc>
+    </BattleEffectText>
+    <BattleEffectText ID="ChangePageChoiceShift">
+      <Name>択一</Name>
+      <Desc>手札のこのページを選択するか、カーソルを合わせてShiftキーを押すと、付与された効果を引き継いで次の面に切り替わる。</Desc>
+    </BattleEffectText>
   </effectTextList>
 </BattleEffectTextRoot>

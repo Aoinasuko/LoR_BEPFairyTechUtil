@@ -20,13 +20,13 @@ namespace BEPKeywordSet
             }
         }
 
-        private static ConditionalWeakTable<DiceBehaviour, Original> definitions =
+        private static readonly ConditionalWeakTable<DiceBehaviour, Original> definitions =
             new ConditionalWeakTable<DiceBehaviour, Original>();
 
-        internal static void ClearDefinitions() => definitions = new ConditionalWeakTable<DiceBehaviour, Original>();
         internal static bool IsVoid(DiceBehaviour die) => die != null && definitions.TryGetValue(die, out _);
+        internal static void Mark(DiceBehaviour die) => DieDefinitions.Mark(die, "BEPVoid");
 
-        internal static void Mark(DiceBehaviour die)
+        internal static void Apply(DiceBehaviour die)
         {
             definitions.GetValue(die, d => new Original(d));
             die.Min = die.Dice = 1;

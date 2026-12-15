@@ -30,6 +30,8 @@ internal static class DistributionChecks
             "BEPFTU.ExtraManual/FavoriteFolder/Manual.xml",
             "BEPFTU.ExtraManual/CustomBattleSymbol/Manual.xml",
             "BEPFTU.ExtraMenu/BattlePageDescSize/Buttons.xml",
+            "BEPFTU.ExtraDice/ExtraDice.xml",
+            "BEPFTU.ExtraKeyword/ExtraKeywords.xml",
             "BEPFTU.ExtraMenu/PageExplorationBattle/Buttons.xml", "BEPFTU.ExtraManual/PageExplorationBattle/Manual.xml",
             "BEPFTU.ExtraMenu/DevAnimationEditer/Buttons.xml", "BEPFTU.ExtraManual/DevAnimationEditer/Manual.xml",
             "Features/Record/RecordEncoder.exe", "BEPFTU.ExtraMenu/Record/Buttons.xml", "BEPFTU.ExtraManual/Record/Manual.xml",

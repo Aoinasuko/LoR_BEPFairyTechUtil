@@ -19,9 +19,7 @@ namespace BEPKeywordSet
             // Built-in details are contiguous from Slash (0) through None.
             return (definition.Type != BehaviourType.Atk && definition.Type != BehaviourType.Def) ||
                 (uint)definition.Detail > (uint)BehaviourDetail.None ||
-                Retained_Die.IsRetained(definition) || Subtractive_Die.IsSubtractive(definition) ||
-                Coin_Die.IsCoin(definition) || Linked_Die.IsLinked(definition) || Guaranteed_Die.IsGuaranteed(definition) ||
-                Void_Die.IsVoid(definition) || ExternalDieTypes.TryGetValue(definition, out _);
+                DieDefinitions.Style(definition) != null || ExternalDieTypes.TryGetValue(definition, out _);
         }
 
         /// <summary>Identify a mod's custom die definition and its future native copies as nonstandard.</summary>

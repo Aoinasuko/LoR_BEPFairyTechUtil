@@ -5,5 +5,13 @@
       <Name>Choice</Name>
       <Desc>Hover over this page in your hand and press Tab to switch to its next face. Effects applied to the page carry over.</Desc>
     </BattleEffectText>
+    <BattleEffectText ID="ChangePageChoiceA">
+      <Name>Choice</Name>
+      <Desc>Select or hover over this page in your hand and press A to switch to its next face. Effects applied to the page carry over.</Desc>
+    </BattleEffectText>
+    <BattleEffectText ID="ChangePageChoiceShift">
+      <Name>Choice</Name>
+      <Desc>Select or hover over this page in your hand and press Shift to switch to its next face. Effects applied to the page carry over.</Desc>
+    </BattleEffectText>
   </effectTextList>
 </BattleEffectTextRoot>

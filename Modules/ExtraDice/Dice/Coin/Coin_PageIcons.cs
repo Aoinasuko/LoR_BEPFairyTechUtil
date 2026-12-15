@@ -30,13 +30,15 @@ namespace BEPKeywordSet
 
         private static void Apply(Image image, DiceBehaviour die)
         {
-            if (image == null || !Coin_Die.IsCoin(die)) return;
+            if (image == null) return;
+            var style = DieDefinitions.CoinStyle(die);
+            if (style == null) return;
             var binding = Bindings.GetValue(image, i => new Binding
             {
                 PreviousOverride = i.overrideSprite != i.sprite ? i.overrideSprite : null,
                 PreviousColor = i.color
             });
-            image.overrideSprite = Coin_Faces.Side(die, true, false, page: true);
+            image.overrideSprite = Coin_Faces.Side(die.Detail, style, true, false, page: true);
             image.color = new Color(1f, 1f, 1f, binding.PreviousColor.a);
         }
 

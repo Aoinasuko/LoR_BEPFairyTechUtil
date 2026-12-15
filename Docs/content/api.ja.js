@@ -64,6 +64,18 @@ window.BEPDocs["api-ja"] = [
         &amp;&amp; heads;
 }</code></pre>
 <p><code>MarkNonStandardDie(LOR_DiceSystem.DiceBehaviour definition)</code> は独自ダイスの定義を特殊ダイスとして登録します。以降、ゲームがこの定義をコピーしても引き継がれます。<code>IsNonStandardDie(BattleDiceBehavior die)</code> は反撃ダイスやUtilが認識する特殊ダイスを含め、戦闘中のダイスを判定します。</p>
+<h3>特殊ダイスの効果を追加する</h3>
+<p>自作MODのDLLに <code>BEPExtraDice_Base</code> を継承するクラスを追加します。クラスと引数なしコンストラクターは両方とも <code>public</code> にします。次の例では、ダイスを振る前に指定の威力を加えます。</p>
+<pre><code>public sealed class BEPExtraDice_MyBoost : BEPKeywordSet.BEPExtraDice_Base
+{
+    public override void BeforeRollDice(BattleDiceBehavior die, int power)
+    {
+        die.ApplyDiceStatBonus(new DiceStatBonus { power = power });
+    }
+}</code></pre>
+<p><a href="#xml-dice">特殊ダイスの定義XML</a>ではクラス名の先頭の <code>BEPExtraDice_</code> を省きます。次の定義をバトルページで <code>BEPExtraDice="MyAmber"</code> と指定すると威力が2増えます。</p>
+<pre><code>&lt;Die Id="MyAmber" Color="#FFAA44" Effect="MyBoost" Power="2"/&gt;</code></pre>
+<p>振った後の処理には <code>AfterRollDice(BattleDiceBehavior die, int power)</code> をオーバーライドします。どちらの処理でも <code>power</code> はページ上の <code>BEPExtraDicePower</code> が優先されます。同じ定義を使うダイスは1つのインスタンスを共有するため、ダイス固有の状態は分けて管理してください。</p>
 <h3>接待中にダイスの種類を変える</h3>
 <p><code>DiceUtilities.TryChangeDieType</code> は指定したページ1枚のダイスの種類を変更します。接待が終わるまでは引き直しても変更が残り、同じIDの別のページには影響しません。<code>diceIndex</code> は印刷順で最初が <code>0</code>、すべてのダイスを選ぶときは <code>-1</code> です。</p>
 <pre><code>public static bool MakeAllDiceVoid(BattlePlayingCardDataInUnitModel page)
@@ -85,6 +97,21 @@ window.BEPDocs["api-ja"] = [
 <tr><td>焼却</td><td><code>CanIncinerate(owner, page)</code> は手札と使用可能な光を含めて判定します。進化・焼却回数は <code>Scene</code>（幕）、<code>Wave</code>（舞台）、<code>Reception</code>（接待）から期間を選び、<code>Self</code> または <code>All</code> で対象を指定します。</td></tr>
 <tr><td>毒</td><td><code>AddPoison(unit, 5)</code> で直ちに毒を5加えます。<code>GetPoison(unit)</code> は現在の数値（毒がなければ0）を返します。<code>HasPoison(unit)</code> は毒の有無、<code>HasPoisonAtLeast(unit, 3)</code> は毒が3以上かを判定します。</td></tr>
 <tr><td>その他</td><td><code>IsBannedPage</code> は禁書を判定し、<code>AddInstantNextScene</code> は次の幕の瞬発を付与します。<code>Page_Keywords</code> では択一の切り替え先、焼却コスト、基礎値、対群の追加対象数なども参照できます。</td></tr></tbody></table>
+<h3>手札のキー操作を追加する</h3>
+<p>公開の引数なしコンストラクターを持つ <code>BEPExtraKeyword_Base</code> の派生クラスを自作MODに追加します。クラスは <code>public</code> にし、他のMODと重複しない名前を使います。次の例では、手札の進化ページにカーソルを合わせて <kbd>A</kbd> を押すと、使用回数が1回分進みます。</p>
+<pre><code>using BEPKeywordSet;
+
+public sealed class BEPExtraKeyword_Advance : BEPExtraKeyword_Base
+{
+    public override bool OnA(ExtraKeywordContext context)
+    {
+        if (context.IsSelected) return false;
+        return Keyword_Utilities.AdvanceEvolutionInHand(context.Owner, context.Card);
+    }
+}</code></pre>
+<p><a href="#xml-keywords">キーワード定義XML</a>の <code>ExtraKeywords</code> に <code>&lt;Keyword Id="MyAdvance" Effect="Advance"/&gt;</code> を追加し、ページの <code>BEPExtraKeyword</code> に <code>Evolution</code> と一緒に <code>&lt;li&gt;MyAdvance&lt;/li&gt;</code> を指定します。</p>
+<p>戦闘中の手札では、押したキーに応じて <code>OnTab</code>、<code>OnShift</code>、<code>OnA</code> が <code>li</code> の順に呼ばれます。最初に <code>true</code> を返した処理が入力を受け取り、後続の処理と通常の操作を止めます。処理しない場合は <code>false</code> を返します。</p>
+<p>同じキーワードIDのページは1つのインスタンスを共有します。<code>ExtraKeywordContext</code> からキーワードID（<code>Id</code>）、ページ（<code>Card</code>）、所有者（<code>Owner</code>）、選択中かどうか（<code>IsSelected</code>）、Shiftキーの状態（<code>ShiftHeld</code>）を取得できます。<code>GetArgument(name)</code> は引数を文字列で返し、未指定なら <code>null</code> を返します。</p>
 <h3>能力スクリプトの拡張</h3>
 <p><code>Recollection_Ability</code> の派生クラスは、XMLに待ち時間の指定がない場合の <code>UnconfiguredWait</code> を上書きできます。条件付きで追憶に入る能力では、待機を開始したい時点で基底クラスの使用時処理を呼びます。有効なパッシブに <code>Recollection_IWaitModifier.AdditionalRecollectionWait(page)</code> を実装すると、この処理で設定する待ち時間を加減できます。焼却時の独自処理は <code>Incineration_Ability</code> の <code>OnIncinerate(owner, page)</code> に実装し、XMLでスクリプトを指定します。</p>
 <p>動的に生成したページには <code>Page_Keywords.SetGeneratedPageKeywords(id, wait, nextFace)</code> で待ち時間と選択先の面を登録できます。ページ定義を取り除く際は <code>(id, 0, null)</code> で登録を解除します。<code>Keyword_Utilities</code> 経由で追加手札やダイスを操作するときは、対応するExtraHandまたはExtraDiceも有効にします。</p>`

@@ -166,7 +166,9 @@ namespace BEPKeywordSet
             var next = nextPrint.Copy();
             // Ruina's Copy omits these printed fields even when making a normal hand card.
             next.Keywords = new List<string>(nextPrint.Keywords);
-            if (!next.Keywords.Contains("ChangePageChoice")) next.Keywords.Add("ChangePageChoice");
+            // A destination with its own Choice binding supplies the correct tooltip (including its key).
+            if (!Page_Keywords.TryGetChoiceTarget(next.id, out _) && !next.Keywords.Contains("ChangePageChoice"))
+                next.Keywords.Add("ChangePageChoice");
             next.EgoMaxCooltimeValue = nextPrint.EgoMaxCooltimeValue;
             next.MaxNum = nextPrint.MaxNum;
             return next;

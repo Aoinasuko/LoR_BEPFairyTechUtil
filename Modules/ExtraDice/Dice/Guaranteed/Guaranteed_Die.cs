@@ -1,28 +1,11 @@
-using System.Runtime.CompilerServices;
-using HarmonyLib;
 using LOR_DiceSystem;
 
 namespace BEPKeywordSet
 {
     internal static class Guaranteed_Die
     {
-        private static ConditionalWeakTable<DiceBehaviour, object> definitions =
-            new ConditionalWeakTable<DiceBehaviour, object>();
-        private static readonly object Marker = new object();
-
-        internal static void Mark(DiceBehaviour die) => definitions.GetValue(die, _ => Marker);
-        internal static bool IsGuaranteed(DiceBehaviour die) => die != null && definitions.TryGetValue(die, out _);
-        internal static void Unmark(DiceBehaviour die) => definitions.Remove(die);
-
-        internal static void ClearDefinitions() => definitions = new ConditionalWeakTable<DiceBehaviour, object>();
-
-        [HarmonyPatch(typeof(DiceBehaviour), nameof(DiceBehaviour.Copy))]
-        private static class Patch_Copy
-        {
-            private static void Postfix(DiceBehaviour __instance, DiceBehaviour __result)
-            {
-                if (IsGuaranteed(__instance)) Mark(__result);
-            }
-        }
+        internal static void Mark(DiceBehaviour die) => DieDefinitions.Mark(die, "BEPGuaranteed");
+        internal static bool IsGuaranteed(DiceBehaviour die) =>
+            DieDefinitions.Find<BEPExtraDice_Guaranteed>(die) != null;
     }
 }

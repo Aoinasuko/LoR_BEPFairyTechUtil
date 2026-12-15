@@ -22,6 +22,7 @@ namespace BEPKeywordSet
         private bool scalingNumbers, spreadDigits;
         private object roll;
         private DiceBehaviour definition;
+        private DieStyle coinStyle;
         private Coin_Event rollEvent;
         private int? nativeResult;
         private bool bonusLanded;
@@ -30,8 +31,9 @@ namespace BEPKeywordSet
 
         internal object Roll => roll;
         internal bool IsRolling => roll != null && !settled;
-        internal RectTransform Anchor => coin.rectTransform;
-        internal bool VisibleForImpact => isActiveAndEnabled && coin != null && coin.gameObject.activeInHierarchy &&
+        private Image DisplayFace => coinStyle == null ? face : coin;
+        internal RectTransform Anchor => DisplayFace.rectTransform;
+        internal bool VisibleForImpact => isActiveAndEnabled && DisplayFace != null && DisplayFace.gameObject.activeInHierarchy &&
             sourceCanvas != null && sourceCanvas.isActiveAndEnabled && sourceCanvas.rootCanvas.isActiveAndEnabled &&
             (sourceGroup == null || !sourceGroup.enabled || sourceGroup.alpha > .001f);
 
@@ -76,19 +78,22 @@ namespace BEPKeywordSet
             if (roll == null && ReferenceEquals(definition, die)) return;
             ResetSlot();
             definition = die;
+            coinStyle = DieDefinitions.CoinStyle(die);
             var bounds = face.rectTransform.rect;
             diameter = Mathf.Max(1f, Mathf.Min(bounds.width, bounds.height));
-            coin.rectTransform.sizeDelta = Vector2.one * (diameter * .64f);
-            coin.rectTransform.anchoredPosition = Vector2.zero;
             deltaText.rectTransform.sizeDelta = new Vector2(diameter * 2.5f, diameter * .7f);
             deltaText.fontSize = diameter * .47f;
+            // Other animations still need coin power, large results and the resonance HUD.
+            if (coinStyle == null) return;
+            coin.rectTransform.sizeDelta = Vector2.one * (diameter * .64f);
+            coin.rectTransform.anchoredPosition = Vector2.zero;
             for (int i = 0; i < nativeFaces.Length; i++)
             {
                 var image = nativeFaces[i];
                 overrides[i] = image.overrideSprite != image.sprite ? image.overrideSprite : null;
                 image.overrideSprite = Coin_Faces.Clear;
             }
-            coin.sprite = Coin_Faces.Side(definition, true, false);
+            coin.sprite = Coin_Faces.Side(definition.Detail, coinStyle, true, false);
             coin.rectTransform.localScale = Vector3.one;
             coin.gameObject.SetActive(true);
         }
@@ -100,19 +105,26 @@ namespace BEPKeywordSet
             Preview(die);
             roll = key;
             Coin_Presentation.TryForRoll(key, out rollEvent);
-            coin.rectTransform.sizeDelta = Vector2.one * (diameter * .82f);
             if (printedRange != null)
             {
                 rangeWasEnabled = printedRange.enabled;
                 printedRange.enabled = false;
             }
+            if (coinStyle == null) return;
+            coin.rectTransform.sizeDelta = Vector2.one * (diameter * .82f);
             spinAge = 0f;
             Spin();
         }
 
         internal void ShowOutcome(Coin_Event outcome)
         {
-            if (outcome == null || !IsRolling) return;
+            if (!IsRolling) return;
+            if (outcome == null)
+            {
+                // A purely visual flip keeps the native result and never affects resonance.
+                if (coinStyle != null && !Coin_Die.IsCoin(definition)) Settle(true, null);
+                return;
+            }
             ShownEvent = rollEvent = outcome;
             Settle(outcome.Heads, AwaitingBonus ? outcome.Printed : outcome.Delta);
             if (AwaitingBonus && !nativeResult.HasValue)
@@ -120,7 +132,7 @@ namespace BEPKeywordSet
                 int value = roll is BattleCardBehaviourResult entry ? entry.resultDiceValue : ((BattleDiceBehavior)roll).DiceResultValue;
                 PaintValue(value);
             }
-            Coin_ScoreHud.Reveal(outcome, coin.rectTransform);
+            Coin_ScoreHud.Reveal(outcome, Anchor);
         }
 
         private bool AwaitingBonus => !bonusLanded && rollEvent != null && rollEvent.Heads && rollEvent.Resonance && rollEvent.Bonus > 0;
@@ -181,19 +193,22 @@ namespace BEPKeywordSet
 
         internal void HideRoulette(Graphic native)
         {
-            if (roll == null || settled || native == null || roulette == native) return;
+            if (coinStyle == null || roll == null || settled || native == null || roulette == native) return;
             roulette = native;
             rouletteAlpha = native.canvasRenderer.GetAlpha();
             native.canvasRenderer.SetAlpha(0f);
         }
 
-        internal void Settle(bool heads, int delta)
+        private void Settle(bool heads, int? delta)
         {
             if (roll == null || settled) return;
             settled = true;
-            coin.sprite = Coin_Faces.Side(definition, heads, true);
-            coin.rectTransform.localScale = Vector3.one;
-            PopDelta(delta);
+            if (coinStyle != null)
+            {
+                coin.sprite = Coin_Faces.Side(definition.Detail, coinStyle, heads, true);
+                coin.rectTransform.localScale = Vector3.one;
+            }
+            if (delta.HasValue) PopDelta(delta.Value);
         }
 
         private void PopDelta(int delta)
@@ -232,8 +247,9 @@ namespace BEPKeywordSet
         {
             if (definition == null) return;
             if (scalingNumbers) SetImpactScale(ShownEvent, 1f);
-            for (int i = 0; i < nativeFaces.Length; i++)
-                if (nativeFaces[i].overrideSprite == Coin_Faces.Clear) nativeFaces[i].overrideSprite = overrides[i];
+            if (coinStyle != null)
+                for (int i = 0; i < nativeFaces.Length; i++)
+                    if (nativeFaces[i].overrideSprite == Coin_Faces.Clear) nativeFaces[i].overrideSprite = overrides[i];
             if (roulette != null) roulette.canvasRenderer.SetAlpha(rouletteAlpha);
             if (roll != null && printedRange != null) printedRange.enabled = rangeWasEnabled;
             roulette = null;
@@ -242,6 +258,7 @@ namespace BEPKeywordSet
             HideLargeValue();
             roll = null;
             definition = null;
+            coinStyle = null;
             ShownEvent = null;
             rollEvent = null;
             nativeResult = null;
@@ -252,7 +269,7 @@ namespace BEPKeywordSet
         private void Spin()
         {
             float turn = Mathf.Cos(spinAge * (2f * Mathf.PI * 7.25f));
-            coin.sprite = Coin_Faces.Side(definition, turn >= 0, true);
+            coin.sprite = Coin_Faces.Side(definition.Detail, coinStyle, turn >= 0, true);
             coin.rectTransform.localScale = new Vector3(Mathf.Max(.07f, Mathf.Abs(turn)), 1f, 1f);
         }
 
@@ -271,7 +288,7 @@ namespace BEPKeywordSet
         {
             if (roll == null) return;
             if (Time.timeScale <= 0f) return;
-            if (!settled)
+            if (!settled && coinStyle != null)
             {
                 // Brief enemy rolls still show both faces while the battle camera is in slow motion.
                 spinAge += Mathf.Max(Time.deltaTime, Time.unscaledDeltaTime);

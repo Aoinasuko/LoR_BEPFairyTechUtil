@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ExtraDice>
+  <!-- Type restricts the native Behaviour.Type. Effect names omit the BEPExtraDice_ prefix. -->
+  <Die Id="BEPRetained" Type="Atk,Def" Color="#60EF67" Glow="#A7FFA8" IconColor="#60FF67"
+       Animation="Retained" Effect="Retained" Keywords="BEPRetainedDie"/>
+  <Die Id="BEPLinked" Type="Any" Color="#B7B7B7" Glow="#E1E1E1"
+       Animation="None" Effect="Linked" Keywords="BEPLinkedDie"/>
+  <Die Id="BEPGuaranteed" Type="Any" Color="#FFCA3D" Glow="#FFED9A"
+       Animation="Sparkles" Effect="Guaranteed" Keywords="BEPGuaranteedDie"/>
+  <Die Id="BEPSubtractive" Type="Atk" Color="#BD6FFF" Glow="#E2B0FF"
+       Animation="Subtractive" Effect="Subtractive" Keywords="BEPSubtractiveDie"/>
+  <Die Id="BEPVoid" Type="Any" Color="#FFFFFF"
+       Animation="Fade" Effect="Void" Keywords="BEPVoidDie"/>
+  <!-- Coin colors are the heads surface, bright rim, dark rim and tails surface. -->
+  <Die Id="BEPCoin" Type="Any" Color="#BC2A2E" Glow="#E8433D" CoinDark="#6E1922" CoinTails="#643D43"
+       Animation="Coin" IconColor="#FFFFFF" Effect="Coin" Power="0" Keywords="BEPCoinDie"/>
+  <Die Id="BEPResonanceCoin" Type="Any" Color="#CE9D1C" Glow="#FFCD30" CoinDark="#704309" CoinTails="#705C3E"
+       Animation="Coin" IconColor="#FFFFFF" Effect="ResonanceCoin" Power="0" Keywords="BEPCoinDie,BEPResonanceCoin"/>
+</ExtraDice>

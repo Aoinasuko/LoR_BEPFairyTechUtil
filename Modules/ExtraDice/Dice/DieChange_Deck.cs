@@ -21,13 +21,13 @@ namespace BEPKeywordSet
         private static readonly ConditionalWeakTable<BattleDiceCardModel, Slot> Cards =
             new ConditionalWeakTable<BattleDiceCardModel, Slot>();
 
-        internal static void Remember(BattleDiceCardModel model, int index, ExtraDieType type, int power, bool resonance)
+        internal static void Remember(BattleDiceCardModel model, int index, DieDefinition definition, int power)
         {
             if (!Cards.TryGetValue(model, out var slot)) return;
             if (slot.Changes == null) slot.Changes = new Dictionary<int, Func<DiceBehaviour, DiceBehaviour>>();
             for (int i = 0; i < model.GetBehaviourList().Count; i++)
                 if (index == -1 || index == i)
-                    slot.Changes[i] = die => DieChange.Replace(die, type, power, resonance);
+                    slot.Changes[i] = die => DieChange.Replace(die, definition, power);
         }
 
         private static void Bind(BattleAllyCardDetail detail)

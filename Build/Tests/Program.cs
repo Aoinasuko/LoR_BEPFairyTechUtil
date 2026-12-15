@@ -51,6 +51,7 @@ internal static class Program
         // Install exploration's script patches before the first native die queue is built.
         ExplorationChecks.Run(package);
         ExtraDiceChecks.Run();
+        ExtraKeywordXmlChecks.Run();
         SubTargetChecks.Run();
         BattlePageDescSizeChecks.Run();
         ReceptionListChecks.Run();

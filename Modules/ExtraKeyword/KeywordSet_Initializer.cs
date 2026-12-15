@@ -48,23 +48,7 @@ namespace BEPKeywordSet
         private static class Patch_PageTooltips
         {
             private static void Postfix(DiceCardXmlInfo card, List<string> __result)
-            {
-                var id = card.id;
-                if (PageInscription_Adapter.GroupCount(card) > 0 && !__result.Contains("BEPGroupCombat"))
-                    __result.Add("BEPGroupCombat");
-                if (PageInscription_Adapter.IsBanned(card) && !__result.Contains("BEPBanned"))
-                    __result.Add("BEPBanned");
-                if (PageInscription_Adapter.EvolutionOf(card) != null && !__result.Contains("BEPEvolution"))
-                    __result.Add("BEPEvolution");
-                if (Page_Keywords.HasIncineration(id) && !__result.Contains("BEPIncineration"))
-                    __result.Add("BEPIncineration");
-                Incineration_Scripts.AddKeywords(Page_Keywords.GetIncinerationScripts(id), __result);
-                if (Page_Keywords.TryGetRecollectionWait(id, out _) && !__result.Contains("BEPReturnCard"))
-                    __result.Add("BEPReturnCard");
-                if ((Page_Keywords.TryGetChoiceTarget(id, out _) || card.Keywords.Contains("ChangePageChoice"))
-                    && !__result.Contains("ChangePageChoice"))
-                    __result.Add("ChangePageChoice");
-            }
+                => Page_Keywords.AddTooltips(card, __result);
         }
     }
 }

@@ -5,5 +5,13 @@
       <Name>焼却</Name>
       <Desc>手札のこのページをカーソルに合わせてTabを押すと、指定コストの光を払いこのページを捨てて効果が発動する。</Desc>
     </BattleEffectText>
+    <BattleEffectText ID="BEPIncinerationA">
+      <Name>焼却</Name>
+      <Desc>手札のこのページを選択するか、カーソルを合わせてAキーを押すと、指定された光を支払ってこのページを捨て、効果が発動する。</Desc>
+    </BattleEffectText>
+    <BattleEffectText ID="BEPIncinerationShift">
+      <Name>焼却</Name>
+      <Desc>手札のこのページを選択するか、カーソルを合わせてShiftキーを押すと、指定された光を支払ってこのページを捨て、効果が発動する。</Desc>
+    </BattleEffectText>
   </effectTextList>
 </BattleEffectTextRoot>

@@ -8,7 +8,7 @@ using Team = BattleParryingManager.ParryingTeam;
 namespace BEPKeywordSet
 {
     [HarmonyPatch]
-    internal static class Subtractive_DieRuntime
+    public sealed class BEPExtraDice_Subtractive : BEPExtraDice_Base
     {
         private static readonly AccessTools.FieldRef<BattleParryingManager, Team> Winner =
             AccessTools.FieldRefAccess<BattleParryingManager, Team>("_currentWinnerTeam");
@@ -27,8 +27,8 @@ namespace BEPKeywordSet
         {
             var hit = AccessTools.Method(typeof(BattleDiceBehavior), nameof(BattleDiceBehavior.GiveDamage));
             var guard = AccessTools.Method(typeof(BattleDiceBehavior), nameof(BattleDiceBehavior.SetDamageRedution));
-            var clashHit = AccessTools.Method(typeof(Subtractive_DieRuntime), nameof(GiveClashDamage));
-            var guardHit = AccessTools.Method(typeof(Subtractive_DieRuntime), nameof(ApplyGuardReduction));
+            var clashHit = AccessTools.Method(typeof(BEPExtraDice_Subtractive), nameof(GiveClashDamage));
+            var guardHit = AccessTools.Method(typeof(BEPExtraDice_Subtractive), nameof(ApplyGuardReduction));
             foreach (var instruction in instructions)
             {
                 if (instruction.Calls(hit))

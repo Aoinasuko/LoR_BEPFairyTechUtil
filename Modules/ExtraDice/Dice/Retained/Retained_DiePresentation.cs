@@ -12,26 +12,12 @@ namespace BEPKeywordSet
 {
     internal static class Retained_DiePresentation
     {
-        private sealed class Palette
+        // Coins have their own textured face. A second, non-coin style can
+        // still decorate the same slot when multiple effects are present.
+        private static DieStyle FaceStyle(DiceBehaviour die)
         {
-            internal readonly Color Face, Glow;
-
-            internal Palette(Color face, Color glow) { Face = face; Glow = glow; }
-        }
-
-        private static readonly Palette Green = new Palette(new Color32(96, 239, 103, 255), new Color32(167, 255, 168, 255));
-        private static readonly Palette Purple = new Palette(new Color32(189, 111, 255, 255), new Color32(226, 176, 255, 255));
-        private static readonly Palette Gray = new Palette(new Color32(183, 183, 183, 255), new Color32(225, 225, 225, 255));
-        private static readonly Palette Gold = new Palette(new Color32(255, 202, 61, 255), new Color32(255, 237, 154, 255));
-        private static readonly Palette White = new Palette(Color.white, Color.white);
-
-        private static Palette Colors(DiceBehaviour die)
-        {
-            if (Void_Die.IsVoid(die)) return White;
-            if (Guaranteed_Die.IsGuaranteed(die)) return Gold;
-            if (Linked_Die.IsLinked(die)) return Gray;
-            if (Subtractive_Die.IsSubtractive(die)) return Purple;
-            return Retained_Die.IsRetained(die) ? Green : null;
+            var style = DieDefinitions.Style(die);
+            return style?.Animation == DieAnimation.Coin ? null : style;
         }
 
         private sealed class VoidGlyph
@@ -46,29 +32,27 @@ namespace BEPKeywordSet
         private static void SetIcon(Image icon, DiceBehaviour die, Graphic range = null)
         {
             if (icon == null) return;
-            var palette = die == null ? null : Colors(die);
-            Guaranteed_Sparkles.Bind(icon, palette == Gold);
+            var style = FaceStyle(die);
+            Guaranteed_Sparkles.Bind(icon, style?.Animation == DieAnimation.Sparkles);
             var tint = icon.GetComponent<PageDieTint>();
-            if (palette != null)
+            if (style != null)
             {
-                Color color = palette.Face;
-                if (palette != Green)
+                if (style.Animation != DieAnimation.Retained)
                 {
                     // The native binder has just assigned this detail's original, colored sprite.
-                    icon.sprite = Subtractive_IconMask.For(icon.sprite, preserveGlyph: palette != Purple);
+                    icon.sprite = Subtractive_IconMask.For(icon.sprite, preserveGlyph: style.Animation != DieAnimation.Subtractive);
                 }
                 else
                 {
                     var counterIcons = UISpriteDataManager.instance.CardStandbyBehaviourDetailIcons;
                     int detail = (int)die.Detail;
                     if (detail >= 0 && detail < counterIcons.Count) icon.sprite = counterIcons[detail];
-                    color.g = 1f;
                 }
                 if (tint == null) tint = icon.gameObject.AddComponent<PageDieTint>();
-                tint.Apply(icon, color);
+                tint.Apply(icon, style.IconColor);
             }
             else if (tint != null) tint.Restore(icon);
-            Void_Fade.Bind(icon, palette == White)?.Tint(icon, range);
+            Void_Fade.Bind(icon, style?.Animation == DieAnimation.Fade)?.Tint((icon, style.IconColor), (range, style.Face));
         }
 
         private static void SetIcons(IList<Image> icons, List<DiceBehaviour> dice)
@@ -104,24 +88,25 @@ namespace BEPKeywordSet
             }
         }
 
-        private static void SetFaceColors(BattleSimpleActionUI_Dice slot, Palette palette)
+        private static void SetFaceColors(BattleSimpleActionUI_Dice slot, DieStyle style)
         {
-            Guaranteed_Sparkles.Bind(slot.img_diceFace, palette == Gold);
-            SetVoidGlyph(slot.imgDetailIcon_Center, palette == White);
-            SetVoidGlyph(slot.imgIcon, palette == White);
-            Void_Fade.Bind(slot.img_diceFace, palette == White)?.Tint(slot.img_diceFace, slot.img_diceFaceClone,
-                slot.img_diceFaceLinearDodge, slot.img_diceFaceLinearDodgeClone, slot.txt_diceRange,
-                slot.imgDetailIcon_Center, slot.imgIcon);
-            if (palette == null) return;
-            slot.img_diceFace.color = slot.img_diceFaceClone.color = palette.Face;
-            slot.img_diceFaceLinearDodge.color = slot.img_diceFaceLinearDodgeClone.color = palette.Glow;
+            bool fade = style?.Animation == DieAnimation.Fade;
+            Guaranteed_Sparkles.Bind(slot.img_diceFace, style?.Animation == DieAnimation.Sparkles);
+            SetVoidGlyph(slot.imgDetailIcon_Center, fade);
+            SetVoidGlyph(slot.imgIcon, fade);
+            Void_Fade.Bind(slot.img_diceFace, fade)?.Tint((slot.img_diceFace, style.Face), (slot.img_diceFaceClone, style.Face),
+                (slot.img_diceFaceLinearDodge, style.Glow), (slot.img_diceFaceLinearDodgeClone, style.Glow),
+                (slot.txt_diceRange, style.Face), (slot.imgDetailIcon_Center, style.IconColor), (slot.imgIcon, style.IconColor));
+            if (style == null) return;
+            slot.img_diceFace.color = slot.img_diceFaceClone.color = style.Face;
+            slot.img_diceFaceLinearDodge.color = slot.img_diceFaceLinearDodgeClone.color = style.Glow;
         }
 
         internal static void RefreshQueued(BattleSimpleActionUI_Dice slot, DiceBehaviour die)
         {
             slot.SetColors(die.Type, die.Detail);
             slot.SetRangeText(die);
-            SetFaceColors(slot, Colors(die));
+            SetFaceColors(slot, FaceStyle(die));
             Coin_Presentation.Preview(slot, die);
         }
 
@@ -143,14 +128,14 @@ namespace BEPKeywordSet
             {
                 // GetDiceBehaviorList already returns a snapshot of the native counter queue.
                 var dice = keepCard.GetDiceBehaviorList();
-                Retained_DieRuntime.AppendReserveForDisplay(keepCard.owner, dice);
+                BEPExtraDice_Retained.AppendReserveForDisplay(keepCard.owner, dice);
                 return dice;
             }
 
             private static void SetRange(BattleSimpleActionUI_Dice slot, DiceBehaviour die)
             {
                 slot.SetRangeText(die);
-                SetFaceColors(slot, Colors(die));
+                SetFaceColors(slot, FaceStyle(die));
             }
         }
 
@@ -190,9 +175,9 @@ namespace BEPKeywordSet
                 TMPro.TextMeshProUGUI ___txt_ability)
             {
                 SetIcon(___img_detail, behaviour, ___txt_range);
-                var palette = Colors(behaviour);
-                if (___txt_range != null && palette != null) ___txt_range.color = palette.Face;
-                if (palette != White) return;
+                var style = FaceStyle(behaviour);
+                if (___txt_range != null && style != null) ___txt_range.color = style.Face;
+                if (!Void_Die.IsVoid(behaviour)) return;
                 // Even without a script, Ruina falls back to the original description by card ID.
                 if (___txt_ability != null) ___txt_ability.text = string.Empty;
                 if (___txt_range != null) ___txt_range.text = "1-1";
@@ -205,9 +190,9 @@ namespace BEPKeywordSet
         {
             private static void Postfix(BattleSimpleActionUI_Dice __instance, DiceBehaviour behaviour)
             {
-                var palette = Colors(behaviour);
-                if (palette != null) __instance.txt_diceRange.color = palette.Face;
-                if (palette == White) __instance.txt_diceRange.text = "1~1";
+                var style = FaceStyle(behaviour);
+                if (style != null) __instance.txt_diceRange.color = style.Face;
+                if (Void_Die.IsVoid(behaviour)) __instance.txt_diceRange.text = "1~1";
             }
         }
 
@@ -223,9 +208,7 @@ namespace BEPKeywordSet
                 if (____firstDiceIdx < 0 || ____firstDiceIdx >= visible - 1) return;
                 var first = behaviourList[____firstDiceIdx].behaviourInCard;
                 var last = behaviourList[visible - 1].behaviourInCard;
-                if (Void_Die.IsVoid(first) || Void_Die.IsVoid(last) ||
-                    Linked_Die.IsLinked(first) || Linked_Die.IsLinked(last) ||
-                    Guaranteed_Die.IsGuaranteed(first) || Guaranteed_Die.IsGuaranteed(last))
+                if (FaceStyle(first) != null || FaceStyle(last) != null)
                     ____remainDiceList[____firstDiceIdx].SetRangeText(first);
             }
         }
@@ -242,12 +225,12 @@ namespace BEPKeywordSet
                 Image ___img_ActionDefeatDestoryed, Image ___img_ActionDefeatDestoryedLinear)
             {
                 var die = DieChange_Presentation.BindSlot(__instance, __0);
-                var palette = Colors(die);
-                SetFaceColors(__instance, palette);
-                if (palette == null) return;
-                ___img_ActionDefeatDestoryed.color = palette.Face;
-                ___img_ActionDefeatDestoryedLinear.color = palette.Glow;
-                ___originColor = palette.Face;
+                var style = FaceStyle(die);
+                SetFaceColors(__instance, style);
+                if (style == null) return;
+                ___img_ActionDefeatDestoryed.color = style.Face;
+                ___img_ActionDefeatDestoryedLinear.color = style.Glow;
+                ___originColor = style.Face;
                 __instance.SetValueColor(BattleDiceValueColor.Normal);
             }
         }
@@ -266,15 +249,17 @@ namespace BEPKeywordSet
                 Image ___img_diceLinearDodge, Image ___img_tensPlaces, Image ___img_unitsPlaces,
                 Image ___img_diceFailFace, Image ___img_diceFailLinearDodge, Image ___img_diceActionDetail)
             {
-                var palette = Colors(behaviour);
-                Guaranteed_Sparkles.Bind(___img_diceFace, palette == Gold);
-                SetVoidGlyph(___img_diceActionDetail, palette == White);
-                Void_Fade.Bind(___img_diceFace, palette == White)?.Tint(___img_diceFace, ___img_diceFaceSecond,
-                    ___img_diceLinearDodge, ___img_diceFailFace, ___img_diceFailLinearDodge, ___img_diceActionDetail);
-                if (palette == null) return;
-                ___img_diceFace.color = ___img_diceFaceSecond.color = ___img_diceFailFace.color = palette.Face;
-                ___img_tensPlaces.color = ___img_unitsPlaces.color = palette.Face;
-                ___img_diceLinearDodge.color = ___img_diceFailLinearDodge.color = palette.Glow;
+                var style = FaceStyle(behaviour);
+                bool fade = style?.Animation == DieAnimation.Fade;
+                Guaranteed_Sparkles.Bind(___img_diceFace, style?.Animation == DieAnimation.Sparkles);
+                SetVoidGlyph(___img_diceActionDetail, fade);
+                Void_Fade.Bind(___img_diceFace, fade)?.Tint((___img_diceFace, style.Face), (___img_diceFaceSecond, style.Face),
+                    (___img_diceLinearDodge, style.Glow), (___img_diceFailFace, style.Face),
+                    (___img_diceFailLinearDodge, style.Glow), (___img_diceActionDetail, style.IconColor));
+                if (style == null) return;
+                ___img_diceFace.color = ___img_diceFaceSecond.color = ___img_diceFailFace.color = style.Face;
+                ___img_tensPlaces.color = ___img_unitsPlaces.color = style.Face;
+                ___img_diceLinearDodge.color = ___img_diceFailLinearDodge.color = style.Glow;
             }
         }
     }

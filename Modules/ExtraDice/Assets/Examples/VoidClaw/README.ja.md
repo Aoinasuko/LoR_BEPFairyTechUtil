@@ -9,6 +9,6 @@
 3. `Resource/CombatPageArtwork/VoidClaw.png` を自作MOD内の同じ相対パスに置きます。
 4. ページをテスト用デッキに入れ、ダイスが複数あるページとマッチさせます。
 
-的中効果は ExtraDice の `Script="BEPVoidClaw"` で指定できます。最初から虚無ダイスとして定義するには `<Behaviour>` に `Void="true"` を付けます。
+的中効果は ExtraDice の `Script="BEPVoidClaw"` で指定できます。最初から虚無ダイスにしたい場合は `<Behaviour>` に `BEPExtraDice="BEPVoid"` を付けます。虚無ダイスはダイス効果を持てないため、このサンプルの斬撃に付けると的中効果も失われます。
 
 このサンプルは通常の接待や所持ページには自動で追加されません。

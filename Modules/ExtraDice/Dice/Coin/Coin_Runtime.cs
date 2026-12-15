@@ -131,21 +131,21 @@ namespace BEPKeywordSet
                 // Its result must not replace the predecessor of the next actual die.
                 var page = Coin_Scene.IsLivePage(action) && !Coin_Scene.IsLiveDie(__instance)
                     ? new PageRoll() : Pages.GetOrCreateValue(action);
-                bool coin = Coin_Die.TryGet(__instance.behaviourInCard, out int power);
+                var coin = DieDefinitions.Find<BEPExtraDice_Coin>(__instance.behaviourInCard);
                 // A bonus roll (including evasion) stays in its slot without NextDice.
                 // Only advancing to another slot replaces that slot's predecessor.
-                if (coin && Coin_PageOverrides.TryStartCoin(__instance, !page.RolledCoin, out int basis))
+                if (coin != null && Coin_PageOverrides.TryStartCoin(__instance, !page.RolledCoin, out int basis))
                     page.BaseValue = basis;
                 else if (page.Last != __instance || page.AwaitingRoll)
-                    page.BaseValue = coin ? PreviousValue(page, __instance) : 0;
+                    page.BaseValue = coin != null ? PreviousValue(page, __instance) : 0;
                 page.Last = __instance;
                 page.RolledValue = 0;
                 page.AwaitingRoll = false;
-                if (!coin) return true;
+                if (coin == null) return true;
 
                 page.RolledCoin = true;
                 bool heads = RandomUtil.Range(1, 100) <= HeadsChance(__instance.owner.emotionDetail);
-                var toss = Coin_Scene.Record(__instance, heads, power, Coin_Die.IsResonance(__instance.behaviourInCard), page.BaseValue);
+                var toss = ((BEPExtraDice_Coin)coin.Definition.Effect).Toss(__instance, heads, coin.Power, page.BaseValue);
                 Tosses.Remove(__instance);
                 Tosses.Add(__instance, toss);
                 page.RolledValue = SaturatingAdd(toss.BaseBeforeBonus, toss.Bonus);

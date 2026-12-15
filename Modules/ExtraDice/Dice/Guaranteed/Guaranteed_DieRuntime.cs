@@ -7,7 +7,7 @@ using Team = BattleParryingManager.ParryingTeam;
 
 namespace BEPKeywordSet
 {
-    internal static class Guaranteed_DieRuntime
+    public sealed class BEPExtraDice_Guaranteed : BEPExtraDice_Base
     {
         private static bool IsMass(BattleDiceBehavior die)
         {

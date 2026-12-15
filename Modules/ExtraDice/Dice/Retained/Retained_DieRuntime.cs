@@ -6,7 +6,7 @@ using LOR_DiceSystem;
 
 namespace BEPKeywordSet
 {
-    internal static class Retained_DieRuntime
+    public sealed class BEPExtraDice_Retained : BEPExtraDice_Base
     {
         private sealed class Reserve
         {
