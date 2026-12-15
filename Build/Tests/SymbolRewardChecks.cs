@@ -7,6 +7,7 @@ using System.Xml;
 using BEPFTU.Base;
 using BEPFTU.CustomBattleSymbol;
 using HarmonyLib;
+using Probe = BEPCustomBattleSymbol_Checks;
 
 internal static class SymbolRewardChecks
 {
@@ -25,7 +26,7 @@ internal static class SymbolRewardChecks
         var previousLibrary = library.GetValue(null);
         try
         {
-            RegisterRewards();
+            RegisterRewards(patches);
             singleton.SetValue(null, FormatterServices.GetUninitializedObject(typeof(StageController)));
             library.SetValue(null, null);
             patches.CreateClassProcessor(typeof(ReceptionRewards.Finish)).Patch();
@@ -39,23 +40,33 @@ internal static class SymbolRewardChecks
                 prefix: new HarmonyMethod(typeof(SymbolRewardChecks), nameof(NativeGifts)));
             patches.Patch(AccessTools.Method(typeof(StageController), nameof(StageController.GameOver)),
                 prefix: new HarmonyMethod(typeof(SymbolRewardChecks), nameof(ResultPass)) { priority = Priority.Last });
+            patches.Patch(AccessTools.Method(typeof(BattleObjectManager), nameof(BattleObjectManager.Clear)),
+                prefix: new HarmonyMethod(typeof(SymbolRewardChecks), nameof(ClearUnits)) { priority = Priority.Last });
             CheckDefeat();
             CheckVictory();
             CheckScope();
+            CheckGrantScripts();
         }
         finally
         {
             patches.UnpatchSelf();
+            Probe.Last = null;
             onClear = null;
             singleton.SetValue(null, previous);
             library.SetValue(null, previousLibrary);
         }
-        Console.WriteLine("PASS battle symbol XML and scripted rewards, result hooks, floor participation and cancellations.");
+        Console.WriteLine("PASS battle symbol reward XML, grant script order and isolation, result hooks and cancellations.");
     }
 
     private static bool Lock(UnitDataModel __instance, ref bool __result)
     {
         __result = __instance.forceItemChangeLock;
+        return false;
+    }
+
+    private static bool ClearUnits(BattleObjectManager __instance)
+    {
+        __instance.GetList().Clear();
         return false;
     }
 
@@ -75,19 +86,27 @@ internal static class SymbolRewardChecks
         return false;
     }
 
-    private static void RegisterRewards()
+    private static void RegisterRewards(Harmony patches)
     {
         SymbolDefinition Read(int id, string rules)
         {
             var doc = new XmlDocument { XmlResolver = null };
             doc.LoadXml($"<Symbol id='{id}' position='Eye'><Name>Reward</Name>{rules}</Symbol>");
             var gifts = new[] { new GiftXmlInfo { id = 15, Position = GiftPosition.Eye, Resource = "eye" } };
-            return Catalog.Read(Package, doc.DocumentElement, gifts, _ => null, "en", null);
+            return Catalog.Read(Package, doc.DocumentElement, gifts, typeof(SymbolRewardChecks).Assembly.GetType, "en", null);
         }
         Program.Require(Catalog.Register(Read(1, "<Reward stageId='7351'/><Reward packageId='@origin' stageId='7352'/>")) &&
             Catalog.Register(Read(2, "<Reward stageId='7351' requireVictory='true'/><Reward packageId='other.mod' stageId='7352' requireVictory='false'/>")) &&
             Catalog.Register(Read(3, "")), "Could not register test rewards.");
-        foreach (var invalid in new[] { "<Reward stageId='0'/>", "<Reward stageId='1' requireVictory='sometimes'/>",
+        const string check = "<grantscript>Checks</grantscript>";
+        var watched = Read(4, check + "<grantscript>PlainChecks</grantscript>");
+        Program.Require(watched.Scripts.Length == 0 && watched.GrantScripts.Length == 2 && Catalog.Register(watched),
+            "Grant checks were lost or became equipment effects.");
+        GrantScripts.Install(patches, new[] { watched });
+        var draw = AccessTools.Method(typeof(BattleUnitPassiveDetail), nameof(BattleUnitPassiveDetail.OnDrawCard));
+        Program.Require(Harmony.GetPatchInfo(draw)?.Owners.Contains(patches.Id) != true, "Unrelated callback was patched.");
+        foreach (var invalid in new[] { check + check, "<grantscript>Missing</grantscript>",
+            "<Reward stageId='0'/>", "<Reward stageId='1' requireVictory='sometimes'/>",
             "<Reward stageId='1' packageId=''/>", "<Reward stageId='1' victory='true'/>",
             "<Reward stageId='1'/><Reward packageId='symbols.rewards' stageId='1'/>" })
         {
@@ -95,6 +114,91 @@ internal static class SymbolRewardChecks
             catch (Exception error) when (error is InvalidDataException || error is FormatException) { continue; }
             throw new InvalidDataException("Invalid reward accepted: " + invalid);
         }
+    }
+
+    private sealed class OrderedPassive : PassiveAbilityBase
+    {
+        internal string Label;
+        public override void OnRoundStart() => Probe.Order += Label;
+        public override void ChangeDiceResult(BattleDiceBehavior behavior, ref int diceResult)
+        {
+            if (Label == "page ") diceResult += 2;
+        }
+    }
+
+    private static void CheckGrantScripts()
+    {
+        BattleUnitModel Actor(UnitBattleDataModel unit, Faction faction = Faction.Player)
+        {
+            var model = new BattleUnitModel(0) { faction = faction };
+            AccessTools.Field(typeof(BattleUnitModel), "_unitData").SetValue(model, unit);
+            return model;
+        }
+        var controller = Begin(id: 7360);
+        var first = Join(controller);
+        var partner = Join(controller);
+        var symbol = new LorId(Package, 4);
+        var actor = Actor(first);
+        var detail = actor.passiveDetail;
+        detail.PassiveList.Add(new OrderedPassive { Label = "gift " });
+        detail.PassiveList.Add(new OrderedPassive { Label = "page " });
+        detail.AddPassive(new OrderedPassive { Label = "late " });
+        detail.OnCreated();
+        Probe.Order = "";
+        detail.OnRoundStart();
+        var check = Probe.Last;
+        Program.Require(Probe.Order == "gift page late grant" && detail.PassiveList.Count == 3 &&
+            check?.Owner == actor && check.id == symbol && check.Initializations == 1,
+            "Grant check ordering, symbol identity or initialization failed.");
+        var die = new BattleDiceBehavior();
+        int result = 5;
+        detail.ChangeDiceResult(die, ref result);
+        Program.Require(check.Observed == 7 && result == 7, "Grant check must see the final roll without changing it.");
+        var card = new BattlePlayingCardDataInUnitModel { owner = actor };
+        detail.OnStartOneSideAction(card);
+        detail.OnEndParrying(card);
+        Program.Require(Probe.Order == "gift page late grant one end card", "Plain grant script callback mapping failed.");
+        bool ally = true, enemy = false;
+        detail.OnCheckEndBattle(ref ally, ref enemy);
+        Program.Require(check.CheckedEnd && ally && !enemy, "Grant script changed the battle outcome.");
+        var manager = new BattleObjectManager();
+        manager.GetList().Add(actor);
+        manager.Clear();
+        Program.Require(manager.GetList().Count == 0 && check.Ended, "End-of-Act check lost the original roster.");
+
+        detail.OnRollDice(die);
+        var other = Actor(partner);
+        other.passiveDetail.OnRollDice(die);
+        var partnerCheck = Probe.Last;
+        Program.Require(check.Rolls == 1 && partnerCheck != check && partnerCheck.Rolls == 1 &&
+            partnerCheck.Owner == other && !partnerCheck.Queued, "Two librarians shared grant progress.");
+        var nextAct = Actor(first);
+        nextAct.passiveDetail.OnRollDice(die);
+        Program.Require(Probe.Last == check && check.Initializations == 2 && check.Owner == nextAct &&
+            check.Queued && !BattleSymbols.HasSymbol(nextAct, symbol), "Act change lost progress or granted an early reward.");
+
+        var owned = Join(controller);
+        Program.Require(BattleSymbols.TryGrant(owned.unitData, symbol), "Could not set up an owned reward.");
+        Probe.Order = "";
+        nextAct.passiveDetail.OnRoundStart();
+        Actor(owned).passiveDetail.OnRoundStart();
+        Actor(partner, Faction.Enemy).passiveDetail.OnRoundStart();
+        Program.Require(Probe.Order == "", "Grant checks ran for a queued, owned or enemy symbol.");
+        controller.battleState = StageController.BattleState.None;
+        controller.GameOver(false);
+        Expect(first, symbol);
+        Expect(partner);
+        Expect(owned);
+
+        // Reuse the same battle data to catch flags scoped only to the librarian.
+        var floor = controller.GetStageModel().GetFloor(SephirahType.Malkuth);
+        var retry = Begin(id: 7360).GetStageModel();
+        retry.floorList.Add(floor);
+        retry.OnStartWaveBattle(floor.Sephirah);
+        Actor(partner).passiveDetail.OnRollDice(die);
+        Program.Require(Probe.Last != partnerCheck && Probe.Last.Rolls == 1 && !Probe.Last.Queued,
+            "Partial grant progress leaked into the next reception.");
+        controller.GameOver(false, true);
     }
 
     private static StageController Begin(string package = Package, int id = 7351, StageType type = StageType.Invitation)
@@ -236,5 +340,46 @@ internal static class SymbolRewardChecks
         active.SetValue(null, true);
         try { Disabled(Begin()); }
         finally { active.SetValue(null, before); }
+    }
+}
+
+public sealed class BEPCustomBattleSymbol_Checks : BattleSymbolGrantScript
+{
+    internal static Probe Last;
+    internal static string Order;
+    internal int Initializations, Rolls, Observed;
+    internal bool Queued, CheckedEnd, Ended;
+
+    public override void Init(BattleUnitModel self) { base.Init(self); Initializations++; }
+    public override void OnRoundStart() { Last = this; Order += "grant"; }
+    public override void OnRollDice(BattleDiceBehavior behavior)
+    {
+        Last = this;
+        if (++Rolls == 2) Queued = TryQueueReward();
+    }
+    public override void ChangeDiceResult(BattleDiceBehavior behavior, ref int diceResult)
+    {
+        Observed = diceResult;
+        diceResult = 99;
+    }
+    public override void OnCheckEndBattle(ref bool librarianExists, ref bool enemyExists)
+    {
+        CheckedEnd = librarianExists && !enemyExists;
+        librarianExists = false;
+        enemyExists = true;
+    }
+    public override void OnEndBattlePhase() => Ended = true;
+}
+
+public sealed class BEPCustomBattleSymbol_PlainChecks : PassiveAbilityBase
+{
+    public override void OnStartOneSidePlay(BattlePlayingCardDataInUnitModel card)
+    {
+        if (card?.owner == owner) Probe.Order += " one";
+    }
+    public override void OnEndParrying() => Probe.Order += " end";
+    public override void OnEndParrying(BattlePlayingCardDataInUnitModel card)
+    {
+        if (card?.owner == owner) Probe.Order += " card";
     }
 }

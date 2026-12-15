@@ -41,6 +41,14 @@ Reserves who never fought are ineligible. Abandoned receptions, Floor Sparring a
       </Page>
       <Page>
         <Text>
+          <jp>戦闘中の行動が条件になる表象もあります。例えば「1回の接待で攻撃を3回的中させる」なら、同じ司書が最初の舞台で2回、次の舞台で1回的中させても条件を満たします。
+接待が変わると回数は0に戻ります。未装着でも所持済みの表象は再獲得できません。</jp>
+          <en>Some symbols reward actions in battle. If a symbol requires three hits in one reception, the same librarian can land two hits in the first Act and one in the next.
+The count resets when a new reception begins. A librarian who owns a symbol cannot earn it again, even if it is unequipped.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
           <jp>ショップで表象を販売しているときは、「戦闘表象」タブで商品を選び、「全司書に解放」を押します。「戻る」でショップを閉じると、全司書がその表象を装着できるようになります。
 購入は表象ごとに1回限りです。後から加わる司書にも解放されます。表象は売却できず、ショップを無効にしても解放状態は残ります。</jp>
           <en>When the shop offers symbols, select one on the Battle Symbols tab and choose Unlock for all librarians. Choose Back to close the shop. Every librarian on that save can now equip the symbol.

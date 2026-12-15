@@ -458,15 +458,16 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
     id: "xml-symbols",
     title: "カスタム戦闘表象",
     html: `
-<p>提供MODの <code>BEPFTU.CustomBattleSymbol/Symbols.xml</code> に、司書が<a href="#play-symbols">装備できる戦闘表象</a>を定義します。作例では「星読みの瞳」をC#で付与し、「夜明けの耳飾り」を接待報酬に、「星のしるし」を<a href="#xml-products">ショップ商品</a>に設定します。</p>
+<p>提供MODの <code>BEPFTU.CustomBattleSymbol/Symbols.xml</code> に、司書が<a href="#play-symbols">装備できる戦闘表象</a>を定義します。作例では「星読みの瞳」を攻撃の的中回数で獲得し、「夜明けの耳飾り」を指定の接待で、「星のしるし」を<a href="#xml-products">ショップ</a>で入手できます。</p>
 <pre><code>&lt;BattleSymbols version="1"&gt;
   &lt;Symbol id="1" position="Eye"&gt;
     &lt;Name&gt;&lt;jp&gt;星読みの瞳&lt;/jp&gt;&lt;en&gt;Stargazer's Eye&lt;/en&gt;&lt;/Name&gt;
     &lt;Description&gt;体力 +8、混乱抵抗値 +5、速度 +2、斬撃耐性 +1、混乱貫通耐性 -1。幕開始時にクイック 1 を得る。&lt;/Description&gt;
-    &lt;Condition&gt;星の観測を終える&lt;/Condition&gt;
+    &lt;Condition&gt;1回の接待で攻撃を3回的中させる。&lt;/Condition&gt;
     &lt;Image path="Images/Stargazer.png" side="Images/StargazerSide.png"/&gt;
     &lt;Stats HP="8" Break="5" Speed="2" SResist="1" PBResist="-1"/&gt;
     &lt;script&gt;Stargazer&lt;/script&gt;
+    &lt;grantscript&gt;ObserveStars&lt;/grantscript&gt;
   &lt;/Symbol&gt;
   &lt;Symbol id="2" position="Ear"&gt;
     &lt;Name&gt;夜明けの耳飾り&lt;/Name&gt;
@@ -490,7 +491,7 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 <li><code>requireVictory</code> の既定値は <code>false</code> です。勝利時だけ付与するには <code>true</code> を指定します。異なる接待の <code>Reward</code> は複数並べられます。同じ表象に同じ接待を指定できるのは1回です。</li>
 <li>実際に出撃した司書が対象です。途中で死亡した司書も含み、控えのままの司書は対象外です。途中放棄・模擬戦・ページ探索バトルでは付与されません。新しく取得した表象は閉幕画面の各司書の欄に表示されます。</li>
 </ul>
-<p><code>Condition</code> は表示用の文言です。<code>Reward</code> を省略すると接待での自動付与はありません。作例の表象1はコードで付与し、表象3は別ファイルの <code>Product</code> で販売します。</p>
+<p><code>Condition</code> は表示用の文言です。接待IDを指定する <code>Reward</code> と、戦闘中に独自条件を判定する <code>grantscript</code> は併用できます。いずれかの条件を満たすと接待終了時に1回だけ付与されます。</p>
 <h3>識別子・部位・表示名</h3>
 <ul>
 <li><code>&lt;BattleSymbols version="1"&gt;</code> の直下に、表象ごとに <code>Symbol</code> を置きます。必須の <code>id</code> は提供MOD内で一意の整数（1～2147483647）です。セーブの照合に使うため、公開後も提供MODのWorkshop固有IDと表象の <code>id</code> を維持してください。</li>
@@ -523,11 +524,14 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 </tbody>
 </table>
 <p>個別の耐性指定は同じ表象の <code>Resist</code> を上書きします。例えば <code>&lt;Stats Resist="1" PBResist="-1" HResist="0"/&gt;</code> は、混乱の貫通耐性を1段階下げ、体力の打撃耐性は変えず、残り4種を1段階上げます。耐性は <code>Weak</code> から <code>Immune</code> の範囲で変化し、ステータスでは上昇を青、低下を赤で表示します。</p>
-<h3>スクリプトと取得処理</h3>
-<p>小文字の <code>&lt;script&gt;Stargazer&lt;/script&gt;</code> は、提供MODの <code>Assemblies/</code> から読み込まれたDLLの中で <code>BEPCustomBattleSymbol_Stargazer</code> を探します。名前空間を除いたクラス名が大文字・小文字まで一致する型を1つだけ用意します。<code>PassiveAbilityBase</code> を継承し、引数なしの公開コンストラクターを持つ、公開の非ジェネリック具象クラスにしてください。</p>
-<p>異なる効果を付けるには <code>script</code> を複数並べます。装備者ごとに通常の戦闘表象と同じタイミングで生成され、<code>OnRoundStart</code>（幕開始）、<code>OnStartBattle</code>（戦闘開始）、<code>OnRollDice</code>（ダイスロール）などが呼ばれます。効果が能力値だけなら <code>script</code> は省略できます。</p>
-<p>戦闘中に独自条件を満たした場合は、<a href="#api-symbols"><code>BattleSymbols.TryQueueReward(unit, id)</code></a> でその司書への付与を接待終了時に予約します。<code>unit</code> は <code>BattleUnitModel</code> または <code>UnitBattleDataModel</code> です。第3引数 <code>requireVictory</code> は既定で <code>false</code> です。作例の <code>ObservationRewards.FlagInBattle</code> は <code>true</code> を指定し、勝利時だけ付与します。</p>
-<p>すぐに未装備で付与する場合は <code>BattleSymbols.TryGrant(librarian, id)</code> を使います。どちらの関数でも、<code>id</code> は <code>new LorId("example.mod", 1)</code> のように、表象の提供MODのWorkshop固有IDと表象番号で指定します。</p>
+<h3>取得条件と装着効果のスクリプト</h3>
+<p>次の2要素はどちらも任意です。<code>Symbol</code> の直下に小文字で書き、それぞれ異なるクラス名で複数指定できます。<a href="#api-symbols">取得判定と装着効果のC#作例</a>に両方の実装があります。</p>
+<ul>
+<li><code>&lt;grantscript&gt;ObserveStars&lt;/grantscript&gt;</code> は、表象をまだ所持していない司書の取得条件を <code>BEPCustomBattleSymbol_ObserveStars</code> で判定します。作例では舞台をまたいで的中回数を数え、3回目に <code>TryQueueReward()</code> で獲得を予約します。勝利も必要なら <code>TryQueueReward(requireVictory: true)</code> とします。</li>
+<li><code>&lt;script&gt;Stargazer&lt;/script&gt;</code> は、装着中に <code>BEPCustomBattleSymbol_Stargazer</code> を通常の戦闘表象と同じタイミングで呼びます。作例では幕開始時にクイックを1得ます。</li>
+</ul>
+<p>提供MODの <code>Assemblies/</code> から読み込まれたDLLに、<code>BEPCustomBattleSymbol_</code> と指定名を連結した公開クラスを用意します。名前空間を除いたクラス名が大文字・小文字まで一致する型は1つだけにします。<code>PassiveAbilityBase</code> を継承する非ジェネリック具象クラスに、引数なしの公開コンストラクターが必要です。取得判定には <code>PassiveAbilityBase</code> の派生クラス <code>BattleSymbolGrantScript</code> を継承すると、表象IDを指定せずに予約できます。</p>
+<p>別のイベントからは <code>BattleSymbols.TryQueueReward(unit, id)</code> で閉幕時の報酬を予約し、<code>BattleSymbols.TryGrant(librarian, id)</code> で即時付与できます。</p>
 <p>配布版の <code>Examples/CustomBattleSymbol/</code> から <code>BEPFTU.CustomBattleSymbol/</code> を画像ごと提供MODにコピーします。ショップの例は <code>BEPFTU.Shop/Products.xml</code> を追加し、既にファイルがある場合は <code>Product</code> を追記します。表象1を使う場合は <code>Stargazer.cs.txt</code> を提供MODのC#プロジェクトに組み込んでビルドしてください。範囲外の能力値、未知の <code>Stats</code> 属性、スクリプトの未検出や重複があると、その表象をスキップし、ログに <code>[BEPFTU.CustomBattleSymbol]</code> と対象のIDを出力します。</p>
 `
   },

@@ -12,11 +12,12 @@ namespace BEPFTU.CustomBattleSymbol
 {
     public sealed class Entry : ModInitializer
     {
+        internal const string HarmonyId = "bep.fairytechutil.custombattlesymbol";
+
         public override void OnInitializeMod()
         {
-            const string id = "bep.fairytechutil.custombattlesymbol";
-            if (Harmony.HasAnyPatches(id)) return;
-            var harmony = new Harmony(id);
+            if (Harmony.HasAnyPatches(HarmonyId)) return;
+            var harmony = new Harmony(HarmonyId);
             try
             {
                 // Install save protection before exposing any runtime gift IDs.

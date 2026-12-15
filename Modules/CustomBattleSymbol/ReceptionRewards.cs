@@ -15,18 +15,42 @@ namespace BEPFTU.CustomBattleSymbol
             new ConditionalWeakTable<StageModel, ReceptionRewards>();
         private readonly Dictionary<UnitBattleDataModel, Dictionary<LorId, bool>> requests =
             new Dictionary<UnitBattleDataModel, Dictionary<LorId, bool>>();
+        private readonly Dictionary<UnitBattleDataModel, GrantScripts> checks =
+            new Dictionary<UnitBattleDataModel, GrantScripts>();
         private bool? victory;
 
         private static bool Eligible(StageController controller, StageModel stage) =>
             stage?.ClassInfo != null && controller.stageType == StageType.Invitation && Persistence.Readable &&
             !ExplorationServices.Active && stage.ClassInfo.workshopID != SparringEquipment.StagePackage;
 
+        private static bool Participating(StageModel stage, UnitBattleDataModel unit) =>
+            unit?.unitData?.giftInventory != null && unit.enterTheBattle &&
+            stage.floorList.Exists(f => f.GetUnitBattleDataList().Contains(unit)) && !unit.unitData.IsLockUnit();
+
+        internal static GrantScripts ChecksFor(BattleUnitModel owner)
+        {
+            if (owner?.faction != Faction.Player || owner.UnitData == null) return null;
+            var controller = Singleton<StageController>.Instance;
+            var stage = controller?.GetStageModel();
+            if (!Eligible(controller, stage) || controller.battleState != StageController.BattleState.Battle) return null;
+            var rewards = Pending.GetOrCreateValue(stage);
+            var unit = owner.UnitData;
+            if (!rewards.checks.TryGetValue(unit, out var scripts))
+            {
+                if (!Participating(stage, unit)) return null;
+                rewards.checks.Add(unit, scripts = new GrantScripts(rewards, unit));
+            }
+            return scripts;
+        }
+
+        internal bool IsQueued(UnitBattleDataModel unit, LorId id) =>
+            requests.TryGetValue(unit, out var flags) && flags.ContainsKey(id);
+
         internal static bool Queue(StageController controller, UnitBattleDataModel unit, LorId id, bool requireVictory)
         {
             var stage = controller?.GetStageModel();
-            if (!Eligible(controller, stage) || unit?.unitData?.giftInventory == null || !unit.enterTheBattle ||
-                !BattleSymbols.IsRegistered(id) || BattleSymbols.HasSymbol(unit.unitData, id) ||
-                !stage.floorList.Exists(f => f.GetUnitBattleDataList().Contains(unit)) || unit.unitData.IsLockUnit()) return false;
+            if (!Eligible(controller, stage) || !BattleSymbols.IsRegistered(id) || !Participating(stage, unit) ||
+                BattleSymbols.HasSymbol(unit.unitData, id)) return false;
 
             var rewards = Pending.GetOrCreateValue(stage);
             // OnStageClear can still award a symbol before native gift distribution.

@@ -1,5 +1,17 @@
 using BEPFTU.CustomBattleSymbol;
 
+// Before acquisition, count this librarian's hits across all Acts of one reception.
+public sealed class BEPCustomBattleSymbol_ObserveStars : BattleSymbolGrantScript
+{
+    private int hits;
+
+    public override void OnSucceedAttack(BattleDiceBehavior behavior)
+    {
+        if (++hits == 3) TryQueueReward();
+    }
+}
+
+// Once equipped, grant Haste at the start of each Scene.
 public sealed class BEPCustomBattleSymbol_Stargazer : PassiveAbilityBase
 {
     public override void OnRoundStart()
@@ -8,6 +20,7 @@ public sealed class BEPCustomBattleSymbol_Stargazer : PassiveAbilityBase
     }
 }
 
+// Optional examples for granting a symbol from a separate event in your mod.
 public static class ObservationRewards
 {
     // Replace example.mod with your mod's Workshop ID. In battle, call this when

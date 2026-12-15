@@ -458,15 +458,16 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
     id: "xml-symbols",
     title: "Custom battle symbols",
     html: `
-<p>Define the <a href="#play-symbols">battle symbols librarians can equip</a> in your mod’s <code>BEPFTU.CustomBattleSymbol/Symbols.xml</code>. This example grants Stargazer’s Eye through C#, awards Dawn Earring for a reception and sells Star Mark through a <a href="#xml-products">shop offer</a>.</p>
+<p>Define the <a href="#play-symbols">battle symbols librarians can equip</a> in your mod’s <code>BEPFTU.CustomBattleSymbol/Symbols.xml</code>. The sample awards Stargazer’s Eye for landing hits and Dawn Earring for a specific reception. Star Mark is a <a href="#xml-products">shop offer</a>.</p>
 <pre><code>&lt;BattleSymbols version="1"&gt;
   &lt;Symbol id="1" position="Eye"&gt;
     &lt;Name&gt;&lt;jp&gt;星読みの瞳&lt;/jp&gt;&lt;en&gt;Stargazer's Eye&lt;/en&gt;&lt;/Name&gt;
     &lt;Description&gt;+8 HP, +5 Stagger Resist, +2 Speed, +1 Slash resistance, -1 Pierce Stagger resistance. Gain 1 Haste at the start of each Scene.&lt;/Description&gt;
-    &lt;Condition&gt;Complete the observation.&lt;/Condition&gt;
+    &lt;Condition&gt;Land 3 hits in one reception.&lt;/Condition&gt;
     &lt;Image path="Images/Stargazer.png" side="Images/StargazerSide.png"/&gt;
     &lt;Stats HP="8" Break="5" Speed="2" SResist="1" PBResist="-1"/&gt;
     &lt;script&gt;Stargazer&lt;/script&gt;
+    &lt;grantscript&gt;ObserveStars&lt;/grantscript&gt;
   &lt;/Symbol&gt;
   &lt;Symbol id="2" position="Ear"&gt;
     &lt;Name&gt;Dawn Earring&lt;/Name&gt;
@@ -490,7 +491,7 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 <li><code>requireVictory</code> defaults to <code>false</code>. Set it to <code>true</code> to require a win. A symbol can have multiple <code>Reward</code> elements for different receptions, one per reception.</li>
 <li>Only librarians who entered combat qualify, including those who died. Reserves who never entered combat are ineligible. Abandoning a reception, Floor Sparring and Page Exploration Battle give no reception rewards. Newly earned symbols appear beside each librarian on the results screen.</li>
 </ul>
-<p><code>Condition</code> is display text only. Omitting <code>Reward</code> disables automatic reception rewards for that symbol. The example grants symbol 1 from code and sells symbol 3 using a separate <code>Product</code> entry.</p>
+<p><code>Condition</code> is display text only. You can combine a <code>Reward</code> for a specific reception with a <code>grantscript</code> for a custom battle condition. Meeting either condition grants the symbol once at the end of the reception.</p>
 <h3>IDs, equipment slots and text</h3>
 <ul>
 <li>Put one <code>Symbol</code> per entry directly under <code>&lt;BattleSymbols version="1"&gt;</code>. Give each one a unique integer <code>id</code> within your mod (1 to 2147483647). Saves use both your mod’s Workshop unique ID and the symbol’s <code>id</code>. Keep both stable after release.</li>
@@ -523,11 +524,14 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 </tbody>
 </table>
 <p>Individual values override <code>Resist</code> on the same symbol. For example, <code>&lt;Stats Resist="1" PBResist="-1" HResist="0"/&gt;</code> lowers Pierce Stagger resistance by one grade, leaves Blunt HP resistance unchanged and raises the other four by one grade. Grades stay between <code>Weak</code> and <code>Immune</code>. The status display shows increases in blue and decreases in red.</p>
-<h3>Scripts and custom reward conditions</h3>
-<p>The lowercase element <code>&lt;script&gt;Stargazer&lt;/script&gt;</code> looks up <code>BEPCustomBattleSymbol_Stargazer</code> in the DLLs loaded from the providing mod’s <code>Assemblies/</code> directory. Exactly one class must match the case-sensitive name across those assemblies, ignoring namespaces. Use a public, concrete, non-generic subclass of <code>PassiveAbilityBase</code> with a public parameterless constructor.</p>
-<p>Repeat <code>script</code> for distinct effects. The game creates instances for each wearer when it initializes regular battle symbols and dispatches events such as <code>OnRoundStart</code> (Scene start), <code>OnStartBattle</code> (combat start) and <code>OnRollDice</code> (die roll). Omit <code>script</code> for stat changes alone.</p>
-<p>When your condition is met during combat, call <a href="#api-symbols"><code>BattleSymbols.TryQueueReward(unit, id)</code></a> to queue the symbol for that librarian at the end of the reception. Pass a <code>BattleUnitModel</code> or <code>UnitBattleDataModel</code>. The optional third argument <code>requireVictory</code> defaults to <code>false</code>. The sample method <code>ObservationRewards.FlagInBattle</code> sets it to <code>true</code> to require a win.</p>
-<p>Use <code>BattleSymbols.TryGrant(librarian, id)</code> to grant the symbol immediately, unequipped. For either method, construct <code>id</code> from the symbol provider’s Workshop unique ID and symbol number, for example <code>new LorId("example.mod", 1)</code>.</p>
+<h3>Scripts for acquisition and equipment effects</h3>
+<p>Both lowercase elements are optional. Place them directly inside <code>Symbol</code>. You can repeat each with different class names. See the <a href="#api-symbols">C# examples for both scripts</a>.</p>
+<ul>
+<li><code>&lt;grantscript&gt;ObserveStars&lt;/grantscript&gt;</code> calls <code>BEPCustomBattleSymbol_ObserveStars</code> for librarians who have yet to earn the symbol. The sample counts hits across Acts of a single reception and calls <code>TryQueueReward()</code> on the third hit. Use <code>TryQueueReward(requireVictory: true)</code> to require a win as well.</li>
+<li><code>&lt;script&gt;Stargazer&lt;/script&gt;</code> runs <code>BEPCustomBattleSymbol_Stargazer</code> while equipped, alongside regular battle symbol effects. The sample grants 1 Haste at the start of each Scene.</li>
+</ul>
+<p>The loader looks for <code>BEPCustomBattleSymbol_</code> followed by the specified name in DLLs loaded from the provider’s <code>Assemblies/</code> directory. Exactly one class must match the case-sensitive name, ignoring namespaces. Use a public, concrete, non-generic subclass of <code>PassiveAbilityBase</code> with a public parameterless constructor. Grant scripts can use its subclass <code>BattleSymbolGrantScript</code> as their base.</p>
+<p>From other events, call <code>BattleSymbols.TryQueueReward(unit, id)</code> to queue a reward for the end of the reception or <code>BattleSymbols.TryGrant(librarian, id)</code> to grant it immediately.</p>
 <p>From <code>Examples/CustomBattleSymbol/</code> in the distribution, copy the <code>BEPFTU.CustomBattleSymbol/</code> folder including the images into your mod. For the shop example, copy <code>BEPFTU.Shop/Products.xml</code> or add the <code>Product</code> to your existing file. Compile <code>Stargazer.cs.txt</code> into your mod’s DLL for symbol 1. Out-of-range stats, unknown <code>Stats</code> attributes and missing or duplicate scripts cause the loader to skip that symbol. Look for <code>[BEPFTU.CustomBattleSymbol]</code> and the entry ID in the log.</p>
 `
   },

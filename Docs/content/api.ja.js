@@ -124,7 +124,29 @@ if (pages.Count &gt; 0)
   },
   {
     id: "api-symbols", title: "戦闘表象の付与・所持判定とスクリプト",
-    html: `<p><code>Features/CustomBattleSymbol/BEPFTU.CustomBattleSymbol.dll</code> を参照し、<a href="#xml-symbols">Symbols.xml</a> を置いたMODのパッケージIDと表象の <code>id</code> から <code>LorId</code> を作ります。以下では「星読みの瞳」を例に、接待終了時に受け取る方法とすぐに付与する方法を示します。<code>example.mod</code> を自作MODのIDに置き換えてください。</p>
+    html: `<p><code>Features/CustomBattleSymbol/BEPFTU.CustomBattleSymbol.dll</code> を参照します。<a href="#xml-symbols">Symbols.xml</a> の <code>grantscript</code> で未所持の司書の取得条件を判定し、<code>script</code> で装着中の効果を実装できます。</p>
+<h2>攻撃が3回的中したら取得を予約する</h2>
+<p>「星読みの瞳」の <code>Symbol</code> に <code>&lt;grantscript&gt;ObserveStars&lt;/grantscript&gt;</code> を追加し、提供MODのDLLに次のクラスを入れます。</p>
+<pre><code>using BEPFTU.CustomBattleSymbol;
+
+public sealed class BEPCustomBattleSymbol_ObserveStars : BattleSymbolGrantScript
+{
+    private int hits;
+
+    public override void OnSucceedAttack(BattleDiceBehavior behavior)
+    {
+        if (++hits == 3) TryQueueReward();
+    }
+}</code></pre>
+<p><code>BattleSymbolGrantScript</code> は <code>PassiveAbilityBase</code> を継承しています。<code>id</code> にはこの表象の <code>LorId</code> が入ります。<code>protected bool TryQueueReward(bool requireVictory = false)</code> は現在の司書への付与を予約し、成功すると <code>true</code> を返します。勝利も条件にするには <code>TryQueueReward(requireVictory: true)</code> とします。<code>PassiveAbilityBase</code> を直接継承したクラスでは <code>BattleSymbols.TryQueueReward(owner, id)</code> が使えます。</p>
+<ul>
+<li>通常の接待に出撃し、その表象をまだ所持していない司書が対象です。未装備でも所持済みなら呼ばれません。その司書への付与を予約すると、その接待中は同じ表象の取得判定が止まります。</li>
+<li>1回の接待で司書・表象・取得判定クラスの組み合わせごとに1つのインスタンスを使います。舞台が変わると <code>owner</code> が更新され、<code>hits</code> は引き継がれます。次の接待では0から始まります。<code>Init(BattleUnitModel self)</code> を上書きするときは、毎回 <code>base.Init(self)</code> を呼び、接待中に引き継ぐ変数をリセットしないでください。</li>
+<li><code>OnRoundStart</code>、<code>OnStartBattle</code>、<code>OnRollDice</code>、<code>OnSucceedAttack</code>、<code>OnBattleEnd</code> などは、同じイベントの通常パッシブと装着中の表象の処理がすべて終わってから呼ばれます。取得判定クラスはパッシブ一覧に加わらず、イベントの戻り値は使われません。</li>
+<li>出撃時には <code>OnUnitCreated</code>、各舞台の終了時には <code>OnBattleEnd</code> が使えます。パッシブを追加・破棄したときの <code>OnCreated</code> と <code>OnDestroyed</code>、能力値を問い合わせるメソッドは取得判定の対象外です。<code>ChangeDiceResult</code> ではパッシブ処理後の出目を確認できます。引数の出目を書き換えても戦闘には反映されません。</li>
+</ul>
+<h2>別のイベントから表象を指定して付与する</h2>
+<p>取得判定クラスの外から付与する場合は、表象の提供MODのパッケージIDと表象番号から <code>LorId</code> を作ります。<code>example.mod</code> を提供MODのIDに置き換えてください。</p>
 <pre><code>using BEPFTU.CustomBattleSymbol;
 
 public static class ObservationRewards
@@ -177,7 +199,7 @@ public static class ObservationRewards
   },
   {
     id: "api-index", title: "DLL別の型・メンバー一覧",
-    html: `<p>DLL名、型名の順に開くと、配布DLLにあるシグネチャを確認できます。25 DLLの公開型182件について、その型が宣言する公開メンバーと、派生クラスから利用できるprotectedメンバーを収録しています。アクセサーはプロパティ・イベントにまとめています。ゲーム本体や.NETから継承するメンバーは宣言元のライブラリを参照してください。</p>
+    html: `<p>DLL名、型名の順に開くと、配布DLLにあるシグネチャを確認できます。25 DLLの公開型183件について、その型が宣言する公開メンバーと、派生クラスから利用できるprotectedメンバーを収録しています。アクセサーはプロパティ・イベントにまとめています。ゲーム本体や.NETから継承するメンバーは宣言元のライブラリを参照してください。</p>
 <p><code>Bootstrap</code>、<code>Entry</code>、各Initializerはローダーが呼び出します。編成プリセットと <code>LibraryShopXml</code> はシリアライズ用の型、<code>ReceptionListView</code> はUnityコンポーネントです。同梱の装備品クラスには各効果の実装が入っています。一部の機能の <code>Entry.PackageId</code> はコンテンツIDの識別に使われます。Util全体のMOD IDを取得する場合は <code>BEPFTU.Base.ModPaths.PackageId</code> を使います。</p>` +
       window.BEPApiIndex("ja")
   }

@@ -21,6 +21,7 @@ namespace BEPFTU.CustomBattleSymbol
         internal string Name, Description, Condition;
         internal readonly Dictionary<LorId, bool> Rewards = new Dictionary<LorId, bool>();
         internal Type[] Scripts = Array.Empty<Type>();
+        internal Type[] GrantScripts = Array.Empty<Type>();
     }
 
     internal static class Catalog
@@ -71,6 +72,7 @@ namespace BEPFTU.CustomBattleSymbol
                 var gifts = Singleton<GiftXmlList>.Instance.GetAvailableList();
                 if (gifts == null || gifts.Count == 0) return;
                 LoadProviders(gifts);
+                GrantScripts.Install(new Harmony(Entry.HarmonyId), Symbols.Values);
                 loaded = true;
             }
             catch (Exception error)
@@ -164,6 +166,7 @@ namespace BEPFTU.CustomBattleSymbol
                 (appearance.HasValue ? g.id == appearance.Value : !g.NoAppear && g.id > 0));
             if (source == null) throw new InvalidDataException("No matching appearance for " + position + ".");
             var scripts = new List<Type>();
+            var grants = new List<Type>();
             foreach (var child in entry.ChildNodes.OfType<XmlElement>())
             {
                 if (child.Name == "Reward") continue;
@@ -173,13 +176,16 @@ namespace BEPFTU.CustomBattleSymbol
                     if (entry[child.Name] != child) throw new InvalidDataException("Duplicate " + child.Name);
                     continue;
                 }
-                if (child.Name != "script") throw new InvalidDataException("Unknown element " + child.Name);
+                if (child.Name != "script" && child.Name != "grantscript")
+                    throw new InvalidDataException("Unknown element " + child.Name);
+                var list = child.Name == "grantscript" ? grants : scripts;
                 string suffix = child.InnerText.Trim();
                 var type = resolve("BEPCustomBattleSymbol_" + suffix);
                 if (suffix.Length == 0 || type == null || !type.IsVisible || type.IsAbstract || type.ContainsGenericParameters ||
                     !typeof(PassiveAbilityBase).IsAssignableFrom(type) || type.GetConstructor(Type.EmptyTypes) == null ||
-                    scripts.Contains(type)) throw new InvalidDataException("Invalid or repeated BEPCustomBattleSymbol_" + suffix);
-                scripts.Add(type);
+                    child.ChildNodes.OfType<XmlElement>().Any() || list.Contains(type))
+                    throw new InvalidDataException("Invalid or repeated " + child.Name + " BEPCustomBattleSymbol_" + suffix);
+                list.Add(type);
             }
             var stats = entry["Stats"]?.CloneNode(true) as XmlElement;
             int Stat(string key, int min, int max, int fallback = 0)
@@ -196,7 +202,7 @@ namespace BEPFTU.CustomBattleSymbol
             {
                 Id = new LorId(package, id), Name = name, Description = Text(entry["Description"], language),
                 Artwork = SymbolArtwork.Read(entry["Image"], directory),
-                Condition = Text(entry["Condition"], language), Scripts = scripts.ToArray(),
+                Condition = Text(entry["Condition"], language), Scripts = scripts.ToArray(), GrantScripts = grants.ToArray(),
                 Info = new GiftXmlInfo
                 {
                     Name = package + ":" + id.ToString(CultureInfo.InvariantCulture),

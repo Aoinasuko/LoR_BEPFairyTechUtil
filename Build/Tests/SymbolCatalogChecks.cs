@@ -34,10 +34,12 @@ public static class SymbolCatalogChecks
             gifts, Resolve, "en", directory);
         var products = new XmlDocument { XmlResolver = null };
         products.Load(Path.Combine(folder, "BEPFTU.Shop", "Products.xml"));
-        Program.Require(first.Rewards.Count == 0 && !second.Rewards[new LorId(1)] && second.Rewards[new LorId(2)] &&
+        Program.Require(first.Rewards.Count == 0 && first.GrantScripts.Length == 1 &&
+            first.GrantScripts[0] == typeof(BEPCustomBattleSymbol_ObserveStars) &&
+            second.GrantScripts.Length == 0 && !second.Rewards[new LorId(1)] && second.Rewards[new LorId(2)] &&
             third.Rewards.Count == 0 && third.Id.id == 3 &&
             products.SelectSingleNode("/LibraryShop[@version='1']/Product[@kind='BattleSymbol' and @itemId='3' and @price='120']") != null,
-            "Incorrect code-only, participation, victory or shop symbol sample.");
+            "Incorrect grant script, participation, victory or shop symbol sample.");
         var art = first.Artwork;
         Program.Require(art != null && File.Exists(art.Front.Path) && File.Exists(art.Side.Path) &&
             art.Front.Path != art.Side.Path && art.IconPath == art.Front.Path && second.Artwork == null,

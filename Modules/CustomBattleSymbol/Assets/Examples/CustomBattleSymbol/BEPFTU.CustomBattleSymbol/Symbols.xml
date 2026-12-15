@@ -7,9 +7,10 @@
       <jp>体力 +8、混乱抵抗値 +5、速度 +2、斬撃耐性 +1、混乱貫通耐性 -1。幕開始時にクイック 1 を得る。</jp>
       <en>+8 HP, +5 Stagger Resist, +2 Speed, +1 Slash resistance, -1 Pierce Stagger resistance. Gain 1 Haste at the start of each Scene.</en>
     </Description>
-    <Condition><jp>星の観測を終える</jp><en>Complete the observation.</en></Condition>
+    <Condition><jp>1回の接待で攻撃を3回的中させる。</jp><en>Land 3 hits in one reception.</en></Condition>
     <Stats HP="8" Break="5" Speed="2" SResist="1" PBResist="-1"/>
     <script>Stargazer</script>
+    <grantscript>ObserveStars</grantscript>
   </Symbol>
   <Symbol id="2" position="Ear">
     <Name><jp>夜明けの耳飾り</jp><en>Dawn Earring</en></Name>

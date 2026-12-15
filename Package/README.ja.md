@@ -25,7 +25,7 @@ Library of Ruina の図書館・接待・戦闘を拡張するMODです。modid 
 
 初期設定はオンです。対応するコンテンツMODが定めた条件を満たすと、対象の司書が戦闘表象を取得できます。配布フォルダの作例はMOD制作用です。
 
-- **接待報酬** は実際に出撃した司書が対象です。参加だけで取得できるものと、勝利が条件のものがあります。死亡した司書も対象です。控えのままの司書、途中放棄、模擬戦、ページ探索バトルは対象外です。新しく取得した表象は閉幕画面で確認できます。
+- **接待報酬** は実際に出撃した司書が対象です。接待への参加や勝利のほか、「1回の接待で攻撃を3回的中させる」など、戦闘中の行動が条件になることもあります。死亡した司書も対象です。控えのままの司書、途中放棄、模擬戦、ページ探索バトルは対象外です。新しく取得した表象は閉幕画面で確認できます。
 - **ショップ** に対象商品があるときは「戦闘表象」タブで名前や効果を検索し、MODで絞り込めます。購入してショップを閉じると、そのセーブの全司書に解放され、後から加わる司書も使用できます。購入は表象ごとに1回限りで、売却はできません。ショップを無効にしても解放状態は残ります。
 
 1. 取得した司書の外見設定で **戦闘表象** を開き、対象の部位を選びます。同じ部位に装着できる表象は1つです。
@@ -317,22 +317,22 @@ B.E.P Fairy Tech は次の2本を直接参照します。実行時は「追加�
 
 ### 戦闘表象を定義して司書に付与する
 
-配布フォルダの `Examples/CustomBattleSymbol` には、コードで付与する「星読みの瞳」、接待報酬の「夜明けの耳飾り」、ショップで販売する「星のしるし」の作例があります。
+配布フォルダの `Examples/CustomBattleSymbol` には、攻撃の的中回数で取得する「星読みの瞳」、指定の接待で取得する「夜明けの耳飾り」、ショップで販売する「星のしるし」の作例があります。
 
 1. 作例の `BEPFTU.CustomBattleSymbol` フォルダを、`Symbols.xml` と `Images` フォルダごと提供MODの直下にコピーします。
 2. 「星のしるし」を販売するには `BEPFTU.Shop/Products.xml` もコピーします。既にファイルがある場合は商品番号の重複を避けて `Product` を追記してください。
-3. 「星読みの瞳」を使う場合は、提供MODから `Features/CustomBattleSymbol/BEPFTU.CustomBattleSymbol.dll` とゲーム本体のDLLを参照します。`Stargazer.cs.txt` を `.cs` ファイルとしてプロジェクトに加え、`example.mod` を提供MODの `StageModInfo.xml` にある Workshop ID に置き換えます。
-4. 戦闘中に独自条件を満たした司書に勝利時だけ付与する場合は、作例の `ObservationRewards.FlagInBattle(librarian)` に対象の `BattleUnitModel` を渡します。戦闘外ですぐに付与する場合は `ObservationRewards.Grant(librarian)` に `UnitDataModel` を渡します。必要な呼び出しを追加してビルドしてください。
+3. 「星読みの瞳」を使う場合は、提供MODから `Features/CustomBattleSymbol/BEPFTU.CustomBattleSymbol.dll` とゲーム本体のDLLを参照します。`Stargazer.cs.txt` を `.cs` ファイルとしてプロジェクトに加えてビルドし、DLLを提供MODの `Assemblies` に置きます。取得判定はXMLから呼ばれます。
 
 ```xml
 <BattleSymbols version="1">
   <Symbol id="1" position="Eye">
     <Name>星読みの瞳</Name>
     <Description>体力 +8、混乱抵抗値 +5、速度 +2、斬撃耐性 +1、混乱貫通耐性 -1。幕開始時にクイック 1 を得る。</Description>
-    <Condition>星の観測を終える</Condition>
+    <Condition>1回の接待で攻撃を3回的中させる。</Condition>
     <Image path="Images/Stargazer.png" side="Images/StargazerSide.png" />
     <Stats HP="8" Break="5" Speed="2" SResist="1" PBResist="-1" />
     <script>Stargazer</script>
+    <grantscript>ObserveStars</grantscript>
   </Symbol>
   <Symbol id="2" position="Ear">
     <Name>夜明けの耳飾り</Name>
@@ -353,13 +353,35 @@ B.E.P Fairy Tech は次の2本を直接参照します。実行時は「追加�
 
 `id` は提供MOD内で一意の正整数です。セーブとの対応を保つため、配布後は Workshop ID と `id` を維持してください。`position` には `Eye`、`Nose`、`Cheek`、`Mouth`、`Ear`、`HairAccessory`、`Hood`、`Mask`、`Helmet` のいずれかを指定します。
 
+#### 戦闘中の行動で取得する
+
+`<grantscript>ObserveStars</grantscript>` は、通常の接待に出撃し、表象をまだ所持していない司書の取得条件を判定します。未装着でも所持済みなら判定しません。作例では、次のクラスが攻撃の的中を3回数え、接待終了時の獲得を予約します。
+
+```csharp
+using BEPFTU.CustomBattleSymbol;
+
+public sealed class BEPCustomBattleSymbol_ObserveStars : BattleSymbolGrantScript
+{
+    private int hits;
+
+    public override void OnSucceedAttack(BattleDiceBehavior behavior)
+    {
+        if (++hits == 3) TryQueueReward();
+    }
+}
+```
+
+1回の接待につき、司書・表象・クラスの組み合わせごとに1つのインスタンスを使います。舞台が変わると `owner` が更新され、的中回数は引き継がれます。取得判定は通常パッシブと装着中の表象が同じイベントを処理した後に実行され、予約後はその接待中の判定が止まります。勝利も必要なら `TryQueueReward(requireVictory: true)` を使います。
+
+`grantscript` は異なるクラス名で複数指定できます。`PassiveAbilityBase` を直接継承する場合も、`id` に表象の `LorId` が入るため `BattleSymbols.TryQueueReward(owner, id)` で予約できます。装着中の効果は別途 `script` で定義します。
+
 #### 接待報酬とショップ販売
 
 `Reward` は1つの表象につき接待ごとに1件指定できます。どれか1件の条件を満たすと、接待の終了時にその司書が未装着で取得します。上の例では本編の接待1に参加するか、本編の接待2に参加して勝利すると「夜明けの耳飾り」を取得できます。
 
 - `stageId` は正の接待IDです。`packageId` は省略すると表象の提供MODを参照します。本編の接待には `@origin`、別のMODの接待にはそのMODの Workshop ID を指定します。
 - `requireVictory` は既定で `false` です。敗北時にも付与する場合は省略し、勝利時に限る場合は `true` にします。
-- `Condition` は取得条件の表示文です。`Reward` を省略した表象は接待で自動付与されません。
+- `Condition` は取得条件の表示文です。`Reward` と `grantscript` を併用すると、どちらかの条件を満たした司書に1回だけ付与されます。
 
 「星のしるし」を120 PPで販売するには、提供MODの `BEPFTU.Shop/Products.xml` に次のように記述します。
 
@@ -391,7 +413,11 @@ B.E.P Fairy Tech は次の2本を直接参照します。実行時は「追加�
 
 `<script>Stargazer</script>` を指定した場合は、提供MODのDLLに `PassiveAbilityBase` を継承した公開クラス `BEPCustomBattleSymbol_Stargazer` を用意します。引数なしで生成できるようにし、`OnRoundStart()`、`OnStartBattle()`、`OnRollDice(BattleDiceBehavior behavior)` などをオーバーライドします。本編の戦闘表象と同じタイミングで呼ばれます。能力値だけを変更する場合は `script` を省略できます。
 
-`BEPFTU.CustomBattleSymbol.BattleSymbols` には次の関数があります。`id` には `new LorId("example.mod", 1)` のように提供MODのIDと表象番号を渡します。
+#### 別のイベントから付与する
+
+作例の `ObservationRewards.FlagInBattle(librarian)` は勝利時限定で予約し、`ObservationRewards.Grant(librarian)` は即時付与します。これらを利用する場合は、`new LorId("example.mod", 1)` の `example.mod` を提供MODの Workshop ID に置き換えます。末尾の1は表象番号です。
+
+`BEPFTU.CustomBattleSymbol.BattleSymbols` には次の関数があります。
 
 | 呼び出し | 用途 |
 | --- | --- |

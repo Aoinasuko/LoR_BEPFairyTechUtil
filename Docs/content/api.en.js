@@ -124,7 +124,29 @@ if (pages.Count &gt; 0)
   },
   {
     id: "api-symbols", title: "Granting battle symbols, checking ownership and scripting effects",
-    html: `<p>Reference <code>Features/CustomBattleSymbol/BEPFTU.CustomBattleSymbol.dll</code>. Build a <code>LorId</code> from the package ID of the mod containing <a href="#xml-symbols">Symbols.xml</a> and the symbol’s numeric <code>id</code>. This example shows how to award Stargazer’s Eye at the end of a reception or immediately. Replace <code>example.mod</code> with your package ID.</p>
+    html: `<p>Reference <code>Features/CustomBattleSymbol/BEPFTU.CustomBattleSymbol.dll</code>. In <a href="#xml-symbols">Symbols.xml</a>, use <code>grantscript</code> to check how librarians earn a symbol and <code>script</code> to apply its effects while equipped.</p>
+<h2>Queue a reward after three hits</h2>
+<p>Add <code>&lt;grantscript&gt;ObserveStars&lt;/grantscript&gt;</code> to the <code>Symbol</code> for Stargazer’s Eye and compile this class into the provider’s DLL.</p>
+<pre><code>using BEPFTU.CustomBattleSymbol;
+
+public sealed class BEPCustomBattleSymbol_ObserveStars : BattleSymbolGrantScript
+{
+    private int hits;
+
+    public override void OnSucceedAttack(BattleDiceBehavior behavior)
+    {
+        if (++hits == 3) TryQueueReward();
+    }
+}</code></pre>
+<p><code>BattleSymbolGrantScript</code> derives from <code>PassiveAbilityBase</code>. Its <code>id</code> is the symbol’s <code>LorId</code>. The helper <code>protected bool TryQueueReward(bool requireVictory = false)</code> queues the symbol for the current librarian and returns <code>true</code> on success. Use <code>TryQueueReward(requireVictory: true)</code> to require a win. A class deriving directly from <code>PassiveAbilityBase</code> can call <code>BattleSymbols.TryQueueReward(owner, id)</code>.</p>
+<ul>
+<li>Only participants in regular receptions who have yet to earn the symbol receive these events. Unequipped symbols count as owned. Once the reward is queued, checks for that librarian and symbol stop for the rest of the reception.</li>
+<li>Each reception uses one instance per librarian, symbol and grant class. When a new Act begins, <code>owner</code> updates and <code>hits</code> carries over. The next reception starts at zero. If you override <code>Init(BattleUnitModel self)</code>, call <code>base.Init(self)</code> each time and preserve any counters that should carry over between Acts.</li>
+<li>Callbacks such as <code>OnRoundStart</code>, <code>OnStartBattle</code>, <code>OnRollDice</code>, <code>OnSucceedAttack</code> and <code>OnBattleEnd</code> run after all regular passives and equipped symbols have handled the same event. The game does not equip grant scripts as passives and ignores callback return values.</li>
+<li>Use <code>OnUnitCreated</code> when a librarian enters battle and <code>OnBattleEnd</code> at the end of each Act. Grant checks skip passive list maintenance events (<code>OnCreated</code> and <code>OnDestroyed</code>) and stat queries. <code>ChangeDiceResult</code> sees the roll after passive effects. Changing the result argument in a grant check leaves the actual roll unchanged.</li>
+</ul>
+<h2>Grant a symbol by ID from another event</h2>
+<p>To award a symbol from a separate event in your mod, build a <code>LorId</code> from the symbol provider’s package ID and the symbol’s numeric ID. Replace <code>example.mod</code> with the provider’s package ID.</p>
 <pre><code>using BEPFTU.CustomBattleSymbol;
 
 public static class ObservationRewards
@@ -177,7 +199,7 @@ public static class ObservationRewards
   },
   {
     id: "api-index", title: "DLL, type and member index",
-    html: `<p>Expand an assembly, then a type, to see the signatures from the distributed DLLs. The index includes 182 exported types across 25 assemblies, their declared public members, and protected members for subclass authors. Accessors are grouped into properties or events. Inherited game and framework members are documented by their declaring libraries.</p>
+    html: `<p>Expand an assembly, then a type, to see the signatures from the distributed DLLs. The index includes 183 exported types across 25 assemblies, their declared public members, and protected members for subclass authors. Accessors are grouped into properties or events. Inherited game and framework members are documented by their declaring libraries.</p>
 <p><code>Bootstrap</code>, <code>Entry</code> and the initializer classes run through the loader. Formation presets and <code>LibraryShopXml</code> are serialization models. <code>ReceptionListView</code> is a Unity component. Built-in accessory classes implement the shop’s effects. The <code>PackageId</code> constants on some feature entry classes identify content IDs; use <code>BEPFTU.Base.ModPaths.PackageId</code> to identify the Util mod.</p>` +
       window.BEPApiIndex("en")
   }

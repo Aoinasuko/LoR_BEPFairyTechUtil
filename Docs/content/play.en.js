@@ -314,7 +314,8 @@ window.BEPDocs["play-en"] = [
 <p>Librarians can equip Battle Symbols they earn from compatible mods. Custom battle symbols (<code>BEPFTU.CustomBattleSymbol</code>) are enabled by default. The mod that adds each symbol determines how to earn it and what it does.</p>
 <h2>Earn symbols in a reception</h2>
 <p>Participation rewards go to librarians who fought in the specified reception, even on defeat. Victory rewards require winning the whole reception. Both include fallen librarians and exclude reserves who never fought. Abandoning a reception, sparring and exploration do not grant reception rewards.</p>
-<p>Some mods also award symbols at the end of a reception for meeting special conditions during battle. The results screen lists new symbols beside each librarian on the right. You can equip them later. Some symbols are available as <a href="#play-shop">library-wide purchases in the shop</a>.</p>
+<p>Some symbols reward actions in battle. In the bundled example, a librarian earns Stargazer’s Eye by landing three hits in one reception. Hits carry over between Acts and reset at the next reception. A librarian who already owns the symbol cannot earn it again, even if it is unequipped.</p>
+<p>The results screen lists new symbols beside each librarian on the right. You can equip them later. Some symbols are available as <a href="#play-shop">library-wide purchases in the shop</a>.</p>
 <figure><a href="assets/play/symbol-result.png"><img src="assets/play/symbol-result.png" width="1600" height="900" loading="lazy" alt="Two librarians and their new Battle Symbols appear on the right of the results screen."></a><figcaption>Both participants earned Dawn Earring on defeat. The fallen librarian also earned Stargazer’s Eye. The example shows the Japanese interface.</figcaption></figure>
 <h2>Equip a symbol and check its effects</h2>
 <ol>
