@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manual version="1">
+  <Category id="favorite-folder">
+    <Title><jp>お気に入りフォルダ</jp><en>Favorite folders</en></Title>
+    <Entry id="favorites">
+      <Title><jp>ページを登録する・名前を付ける</jp><en>Organize pages and name folders</en></Title>
+      <Page>
+        <Text>
+          <jp>図書館や接待準備でコアページまたはバトルページにカーソルを合わせ、F キーを押します。1～10 の番号を選び、右の欄に好きな名前を入力して「保存」を押します。名前は両方の一覧で共通です。
+別の番号を選んで保存すると移動し、「登録しない」を選んで保存すると解除します。Esc または右クリックで変更を取り消せます。</jp>
+          <en>In the Library or before a reception, hover over a Key Page or Combat Page and press F. Choose a number from 1 to 10. Edit the name next to any number and select Save. Both lists share the names.
+Save a different number to move the page, or choose No folder and save to remove it. Press Esc or right-click to cancel your changes.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
+          <jp>バトルページは一覧先頭のフォルダをクリックすると展開し、もう一度クリックすると閉じます。同じ種類のページはまとめて登録されます。
+コアページは 1 冊ずつ登録でき、一覧の先頭にフォルダ名ごとに並びます。検索や絞り込み中は、条件に合うページがあるフォルダだけが表示されます。</jp>
+          <en>Click a folder at the top of the Combat Page list to show or hide its pages. Copies of the same Combat Page stay together.
+Each Key Page can be assigned individually. The list groups these pages under folder headings at the top. When you search or filter, only folders with matching pages appear.</en>
+        </Text>
+      </Page>
+    </Entry>
+  </Category>
+</Manual>

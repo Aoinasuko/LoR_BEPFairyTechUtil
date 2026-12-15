@@ -14,7 +14,9 @@ window.BEPDocs["api-en"] = [
     id: "api-base", title: "Active features and save paths",
     html: `<p><code>BEPFTU.Base.Features</code> exposes the module catalog after Base initializes. <code>IsActive(id)</code> reports a successful registration in the current session. <code>IsEnabled(id)</code> reads the selection for the next launch. The two values can differ after the player changes settings, or if registration failed.</p>
 <pre><code>bool diceAvailable = BEPFTU.Base.Features.IsActive("ExtraDice");</code></pre>
-<p><code>All</code> enumerates <code>Feature</code> records (<code>Id</code>, <code>Dll</code>, <code>Required</code>, <code>Japanese</code>, <code>English</code>). <code>Active</code> enumerates the IDs registered this session. <code>SetEnabled(string id, bool enabled)</code> saves the choice and updates prerequisites or dependents. Pass an ID from the catalog. Base and ExtraMenu are required. To support an optional integration, also keep its types out of the methods and classes that must load when its DLL is absent.</p>
+<p><code>All</code> lists every <code>Feature</code> in the <a href="#xml-features">manifest</a>. <code>Visible</code> includes only the entries shown in Feature settings. Use <code>Id</code>, <code>Dll</code>, <code>Japanese</code> and <code>English</code> to identify each entry. <code>Required</code> marks mandatory features, <code>DefaultEnabled</code> gives the initial selection, <code>Hidden</code> excludes the entry from settings and <code>RequiresMod</code> identifies a required external mod.</p>
+<p><code>Active</code> enumerates the IDs registered this session. <code>SetEnabled(string id, bool enabled)</code> saves the next launch’s selection for a visible optional feature and updates dependencies. Base and ExtraMenu are required. Keep optional DLL types out of methods and classes that must load when the DLL is absent.</p>
+<p>Use <code>BEPFTU.Base.ExplorationServices.Active</code> to detect when the player is exploring. <code>Features.IsActive("PageExplorationBattle")</code> checks whether the feature loaded. For example, <a href="#play-favorite-folder">Favorite folders</a> uses the former to separate campaign and exploration assignments.</p>
 <p><code>BEPFTU.Base.ModPaths.PackageId</code> is <code>bep.fairytechutil</code>. <code>ModRoot</code> is the installed Util directory. <code>SaveFolder(string feature)</code> accepts one directory name and creates that directory under the game profile’s <code>B.E.P Fairy Tech Util</code> folder. <code>LegacyCopy(sourceFile, feature, destinationFileName)</code> copies an existing file only when the destination is missing. A mod adding its own data should choose a distinct folder name.</p>`
   },
   {
@@ -30,7 +32,9 @@ window.BEPDocs["api-en"] = [
 }</code></pre>
 <pre><code>&lt;Action assembly="ExampleMod" type="ExampleMod.MenuActions"
         method="Show" visibleWhen="CanShow" /&gt;</code></pre>
-<p>Built-in menu actions provide <code>IsAvailable()</code> along with <code>BEPSaveBattleFormation.ExMenuActions.Open()</code>, <code>BEPPageAppend.ExMenuActions.OpenInscription()</code> and <code>OpenCoreFusion()</code>, <code>BEPRaidBattle.ExMenuActions.OpenRaids()</code> or <code>BEPLibraryShop.ExMenuActions.OpenShop()</code>. Each requires its owning module and the corresponding game screen. ExtraManual registers its content through XML.</p>`
+<p>Built-in menu actions provide <code>IsAvailable()</code> along with <code>BEPSaveBattleFormation.ExMenuActions.Open()</code>, <code>BEPPageAppend.ExMenuActions.OpenInscription()</code> and <code>OpenCoreFusion()</code>, <code>BEPRaidBattle.ExMenuActions.OpenRaids()</code> or <code>BEPLibraryShop.ExMenuActions.OpenShop()</code>. Each requires its owning module and the corresponding game screen. ExtraManual registers its content through XML.</p>
+<p><code>BEPFTU.SimulationBattle.MenuActions.Open()</code> opens the floor picker for <a href="#play-sparring">Floor Sparring</a>. <code>BEPFTU.PageExplorationBattle.MenuActions.Toggle()</code> switches between <a href="#play-exploration">exploration</a> and the campaign. Check the corresponding class’s <code>IsAvailable()</code> first.</p>
+<p>Other Library screens include <code>BEPFTU.BattlePageDescSize.Entry.Open()</code> for <a href="#play-page-size">description size</a>, <code>BEPFTU.Record.Gallery.Open()</code> for <a href="#play-record">recordings</a> and <code>BEPFTU.DevAnimationEditer.AnimationEditorInitializer.Open()</code> for the <a href="#play-animation">animation editor</a>. Call these when the feature is active and other popups are closed.</p>`
   },
   {
     id: "api-hands", title: "Extra hand scripts and page movement",
@@ -86,6 +90,17 @@ window.BEPDocs["api-en"] = [
 <p>For a generated page, <code>Page_Keywords.SetGeneratedPageKeywords(id, wait, nextFace)</code> records its wait and Choice target. Clear this registration with <code>(id, 0, null)</code> when the generated definition is removed. The <code>Keyword_Utilities</code> extra-hand and dice forwarding methods need ExtraHand or ExtraDice active for those features to work.</p>`
   },
   {
+    id: "api-sparring", title: "Add a hand action for sparring opponents",
+    html: `<p>To let a <a href="#play-sparring">Floor Sparring</a> opponent consider your mod’s hand action, reference <code>BEPFTU.SimulationBattle.dll</code>. In the <code>BEPFTU.SimulationBattle</code> namespace, call <code>SimulationHandActions.Register(id, preview, execute)</code> with the two callbacks below. Include your mod ID in the action ID because registering an existing ID replaces its callbacks.</p>
+<ol>
+<li><code>preview(HandActionState state, int index)</code> can run repeatedly during evaluation. Read the page ID at the zero-based position <code>state.Hand[index]</code>. Account for <code>ReservedLight</code> if the action spends Light. Return <code>null</code> when unavailable or a predicted <code>HandActionEffect</code> when available. Leave the battle state unchanged.</li>
+<li><code>execute(BattleUnitModel owner, BattleDiceCardModel page)</code> receives the physical page only if the opponent chooses the action. Perform the action here and return <code>true</code> on success.</li>
+</ol>
+<p>For an action that discards the selected page, restores 1 Light and draws one page, the preview can return this result.</p>
+<pre><code>return new HandActionEffect { Discard = true, Light = 1, Draw = 1 };</code></pre>
+<p>If you know the exact pages gained, <code>GainedPages</code> takes precedence over <code>Draw</code>. List additional pages lost in <code>LostPages</code>, excluding the selected page. <code>CostAfter</code> is the resulting cost. <code>Light</code> and <code>Stagger</code> are signed changes.</p>`
+  },
+  {
     id: "api-pages", title: "Inscribed pages and fusions",
     html: `<p><code>BEPPageAppend.PageInscriptionApi</code> in <code>BEPFTU.PageAppend.dll</code> exposes API version <code>1</code>. <code>GetCreatedPages()</code> includes equipped player inscriptions. Treat these definitions and the material books returned by <code>GetReservedKeyPageMaterials()</code> as read-only. <code>GetKeyPageFusionId(book)</code> returns the persistent identity of a fused key-page instance or null for an ordinary book.</p>
 <p>Use <code>CopyTemporary(owner, source)</code> to borrow an active player inscription for a battle. <code>CreateTemporary(owner, basis, material, baseDie, materialDie, effectOnly)</code> builds a battle-only page from ordinary source pages. The material must satisfy the ordinary inscription rules. Die indices start at zero. Passing -1 for both keeps the base dice. To copy just a die ability, specify both indices and a material die that has an ability.</p>
@@ -119,7 +134,7 @@ if (pages.Count &gt; 0)
   },
   {
     id: "api-index", title: "DLL, type and member index",
-    html: `<p>Expand an assembly, then a type, to see the signatures from the distributed DLLs. The index includes 149 exported types across 18 assemblies, their declared public members, and protected members for subclass authors. Accessors are grouped into properties or events. Inherited game and framework members are documented by their declaring libraries.</p>
+    html: `<p>Expand an assembly, then a type, to see the signatures from the distributed DLLs. The index includes 180 exported types across 24 assemblies, their declared public members, and protected members for subclass authors. Accessors are grouped into properties or events. Inherited game and framework members are documented by their declaring libraries.</p>
 <p><code>Bootstrap</code>, <code>Entry</code> and the initializer classes run through the loader. Formation presets and <code>LibraryShopXml</code> are serialization models. <code>ReceptionListView</code> is a Unity component. Built-in accessory classes implement the shop’s effects. The <code>PackageId</code> constants on some feature entry classes identify content IDs; use <code>BEPFTU.Base.ModPaths.PackageId</code> to identify the Util mod.</p>` +
       window.BEPApiIndex("en")
   }

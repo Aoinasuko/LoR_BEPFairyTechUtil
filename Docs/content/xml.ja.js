@@ -12,6 +12,8 @@ window.BEPDocs["xml-ja"] = [
 <tr><td><code>BEPFTU.ExtraMenu/Buttons.xml</code></td><td>拡張メニューのボタン</td></tr>
 <tr><td><code>BEPFTU.ExtraManual/Manual.xml</code></td><td>F1マニュアルのカテゴリとページ</td></tr>
 <tr><td><code>BEPFTU.ExtraHand/ExtendedHands.xml</code></td><td>追加手札の種類</td></tr>
+<tr><td>バトルページXML（例 <code>Data/CardInfo.xml</code>）</td><td><a href="#xml-hands">手札の指定</a>、<a href="#xml-keywords">追加キーワードと対群</a>、<a href="#xml-dice">ダイス属性とコイン</a>、<a href="#xml-animation">攻撃演出</a></td></tr>
+<tr><td>敵デッキXML（例 <code>Data/Deck.xml</code>）</td><td><a href="#xml-pages">追記ページの採用</a>、<a href="#xml-accessories">装備品の指定</a></td></tr>
 <tr><td><code>BEPFTU.CustomReceptionLine/StoryLines.xml</code></td><td>章の切り替えボタンと独自接待マップ</td></tr>
 <tr><td>接待定義XML（例 <code>Data/StageInfo.xml</code>）</td><td><a href="#xml-reception-list">「招待一覧」から接待を隠す</a></td></tr>
 <tr><td><code>BEPFTU.PageAppend/Pages.xml</code></td><td>敵用の追記ページ</td></tr>
@@ -22,7 +24,9 @@ window.BEPDocs["xml-ja"] = [
 <tr><td><code>BEPFTU.Shop/Accessories.xml</code></td><td>装備品と効果スクリプト</td></tr>
 </tbody>
 </table>
-<p>ページのキーワードとダイス属性、<a href="#xml-animation">攻撃ダイスの演出を指定するActionScript</a> は、ゲームに登録するバトルページXMLに記入します。敵デッキの装備品もデッキXMLに記入します。旧MOD専用の設定フォルダを使っている場合は上記の配置に移してください。</p>
+<h3>ゲームの既存ファイルを拡張する</h3>
+<p>上の3種類のゲーム用XMLは、<code>StageModInfo.xml</code> の <code>InvitationFile</code> に指定したファイルを編集します。バトルページは <code>CardInfo/Path</code>、敵デッキは <code>Deck/Path</code>、接待は <code>Stage/Path</code> で指定します。旧MOD専用の設定フォルダを使っている場合は上記の配置に移してください。</p>
+<p>バトルページは <code>/DiceCardXmlRoot/Card</code> の <code>ID</code> で照合します。追加手札・追加キーワード・追加ダイスは同じファイルに同じIDが複数あると先頭の定義を読みます。新しい設定は元の <code>Card</code> にまとめ、<code>BehaviourList</code> のダイスは登録時の順番を保ってください。</p>
 <h3>ゲームで読み込む</h3>
 <p>Device Of Hermes、B.E.P Fairy Tech Util（<code>bep.fairytechutil</code>）、コンテンツMODの順に有効化します。図書館で <kbd>N</kbd> →「使用機能設定」を開き、利用する機能を選んでゲームを再起動します。綴りと大文字小文字を保ち、例のID・画像・スクリプトは自分のMODに実在するものに置き換えてください。</p>
 `
@@ -32,15 +36,68 @@ window.BEPDocs["xml-ja"] = [
     title: "機能一覧と保存先",
     html: `
 <p>統合MODの <code>BEPFTU.Base/Features.xml</code> が機能IDとDLLを結び付けます。Baseはこの一覧から選択済みの機能を依存順に起動します。コンテンツMODには利用する機能の設定XMLを同梱します。</p>
+<h2>機能IDから操作を調べる</h2>
+<table><thead><tr><th>機能ID</th><th>説明へのリンク</th><th>できること</th></tr></thead><tbody>
+<tr><th scope="row"><code>Base</code></th><td><a href="#play-start">基礎機能</a></td><td>機能の起動と設定を管理する</td></tr>
+<tr><th scope="row"><code>ExtraMenu</code></th><td><a href="#play-start">拡張メニュー</a></td><td>N キーで各機能を開く</td></tr>
+<tr><th scope="row"><code>ExtraManual</code></th><td><a href="#play-manual">追加マニュアル</a></td><td>F1 でMODの解説を読む</td></tr>
+<tr><th scope="row"><code>ExtraHand</code></th><td><a href="#play-hands">追加手札</a></td><td>手札を切り替えてページを使う</td></tr>
+<tr><th scope="row"><code>BattleFormation</code></th><td><a href="#play-formations">戦闘構成保存</a></td><td>司書の装備やデッキを保存・復元する</td></tr>
+<tr><th scope="row"><code>UI</code></th><td><a href="#play-ui">UI拡張</a></td><td>ページ固有の効果のキーワードを表示する</td></tr>
+<tr><th scope="row"><code>CustomReceptionLine</code></th><td><a href="#play-receptions">カスタム接待ストーリーライン</a></td><td>独自の接待を順に解放する</td></tr>
+<tr><th scope="row"><code>ReceptionList</code></th><td><a href="#play-receptions">接待一覧</a></td><td>Tab で接待を検索し、危険度で絞り込む</td></tr>
+<tr><th scope="row"><code>ExtraDice</code></th><td><a href="#play-dice">追加ダイス</a></td><td>特殊なダイスやコインを使う</td></tr>
+<tr><th scope="row"><code>ExtraKeyword</code></th><td><a href="#play-keywords">追加キーワード</a></td><td>進化・追憶・焼却・対群などを使う</td></tr>
+<tr><th scope="row"><code>FixKeywordDesc</code></th><td><a href="#play-ui">キーワード説明修正</a></td><td>重複するキーワード説明をまとめる</td></tr>
+<tr><th scope="row"><code>SubTargetSelect</code></th><td><a href="#play-targets">サブターゲット選択</a></td><td>Shift で広域・対群の追加対象のダイスを選ぶ</td></tr>
+<tr><th scope="row"><code>PageAppend</code></th><td><a href="#play-inscription">ページ追記・合成</a></td><td>バトルページを追記し、<a href="#play-fusion">コアページを合成</a>する。<a href="#play-key-inspector">P キーで詳細を表示</a></td></tr>
+<tr><th scope="row"><code>PageAppendReception</code></th><td><a href="#play-chain">ページ合成連戦</a></td><td>追記ページを使うゲストに連続で挑む</td></tr>
+<tr><th scope="row"><code>Raid</code></th><td><a href="#play-raid">レイドバトル</a></td><td>複数の階でレイドに挑む</td></tr>
+<tr><th scope="row"><code>Shop</code></th><td><a href="#play-shop">ショップ</a></td><td>商品を購入し、アクセサリを装備する</td></tr>
+<tr><th scope="row"><code>SimulationBattle</code></th><td><a href="#play-sparring">模擬戦</a></td><td>階同士で戦い、編成を共有する</td></tr>
+<tr><th scope="row"><code>PageExplorationBattle</code></th><td><a href="#play-exploration">ページ探索バトル</a></td><td>探索でページを集め、<a href="#play-loot">本編へ持ち帰る</a></td></tr>
+<tr><th scope="row"><code>DevAnimationEditer</code></th><td><a href="#play-animation">ダイス攻撃アニメーション編集</a></td><td>攻撃モーションを作り、C# で出力する</td></tr>
+<tr><th scope="row"><code>Record</code></th><td><a href="#play-record">戦闘録画</a></td><td>戦闘の録画やスクリーンショットを保存する</td></tr>
+<tr><th scope="row"><code>BattlePageDescSize</code></th><td><a href="#play-page-size">バトルページ説明サイズ</a></td><td>ページの効果とダイスの表示欄を広げる</td></tr>
+<tr><th scope="row"><code>SwapLibrarian</code></th><td><a href="#play-swap-librarian">司書補の入れ替え</a></td><td>右ボタンの長押しで階をまたいで入れ替える</td></tr>
+<tr><th scope="row"><code>FavoriteFolder</code></th><td><a href="#play-favorite-folder">お気に入りフォルダ</a></td><td>F キーでページを名前付きフォルダに整理する</td></tr>
+<tr><th scope="row"><code>RuinaDuelPatch</code></th><td><a href="#play-duel">RuinaDuel 連携</a></td><td>RuinaDuel 有効時に対戦用の処理を読み込む</td></tr>
+</tbody></table>
 <h3>同梱一覧の抜粋</h3>
 <pre><code>&lt;Feature id="PageAppendReception" dll="BEPFTU.PageAppendReception.dll"
          requires="PageAppend" jp="ページ合成連戦" en="Inscribed receptions"/&gt;</code></pre>
-<p>ルートは <code>&lt;Features version="1"&gt;</code>。各 <code>Feature</code> の <code>id</code> と <code>dll</code> は一意で、<code>jp</code> と <code>en</code> は設定画面の表示名です。<code>required</code> は既定で <code>false</code>。<code>requires</code> は空白またはカンマ区切りの機能IDです。Base・ExtraMenuは必須で、ExtraManualはExtraMenuに、PageAppendReceptionはPageAppendに依存します。</p>
+<p>ルートは <code>&lt;Features version="1"&gt;</code>。各 <code>Feature</code> の <code>id</code> と <code>dll</code> は一意で、<code>jp</code> と <code>en</code> は設定画面の表示名です。<code>required</code> は既定で <code>false</code>。<code>requires</code> は空白またはカンマ区切りの機能IDです。Base・ExtraMenuは必須で、PageAppendReceptionはPageAppendに依存します。</p>
 <p><code>RuinaDuelPatch</code> は2つの任意属性を使います。<code>hidden="true"</code> は設定画面に項目を表示せず、ユーザーごとの選択も保存しません。<code>requiresMod="RuinaDuel"</code> は、Workshopの固有IDが <code>RuinaDuel</code> と大文字・小文字まで一致するMODが有効な場合に限り、この機能を読み込みます。</p>
-<p>SimulationBattleはExtraMenuに依存します。<a href="#play-exploration">ページ探索バトル</a>（PageExplorationBattle）にはExtraMenu、ExtraDice、ExtraKeywordが必要です。プレイ中の操作は<a href="#play-start">機能説明</a>を参照してください。</p>
-<h3>探索用の生成設定</h3>
+<p><code>ExtraManual</code>、<code>SimulationBattle</code>、<code>DevAnimationEditer</code>、<code>Record</code>、<code>BattlePageDescSize</code> は <code>ExtraMenu</code> に依存します。<a href="#play-exploration">ページ探索バトル</a>（<code>PageExplorationBattle</code>）には <code>ExtraMenu</code>、<code>ExtraDice</code>、<code>ExtraKeyword</code> が必要です。抽選内容の変更は<a href="#xml-exploration">探索用の生成設定</a>を参照してください。</p>
+<h3>ユーザー設定と進行記録</h3>
+<p>全24モジュールのうち、設定画面には23項目が並びます。<a href="#play-record"><code>Record</code></a> と <code>DevAnimationEditer</code> は <code>defaultEnabled="false"</code> で初期状態はオフです。この属性を省くと既定はオンです。旧版の設定に項目がない場合も既定値を使います。</p>
+<p>プレイヤーが変更した次回起動時の選択はゲームの保存先 <code>B.E.P Fairy Tech Util/Base/Features.xml</code> に記録されます。機能別のセーブは <code>BattleFormation</code>、<code>FavoriteFolder</code>、<code>PageAppend</code>、<code>PageExplorationBattle</code>、<code>Raid</code>、<code>Shop</code>、<code>Story</code> に保存されます。Windowsの標準の親フォルダは <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code> です。</p>
+<p>この保存先の <code>B.E.P Fairy Tech Util/</code> 以下には次のファイルもあります。</p>
+<ul>
+<li><a href="#play-favorite-folder">お気に入り</a>の名前と登録ページは <code>FavoriteFolder/Slot1.xml</code>（本編スロット1）と <code>FavoriteFolder/Slot1.Exploration.xml</code>（同じスロットの探索）に分かれます。</li>
+<li><a href="#play-page-size">説明欄の倍率</a>は <code>BattlePageDescSize/Scale.txt</code> に10倍した整数で保存されます。例えば <code>15</code> は1.5倍です。</li>
+<li><a href="#xml-animation">攻撃アニメーション</a>のC#出力先を選ぶとき、最初に開くフォルダは <code>DevAnimationEditer/</code> です。</li>
+</ul>
+`
+  },
+  {
+    id: "xml-exploration",
+    title: "ページ探索バトルの生成設定",
+    html: `
 <p>統合MOD内の <code>BEPFTU.PageExplorationBattle/</code> にある <code>Dice.xml</code>、<code>PageEffects.xml</code>、<code>DiceEffects.xml</code> は、それぞれダイス、ページ効果、ダイス効果の候補です。<code>MinRarity="Rare"</code> は限定以上、<code>MinRarity="Unique"</code> は芸術限定です。設定を変更して再起動すると、新しく生成するページに反映されます。<a href="https://github.com/Aoinasuko/LoR_BEPFairyTechUtil/blob/main/Modules/PageExplorationBattle/Assets/BEPFTU.PageExplorationBattle/README.ja.md">生成ポイントと効果の設定例を見る ↗</a></p>
 <p>3ファイルの各 <code>&lt;Die&gt;</code> と <code>&lt;Effect&gt;</code> に <code>Weight</code> を指定できます。同じ抽選に参加する候補同士の相対的な重みです。省略時は1、<code>0.5</code> ならその半分、<code>0</code> なら抽選対象外です。</p>
+<h3>ダイスと効果の候補を追加する</h3>
+<p>次の例は上から <code>Dice.xml</code> の <code>Dice</code>、<code>DiceEffects.xml</code> の <code>Effects</code>、<code>PageEffects.xml</code> の <code>Effects</code> に1行ずつ追加します。最後の例では、「唯一」状態で使用時に2枚引きます。</p>
+<pre><code>&lt;Die Detail="Slash" Trait="Normal" Min="8" Max="13" Points="17" MinRarity="Rare"/&gt;
+&lt;Effect When="Hit" Action="Poison" Amount="1" Points="3" MinRarity="Uncommon"/&gt;
+&lt;Effect When="Use" Condition="Singleton" Action="Draw" Amount="2" Points="9" MinRarity="Rare"/&gt;</code></pre>
+<p>各候補は1以上の <code>Points</code> を消費します。通常の上限は「10 ＋ 光コスト × 5 ＋（危険度 − 1）× 3 ＋ レアリティ補正」です。危険度は1～7、補正は普及から順に0・2・4・6です。ボスでは上限を1.5倍して端数を切り捨てます。広域攻撃には8ポイントを使い、残りをダイスと効果に割り当てます。</p>
+<ul>
+<li><code>Dice.xml</code> の <code>Min</code> と <code>Max</code> は1～99で、<code>Min</code> を <code>Max</code> 以下にします。抽選対象に <code>Common</code> かつ10ポイント以下の <code>Normal</code> 攻撃ダイスを最低1件残してください。</li>
+<li><code>Trait</code> は <code>Normal</code>、<code>Counter</code>、<code>Retained</code>、<code>Linked</code>、<code>Guaranteed</code>、<code>Subtractive</code>（攻撃のみ）、<code>Coin</code>、<code>ResonanceCoin</code> から選びます。コイン2種だけは <code>CoinPower</code> に0を除く−99～99の整数を指定します。通常・反撃以外は都市疾病から、広域には通常の攻撃ダイスだけが出ます。</li>
+<li>効果の <code>Amount</code> は1～99。<code>When</code> は両方の効果で <code>Hit</code>、<code>Win</code>、<code>Lose</code> を使えます。ページ専用は <code>Use</code>、<code>Start</code>、<code>Clash</code>、<code>OneSide</code>、<code>Incinerate</code>、ダイス専用は <code>Draw</code>（マッチ引き分け）、<code>Even</code>、<code>Odd</code>（元の出目の偶奇）です。</li>
+<li>ページ効果には <code>Condition</code> で発動条件、<code>Recollection="2"</code> で追憶の待機幕数（1～99）を指定できます。芸術専用の特殊効果は <code>MinRarity="Unique"</code> とし、例えば <code>When="Hit" Special="Reuse" Amount="1"</code> で最初に的中した攻撃ダイスを再使用します。<code>Special</code> は <code>Action</code>、<code>Then</code>、<code>Condition</code>、<code>Recollection</code> と併用できません。</li>
+</ul>
 <h3>複合効果と焼却の設定</h3>
 <p><code>PageEffects.xml</code> の <code>IncinerationChance</code> は、ページ効果の抽選時に焼却を候補に加える確率です。0～1の小数で指定し、省略時は <code>0.05</code>（5%）です。<code>0</code> で焼却を無効にし、<code>1</code> で毎回候補に加えます。候補に加わっても、通常効果と一緒に各行の <code>Weight</code> で抽選するため、焼却が付くとは限りません。</p>
 <pre><code>&lt;Effects IncinerationChance="0.05"&gt;
@@ -52,9 +109,6 @@ window.BEPDocs["xml-ja"] = [
 <p><code>When="Incinerate"</code> は焼却時だけ発動します。<code>Incineration</code> は消費する光（0～99）、<code>Points</code> は生成時の必要ポイントです。2件目は光0で自分が1枚引き、3件目は光1で味方全員が1枚ずつ引きます。</p>
 <p><code>All</code> を省略すると、自分に作用する効果のみ指定できます。<code>All="true"</code> なら支援は味方全員、弱体化は敵全員が対象です。焼却には <code>Then</code>、<code>Special</code>、<code>Condition</code>、<code>Recollection</code> を併記できません。</p>
 <p>標準の焼却効果は通常効果より必要ポイントが低めです。自分に作用する50種は全レアリティ共通で、全体効果は限定以上に30種、芸術専用に20種あります。</p>
-<h3>ユーザー設定と進行記録</h3>
-<p>全22モジュールのうち、設定画面には21項目が並びます。<a href="#play-record"><code>Record</code></a> と <code>DevAnimationEditer</code> は <code>defaultEnabled="false"</code> で初期状態はオフです。この属性を省くと既定はオンです。旧版の設定に項目がない場合も既定値を使います。</p>
-<p>プレイヤーが変更した次回起動時の選択はゲームの保存先 <code>B.E.P Fairy Tech Util/Base/Features.xml</code> に記録されます。機能別のセーブは <code>BattleFormation</code>、<code>PageAppend</code>、<code>PageExplorationBattle</code>、<code>Raid</code>、<code>Shop</code>、<code>Story</code> に保存されます。Windowsの標準の親フォルダは <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code> です。</p>
 `
   },
   {
@@ -72,6 +126,7 @@ window.BEPDocs["xml-ja"] = [
 &lt;/ExMenu&gt;</code></pre>
 <p><code>Button id</code> はファイル内で一意です。<code>Label</code> に <code>textId</code> または <code>&lt;en&gt;</code> を指定します。表示は翻訳キー、ゲームの現在言語、英語の順に探します。任意の <code>Icon</code> は提供MOD直下からの画像パスです。</p>
 <p><code>assembly</code> は提供MODの読み込み済みDLLのアセンブリ名（拡張子を除く）、<code>type</code> は名前空間を含む公開型名です。型自身に <code>public static void OpenLedger()</code> を宣言します。任意の <code>visibleWhen</code> は同じ型の <code>public static bool CanOpenLedger()</code> を呼び、戻り値が真のとき表示します。</p>
+<p>通常の図書館で <kbd>N</kbd> を押して表示を確認します。<a href="#api-menu">コールバック</a>はそのボタンを提供するMODのアセンブリから探します。<code>visibleWhen</code> はクリック時にも再確認されます。ページ探索中のメニューには使用機能設定と探索専用の項目だけが表示されます。</p>
 `
   },
   {
@@ -92,6 +147,7 @@ window.BEPDocs["xml-ja"] = [
   &lt;/Category&gt;
 &lt;/Manual&gt;</code></pre>
 <p><code>Entry</code> には1件以上の <code>Page</code> が必要です。<code>Text</code> は必須で、<code>Title</code> と同様に文字列、<code>textId</code>、または言語別子要素（英語の代替値は <code>en</code>）を指定できます。<code>Image</code> は任意で、共有画像なら相対パスを直接書きます。上の例を使う場合は2枚の画像を提供MODの <code>ArtWork/</code> に配置します。</p>
+<p>外部MODのマニュアルは上記のパスに1件置き、同じファイルに複数の <code>Category</code> を追加できます。各カテゴリに有効な項目を最低1件入れます。ゲーム再起動後、<a href="#play-manual">F1マニュアル</a>でカテゴリ名・本文・画像を確認してください。</p>
 `
   },
   {
@@ -108,6 +164,7 @@ window.BEPDocs["xml-ja"] = [
 <pre><code>&lt;ExtendedHand Type="archive" Pid="example.mod"/&gt;</code></pre>
 <p><code>Id</code> はコロンを含まないローカル名です。APIで参照するIDは <code>example.mod:archive</code>。ページと手札が同じMODなら <code>Pid</code> は省略できます。<code>Tint</code> は <code>#RRGGBB</code> / <code>#RRGGBBAA</code>（既定は白）、<code>Icon</code> は任意の画像パスです。<code>Name</code> を省くとローカル名を表示します。</p>
 <p><code>CanPlay</code>（使用）は既定で真。<code>CanChoose</code>（択一）と <code>CanIncinerate</code>（焼却）は省略時に <code>CanPlay</code> を継承します。<code>&lt;Script&gt;Archive&lt;/Script&gt;</code> を追加すると、<code>BEPKeywordSet.BEPExtraHand_Base</code> を継承する公開具象型 <code>BEPExtraHand_Archive</code>（引数なしの公開コンストラクター）を解決します。追憶の待機には次項の <code>Recollection</code> を使います。</p>
+<p>上の例では手札「記録」から通常使用と焼却ができ、択一は使えません。焼却も禁止する場合は <code>Hand</code> に <code>CanIncinerate="false"</code> を加えます。これらは操作の許可設定です。焼却や択一の能力は<a href="#xml-keywords">ページ側</a>に付けます。追憶の待機用手札は予約済みなので、<code>ExtendedHand</code> の移動先には指定できません。</p>
 `
   },
   {
@@ -126,8 +183,30 @@ window.BEPDocs["xml-ja"] = [
 <tr><td><code>&lt;Banned/&gt;</code></td><td>禁書属性。各デッキに装着できる禁書バトルページは合計1枚です。ゲームのKeyword要素にBEPBannedを指定する方法もあります。</td></tr>
 </tbody>
 </table>
-<p><code>Choice</code> と <code>Evolution</code> の <code>ID</code> は0以上で、元のページと異なる登録済みのページを指定します。任意の <code>Pid</code> は省略時に提供MOD、本編なら <code>@origin</code> です。焼却で独自処理を行う場合は <code>Incineration_Ability.OnIncinerate</code> で実装できます。</p>
-<p>瞬発は <code>Keyword_Utilities.AddInstantNextScene</code>、毒は <code>Keyword_Utilities.AddPoison</code> で付与します。ページに毒の説明を表示するには <code>&lt;Keyword&gt;BEPPoison&lt;/Keyword&gt;</code> を追加します。</p>
+<h3>同じページに複数のキーワードを付ける</h3>
+<p>各設定は <code>Card</code> 直下に1回ずつ書きます。<code>Choice</code> と <code>Evolution</code> の <code>ID</code> は0以上で、元のページと異なる登録済みのページを指定します。<code>Pid</code> は省略時に提供MOD、本編なら <code>@origin</code> です。次はページ101の設定例です。</p>
+<pre><code>&lt;Choice ID="102"/&gt;
+&lt;Evolution Uses="3" ID="103"/&gt;
+&lt;Incineration Cost="1" Script="ArchiveBurn"/&gt;</code></pre>
+<p>デッキ編成で <kbd>Tab</kbd> を押している間は進化先の103、<kbd>Shift</kbd>＋<kbd>Tab</kbd> では択一先の102を確認できます。戦闘中に手札の101にカーソルを合わせると、<kbd>Tab</kbd> で焼却、<kbd>Shift</kbd>＋<kbd>Tab</kbd> で102に切り替えます。焼却を使うと光を1支払って捨てるため、進化の使用回数は増えません。</p>
+<p><code>Script="ArchiveBurn"</code> は <code>DiceCardSelfAbility_ArchiveBurn</code> を呼び出します。<a href="#api-keywords"><code>Incineration_Ability</code></a> を継承すると <code>OnIncinerate(owner, page)</code>、通常の自己能力なら <code>OnUseCard()</code> が実行されます。焼却時に攻撃対象や使用中のダイスはありません。通常使用や他の効果による破棄では、この焼却スクリプトは実行されません。</p>
+<h3>対群と広域のサブターゲットを選択する</h3>
+<p>対群は <code>ExtraKeyword</code> の機能です。<code>Range="Near"</code> または <code>Range="Far"</code> のページで使えます。<code>TeamNear</code> と広域ページは対象外です。次の例では主対象1人と追加で最大2人に、各ダイスを1回振った結果を順に適用します。</p>
+<pre><code>&lt;Spec Range="Near" Cost="2"/&gt;
+&lt;GroupCombat Count="2"/&gt;</code></pre>
+<p><a href="#play-targets"><code>SubTargetSelect</code></a> を有効にすると、主対象を決める前に <kbd>Shift</kbd>＋クリックで相手ごとに速度ダイスを1個指定できます。対群では指定数が <code>Count</code> を超えると最も古い指定が外れ、空きは候補があれば自動で埋まります。配置後も使用者の速度ダイスにカーソルを合わせて <kbd>Tab</kbd> で組み合わせを変更できます。</p>
+<p>広域・合算（<code>FarArea</code>）と広域・個別（<code>FarAreaEach</code>）では <code>SubTargetSelect</code> だけで同じ操作が使えます。追加のXML設定は不要です。ゲームが決めた対象のうち、指定した相手の速度ダイスだけを変更します。</p>
+<h3>瞬発と毒の説明を表示する</h3>
+<p>ページに <code>&lt;Keyword&gt;BEPInstant&lt;/Keyword&gt;</code> または <code>&lt;Keyword&gt;BEPPoison&lt;/Keyword&gt;</code> を追加すると、該当する説明が表示されます。実際の付与には<a href="#api-keywords">キーワードAPI</a>を使います。<code>Keyword_Utilities.AddInstantNextScene(owner, 2)</code> は次の幕に瞬発2、<code>Keyword_Utilities.AddPoison(target, 5)</code> は対象に直ちに毒5を付与します。</p>
+<h3>自作の自己能力に説明を付ける</h3>
+<p><code>UI</code>（UI拡張）は、MODの自己能力が返す <code>Keywords</code> を説明欄に加えます。例として <code>Card</code> 直下に <code>&lt;Script&gt;ArchiveInstant&lt;/Script&gt;</code> を置き、提供MODのDLLに次のクラスを追加します。瞬発の付与には <a href="#api-integration"><code>BEPFTU.ExtraKeyword.dll</code> への参照</a>が必要です。</p>
+<pre><code>public sealed class DiceCardSelfAbility_ArchiveInstant : DiceCardSelfAbilityBase
+{
+    public override string[] Keywords =&gt; new[] { "BEPInstant" };
+    public override void OnUseCard() =&gt;
+        BEPKeywordSet.Keyword_Utilities.AddInstantNextScene(owner, 2);
+}</code></pre>
+<p>ゲーム標準の自己能力やダイス能力と同じスクリプト名は避けてください。<code>FixKeywordDesc</code> はページと各ダイスで同じキーワードIDが出てきても1回だけ表示します。独自のIDを使う場合はゲームの効果テキストに名前と説明を登録します。</p>
 <h3>キーワード説明が5件以上あるページ</h3>
 <p>「使用機能設定」の「キーワード説明修正」（<code>FixKeywordDesc</code>）を有効にすると、バトルページのキーワード説明を1列に4件ずつ表示します。5件目は2列目、9件目は3列目の先頭に並びます。「追加キーワード」とは独立して切り替えられ、専用のXML設定は不要です。</p>
 `
@@ -154,9 +233,19 @@ window.BEPDocs["xml-ja"] = [
 <tr><td><code>Coin="+2" Resonance="true"</code></td><td>共鳴コイン。通常コインの表で同じ幕に自陣営が蓄積した威力を利用します。</td></tr>
 </tbody>
 </table>
-<p>真偽属性は小文字の <code>true</code> で指定します。<code>BasePower Value</code> は整数で、ページで最初に振るコインの基準値を上書きします。</p>
+<h3>同じダイスに付けられる属性</h3>
+<p>真偽属性は小文字の <code>true</code> で指定します。例えば <code>Type="Atk"</code> に <code>Retain="true" Linked="true"</code> を付けると、保持と連結の両方が働きます。<code>Retain</code> は <code>Atk</code> と <code>Def</code>、<code>Subtract</code> は <code>Atk</code> のみ有効です。<code>Void="true"</code> があると他の追加属性はすべて無視されます。<code>Resonance="true"</code> は同じダイスに <code>Coin</code> が必要です。</p>
+<h3>コインを連続で振る例</h3>
+<p><code>BasePower</code> を <code>Card</code> 直下に置くと、そのページで最初に振ったコインだけが整数の <code>Value</code> から始まります。通常ダイスを先に振った場合も同じです。それ以降のコインは直前のダイスの補正前の出目（最低0）を引き継ぎます。直前のダイスが破壊されるなどして振られなかった場合は0から始まります。</p>
+<pre><code>&lt;BasePower Value="5"/&gt;
+&lt;BehaviourList&gt;
+  &lt;Behaviour Min="1" Dice="6" Type="Atk" Detail="Slash" Motion="J" Coin="+3"/&gt;
+  &lt;Behaviour Min="1" Dice="6" Type="Atk" Detail="Slash" Motion="J" Coin="+2" Resonance="true"/&gt;
+&lt;/BehaviourList&gt;</code></pre>
+<p>この幕に味方がまだコインを振っていない場合、1個目が表なら出目は8、陣営の蓄積威力は3です。2個目も表なら、8に印字の2と蓄積した3を足して補正前13になり、蓄積威力を使い切ります。2個目が裏なら出目は8で、蓄積威力3は残ります。</p>
+<p>蓄積するのは通常コインが表のときの正の値だけです。<a href="#api-dice">共鳴のAPI</a>で参照する「表の回数」には共鳴コインの表も含まれ、蓄積威力を消費しても減りません。どちらも陣営別に幕ごとにリセットされます。表の確率と感情コインの扱いは<a href="#play-dice">追加ダイス</a>を参照してください。</p>
 <h3>的中時に相手のダイスを虚無ダイスに変える</h3>
-<p>テスト用ページ「虚無の爪」は、斬撃ダイスに <code>Script="BEPVoidClaw"</code> を指定します。的中すると、相手のページのダイスがすべて、この接待の間だけ虚無ダイスになります。斬撃自体に <code>Void="true"</code> を付けると的中時の効果も失われます。</p>
+<p>テスト用ページ「虚無の爪」は、斬撃ダイスに <code>Script="BEPVoidClaw"</code> を指定します。的中すると、相手のページのダイスがすべて、この接待の間だけ虚無ダイスになります。一方攻撃では狙った速度ダイスにセットされたページが対象で、空きダイスなら変更はありません。斬撃自体に <code>Void="true"</code> を付けると的中時の効果も失われます。</p>
 <pre><code>&lt;Spec Range="Near" Cost="0"/&gt;
 &lt;BehaviourList&gt;
   &lt;Behaviour Min="3" Dice="5" Type="Atk" Detail="Slash" Motion="J" Script="BEPVoidClaw"/&gt;
@@ -285,6 +374,9 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 &lt;/StageXmlRoot&gt;</code></pre>
 <p><code>true</code> または <code>1</code> で「招待一覧」の表示、検索結果、件数、同名接待の連番から除外します。省略時と <code>false</code>、<code>0</code> は通常表示です。別のMODが同じ接待番号を使っていても影響しません。</p>
 <p>この設定は <code>ReceptionList</code> の表示にだけ適用されます。本の組み合わせによる招待や、本編・独自のストーリーマップでの表示、解放条件は変わりません。</p>
+<p>指定は <code>Stage</code> の子要素として1件だけ追加します。<code>Stage</code> の属性にしたり、<code>StoryLines.xml</code> の <code>Stage</code> に書いたりしても読み込まれません。値は前後の空白と英字の大文字・小文字を無視します。空欄など無効な値はログに警告が出て、通常の掲載条件が適用されます。</p>
+<h3>隠し接待を確認する</h3>
+<p>例えば<a href="#xml-story">独自ストーリーライン</a>の途中に接待12を置いたら、前の接待をクリアしてマップから12を選べる状態にします。続いて<a href="#play-receptions">招待一覧</a>で接待名、MOD名やパッケージIDを検索し、接待の章に対応する危険度アイコンを選んでも12が表示されないことを確認します。危険度は各接待の章を使うため、同じMODで複数の危険度を扱えます。</p>
 `
   },
   {

@@ -5,31 +5,48 @@ window.BEPDocs["play-en"] = [
     id: "play-start",
     title: "Choosing and enabling features",
     html: `
-<p>After clearing the Rats’ reception, press <kbd>N</kbd> in the Library or select “…” below Credenza. The extra menu shows four available actions at a time. Select Next to see more.</p>
+<p>Press <kbd>N</kbd> on the Library floor map to open the Extended Menu. After clearing the Rats’ reception, you can also select “…” below Credenza. The menu shows four available actions at a time.</p>
+<p>Use <strong>Previous</strong> and <strong>Next</strong> to change pages. On the keyboard, move up or down to <strong>Back</strong>, then left or right to a page button. Press <kbd>Enter</kbd> to confirm. Press <kbd>N</kbd> or <kbd>Esc</kbd> to close the menu.</p>
 <h2>What would you like to do?</h2>
 <dl class="setup">
 <div><dt>Collect pages</dt><dd><a href="#play-exploration">Page Exploration Battle</a><a href="#play-loot">Rewards and transfers</a></dd></div>
 <div><dt>Improve a build</dt><dd><a href="#play-shop">Shop and accessories</a><a href="#play-inscription">Combat page inscription</a><a href="#play-fusion">Key page fusion and attribution</a></dd></div>
 <div><dt>Find a challenge</dt><dd><a href="#play-chain">Inscribed receptions</a><a href="#play-raid">Raid battles</a><a href="#play-receptions">Reception list and storylines</a></dd></div>
-<div><dt>Test a team</dt><dd><a href="#play-swap-librarian">Swap assistant librarians</a><a href="#play-formations">Battle formations</a><a href="#play-sparring">Floor Sparring and sharing teams</a></dd></div>
-<div><dt>Make pages easier to read</dt><dd><a href="#play-page-size">Combat Page description size</a><a href="#play-ui">Interface and tooltips</a></dd></div>
+<div><dt>Test a team</dt><dd><a href="#play-favorite-folder">Favorite folders</a><a href="#play-swap-librarian">Swap assistant librarians</a><a href="#play-formations">Battle formations</a><a href="#play-sparring">Floor Sparring and sharing teams</a></dd></div>
+<div><dt>Read page details</dt><dd><a href="#play-key-inspector">Key Page details and passive abilities</a><a href="#play-page-size">Combat Page description size</a><a href="#play-ui">Interface and tooltips</a></dd></div>
 <div><dt>Learn battle controls</dt><dd><a href="#play-targets">Sub-target selection</a><a href="#play-hands">Extra hands</a><a href="#play-dice">Additional dice</a><a href="#play-keywords">Additional keywords</a></dd></div>
 <div><dt>Revisit a reception</dt><dd><a href="#play-record">Battle recording and screenshots</a></dd></div>
+<div><dt>Get help in the game</dt><dd><a href="#play-manual">Mod manuals</a></dd></div>
+<div><dt>Play against another person</dt><dd><a href="#play-duel">RuinaDuel compatibility</a></dd></div>
 <div><dt>Create an attack for a mod</dt><dd><a href="#play-animation">Dice attack animation editor</a><a href="#xml-animation">Assign an animation to a die</a></dd></div>
 </dl>
 <h2>Feature settings</h2>
 <ol>
-<li>Launch the game with mods. Load Device Of Hermes first, followed by B.E.P Fairy Tech Util, then any compatible content mods. Disable older standalone versions of features included in Util.</li>
+<li>If you’re installing the ZIP release, close the game and extract the archive into <code>LibraryOfRuina_Data/Mods</code>. Check that you have <code>Mods/B.E.P Fairy Tech Util/StageModInfo.xml</code>.</li>
+<li>Launch the game with mods. Load Device Of Hermes (Workshop ID <code>3689874580</code>) first, followed by B.E.P Fairy Tech Util, then any compatible content mods. Disable older standalone versions of features included in Util.</li>
 <li>Press <kbd>N</kbd> in the Library and open Feature settings. Battle recording and the Dice attack animation editor start disabled. Base and Extra menu stay enabled.</li>
-<li>Check the features you want and restart the game. The game also enables their prerequisites. For example, Inscribed receptions requires Page inscription and fusion.</li>
+<li>Check the features you want. The game also enables their prerequisites. Turning off <strong>Page inscription and fusion</strong> also turns off <strong>Inscribed receptions</strong>. Turning off either <strong>Additional dice</strong> or <strong>Additional keywords</strong> disables <strong>Page Exploration Battle</strong>.</li>
+<li>Each change saves automatically and takes effect when you restart the game. All save slots share these settings.</li>
 </ol>
-<p><strong>For RuinaDuel matches</strong>, both players should use the same Util version and enable the same features. Enabling RuinaDuel automatically loads the bundled patch. It has no settings entry and requires no separate installation.</p>
-<p>With Mod manuals enabled, press <kbd>F1</kbd> and select the <strong>B.E.P Mods</strong> tab. Choose a category and a topic, then use the arrows to turn the pages.</p>
+<p>If you play with B.E.P Fairy Tech, enable <strong>Additional keywords</strong>, <strong>Extra hands</strong> and <strong>Custom reception storylines</strong>.</p>
 <h2>If a button is missing</h2>
 <p>Close any equipment screens or reception preparation panels and return to the Library’s main screen. During exploration, the menu only shows Feature settings and Page Exploration Battle. Choose Page Exploration Battle again to return to the campaign and access the other features.</p>
 <p>The available receptions, shop items and extra hands depend on the active content mods. Check that their required features are still enabled after changing your settings.</p>
 <h2>Moving a save</h2>
 <p>Close the game and back up both your game saves and the <code>B.E.P Fairy Tech Util</code> folder next to them. On Windows, the default location is <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code>. The game needs both parts to restore exploration inventories, formations and shop data.</p>
+<p>The first time you enable Page Inscription, the shop or raids, Util copies data from the corresponding standalone mod. The original files stay in place. If a file with the same name already exists in the destination, Util keeps it. <a href="#play-record">Battle recordings</a> are stored separately in Videos.</p>
+`
+  },
+  {
+    id: "play-manual",
+    title: "Mod manuals",
+    html: `
+<p>Press <kbd>F1</kbd> and select the <strong>B.E.P Mods</strong> tab to read guides supplied by enabled features and compatible mods.</p>
+<ol>
+<li>Expand a category on the left and select a topic. Scroll the list to see more entries.</li>
+<li>If you see a page number at the top right, use <strong>Previous</strong> and <strong>Next</strong> to change pages. Scroll over the text to read longer descriptions.</li>
+</ol>
+<p>If the tab is missing, press <kbd>N</kbd> in the Library, open <strong>Feature settings</strong>, enable <strong>Mod manuals</strong> and restart. If a topic is missing, check whether the corresponding feature is enabled. For features without an in-game manual, see the <a href="#play-start">gameplay guide</a>.</p>
 `
   },
   {
@@ -41,12 +58,12 @@ window.BEPDocs["play-en"] = [
 <ol>
 <li>Make sure Page Exploration Battle, Additional dice and Additional keywords are enabled in <a href="#play-start">Feature settings</a>. Press <kbd>N</kbd> in the Library and choose Page Exploration Battle.</li>
 <li>Each unlocked floor has five exploration librarians. Use the list on the right to check their equipment. Exploration has its own inventories, equipment and saved decks. Passive attribution and shop accessories are unavailable here.</li>
-<li>Open Invitation, choose Canard for your first run and select Start challenge. You need no books. Select your librarians in preparation and start the reception.</li>
+<li>Open Invitation, choose Canard for your first run and select Start challenge. You can also use the arrow keys and <kbd>Enter</kbd>. You need no books. Select your librarians in preparation and start the reception.</li>
 <li>After winning, check the results for your new pages. Select a librarian on the right to equip a key page and build the next deck from basic pages and your finds.</li>
 </ol>
 <p><strong>To return to the campaign</strong>, press <kbd>N</kbd> in the exploration library and choose Page Exploration Battle again. Your collection and the win count for each threat level carry over to your next visit.</p>
 <h2>Choose a threat level</h2>
-<p>Guest stats and passives vary with the threat level. The multipliers below affect guest HP and Stagger Resist during the reception. The key pages you collect retain their base stats.</p>
+<p>Guest stats and passives vary with the threat level. The multipliers below affect guest HP and Stagger Resist during the reception, rounded to the nearest whole number. The Key Pages you collect retain their base stats. Starting Light is usually 3, but can reach 4 at Star of the City and Impuritas Civitatis.</p>
 <table>
 <thead><tr><th scope="col">Threat level</th><th scope="col">Regular guests</th><th scope="col">HP and Stagger Resist</th><th scope="col">What changes</th></tr></thead>
 <tbody>
@@ -68,12 +85,13 @@ window.BEPDocs["play-en"] = [
 <p>[Combat Start] triggers before the page takes its turn. The Shield from Device Of Hermes absorbs damage only for the current Scene. Clash Power Up boosts clashes in the next Scene.</p>
 <p>To trigger [<a href="#play-keywords">Incineration X</a>] during page assignment, hover over the page in hand and press <kbd>Tab</kbd> to spend X Light and discard it. Playing the page or discarding it another way won’t trigger the effect. For example, [Incineration 0] with a one-page draw lets you replace the page without spending Light.</p>
 <p>By default, each page effect roll has a 5% chance to include Incineration alongside ordinary effects. The roll can still pick an ordinary effect. All rarities can have Incineration effects that help the user. Limited and higher pages can also support all allies or weaken all enemies.</p>
+<p>The default pool contains 400 dice, 750 page effects and 300 die effects. To change how often they appear or which rarities can roll them, see <a href="#xml-exploration">Exploration page generation</a>.</p>
 <h2>After ten wins at one level</h2>
 <p>Win ten regular receptions at the same level to turn its icon red and reveal <strong>BOSS</strong>. Each level keeps its own count. A loss leaves your progress intact, and you can play another level before returning to the boss.</p>
 <figure><a href="assets/play/exploration-boss.png"><img src="assets/play/exploration-boss.png" width="1600" height="900" loading="lazy" alt="The Japanese Invitation panel shows red BOSS markers for Canard and Star of the City. Star of the City is selected."></a><figcaption>At Star of the City, the two escorts have 1.5 times their base HP and Stagger Resist. The boss has three times its base values.</figcaption></figure>
 <p>The next reception at that level has one boss with an Objet d'art key page and two escorts. The boss doubles the usual HP and Stagger Resist for the level. Its combat pages have 1.5 times the usual point budget.</p>
 <p class="tip"><strong>You can back out of preparation and keep the boss available.</strong> Starting the battle resets that level’s counter. Win or lose, you need another ten regular wins to trigger the next boss.</p>
-<p>See <a href="#play-loot">Exploration rewards, sales and transfers</a> for ways to use your new pages.</p>
+<p>See <a href="#play-loot">Exploration rewards, sales and transfers</a> for ways to use your new pages. To change the pool of available dice and effects, see <a href="#xml-exploration">Exploration page generation</a>.</p>
 `
   },
   {
@@ -121,10 +139,11 @@ window.BEPDocs["play-en"] = [
 <p>For a bulk sale, filter by name or effect, threat level, or source mod. Choose <strong>Sell all matching pages</strong> to include every matching copy, even those off screen. <strong>With no filters, this includes everything you can sell.</strong> Check the number of copies and total PP before choosing Yes.</p>
 <h2>Unlock and buy items</h2>
 <ol>
-<li>On the Buy tab, hover over an item to read its effect. More items appear as the Library progresses.</li>
+<li>On the Buy tab, hover over an item to read its effect. More items appear as the Library progresses. You can filter purchases by name, effect or threat level and choose <strong>Reset</strong> to clear the filters.</li>
 <li>Select a greyed-out item to see the required Combat Pages at the bottom. Sell one copy of each listed page in this shop to unlock the item.</li>
 <li>Select an item and choose <strong>Buy one</strong>. For example, Backstreet Grip costs 50 PP. Choose Back to close the shop and save the trades from this visit.</li>
 </ol>
+<p><strong>Sold out</strong> means the shop has no more stock. A page can also reach its ownership limit while stock remains. Enabling the shop increases the campaign limit for Combat Pages normally capped at 150 to 99,999 copies of each, including equipped copies. <a href="#play-loot">Exploration inventory limits</a> are separate.</p>
 <figure><a href="assets/play/Shop.png"><img src="assets/play/Shop.png" width="1600" height="900" loading="lazy" alt="The shop’s Buy tab with the PP balance at the upper right."></a><figcaption>Check the price below each item. The example shows the Japanese interface.</figcaption></figure>
 <h2>Equip an accessory</h2>
 <p>Open a librarian’s Combat Pages and click the + at the bottom right of the deck. Choose an accessory for the equipped Key Page. Each Key Page has one accessory slot in addition to its nine Combat Pages. Click the occupied slot to swap accessories or choose <strong>Unequip</strong> to return one to your inventory.</p>
@@ -137,6 +156,7 @@ window.BEPDocs["play-en"] = [
     html: `
 <p>Combine two Combat Pages into one that carries both page effects. After clearing the Rats’ reception, press <kbd>N</kbd> in the Library or click the ellipsis below Credenza. Choose <strong>Page Inscription</strong> from the extra menu.</p>
 <h2>Choose the base and material</h2>
+<p>Type part of a page name to filter the list on the right. To replace the base or material, select <strong>Change</strong> on the left.</p>
 <ol>
 <li>On the Create tab, select the base and then the material from the list on the right. The result keeps the base’s Light cost. The material’s original cost must be no higher than the base’s.</li>
 <li>Choose how to handle the dice. To change a die, select one die from each page.</li>
@@ -150,11 +170,26 @@ window.BEPDocs["play-en"] = [
 <tr><td>Add effect</td><td>Add the material die’s effect to the base die. The base die keeps its type and roll range.</td></tr>
 </tbody>
 </table>
-<p>Remove the ingredients from your decks first. Basic pages and existing inscriptions are ineligible. Using the same page twice takes two copies. After the true ending, check <strong>Forbidden Page (unrestricted)</strong> to use a higher-cost material and create a Forbidden Page.</p>
+<p>Choose pages that have never been inscribed and remove them from your decks first. Using the same page twice takes two copies. After the true ending, check <strong>Forbidden Page (unrestricted)</strong> to use a higher-cost material and create a Forbidden Page.</p>
+<p>Ordinary basic pages are ineligible. With <strong>Additional keywords</strong> enabled, some basic pages with abilities such as Choice or Incineration may appear with <strong>Owned ∞</strong>. Creating or duplicating a page leaves that ingredient unlimited. It cannot serve as a <a href="#play-fusion">legacy in Key Page Fusion</a>.</p>
+<p>In the preview, hold <kbd>Tab</kbd> to see the <a href="#play-keywords">other Choice face or the evolution</a>. When both are available, hold <kbd>Tab</kbd> for the evolution or <kbd>Shift</kbd> + <kbd>Tab</kbd> for the other face.</p>
 <figure><a href="assets/play/PageAppend-English.png"><img src="assets/play/PageAppend-English.png" width="1600" height="900" loading="lazy" alt="Inscription screen with the ingredients on the left and available pages on the right."></a><figcaption>Check the dice and inherited effects in the central preview before spending the pages.</figcaption></figure>
 <h2>Duplicate or delete an inscription</h2>
 <p>The Created tab holds up to 100 designs. Select <strong>Consume original pages to duplicate</strong> to spend the same two ingredients for another copy. The design stays on the list even if you have no copies left.</p>
 <p><strong>Delete this page → Confirm deletion removes every copy.</strong> This includes duplicates in your inventory, equipped decks and saved decks. Deleting a design frees one slot. You do not get the ingredients back.</p>
+`
+  },
+  {
+    id: "play-key-inspector",
+    title: "Key Page details and passive abilities",
+    html: `
+<p>With <strong>Page inscription and fusion</strong> enabled, hover over a Key Page in the Library or during reception preparation and press <kbd>P</kbd>. You can inspect that copy without changing equipment, including donor pages on the attribution screen.</p>
+<ul>
+<li><strong>Base Stats</strong> on the left shows HP, Stagger Resist, the range and number of Speed dice, starting and maximum Light, starting hand size, and resistance ratings and multipliers for Slash, Pierce and Blunt.</li>
+<li>Click <strong>View Passive Abilities</strong> in the center to separate Key Page Passives, Attributed Passives and <a href="#play-fusion">Extended Attributed Passives</a> into three columns. Each column scrolls independently.</li>
+<li><strong>Combat Pages</strong> on the right shows each deck and pages gained at specific Emotion Levels. For an equipped Key Page, you can also check the librarian’s equipped <strong>Battle Symbols</strong> below.</li>
+</ul>
+<p>Choose <strong>Back</strong> or press <kbd>Esc</kbd> to return from the passive list to the overview. Press <kbd>Esc</kbd> again to close it. Pressing <kbd>P</kbd> closes either screen directly.</p>
 `
   },
   {
@@ -177,6 +212,7 @@ window.BEPDocs["play-en"] = [
 <h2>Use Extended Attribution</h2>
 <p>Open the attribution menu on the receiving Key Page and choose <strong>Extended Attribution</strong>. Add up to four donors on the right, select up to 12 points of passives in the center, then choose Confirm. You cannot select duplicate passives or passives that conflict with one of the same type.</p>
 <p>The extra passives activate when the wearer reaches <strong>Emotion Level 3</strong> in a reception. To equip a donor again, click the × beside its name here and confirm.</p>
+<p>After confirming, hover over the recipient Key Page and press <kbd>P</kbd>. Open the <a href="#play-key-inspector">passive list</a> to compare standard and extended attributions.</p>
 `
   },
   {
@@ -214,7 +250,7 @@ window.BEPDocs["play-en"] = [
 <figure><a href="assets/play/RaidList.png"><img src="assets/play/RaidList.png" width="1450" height="700" loading="lazy" alt="Raid list with one available battle and two locked entries."></a><figcaption>Choose a locked entry to see its prerequisites. The example shows the Japanese interface.</figcaption></figure>
 <h2>Choose the main and sub floors</h2>
 <ol>
-<li>Pick a reception from the list. If it is locked, clear the prerequisite raids listed in its row. You need two eligible floors to deploy.</li>
+<li>Pick a reception from the list. Use the up and down arrows and <kbd>Enter</kbd> to choose a raid, or scroll through a long list with <kbd>Page Up</kbd> and <kbd>Page Down</kbd>. If a raid is locked, clear the prerequisites listed in its row. You need two eligible floors to deploy.</li>
 <li>In the center of the preparation screen, left-click an emblem to set the main floor and right-click one to set the sub floor. Choosing the emblem assigned to the other role swaps the two.</li>
 <li>The main floor’s librarians appear in the upper row on the right, with the sub floor’s below. Select a portrait to check equipment and decks, then start the reception at the top of the screen.</li>
 </ol>
@@ -240,15 +276,51 @@ window.BEPDocs["play-en"] = [
 <h2>Face one of your floors</h2>
 <ol>
 <li>Set up the opposing floor in the Library. Equip any shop accessories before opening Floor Sparring. You can inspect them during preparation.</li>
-<li>Choose the <strong>opposing floor</strong> first. The number beside each floor counts the librarians who can participate. Your opponents keep the lineup they had at the moment you chose them.</li>
+<li>Click the <strong>opposing floor</strong> or use the arrow keys and <kbd>Enter</kbd>. The number beside each floor counts the librarians who can participate. Your opponents keep the lineup they had at the moment you chose them.</li>
 <li>In reception preparation, select your own floor and librarians, then click <strong>Begin Stageplay</strong>. You can pick the same floor to face a copy of your own team.</li>
 </ol>
 <p>Opponents have access to the Abnormality and E.G.O pages their floor has unlocked. Enable <strong>Page inscription and fusion</strong> to include fused pages and extended attributions. With <strong>Library shop</strong> enabled, equipped accessories apply to both sides. Equipment used by opponents leaves your inventory untouched.</p>
 <h2>Fight a formation shared by another player</h2>
 <ul>
-<li><strong>To share a formation,</strong> choose <strong>Export</strong>, pick a floor and review the required mods and features. Add any other mods with <strong>+</strong>, then click <strong>Save as…</strong>. Send the formation file together with the list copied to your clipboard.</li>
+<li><strong>To share a formation,</strong> choose <strong>Export</strong>, pick a floor and review the required mods and features. Add any other mods with <strong>+</strong>, then click <strong>Save as…</strong>. Send the formation file (<code>*.lorformation.xml</code>) together with the list copied to your clipboard.</li>
 <li><strong>To face a shared formation,</strong> enable the listed mods and features and restart the game. Open <strong>Floor Sparring</strong> → <strong>Import</strong> and select the file. The imported pages and equipment are available only to the opponents in that match.</li>
 </ul>
+<h2>Why a second process starts during sparring</h2>
+<p>Before playing a page, the opponent considers actions such as Incineration and custom mod interactions. Mod authors can <a href="#api-sparring">register their own hand actions</a>.</p>
+<p>The opposing AI uses a separate Unity player built from your local installation to test the effects of actions in hand. If a trial times out, the match continues with normal page evaluation. The cache is in <code>%LOCALAPPDATA%/BEPFTU.SimulationBattle/Runtime</code> and logs are in <code>%TEMP%/BEPFTU.SimulationBattle/Sessions</code>.</p>
+`
+  },
+  {
+    id: "play-duel",
+    title: "RuinaDuel compatibility",
+    html: `
+<p>RuinaDuel matches with another player support pages collected in exploration, inscribed and fused pages, and accessories. To face an AI opponent using a formation file from another player, use <a href="#play-sparring">Floor Sparring</a>.</p>
+<ol>
+<li>Both players should enable RuinaDuel and use the same version of B.E.P Fairy Tech Util. The included patch loads automatically. It needs no separate installation or switch in Feature settings.</li>
+<li>Press <kbd>N</kbd> in the Library, open <strong>Feature settings</strong> and match your selections with the other player’s. Both players should also enable the mods that supply pages or materials in either formation. Restart after making changes.</li>
+<li>You can play pages from <a href="#play-hands">extra hands</a> and use <a href="#play-dice">additional dice</a>. <a href="#play-keywords">Choice, Incineration and Group Combat</a> and <a href="#play-targets">sub-target selection</a> use the same controls as regular receptions. Wait for Incineration to finish before confirming your actions.</li>
+</ol>
+<p>If you see <code>B.E.P Fairy Tech Util features differ</code> when loading a formation, compare the <code>Local</code> and <code>Peer</code> lists, match the differing settings and restart.</p>
+`
+  },
+  {
+    id: "play-favorite-folder",
+    title: "Favorite folders",
+    html: `
+<p>Keep frequently used pages at the top of the list. The Favorite folders feature (<code>BEPFTU.FavoriteFolder</code>) is enabled by default.</p>
+<ol>
+<li>In the Library or before a reception, hover over a Key Page or Combat Page and press <kbd>F</kbd>.</li>
+<li>Choose a number from <strong>1 to 10</strong>. Click the field beside any number to enter a folder name of up to 24 characters. Clear the field to restore the default name, “Favorites”.</li>
+<li>Choose <strong>Save</strong> to apply the number and names together. Save a different number to move the page, or choose <strong>No folder</strong> and save to remove it. Press <kbd>Esc</kbd> or right-click to discard edits.</li>
+</ol>
+<figure><a href="assets/play/favorite-picker.png"><img src="assets/play/favorite-picker.png" width="1600" height="900" loading="lazy" alt="Folder 01 selected in turquoise in the Japanese picker with a custom name entered beside it."></a><figcaption>The turquoise number shows the destination. You can edit other names without changing the selected number.</figcaption></figure>
+<h2>Open Combat Page folders</h2>
+<p>Copies of a Combat Page stay together. Click a folder at the top of the list to open or close it. You can add pages to your deck directly from an open folder.</p>
+<figure><a href="assets/play/favorite-combat.png"><img src="assets/play/favorite-combat.png" width="1600" height="900" loading="lazy" alt="Combat Page folders 01 and 10 open at the same time."></a><figcaption>Each page shows its folder number at the lower right. The folder counts distinct pages, regardless of how many copies you own.</figcaption></figure>
+<h2>Organize Key Pages</h2>
+<p>Each Key Page gets its own assignment under a folder heading. You can separate copies with different decks or attributed passives. A librarian’s default Key Page cannot be assigned.</p>
+<figure><a href="assets/play/favorite-keys.png"><img src="assets/play/favorite-keys.png" width="1600" height="900" loading="lazy" alt="Two favorite headings above the regular reception groups in the Key Page list."></a><figcaption>Two copies of the same Key Page appear separately under 01 and 10. The heading shows the number of matching copies in parentheses.</figcaption></figure>
+<p>Both lists share folder names. Searching or filtering shows only folders with matching pages. Each <a href="#xml-features">save slot</a> keeps separate names and assignments for the campaign and exploration.</p>
 `
   },
   {
@@ -269,6 +341,7 @@ window.BEPDocs["play-en"] = [
     title: "Battle formations",
     html: `
 <p>In the Library, press <kbd>N</kbd> and open <strong>Battle Formations</strong> to save a floor’s Key Pages, Combat Page decks and passive attributions together. All floors share 100 slots.</p>
+<p>For Key Pages with multiple decks, the formation records each deck and which one is active. Enable <strong>Page inscription and fusion</strong> to save fused Key Pages and <a href="#play-fusion">extended attributions</a>. To move a librarian together with their appearance and equipment, use <a href="#play-swap-librarian">Swap assistant librarians</a>.</p>
 <h2>Save and load a formation</h2>
 <ol>
 <li>Select the floor on the left and check the librarians at the top. Each screen shows five slots. Use <strong>Previous</strong> and <strong>Next</strong> or <kbd>Page Up</kbd> and <kbd>Page Down</kbd> to move between screens.</li>
@@ -289,15 +362,16 @@ window.BEPDocs["play-en"] = [
 <ol>
 <li>On the regular story map, press <kbd>Tab</kbd> or click the invitation icon near the upper right to open <strong>Reception List</strong>. Press <kbd>Tab</kbd> again to close it.</li>
 <li>Use the search box at the top to find part of a reception name, chapter title, mod title or package ID. Search ignores capitalization.</li>
-<li>Click a danger level icon to show only receptions at that level. You can combine it with the search box. Click the same icon again to clear just the danger level, or choose <strong>Reset</strong> to clear both filters.</li>
+<li>Hover over a danger level icon to see its name and click to filter by that level. The result count reflects both the text and the danger level. Click the same icon again to clear just the danger level, or choose <strong>Reset</strong> to clear both filters.</li>
 <li>Expand a chapter or mod name and pick a reception. Each base game chapter groups its entries under Story and General invitations.</li>
 <li>Picking a story reception selects it on the map. For a general invitation, the game finds a matching set of books in your inventory and fills the slots. Check the addressee and books before choosing <strong>Send Invitation</strong>.</li>
 </ol>
 <p>A listed reception may require books you don’t have. If the game can’t fill the slots, check the message for missing books or a problem with the combination.</p>
+<p>If a reception is still missing after a reset, check its unlock conditions and the mod that adds it. A mod can <a href="#xml-reception-list">hide a reception from the list</a>, including search results. Follow the mod’s invitation method, such as a map entry or a particular combination of books.</p>
 <h2>Follow a custom storyline</h2>
 <p>A switch appears beside the chapter heading once you reach the required chapter and meet the mod’s conditions. These can include obtaining a particular book or clearing another reception.</p>
 <ol>
-<li>Click the switch to open the custom map. Expand a reception icon and select a stage. You can also select unlocked stages from <strong>Reception List</strong>.</li>
+<li>Click the switch to open the custom map. Expand a reception icon and select a stage. With <strong>Reception list</strong> enabled, you can also choose unlocked stages that the mod has made visible in the list.</li>
 <li>Use the button on the right, usually labeled <strong>Start reception</strong>, to enter preparation. Starting from a custom map costs no invitation books.</li>
 <li>Click the chapter switch to return to the regular map. You can also cancel once to close an expanded stage list and again to return.</li>
 </ol>
@@ -308,13 +382,14 @@ window.BEPDocs["play-en"] = [
     id: "play-page-size",
     title: "Combat Page description size",
     html: `
-<p>Enlarge the sections showing a Combat Page’s effects and dice when you open its details in the Library or hover over it in your hand during battle. This feature starts enabled at <strong>1.5×</strong>.</p>
+<p>Adjust the space for effects and dice when you open a Combat Page’s details in the Library or hover over it in your hand during battle. The feature starts enabled at the original size, <strong>1.0×</strong>. For long effects, try 1.5× first.</p>
 <ol>
 <li>Press <kbd>N</kbd> in the Library and select <strong>Combat Page description size</strong> from the extra menu.</li>
-<li>Watch the preview as you drag the slider, click <strong>−</strong> or <strong>+</strong>, or press <kbd>←</kbd> or <kbd>→</kbd>. The scale ranges from <strong>1.0× to 2.0×</strong> in steps of 0.1×. Choose 1.0× for the original size.</li>
-<li>Select <strong>Save</strong>. The new scale takes effect the next time you view a page. You can keep playing without restarting the game.</li>
+<li>Watch the preview as you drag the slider, click <strong>−</strong> or <strong>+</strong>, or press <kbd>←</kbd> or <kbd>→</kbd>. The scale ranges from <strong>1.0× to 2.0×</strong> in steps of 0.1×.</li>
+<li>Select <strong>Save</strong> or press <kbd>Enter</kbd>. The new scale takes effect the next time you view a page. You can keep playing without restarting the game.</li>
 </ol>
-<p>Choose <strong>Cancel</strong> to discard changes. To return to 1.5×, select <strong>Reset to default</strong> and then <strong>Save</strong>. All save slots share this setting.</p>
+<p>Choose <strong>Cancel</strong> to discard changes. To return to 1.0×, select <strong>Reset to default</strong> and then <strong>Save</strong>. All save slots share this setting. Updating the mod preserves a previously saved scale.</p>
+<p>The shop and Page Inscription screens use their own preview sizes. For the explanations beside a page, see <a href="#play-ui">Interface and keyword descriptions</a>.</p>
 `
   },
   {
@@ -339,7 +414,7 @@ window.BEPDocs["play-en"] = [
 <p>After selecting a Mass Attack (Summation or Individual), you can pick secondary Speed dice before choosing your main target. This feature is on by default.</p>
 <ol>
 <li>Hold <kbd>Shift</kbd> and left-click a Speed die on each secondary target. Arrows show your choices. You can mark one die per unit.</li>
-<li>Shift-click another die on the same unit to switch, or the same die again to clear it. Cancelling the page selection clears all marks.</li>
+<li>Hold <kbd>Shift</kbd> and left-click another die on the same unit to switch, or the same die again to clear it. Cancelling the page selection clears all marks.</li>
 <li>Release <kbd>Shift</kbd> and click the main target’s die. That unit leaves the secondary list. The page still determines which units it hits, and unmarked dice are chosen as usual.</li>
 </ol>
 <p>With Additional Keywords enabled, you can also use these controls for <a href="#play-keywords">[Group Combat X]</a>. Marking more than X opponents replaces the oldest choice first. Any remaining places fill automatically. After assigning the page, press <kbd>Tab</kbd> to cycle targets.</p>
@@ -402,7 +477,7 @@ window.BEPDocs["play-en"] = [
 <li>Choose <strong>Begin Stageplay</strong> in preparation for a regular reception. The blinking <strong>●REC</strong> in the upper right appears only on your game screen. Recording continues across floors and stops when the results open.</li>
 <li>On the results screen, choose <strong>Save recording</strong> below the button that ends the reception. Wait for <strong>Saved</strong> before leaving. Leaving without saving discards the recording.</li>
 </ol>
-<p>You can’t save Abnormality battles or special endings that skip the results screen.</p>
+<p>Stay on the results screen while the button reads <strong>Preparing recording…</strong>. If you see <strong>Save failed · retry</strong>, press the same button to try again before leaving. You can’t save Abnormality battles or special endings without the button that ends the reception.</p>
 <p>The recorder checks the destination drive before starting and every three seconds during recording. It needs at least 100 GB free to start. If free space drops below 100 GB, it stops and discards the current recording. Earlier recordings stay saved.</p>
 <h2>Play a recording and save a frame</h2>
 <p>Press <kbd>N</kbd> in the Library and open <strong>Recordings</strong>. Select a thumbnail on the left and press <strong>Play</strong> on the right. Drag the playback bar to a scene and use <strong>Next frame</strong> to advance one frame at a time. <strong>Save screenshot</strong> exports the current video frame as a PNG at the recording’s original resolution.</p>
@@ -432,6 +507,7 @@ window.BEPDocs["play-en"] = [
 <p>Under <strong>Image</strong>, set <strong>Anchor</strong> to <strong>Attacker → Target</strong> to move the image between them over its lifetime. <strong>Follow actor</strong> tracks a moving target. <strong>Lock at spawn</strong> aims at the target’s initial position. Azure Ray charges for 0.4 seconds, travels for 0.5 seconds and hits at the start of step three.</p>
 <p>On the impact step, choose <strong>Game default</strong> or <strong>Fixed distance</strong> under <strong>Impact</strong> → <strong>Knockback</strong>. Set 0 to disable pushback or increase the distance in steps of 0.5 up to 30. Choose <strong>Show recoil</strong> to see the final position. Mass attacks push only targets that take damage. Walls can stop a target early.</p>
 <h2>Position an image and add sound</h2>
+<p>Each step takes one image, up to 4,096 pixels per side and 8 MiB per file. The entire animation can use up to 32 megapixels and 24 MiB of images. Choose <strong>Images</strong> to reuse an image in another step.</p>
 <ul>
 <li>Choose <strong>Image</strong> → <strong>Import</strong> for a PNG or JPEG. Anchor it to <strong>Attacker</strong> to show it once or <strong>Target</strong> to show it on each victim. <strong>Follow actor</strong> moves the anchor with the character. <strong>Lock at spawn</strong> keeps the original anchor.</li>
 <li>Use <strong>Start</strong> and <strong>End</strong> to set X, Y, size, angle and opacity. One image unit equals 4.5 world units on Keter. Positive X points forward from the attacker and positive Y points up. For a stationary image, lock the attacker or target anchor and match the start and end values.</li>
@@ -483,7 +559,7 @@ window.BEPDocs["play-en"] = [
 <figure><a href="assets/play/Reminiscence.png"><img src="assets/play/Reminiscence.png" width="710" height="396" loading="lazy" alt="A page with Reminiscence 2 and a Japanese tooltip explaining when it returns."></a><figcaption>The number above the page shows the Scenes remaining. Use <a href="#play-hands">Extra hands</a> to inspect waiting pages.</figcaption></figure>
 <h2>Engage several opponents with Group Combat</h2>
 <p>With <a href="#play-targets">Sub-target selection</a> enabled, hold <kbd>Shift</kbd> and left-click secondary Speed dice before choosing the main target.</p>
-<p>[Group Combat X] targets your main opponent and one Speed die on each of up to X others. Select or hover over your librarian’s assigned Speed die and press <kbd>Tab</kbd> to cycle the secondary targets marked by dashed lines.</p>
+<p>[Group Combat X] targets your main opponent and one Speed die on each of up to X others. Select or hover over your librarian’s assigned Speed die and press <kbd>Tab</kbd> to cycle the secondary targets marked by dashed lines. The portrait at the bottom right of each opposing page identifies its owner.</p>
 <p>Your librarian rolls each die once before the opponents roll. That result applies to the main target first, then each secondary target. When an opponent runs out of dice, further attacks against them are one-sided.</p>
 <h2>Status effects on dice</h2>
 <ul>

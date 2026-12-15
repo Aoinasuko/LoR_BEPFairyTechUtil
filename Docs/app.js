@@ -18,7 +18,8 @@
     apiIntro: 'ゲーム内スクリプトから使える型・メソッドと、参照する機能DLLを調べます。',
     setup: 'ゲームを始める前に', order: '読み込み順', features: '機能の有効化', manual: 'ゲーム内の解説',
     orderText: 'Device Of Hermes、B.E.P Fairy Tech Utilの順に読み込みます。対応するコンテンツMODも使う場合は、その後に読み込みます。',
-    featuresText: 'ネズミの接待をクリアした後、図書館で N キーを押して拡張メニューを開きます。「使用機能設定」で使いたい機能を選び、ゲームを再起動します。',
+    featuresText: '図書館の階層画面で N キーを押して拡張メニューを開きます。「使用機能設定」で使いたい機能を選び、ゲームを再起動します。',
+    featureList: '機能名・IDから操作を調べる',
     manualText: '「追加マニュアル」が有効なら、F1でマニュアルを開き「B.E.P Mods」タブから各機能の説明を読めます。',
     sample: '独自接待の記述例', sampleText: 'B.E.P Fairy Techの7接待を使った例で、入口ボタン・本による解放・接待の進行条件を確認できます。',
     viewSample: 'StoryLines.xml を見る', previous: '前の項目', next: '次の項目', pages: '項目の移動',
@@ -33,7 +34,8 @@
     apiIntro: 'Look up the types and methods available to game scripts and find the feature DLL to reference.',
     setup: 'Before you play', order: 'Load order', features: 'Enable features', manual: 'In-game help',
     orderText: 'Load Device Of Hermes first, followed by B.E.P Fairy Tech Util. Load any compatible content mods after both.',
-    featuresText: 'After clearing the Rats’ reception, press N in the Library. Open “Feature settings”, select the features you want and restart the game.',
+    featuresText: 'Press N on the Library floor screen. Open “Feature settings”, select the features you want and restart the game.',
+    featureList: 'Find a guide by feature name or ID',
     manualText: 'With Mod manuals enabled, press F1 and select the “B.E.P Mods” tab to read the guides in the game.',
     sample: 'A reception storyline in practice', sampleText: 'The seven B.E.P Fairy Tech receptions show how to place an entry button, unlock it with a book, and set progression conditions.',
     viewSample: 'View StoryLines.xml', previous: 'Previous topic', next: 'Next topic', pages: 'Topic navigation',
@@ -87,6 +89,7 @@
     for (const key of ['order', 'features', 'manual']) {
       const row = element('div');
       row.append(element('dt', text[key]), element('dd', text[key + 'Text']));
+      if (key === 'features') row.lastElementChild.append(' ', link('#xml-features', text.featureList));
       steps.append(row);
     }
     container.append(steps, element('h2', text.sample), element('p', text.sampleText),

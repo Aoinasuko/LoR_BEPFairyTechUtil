@@ -12,6 +12,8 @@ window.BEPDocs["xml-en"] = [
 <tr><td><code>BEPFTU.ExtraMenu/Buttons.xml</code></td><td>Extra Menu buttons</td></tr>
 <tr><td><code>BEPFTU.ExtraManual/Manual.xml</code></td><td>F1 manual categories and pages</td></tr>
 <tr><td><code>BEPFTU.ExtraHand/ExtendedHands.xml</code></td><td>Extended hand types</td></tr>
+<tr><td>Combat Page XML (e.g. <code>Data/CardInfo.xml</code>)</td><td><a href="#xml-hands">Hand assignment</a>, <a href="#xml-keywords">keywords and Group Combat</a>, <a href="#xml-dice">dice and coins</a>, <a href="#xml-animation">attack animations</a></td></tr>
+<tr><td>Guest deck XML (e.g. <code>Data/Deck.xml</code>)</td><td><a href="#xml-pages">Inscribed pages</a> and <a href="#xml-accessories">accessories</a></td></tr>
 <tr><td><code>BEPFTU.CustomReceptionLine/StoryLines.xml</code></td><td>Chapter switch buttons and reception maps</td></tr>
 <tr><td>Stage XML (e.g. <code>Data/StageInfo.xml</code>)</td><td><a href="#xml-reception-list">Hide a reception from the Reception List</a></td></tr>
 <tr><td><code>BEPFTU.PageAppend/Pages.xml</code></td><td>Inscribed guest pages</td></tr>
@@ -22,7 +24,9 @@ window.BEPDocs["xml-en"] = [
 <tr><td><code>BEPFTU.Shop/Accessories.xml</code></td><td>Accessories and their effect scripts</td></tr>
 </tbody>
 </table>
-<p>Add page keywords and die attributes, including <a href="#xml-animation">ActionScript for attack animations</a>, to the game’s combat page XML. Assign guest accessories in the game’s enemy deck XML. Move standalone-mod configurations into the paths listed above.</p>
+<h3>Extend the game’s existing files</h3>
+<p>For the three game XML files in the table, edit the files registered under <code>InvitationFile</code> in <code>StageModInfo.xml</code>. Look for <code>CardInfo/Path</code> for Combat Pages, <code>Deck/Path</code> for guest decks and <code>Stage/Path</code> for receptions. Move standalone-mod configurations into the paths listed above.</p>
+<p>ExtraHand, ExtraKeyword and ExtraDice read the first <code>/DiceCardXmlRoot/Card</code> with each <code>ID</code> in the file. Put all additions in the original <code>Card</code> and keep the dice in <code>BehaviourList</code> in their registered order.</p>
 <h3>Load your definitions</h3>
 <p>Enable Device Of Hermes, B.E.P Fairy Tech Util (<code>bep.fairytechutil</code>) and your content mod in that order. In the Library, press <kbd>N</kbd>, open Feature Settings, select the features you use and restart the game. Keep XML names and casing as shown. Replace sample IDs, images and scripts with entries that actually exist in your mod.</p>
 `
@@ -32,15 +36,68 @@ window.BEPDocs["xml-en"] = [
     title: "Feature manifest and saves",
     html: `
 <p>The Util distribution’s <code>BEPFTU.Base/Features.xml</code> maps feature IDs to assemblies. Base uses this manifest to load enabled features in dependency order. Content mods ship the XML read by each feature they use.</p>
+<h2>Find a guide by feature ID</h2>
+<table><thead><tr><th>Feature ID</th><th>Guide</th><th>What you can do</th></tr></thead><tbody>
+<tr><th scope="row"><code>Base</code></th><td><a href="#play-start">Base</a></td><td>Load features and manage settings</td></tr>
+<tr><th scope="row"><code>ExtraMenu</code></th><td><a href="#play-start">Extra menu</a></td><td>Open feature screens with N</td></tr>
+<tr><th scope="row"><code>ExtraManual</code></th><td><a href="#play-manual">Mod manuals</a></td><td>Read mod guides with F1</td></tr>
+<tr><th scope="row"><code>ExtraHand</code></th><td><a href="#play-hands">Extra hands</a></td><td>Switch hands and play their pages</td></tr>
+<tr><th scope="row"><code>BattleFormation</code></th><td><a href="#play-formations">Battle formations</a></td><td>Save and restore gear and decks</td></tr>
+<tr><th scope="row"><code>UI</code></th><td><a href="#play-ui">Interface</a></td><td>Show keywords from page abilities</td></tr>
+<tr><th scope="row"><code>CustomReceptionLine</code></th><td><a href="#play-receptions">Custom reception storylines</a></td><td>Unlock custom receptions in sequence</td></tr>
+<tr><th scope="row"><code>ReceptionList</code></th><td><a href="#play-receptions">Reception list</a></td><td>Press Tab to search and filter by threat level</td></tr>
+<tr><th scope="row"><code>ExtraDice</code></th><td><a href="#play-dice">Additional dice</a></td><td>Use special dice and coins</td></tr>
+<tr><th scope="row"><code>ExtraKeyword</code></th><td><a href="#play-keywords">Additional keywords</a></td><td>Use Evolution, Recollection, Incineration and Group Combat</td></tr>
+<tr><th scope="row"><code>FixKeywordDesc</code></th><td><a href="#play-ui">Keyword description fix</a></td><td>Combine duplicate keyword descriptions</td></tr>
+<tr><th scope="row"><code>SubTargetSelect</code></th><td><a href="#play-targets">Sub-target selection</a></td><td>Use Shift to select secondary dice for Mass Attacks and Group Combat</td></tr>
+<tr><th scope="row"><code>PageAppend</code></th><td><a href="#play-inscription">Page inscription and fusion</a></td><td>Inscribe pages, <a href="#play-fusion">fuse Key Pages</a> and <a href="#play-key-inspector">inspect them with P</a></td></tr>
+<tr><th scope="row"><code>PageAppendReception</code></th><td><a href="#play-chain">Inscribed receptions</a></td><td>Face successive waves of guests with inscribed pages</td></tr>
+<tr><th scope="row"><code>Raid</code></th><td><a href="#play-raid">Raid battles</a></td><td>Challenge raids with multiple floors</td></tr>
+<tr><th scope="row"><code>Shop</code></th><td><a href="#play-shop">Library shop</a></td><td>Buy items and equip accessories</td></tr>
+<tr><th scope="row"><code>SimulationBattle</code></th><td><a href="#play-sparring">Floor Sparring</a></td><td>Test floors against one another and share teams</td></tr>
+<tr><th scope="row"><code>PageExplorationBattle</code></th><td><a href="#play-exploration">Page Exploration Battle</a></td><td>Collect pages and <a href="#play-loot">transfer them to the campaign</a></td></tr>
+<tr><th scope="row"><code>DevAnimationEditer</code></th><td><a href="#play-animation">Dice attack animation editor</a></td><td>Create attack motions and export C#</td></tr>
+<tr><th scope="row"><code>Record</code></th><td><a href="#play-record">Battle recording</a></td><td>Save battle videos and screenshots</td></tr>
+<tr><th scope="row"><code>BattlePageDescSize</code></th><td><a href="#play-page-size">Combat Page description size</a></td><td>Expand the effects and dice area</td></tr>
+<tr><th scope="row"><code>SwapLibrarian</code></th><td><a href="#play-swap-librarian">Swap assistant librarians</a></td><td>Hold the right button to swap assistants across floors</td></tr>
+<tr><th scope="row"><code>FavoriteFolder</code></th><td><a href="#play-favorite-folder">Favorite folders</a></td><td>Press F to organize pages in named folders</td></tr>
+<tr><th scope="row"><code>RuinaDuelPatch</code></th><td><a href="#play-duel">RuinaDuel compatibility</a></td><td>Load compatibility support when RuinaDuel is enabled</td></tr>
+</tbody></table>
 <h3>Excerpt from the bundled manifest</h3>
 <pre><code>&lt;Feature id="PageAppendReception" dll="BEPFTU.PageAppendReception.dll"
          requires="PageAppend" jp="ページ合成連戦" en="Inscribed receptions"/&gt;</code></pre>
-<p>The root is <code>&lt;Features version="1"&gt;</code>. Each <code>Feature</code> has a unique <code>id</code> and <code>dll</code>. <code>jp</code> and <code>en</code> are display names. <code>required</code> defaults to <code>false</code>. <code>requires</code> accepts space- or comma-separated feature IDs. Base and ExtraMenu are mandatory. ExtraManual requires ExtraMenu, and PageAppendReception requires PageAppend.</p>
+<p>The root is <code>&lt;Features version="1"&gt;</code>. Each <code>Feature</code> has a unique <code>id</code> and <code>dll</code>. <code>jp</code> and <code>en</code> are display names. <code>required</code> defaults to <code>false</code>. <code>requires</code> accepts space- or comma-separated feature IDs. Base and ExtraMenu are mandatory. PageAppendReception requires PageAppend.</p>
 <p><code>RuinaDuelPatch</code> uses two optional attributes. With <code>hidden="true"</code>, the feature has no settings entry and the game saves no user preference for it. With <code>requiresMod="RuinaDuel"</code>, the feature loads only when an active mod’s Workshop unique ID matches <code>RuinaDuel</code> exactly, including case.</p>
-<p>SimulationBattle requires ExtraMenu. <a href="#play-exploration">Page Exploration Battle</a> (PageExplorationBattle) requires ExtraMenu, ExtraDice and ExtraKeyword. See <a href="#play-start">Gameplay features</a> for in-game controls.</p>
-<h3>Exploration page generation</h3>
+<p><code>ExtraManual</code>, <code>SimulationBattle</code>, <code>DevAnimationEditer</code>, <code>Record</code> and <code>BattlePageDescSize</code> require <code>ExtraMenu</code>. <a href="#play-exploration">Page Exploration Battle</a> (<code>PageExplorationBattle</code>) requires <code>ExtraMenu</code>, <code>ExtraDice</code> and <code>ExtraKeyword</code>. See <a href="#xml-exploration">Exploration page generation</a> to customize the available dice and effects.</p>
+<h3>Player settings and progress</h3>
+<p>Feature Settings shows 23 of the 24 modules. Both <a href="#play-record"><code>Record</code></a> and <code>DevAnimationEditer</code> start disabled with <code>defaultEnabled="false"</code>. Omitting this attribute enables the feature by default. A feature missing from an older selection file also uses its default.</p>
+<p>The player’s selection for the next launch is stored in <code>B.E.P Fairy Tech Util/Base/Features.xml</code> under the game’s save directory. Feature saves use <code>BattleFormation</code>, <code>FavoriteFolder</code>, <code>PageAppend</code>, <code>PageExplorationBattle</code>, <code>Raid</code>, <code>Shop</code> and <code>Story</code>. The default Windows parent directory is <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code>.</p>
+<p>Other files under <code>B.E.P Fairy Tech Util/</code> in that directory include the following.</p>
+<ul>
+<li><a href="#play-favorite-folder">Favorite folder</a> names and assignments are separate for the main Library and Exploration. Slot 1 uses <code>FavoriteFolder/Slot1.xml</code> and <code>FavoriteFolder/Slot1.Exploration.xml</code> respectively.</li>
+<li><code>BattlePageDescSize/Scale.txt</code> stores the <a href="#play-page-size">description scale</a> in tenths. For example, <code>15</code> means 1.5×.</li>
+<li>The <a href="#xml-animation">attack animation editor</a> starts in <code>DevAnimationEditer/</code> when you first choose a C# output file.</li>
+</ul>
+`
+  },
+  {
+    id: "xml-exploration",
+    title: "Exploration page generation",
+    html: `
 <p>Open <code>BEPFTU.PageExplorationBattle/</code> in the Util distribution. The files <code>Dice.xml</code>, <code>PageEffects.xml</code> and <code>DiceEffects.xml</code> list dice, page effects and die effects respectively. Set <code>MinRarity="Rare"</code> for Limited and above, or <code>MinRarity="Unique"</code> for Objet d’art only. Changes apply to newly generated pages after restart. <a href="https://github.com/Aoinasuko/LoR_BEPFairyTechUtil/blob/main/Modules/PageExplorationBattle/Assets/BEPFTU.PageExplorationBattle/README.ja.md">See budgets and examples in Japanese ↗</a></p>
 <p>Each <code>&lt;Die&gt;</code> or <code>&lt;Effect&gt;</code> in the three files accepts a <code>Weight</code> relative to other eligible entries in the same roll. The default is 1. Use <code>0.5</code> for half that weight or <code>0</code> to disable the entry.</p>
+<h3>Add dice and effects</h3>
+<p>Put the first line in the <code>Dice</code> element of <code>Dice.xml</code>, the second in <code>Effects</code> in <code>DiceEffects.xml</code>, and the third in <code>Effects</code> in <code>PageEffects.xml</code>. The last example draws two pages on use if the deck meets the Singleton condition.</p>
+<pre><code>&lt;Die Detail="Slash" Trait="Normal" Min="8" Max="13" Points="17" MinRarity="Rare"/&gt;
+&lt;Effect When="Hit" Action="Poison" Amount="1" Points="3" MinRarity="Uncommon"/&gt;
+&lt;Effect When="Use" Condition="Singleton" Action="Draw" Amount="2" Points="9" MinRarity="Rare"/&gt;</code></pre>
+<p>Set <code>Points</code> to a positive integer for each entry. The normal budget is 10 + 5 × Light cost + 3 × (threat level − 1) + rarity bonus. Threat levels run from 1 to 7. Rarity adds 0, 2, 4 or 6 in ascending order. Bosses multiply the budget by 1.5 and round down. A Mass Attack spends 8 points before choosing dice and effects.</p>
+<ul>
+<li>In <code>Dice.xml</code>, set <code>Min</code> and <code>Max</code> between 1 and 99, with <code>Min</code> at most <code>Max</code>. Keep at least one enabled <code>Common</code> attack die with <code>Trait="Normal"</code> and a cost of 10 points or less.</li>
+<li>Choose one <code>Trait</code> from <code>Normal</code>, <code>Counter</code>, <code>Retained</code>, <code>Linked</code>, <code>Guaranteed</code>, <code>Subtractive</code> (attack only), <code>Coin</code> or <code>ResonanceCoin</code>. Only the two coin types take a nonzero integer <code>CoinPower</code> from −99 to 99. Only Normal and Counter dice appear before Urban Plague. Mass Attacks draw only normal attack dice.</li>
+<li>Effects take an <code>Amount</code> of 1–99. Both tables accept <code>Hit</code>, <code>Win</code> and <code>Lose</code> for <code>When</code>. Page effects also accept <code>Use</code>, <code>Start</code>, <code>Clash</code>, <code>OneSide</code> and <code>Incinerate</code>. Die effects also accept <code>Draw</code> (tied clash), <code>Even</code> and <code>Odd</code> (unmodified roll).</li>
+<li>Page effects can set a <code>Condition</code> and a Reminiscence delay of 1–99 Scenes, e.g. <code>Recollection="2"</code>. Special effects require <code>MinRarity="Unique"</code>. For example, <code>When="Hit" Special="Reuse" Amount="1"</code> reuses the first attack die to land a hit. Omit <code>Action</code>, <code>Then</code>, <code>Condition</code> and <code>Recollection</code> when using <code>Special</code>.</li>
+</ul>
 <h3>Paired effects and Incineration</h3>
 <p>In <code>PageEffects.xml</code>, <code>IncinerationChance</code> sets the chance that a page effect roll includes Incineration. Use a decimal from 0 to 1. The default is <code>0.05</code> (5%). Set it to <code>0</code> to disable Incineration or <code>1</code> to include eligible Incineration effects every time. Even at 1, the roll can still pick an ordinary effect because all eligible entries compete using their individual <code>Weight</code> values.</p>
 <pre><code>&lt;Effects IncinerationChance="0.05"&gt;
@@ -52,9 +109,6 @@ window.BEPDocs["xml-en"] = [
 <p><code>When="Incinerate"</code> triggers only on Incineration. <code>Incineration</code> sets the Light cost (0–99) and <code>Points</code> sets the generation cost. In the second example the user draws one page for 0 Light. In the third, the user spends 1 Light and each ally draws one page.</p>
 <p>Omit <code>All</code> for effects on the user only. With <code>All="true"</code>, beneficial effects apply to all allies and debuffs apply to all enemies. Incineration cannot be combined with <code>Then</code>, <code>Special</code>, <code>Condition</code> or <code>Recollection</code>.</p>
 <p>The bundled Incineration effects generally cost fewer points than ordinary effects. All rarities share 50 effects for the user. Of the effects that target all allies or enemies, 30 are available from Limited onward and 20 are exclusive to Objet d’art.</p>
-<h3>Player settings and progress</h3>
-<p>Feature settings lists 21 of the 22 modules. Both <a href="#play-record"><code>Record</code></a> and <code>DevAnimationEditer</code> start disabled with <code>defaultEnabled="false"</code>. Omitting this attribute enables the feature by default. A feature missing from an older selection file also uses its default.</p>
-<p>The player’s selection for the next launch is stored in <code>B.E.P Fairy Tech Util/Base/Features.xml</code> under the game’s save directory. Feature saves use <code>BattleFormation</code>, <code>PageAppend</code>, <code>PageExplorationBattle</code>, <code>Raid</code>, <code>Shop</code> and <code>Story</code>. The default Windows parent directory is <code>%USERPROFILE%/AppData/LocalLow/Project Moon/LibraryOfRuina/</code>.</p>
 `
   },
   {
@@ -72,6 +126,7 @@ window.BEPDocs["xml-en"] = [
 &lt;/ExMenu&gt;</code></pre>
 <p>Use a unique <code>Button id</code> in each file. Supply a <code>textId</code> or an <code>&lt;en&gt;</code> fallback on <code>Label</code>. The menu tries the translation key, the current language, then English. The optional <code>Icon</code> is an image path relative to the mod root.</p>
 <p>Set <code>assembly</code> to the simple name of an assembly loaded for the declaring mod and <code>type</code> to the fully qualified public type. Declare <code>public static void OpenLedger()</code> on that type. An optional <code>visibleWhen</code> calls a <code>public static bool CanOpenLedger()</code> declared on the same type and shows the button when it returns true.</p>
+<p>Press <kbd>N</kbd> in the main Library to check the button. The menu resolves <a href="#api-menu">callbacks</a> in the assembly of the mod that owns the button and checks <code>visibleWhen</code> again on click. During Exploration the menu shows only Feature Settings and Exploration actions.</p>
 `
   },
   {
@@ -92,6 +147,7 @@ window.BEPDocs["xml-en"] = [
   &lt;/Category&gt;
 &lt;/Manual&gt;</code></pre>
 <p>Each <code>Entry</code> needs at least one <code>Page</code>. The required <code>Text</code> and <code>Title</code> accept plain text, a <code>textId</code>, or language children with an <code>en</code> fallback. <code>Image</code> is optional. For a shared image, put its relative path directly in the element. To use the example, include both screenshots under the mod’s <code>ArtWork/</code> directory.</p>
+<p>Use one manual file per content mod at the path above. It can contain multiple <code>Category</code> elements, each with at least one valid entry. Restart the game and check the category names, text and images in the <a href="#play-manual">F1 manual</a>.</p>
 `
   },
   {
@@ -108,6 +164,7 @@ window.BEPDocs["xml-en"] = [
 <pre><code>&lt;ExtendedHand Type="archive" Pid="example.mod"/&gt;</code></pre>
 <p>Use a local <code>Id</code> without a colon. Its API identifier is <code>example.mod:archive</code>. Omit <code>Pid</code> when the page and hand belong to the same mod. <code>Tint</code> accepts <code>#RRGGBB</code> or <code>#RRGGBBAA</code> and defaults to white. <code>Icon</code> is an optional relative image path. The local ID serves as the fallback name.</p>
 <p><code>CanPlay</code> defaults to true. <code>CanChoose</code> (switch a Choice face) and <code>CanIncinerate</code> default to <code>CanPlay</code>. Optional <code>&lt;Script&gt;Archive&lt;/Script&gt;</code> resolves a public concrete <code>BEPExtraHand_Archive</code> subclass of <code>BEPKeywordSet.BEPExtraHand_Base</code> with a public parameterless constructor. Use the <code>Recollection</code> keyword for Reminiscence timers.</p>
+<p>The Archive hand in this example allows play and Incineration and disables Choice. To disable burning too, add <code>CanIncinerate="false"</code> to <code>Hand</code>. These flags control which actions are available. Define the <a href="#xml-keywords">keywords on the page</a> to grant those actions. The Reminiscence waiting hand is reserved and cannot be assigned through <code>ExtendedHand</code>.</p>
 `
   },
   {
@@ -126,8 +183,30 @@ window.BEPDocs["xml-en"] = [
 <tr><td><code>&lt;Banned/&gt;</code></td><td>Marks a Banned page. A deck can hold one Banned combat page in total. The native Keyword element also accepts BEPBanned.</td></tr>
 </tbody>
 </table>
-<p>For <code>Choice</code> and <code>Evolution</code>, use a non-negative <code>ID</code> that resolves to a different registered page. Optional <code>Pid</code> defaults to the authoring mod. Use <code>@origin</code> for the base game. Implement <code>Incineration_Ability.OnIncinerate</code> for custom burn logic.</p>
-<p>Use <code>Keyword_Utilities.AddInstantNextScene</code> to grant Instant and <code>Keyword_Utilities.AddPoison</code> to apply Poison. Add <code>&lt;Keyword&gt;BEPPoison&lt;/Keyword&gt;</code> to display the Poison tooltip on the page.</p>
+<h3>Combine keywords on a page</h3>
+<p>Put each setting directly under <code>Card</code> once. For <code>Choice</code> and <code>Evolution</code>, use a non-negative <code>ID</code> that resolves to a different registered page. Optional <code>Pid</code> defaults to the authoring mod. Use <code>@origin</code> for the base game. These lines belong to page 101.</p>
+<pre><code>&lt;Choice ID="102"/&gt;
+&lt;Evolution Uses="3" ID="103"/&gt;
+&lt;Incineration Cost="1" Script="ArchiveBurn"/&gt;</code></pre>
+<p>In deck building, hold <kbd>Tab</kbd> to preview evolution 103 or <kbd>Shift</kbd>+<kbd>Tab</kbd> to preview face 102. In battle, hover over page 101 in hand and press <kbd>Tab</kbd> to burn it or <kbd>Shift</kbd>+<kbd>Tab</kbd> to switch to 102. Burning spends 1 Light and discards the page without advancing its use count for Evolution.</p>
+<p><code>Script="ArchiveBurn"</code> calls <code>DiceCardSelfAbility_ArchiveBurn</code>. A subclass of <a href="#api-keywords"><code>Incineration_Ability</code></a> receives <code>OnIncinerate(owner, page)</code>. Other self abilities receive <code>OnUseCard()</code>. No attack target or active die exists during a burn. Playing the page normally or discarding it through another effect skips this burn script.</p>
+<h3>Choose secondary targets for Group Combat and Mass Attacks</h3>
+<p><code>ExtraKeyword</code> provides Group Combat on pages with <code>Range="Near"</code> or <code>Range="Far"</code>. It excludes <code>TeamNear</code> and Mass Attacks. In this example, each die rolls once and the result applies to the main opponent and then up to two more opponents.</p>
+<pre><code>&lt;Spec Range="Near" Cost="2"/&gt;
+&lt;GroupCombat Count="2"/&gt;</code></pre>
+<p>Enable <a href="#play-targets"><code>SubTargetSelect</code></a> to let players <kbd>Shift</kbd>+click one Speed die per opponent before assigning the main target. For Group Combat, picking beyond <code>Count</code> replaces the oldest choice. Available opponents fill any unused places automatically. After assignment, players can hover over the user’s Speed die and press <kbd>Tab</kbd> to cycle through combinations.</p>
+<p>Mass Attacks with <code>FarArea</code> (Summation) or <code>FarAreaEach</code> (Individual) support this shortcut with <code>SubTargetSelect</code> alone. No additional XML is required. The game determines which units are affected. The shortcut changes only the Speed dice chosen for those units.</p>
+<h3>Show Instant and Poison descriptions</h3>
+<p>Add <code>&lt;Keyword&gt;BEPInstant&lt;/Keyword&gt;</code> or <code>&lt;Keyword&gt;BEPPoison&lt;/Keyword&gt;</code> to display the corresponding tooltip. Apply stacks through the <a href="#api-keywords">keyword API</a>. For example, <code>Keyword_Utilities.AddInstantNextScene(owner, 2)</code> grants 2 Instant next Scene and <code>Keyword_Utilities.AddPoison(target, 5)</code> immediately adds 5 Poison to the target.</p>
+<h3>Add a tooltip to a custom page ability</h3>
+<p><code>UI</code> reads <code>Keywords</code> from a mod’s self ability. Put <code>&lt;Script&gt;ArchiveInstant&lt;/Script&gt;</code> directly under <code>Card</code> and add this class to your mod’s DLL. The call that grants Instant requires a <a href="#api-integration">reference to <code>BEPFTU.ExtraKeyword.dll</code></a>.</p>
+<pre><code>public sealed class DiceCardSelfAbility_ArchiveInstant : DiceCardSelfAbilityBase
+{
+    public override string[] Keywords =&gt; new[] { "BEPInstant" };
+    public override void OnUseCard() =&gt;
+        BEPKeywordSet.Keyword_Utilities.AddInstantNextScene(owner, 2);
+}</code></pre>
+<p>Use a script name distinct from built-in page abilities and die abilities. <code>FixKeywordDesc</code> shows each keyword ID once, even if it occurs on the page and several dice. Register a name and description in the game’s effect texts for any custom ID.</p>
 <h3>Pages with five or more keyword descriptions</h3>
 <p>In Feature settings, enable “Keyword description fix” (<code>FixKeywordDesc</code>) to display up to four descriptions per column on Combat Pages. The fifth starts a second column and the ninth starts a third. This feature works independently of Additional keywords and requires no extra XML.</p>
 `
@@ -154,9 +233,19 @@ window.BEPDocs["xml-en"] = [
 <tr><td><code>Coin="+2" Resonance="true"</code></td><td>Marks a Resonance Coin, which uses the Power accumulated by your side’s normal Coin heads that Scene.</td></tr>
 </tbody>
 </table>
-<p>Use lowercase <code>true</code> for die flags. The integer <code>BasePower Value</code> overrides the starting value of the first Coin flipped on the page.</p>
+<h3>Combine attributes on one die</h3>
+<p>Use lowercase <code>true</code> for die flags. For example, <code>Retain="true" Linked="true"</code> on <code>Type="Atk"</code> gives the die both properties. <code>Retain</code> applies to <code>Atk</code> and <code>Def</code>. <code>Subtract</code> applies only to <code>Atk</code>. <code>Void="true"</code> overrides all other extra attributes. <code>Resonance="true"</code> requires <code>Coin</code> on the same die.</p>
+<h3>Chain two coin flips</h3>
+<p>Put <code>BasePower</code> directly under <code>Card</code>. Its integer <code>Value</code> sets the base of the first Coin flipped on that page, even if a normal die rolled first. Later Coins carry over the previous die’s unmodified roll, floored at 0. A destroyed or skipped previous die contributes 0.</p>
+<pre><code>&lt;BasePower Value="5"/&gt;
+&lt;BehaviourList&gt;
+  &lt;Behaviour Min="1" Dice="6" Type="Atk" Detail="Slash" Motion="J" Coin="+3"/&gt;
+  &lt;Behaviour Min="1" Dice="6" Type="Atk" Detail="Slash" Motion="J" Coin="+2" Resonance="true"/&gt;
+&lt;/BehaviourList&gt;</code></pre>
+<p>Suppose your side has flipped no other Coins this Scene. Heads on the first die rolls 8 and stores 3 Power for your side. Heads on the second adds its printed 2 and the stored 3 to 8, giving 13 before modifiers and spending all stored Power. Tails on the second leaves the roll at 8 and keeps the 3 stored Power.</p>
+<p>Only positive values on ordinary Coin heads build stored Power. The heads count exposed by the <a href="#api-dice">Resonance API</a> includes Resonance Coin heads and stays intact when Power is spent. Both totals reset per side each Scene. See <a href="#play-dice">Additional Dice</a> for the odds of heads and Emotion Coin rules.</p>
 <h3>Turn an opposing page’s dice into Void dice on hit</h3>
-<p>The Void Claw test page uses <code>Script="BEPVoidClaw"</code> on its Slash die. A hit turns every die on the opposing page into a Void die for the rest of the reception. Leave <code>Void="true"</code> off the Slash die itself so it keeps its on-hit ability.</p>
+<p>The Void Claw test page uses <code>Script="BEPVoidClaw"</code> on its Slash die. A hit turns every die on the opposing page into a Void die for the rest of the reception. On a one-sided hit, only the page assigned to the targeted Speed die can change. An empty slot has no effect. Leave <code>Void="true"</code> off the Slash die itself so it keeps its on-hit ability.</p>
 <pre><code>&lt;Spec Range="Near" Cost="0"/&gt;
 &lt;BehaviourList&gt;
   &lt;Behaviour Min="3" Dice="5" Type="Atk" Detail="Slash" Motion="J" Script="BEPVoidClaw"/&gt;
@@ -285,6 +374,9 @@ ItemXmlDataList.instance.AddCardInfoByMod(page.workshopID,
 &lt;/StageXmlRoot&gt;</code></pre>
 <p>Set the flag to <code>true</code> or <code>1</code> to exclude this reception from the list, search results, counts and numbering of duplicate names. Omit it or use <code>false</code> or <code>0</code> for normal visibility. Other mods can still use the same stage ID.</p>
 <p>This setting applies only to <code>ReceptionList</code>. Book recipes, regular and custom story maps and unlock conditions remain unchanged.</p>
+<p>Add the element once as a child of the stage definition. The loader ignores attributes on <code>Stage</code> and settings placed on references in <code>StoryLines.xml</code>. It trims surrounding whitespace and accepts either case for true and false. Empty or invalid values produce a warning and leave the normal listing rules in effect.</p>
+<h3>Test a hidden reception</h3>
+<p>For example, place stage 12 after another reception on a <a href="#xml-story">custom storyline</a>. Clear its predecessor and check that stage 12 is available on the map. Then search the <a href="#play-receptions">Reception List</a> by reception name, mod title or package ID and select the threat icon for its chapter. Stage 12 should stay hidden. Each reception uses its own chapter for this filter, so one mod can span multiple threat levels.</p>
 `
   },
   {

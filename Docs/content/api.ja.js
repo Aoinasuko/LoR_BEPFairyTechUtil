@@ -14,7 +14,9 @@ window.BEPDocs["api-ja"] = [
     id: "api-base", title: "機能の使用状態と保存先",
     html: `<p>Baseの初期化後に <code>BEPFTU.Base.Features</code> から機能の状態を取得できます。<code>IsActive(id)</code> は今回の起動で登録できたか、<code>IsEnabled(id)</code> は次回の起動に向けて選択されているかを返します。設定変更後や読み込み失敗時には、両者が異なることがあります。</p>
 <pre><code>bool diceAvailable = BEPFTU.Base.Features.IsActive("ExtraDice");</code></pre>
-<p><code>All</code> は <code>Feature</code> の一覧（<code>Id</code>、<code>Dll</code>、<code>Required</code>、<code>Japanese</code>、<code>English</code>）、<code>Active</code> は現在登録済みの機能IDを返します。<code>SetEnabled(string id, bool enabled)</code> に一覧内のIDを渡すと、依存関係を含めて次回用の選択を保存します。BaseとExtraMenuは必須です。任意連携を実装する場合は、そのDLLがなくても読み込む必要があるクラスやメソッドから、任意機能固有の型を分離してください。</p>
+<p><code>All</code> は<a href="#xml-features">全機能</a>の <code>Feature</code> を、<code>Visible</code> は使用機能設定に表示する項目だけを返します。各項目の <code>Id</code>、<code>Dll</code>、<code>Japanese</code>、<code>English</code> で機能を識別できます。<code>Required</code> は必須、<code>DefaultEnabled</code> は初期設定、<code>Hidden</code> は設定画面での非表示、<code>RequiresMod</code> は起動に必要な外部MODのIDを表します。</p>
+<p><code>Active</code> は今回登録できた機能IDの一覧です。<code>SetEnabled(string id, bool enabled)</code> は表示されている任意機能の次回用の選択を依存関係と一緒に保存します。BaseとExtraMenuは必須です。任意のDLLがない場合にも読み込むコードでは、そのDLL固有の型を別のメソッドやクラスに分けてください。</p>
+<p>ページ探索中かどうかは <code>BEPFTU.Base.ExplorationServices.Active</code> で判定します。探索機能自体の有効・無効は <code>Features.IsActive("PageExplorationBattle")</code> で調べます。たとえば<a href="#play-favorite-folder">お気に入りフォルダ</a>は、前者を使って本編と探索の登録先を分けています。</p>
 <p><code>BEPFTU.Base.ModPaths.PackageId</code> は <code>bep.fairytechutil</code>、<code>ModRoot</code> はインストール済みUtilのルートです。<code>SaveFolder(string feature)</code> にフォルダ名を1つ渡すと、ゲームプロファイルの <code>B.E.P Fairy Tech Util</code> 配下にフォルダを作成して絶対パスを返します。<code>LegacyCopy(sourceFile, feature, destinationFileName)</code> はコピー元が存在し、コピー先が未作成の場合にファイルを移行します。外部MOD独自のデータには固有のフォルダ名を使います。</p>`
   },
   {
@@ -30,7 +32,9 @@ window.BEPDocs["api-ja"] = [
 }</code></pre>
 <pre><code>&lt;Action assembly="ExampleMod" type="ExampleMod.MenuActions"
         method="Show" visibleWhen="CanShow" /&gt;</code></pre>
-<p>内蔵画面を開く公開メソッドには <code>BEPSaveBattleFormation.ExMenuActions.Open()</code>、<code>BEPPageAppend.ExMenuActions.OpenInscription()</code> と <code>OpenCoreFusion()</code>、<code>BEPRaidBattle.ExMenuActions.OpenRaids()</code>、<code>BEPLibraryShop.ExMenuActions.OpenShop()</code> があります。対象機能が有効な状態で、各クラスの <code>IsAvailable()</code> から現在のゲーム画面で開けるかを確認できます。追加マニュアルの内容はXMLで登録します。</p>`
+<p>内蔵画面を開く公開メソッドには <code>BEPSaveBattleFormation.ExMenuActions.Open()</code>、<code>BEPPageAppend.ExMenuActions.OpenInscription()</code> と <code>OpenCoreFusion()</code>、<code>BEPRaidBattle.ExMenuActions.OpenRaids()</code>、<code>BEPLibraryShop.ExMenuActions.OpenShop()</code> があります。対象機能が有効な状態で、各クラスの <code>IsAvailable()</code> から現在のゲーム画面で開けるかを確認できます。追加マニュアルの内容はXMLで登録します。</p>
+<p><a href="#play-sparring">模擬戦</a>は <code>BEPFTU.SimulationBattle.MenuActions.Open()</code> で階の選択画面を開きます。<code>BEPFTU.PageExplorationBattle.MenuActions.Toggle()</code> は<a href="#play-exploration">探索</a>の開始と本編への復帰を切り替えます。両クラスとも <code>IsAvailable()</code> を呼び出してから利用してください。</p>
+<p>図書館で使えるほかの画面は <code>BEPFTU.BattlePageDescSize.Entry.Open()</code>（<a href="#play-page-size">説明サイズ</a>）、<code>BEPFTU.Record.Gallery.Open()</code>（<a href="#play-record">録画一覧</a>）、<code>BEPFTU.DevAnimationEditer.AnimationEditorInitializer.Open()</code>（<a href="#play-animation">アニメーション編集</a>）です。各機能が起動済みでほかのポップアップが閉じているときに呼び出します。</p>`
   },
   {
     id: "api-hands", title: "追加手札のスクリプトとページ移動",
@@ -86,6 +90,17 @@ window.BEPDocs["api-ja"] = [
 <p>動的に生成したページには <code>Page_Keywords.SetGeneratedPageKeywords(id, wait, nextFace)</code> で待ち時間と選択先の面を登録できます。ページ定義を取り除く際は <code>(id, 0, null)</code> で登録を解除します。<code>Keyword_Utilities</code> 経由で追加手札やダイスを操作するときは、対応するExtraHandまたはExtraDiceも有効にします。</p>`
   },
   {
+    id: "api-sparring", title: "模擬戦の相手に手札操作を追加する",
+    html: `<p><a href="#play-sparring">模擬戦</a>で、独自の手札操作を相手の選択肢に加えられます。<code>BEPFTU.SimulationBattle.dll</code> を参照し、<code>BEPFTU.SimulationBattle</code> 名前空間の <code>SimulationHandActions.Register(id, preview, execute)</code> に次の2つの処理を渡します。同じIDを再登録すると前の処理を置き換えるため、IDには自分のMOD名を含めます。</p>
+<ol>
+<li><code>preview(HandActionState state, int index)</code> は候補を評価するたびに呼び出されます。<code>state.Hand[index]</code> は0始まりの手札位置にあるページIDです。光を使う場合は予約済みの <code>ReservedLight</code> も考慮します。使えない場合は <code>null</code>、使える場合は予測結果を <code>HandActionEffect</code> で返します。ここでは戦闘状態を変更しません。</li>
+<li><code>execute(BattleUnitModel owner, BattleDiceCardModel page)</code> には、相手が選んだときだけ実際のページが渡されます。ここで操作を実行し、成功したら <code>true</code> を返します。</li>
+</ol>
+<p>例えば「このページを捨てて光を1回復し、1枚引く」場合の予測は次のとおりです。</p>
+<pre><code>return new HandActionEffect { Discard = true, Light = 1, Draw = 1 };</code></pre>
+<p>入手ページが確定している場合は <code>GainedPages</code> が <code>Draw</code> より優先されます。<code>LostPages</code> には選択したページ以外で失うページを指定します。<code>CostAfter</code> は操作後のコスト、<code>Light</code> と <code>Stagger</code> は増減量です。</p>`
+  },
+  {
     id: "api-pages", title: "合成ページとコアページ",
     html: `<p><code>BEPFTU.PageAppend.dll</code> の <code>BEPPageAppend.PageInscriptionApi</code> で、現在のAPIバージョン <code>1</code> を利用できます。<code>GetCreatedPages()</code> には装備中のものを含むプレイヤーの合成ページが入ります。取得した定義や、<code>GetReservedKeyPageMaterials()</code> が返す素材のコアページは読み取り専用として扱います。<code>GetKeyPageFusionId(book)</code> は合成したコアページの実体をロード後も識別するIDを返し、通常の本ならnullです。</p>
 <p>プレイヤーの合成ページを戦闘で借りる場合は <code>CopyTemporary(owner, source)</code> を使用します。<code>CreateTemporary(owner, basis, material, baseDie, materialDie, effectOnly)</code> は通常のページ2枚から戦闘専用の合成ページを作ります。素材には通常の追記条件を満たすページを渡します。ダイス番号は0始まりで、両方を-1にするとベースのダイスを維持します。ダイス能力のみをコピーする場合は両方の番号を指定し、能力を持つ素材ダイスを選びます。</p>
@@ -119,7 +134,7 @@ if (pages.Count &gt; 0)
   },
   {
     id: "api-index", title: "DLL別の型・メンバー一覧",
-    html: `<p>DLL名、型名の順に開くと、配布DLLにあるシグネチャを確認できます。18 DLLの公開型149件について、その型が宣言する公開メンバーと、派生クラスから利用できるprotectedメンバーを収録しています。アクセサーはプロパティ・イベントにまとめています。ゲーム本体や.NETから継承するメンバーは宣言元のライブラリを参照してください。</p>
+    html: `<p>DLL名、型名の順に開くと、配布DLLにあるシグネチャを確認できます。24 DLLの公開型180件について、その型が宣言する公開メンバーと、派生クラスから利用できるprotectedメンバーを収録しています。アクセサーはプロパティ・イベントにまとめています。ゲーム本体や.NETから継承するメンバーは宣言元のライブラリを参照してください。</p>
 <p><code>Bootstrap</code>、<code>Entry</code>、各Initializerはローダーが呼び出します。編成プリセットと <code>LibraryShopXml</code> はシリアライズ用の型、<code>ReceptionListView</code> はUnityコンポーネントです。同梱の装備品クラスには各効果の実装が入っています。一部の機能の <code>Entry.PackageId</code> はコンテンツIDの識別に使われます。Util全体のMOD IDを取得する場合は <code>BEPFTU.Base.ModPaths.PackageId</code> を使います。</p>` +
       window.BEPApiIndex("ja")
   }

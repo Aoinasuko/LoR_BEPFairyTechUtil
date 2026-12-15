@@ -6,7 +6,7 @@ internal static class BattlePageDescSizeChecks
     internal static void Run()
     {
         foreach (string invalid in new[] { null, "", "0", "9", "21", "99999999999", "1,5", "abc" })
-            Program.Require(SizeSettings.Parse(invalid) == 15, "Invalid page scale must fall back to 1.5.");
+            Program.Require(SizeSettings.Parse(invalid) == SizeSettings.Default, "Invalid page scale must fall back to the configured default.");
         for (int i = 10; i <= 20; i++)
             Program.Require(SizeSettings.Parse(" " + i + "\n") == i, "Page scale must round-trip in tenths.");
 
