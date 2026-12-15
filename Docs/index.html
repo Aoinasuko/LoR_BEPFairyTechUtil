@@ -3,48 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#183d38">
+  <meta name="theme-color" content="#1a5fec">
   <meta name="description" content="B.E.P Fairy Tech Util for Library of Ruina — player guides, XML configuration and C# API reference in Japanese and English.">
   <title>B.E.P Fairy Tech Util | プレイ・MOD開発ガイド</title>
-  <link rel="icon" type="image/png" href="assets/feature-settings.png">
+  <link rel="icon" type="image/png" href="assets/BEPFairyTech.png">
+  <link rel="apple-touch-icon" href="assets/BEPFairyTech.png">
+  <script>try { if (localStorage.getItem('bepftu-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}</script>
   <link rel="stylesheet" href="style.css">
   <script defer src="content/play.ja.js"></script>
   <script defer src="content/play.en.js"></script>
   <script defer src="content/xml.ja.js"></script>
   <script defer src="content/xml.en.js"></script>
   <script defer src="content/api-signatures.js"></script>
+  <script defer src="reference.js"></script>
+  <script defer src="content/method-core.js"></script>
+  <script defer src="content/method-pages.js"></script>
+  <script defer src="content/method-exploration.js"></script>
+  <script defer src="content/method-keywords.js"></script>
+  <script defer src="content/method-shop.js"></script>
   <script defer src="content/api.ja.js"></script>
   <script defer src="content/api.en.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <a class="skip" id="skip" href="#main">本文へ</a>
-  <header class="masthead">
-    <a class="brand" href="#overview" aria-label="B.E.P Fairy Tech Util">
-      <img src="assets/feature-settings.png" width="41" height="41" alt="">
-      <span>B.E.P Fairy Tech Util</span>
-    </a>
-    <div class="tools">
-      <a class="repo-link" href="https://github.com/Aoinasuko/LoR_BEPFairyTechUtil">GitHub <span aria-hidden="true">↗</span></a>
-      <nav class="languages" aria-label="Language">
-        <a id="ja" lang="ja" hreflang="ja" href="?lang=ja">日本語</a>
-        <a id="en" lang="en" hreflang="en" href="?lang=en">English</a>
-      </nav>
+  <header class="bar">
+    <div class="header-content">
+      <button class="square mobile" id="menu-toggle" aria-expanded="false" aria-controls="sidebar" type="button">目次</button>
+      <a class="brand" href="#overview"><span>B.E.P Fairy Tech Util</span></a>
+      <span class="brand-section">Documentation</span>
+      <div class="actions">
+        <a class="repo-link" href="https://github.com/Aoinasuko/LoR_BEPFairyTechUtil" aria-label="GitHub">GitHub</a>
+        <span class="divider"></span>
+        <div class="languages">
+          <button id="lang" type="button" aria-expanded="false" aria-controls="choose"></button>
+          <nav id="choose" aria-label="Language" hidden>
+            <a id="ja" lang="ja" hreflang="ja" href="?lang=ja">日本語</a>
+            <a id="en" lang="en" hreflang="en" href="?lang=en">English</a>
+          </nav>
+        </div>
+        <button class="square" id="theme" type="button"></button>
+        <a class="logo" href="#overview" aria-label="B.E.P Fairy Tech Util">
+          <img src="assets/BEPFairyTech.png" width="38" height="38" alt="">
+        </a>
+      </div>
     </div>
   </header>
   <div class="frame">
-    <button id="menu-toggle" aria-expanded="false" aria-controls="sidebar" type="button">目次</button>
+    <div id="shade"></div>
     <aside id="sidebar">
-      <div class="index-title" id="index-title"></div>
-      <label class="search-box"><span class="glass" aria-hidden="true"></span><input type="search" id="search" autocomplete="off"></label>
-      <nav id="toc" aria-labelledby="index-title"></nav>
+      <div class="search-wrap">
+        <label class="search-box"><span class="glass" aria-hidden="true"></span><input type="search" id="search" autocomplete="off" placeholder="検索"><kbd>/</kbd></label>
+      </div>
+      <nav id="toc" aria-label="ドキュメント"></nav>
     </aside>
     <main id="main" tabindex="-1">
-      <div id="trail" class="trail"></div>
       <article id="page"></article>
       <nav id="pager" class="pager"></nav>
     </main>
   </div>
+  <div role="status" id="notice"></div>
   <noscript>ガイドを読むにはJavaScriptを有効にしてください。<a href="https://github.com/Aoinasuko/LoR_BEPFairyTechUtil/blob/main/Package/README.ja.md">日本語の導入ガイド</a>はGitHubでも読めます。Enable JavaScript to read the guide.</noscript>
 </body>
 </html>

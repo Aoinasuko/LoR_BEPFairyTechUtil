@@ -253,25 +253,26 @@
     {"name": "BEPKeywordSet.UIInitializer", "declaration": "public sealed class BEPKeywordSet.UIInitializer : ModInitializer", "members": ["public override void OnInitializeMod()", "public UIInitializer()"]}
   ]
   };
+  window.BEPAssemblies = assemblies;
   function escape(value) {
     return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
   }
 
-  function typeDetails(type) {
-    const lines = type.members.map(escape).join("\n");
+  function typeDetails(type,lang) {
+    const lines = type.members.filter(member => !window.BEPReference.isMethod(member)).map(escape).join("\n");
     return '<details><summary><code>' + escape(type.name) + '</code></summary>' +
-      '<pre><code>' + escape(type.declaration) + (lines ? '\n\n' + lines : '') + '</code></pre></details>';
+      '<pre><code>' + escape(type.declaration) + (lines ? '\n\n' + lines : '') + '</code></pre>' + window.BEPReference.links(type.name,lang,true) + '</details>';
   }
 
-  window.BEPApiIndex = function (lang) {
+  window.BEPApiIndex = function (lang, only) {
     const japanese = lang === "ja";
-    return Object.entries(assemblies).map(([module, types]) => {
+    return Object.entries(assemblies).filter(([key]) => !only || key === only).map(([module, types]) => {
       const accessories = types.filter(t => /^BEPLibraryShop\.BEPAccessories_\d+$/.test(t.name));
-      const common = types.filter(t => !accessories.includes(t)).map(typeDetails).join("");
+      const common = types.filter(t => !accessories.includes(t)).map(type => typeDetails(type,lang)).join("");
       const scripts = accessories.length ? '<details><summary>' +
         (japanese ? '同梱の装備品スクリプト' : 'Built-in accessory scripts') + ' (' + accessories.length +
-        ')</summary>' + accessories.map(typeDetails).join("") + '</details>' : "";
-      return '<details><summary><strong>BEPFTU.' + escape(module) + '.dll</strong> · ' +
+        ')</summary>' + accessories.map(type => typeDetails(type,lang)).join("") + '</details>' : "";
+      return (only ? '<details open>' : '<details>') + '<summary><strong>BEPFTU.' + escape(module) + '.dll</strong> · ' +
         (japanese ? types.length + ' 型' : types.length + (types.length === 1 ? ' type' : ' types')) +
         '</summary>' + common + scripts + '</details>';
     }).join("");
