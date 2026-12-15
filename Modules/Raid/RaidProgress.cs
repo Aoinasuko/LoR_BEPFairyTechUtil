@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Xml;
+using BEPFTU.Base;
 using GameSave;
 using HarmonyLib;
 using UnityEngine;
@@ -12,47 +13,19 @@ namespace BEPRaidBattle
 {
     internal static class RaidProgress
     {
-        private const string StorageKey = Entry.PackageId + ".progress.v1";
+        private const string LegacyKey = Entry.PackageId + ".progress.v1";
+        private const string RevisionKey = ModPaths.PackageId + ".raid.revision.v1";
         private static readonly HashSet<LorId> cleared = new HashSet<LorId>();
         private static Guid profile;
+        private static SaveData revision, legacy;
+        internal static bool Readable { get; private set; } = true;
 
         internal static bool IsCleared(LorId key) => cleared.Contains(key);
 
-        // The native save carries a portable copy, so Steam Cloud and moving a save
-        // between computers also preserve the identity and the contents of the raid file.
         internal static void Record(LorId key)
         {
-            if (!cleared.Add(key)) return;
+            if (!Readable || !cleared.Add(key)) return;
             if (profile == Guid.Empty) profile = Guid.NewGuid();
-            var storage = LibraryModel.Instance.CustomStorage;
-            storage.SetStageStorgeData(StorageKey, new SaveData(Encode()));
-            try
-            {
-                string path = FilePath();
-                Directory.CreateDirectory(Path.GetDirectoryName(path));
-                using (new FileStream(path + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None,
-                    1, FileOptions.DeleteOnClose))
-                {
-                    string backup = null;
-                    try { ReadFile(path); }
-                    catch (Exception e) when (e is XmlException || e is InvalidDataException)
-                    {
-                        Warn(e);
-                        backup = path + ".bak";
-                    }
-                    string xml = Encode();
-                    storage.SetStageStorgeData(StorageKey, new SaveData(xml));
-                    string temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
-                    try
-                    {
-                        File.WriteAllText(temporary, xml);
-                        if (File.Exists(path)) File.Replace(temporary, path, backup);
-                        else File.Move(temporary, path);
-                    }
-                    finally { if (File.Exists(temporary)) File.Delete(temporary); }
-                }
-            }
-            catch (Exception e) when (IsStorageError(e)) { Warn(e); }
         }
 
         private static string Encode()
@@ -71,8 +44,6 @@ namespace BEPRaidBattle
             }
             return document.OuterXml;
         }
-
-        private static string FilePath() => Path.Combine(BEPFTU.Base.ModPaths.SaveFolder("Raid"), profile.ToString("N") + ".xml");
 
         private static void Merge(TextReader input)
         {
@@ -101,27 +72,65 @@ namespace BEPRaidBattle
             }
         }
 
-        private static void ReadFile(string path)
+        internal static void Load(SaveData data, string folder = null)
         {
-            if (!File.Exists(path)) return;
-            using (var file = new StreamReader(path)) Merge(file);
+            cleared.Clear();
+            profile = Guid.Empty;
+            var storage = data?.GetData("customStorage");
+            revision = storage?.GetData(RevisionKey);
+            legacy = storage?.GetData(LegacyKey);
+            if (legacy?.GetDataType() == SaveDataType.String && legacy.GetStringSelf() == "") legacy = null;
+            Readable = revision == null && legacy == null;
+            if (Readable) return;
+            if (revision != null)
+            {
+                string xml = RaidArchive.Read(folder ?? ModPaths.SaveFolder("Raid"), revision.GetStringSelf());
+                using (var input = new StringReader(xml)) Merge(input);
+                Readable = true;
+                return;
+            }
+
+            // Old versions merged the portable XML with the profile file. Do that
+            // once, never when loading a specific revision of a newer save.
+            string snapshot = legacy.GetStringSelf() ?? throw new InvalidDataException("Invalid embedded raid progress.");
+            using (var input = new StringReader(snapshot)) Merge(input);
+            Readable = true; // A damaged optional copy cannot invalidate the embedded progress.
+            string path = Path.Combine(folder ?? ModPaths.SaveFolder("Raid"), profile.ToString("N") + ".xml");
+            if (File.Exists(path))
+                using (var file = new StreamReader(path)) Merge(file);
         }
 
-        private static bool IsStorageError(Exception e) => e is IOException || e is UnauthorizedAccessException ||
-            e is XmlException || e is InvalidDataException;
+        internal static void Save(SaveData data, string folder = null)
+        {
+            try
+            {
+                if (Readable && profile != Guid.Empty)
+                {
+                    var digest = RaidArchive.Write(folder ?? ModPaths.SaveFolder("Raid"), Encode());
+                    revision = new SaveData(digest);
+                    legacy = null;
+                }
+            }
+            finally
+            {
+                // Ruina merges custom storage across loads. Replace only our keys
+                // on the outgoing snapshot, retaining the old data on an I/O error.
+                var storage = data.GetData("customStorage");
+                if (storage == null && (revision != null || legacy != null))
+                    data.AddData("customStorage", storage = new SaveData());
+                storage?.GetDictionarySelf().Remove(LegacyKey);
+                storage?.GetDictionarySelf().Remove(RevisionKey);
+                if (revision != null) storage.AddData(RevisionKey, revision);
+                if (legacy != null) storage.AddData(LegacyKey, legacy);
+            }
+        }
+
         private static void Warn(Exception e) => Debug.LogWarning("[B.E.P Raid Battle] Raid progress: " + e.Message);
 
         [HarmonyPatch(typeof(LibraryModel), nameof(LibraryModel.Init))]
         private static class NewLibrary
         {
-            private static void Postfix(LibraryModel __instance)
-            {
-                cleared.Clear();
-                profile = Guid.Empty;
-                // Native Init resets the library, but reuses its custom-storage dictionary.
-                if (__instance.CustomStorage.GetStageStorageData(StorageKey) != null)
-                    __instance.CustomStorage.SetStageStorgeData(StorageKey, new SaveData(""));
-            }
+            private static void Postfix() => Load(null);
         }
 
         [HarmonyPatch(typeof(LibraryModel), nameof(LibraryModel.LoadFromSaveData))]
@@ -129,17 +138,20 @@ namespace BEPRaidBattle
         {
             private static void Postfix(SaveData data)
             {
-                cleared.Clear();
-                profile = Guid.Empty;
-                string snapshot = data.GetData("customStorage")?.GetData(StorageKey)?.GetStringSelf();
-                if (string.IsNullOrEmpty(snapshot)) return;
-                try
-                {
-                    using (var input = new StringReader(snapshot)) Merge(input);
-                    ReadFile(FilePath());
-                    LibraryModel.Instance.CustomStorage.SetStageStorgeData(StorageKey, new SaveData(Encode()));
-                }
-                catch (Exception e) when (IsStorageError(e)) { Warn(e); }
+                try { Load(data); }
+                catch (Exception e) { Warn(e); }
+            }
+        }
+
+        [HarmonyPatch(typeof(PlatformManager), nameof(PlatformManager.SavePlayData))]
+        private static class SaveLibrary
+        {
+            [HarmonyAfter(ModPaths.PackageId + ".pageappend")]
+            private static void Prefix(SaveData savedata)
+            {
+                if (ExplorationServices.Active) return;
+                try { Save(savedata); }
+                catch (Exception e) { Warn(e); }
             }
         }
     }

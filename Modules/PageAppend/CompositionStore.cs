@@ -130,7 +130,7 @@ namespace BEPPageAppend
             // Basic cards are infinite virtual entries. NoInventory pages never enter the stock.
             if (info == null) return "Page definition missing";
             if (PageInscriptionApi.IsInscribed(info.id)) return "Already inscribed";
-            if (info.isError) return "Error placeholder page";
+            if (info.isError || BEPFTU.Base.PageProtection.IsBlank(info)) return "Placeholder page";
             if (info.Spec == null) return "Missing page specification";
             if (info.optionList == null) return "Missing page options";
             if (info.optionList.Contains(CardOption.Basic)) return "Infinite basic page";
@@ -631,6 +631,7 @@ namespace BEPPageAppend
                     // even for errNull lookups. Keep the recipe dormant until both
                     // definitions (including consumed exploration pages) are back.
                     if (basis == null || basis.isError || material == null || material.isError ||
+                        BEPFTU.Base.PageProtection.IsBlank(basis) || BEPFTU.Base.PageProtection.IsBlank(material) ||
                         EditIssue(basis, material, recipe.Mode, recipe.BaseDie, recipe.MaterialDie) != null)
                         throw new InvalidOperationException(L10n.Get("CoreSourceMissing"));
                     var card = recipe.Build(basis, material);

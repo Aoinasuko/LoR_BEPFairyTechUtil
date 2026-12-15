@@ -13,8 +13,7 @@ using HarmonyLib;
 
 namespace BEPFTU.PageExplorationBattle
 {
-    // The exploration inventory is linked by revision. Definitions for pages
-    // moved to the campaign travel with the native inventory in that same save.
+    // Exploration inventory and transferred definitions have independent revisions.
     internal static class ExplorationSave
     {
         private const string Key = "bep.fairytechutil.exploration.v1";
@@ -180,7 +179,8 @@ namespace BEPFTU.PageExplorationBattle
             private static void Prefix(SaveData data)
             {
                 var storage = data.GetData("customStorage");
-                CampaignCatalog.Restore(storage);
+                var error = CampaignCatalog.Restore(storage);
+                if (error != null) UnityEngine.Debug.LogWarning("[BEPFTU] Cannot restore transferred pages. " + error);
                 var marker = storage?.GetData(Key);
                 revision = marker == null ? null : marker.GetStringSelf() ?? "";
             }
@@ -189,18 +189,18 @@ namespace BEPFTU.PageExplorationBattle
         [HarmonyPatch(typeof(PlatformManager), nameof(PlatformManager.SavePlayData))]
         private static class Link
         {
-            private static void Prefix(SaveData savedata)
+            private static void Prefix(int slot, SaveData savedata)
             {
                 var storage = savedata.GetData("customStorage");
                 if (storage == null)
                 {
-                    if (revision == null && CampaignCatalog.Empty) return;
+                    if (revision == null && CampaignCatalog.Empty && !CampaignCatalog.Unavailable) return;
                     storage = new SaveData();
                     savedata.AddData("customStorage", storage);
                 }
                 storage.GetDictionarySelf().Remove(Key);
                 if (revision != null) storage.AddData(Key, new SaveData(revision));
-                CampaignCatalog.Save(storage);
+                CampaignCatalog.Save(storage, slot);
             }
         }
     }

@@ -58,6 +58,20 @@ namespace BEPLibraryShop
         internal bool RequireGameClear;
         internal readonly HashSet<LorId> RequiredSales = new HashSet<LorId>();
 
+        // A locked or sold-out offer still has a purchase history. Check only
+        // its target definition, which may belong to a different mod.
+        internal bool HasItemDefinition()
+        {
+            switch (Kind)
+            {
+                case ShopKind.BattlePage: return ShopCatalog.IsPresent(ItemXmlDataList.instance.GetCardItem(Id, true));
+                case ShopKind.KeyPage: return ShopCatalog.IsPresent(Singleton<BookXmlList>.Instance.GetData(Id));
+                case ShopKind.Accessory: return ShopCatalog.HasDefinition(Id);
+                case ShopKind.BattleSymbol: return BEPFTU.Base.BattleSymbolServices.Resolve?.Invoke(Id) != null;
+                default: return false;
+            }
+        }
+
         internal bool MeetsStoryRequirements =>
             (MinimumChapter == 0 || LibraryModel.Instance.GetChapter() >= MinimumChapter) &&
             (!RequireGameClear || LibraryModel.Instance.PlayHistory.Clear_EndcontentsAllStage == 1);
@@ -92,6 +106,10 @@ namespace BEPLibraryShop
         private static readonly List<Product> products = new List<Product>();
         internal static IEnumerable<AccessoryDef> Accessories => accessories.Values.Where(def => def.Script != null);
         internal static IEnumerable<Product> Products => products;
+        internal static bool IsPresent(DiceCardXmlInfo card) =>
+            card != null && !card.isError && !BEPFTU.Base.PageProtection.IsBlank(card);
+        internal static bool IsPresent(BookXmlInfo book) =>
+            book != null && !book.isError && !BEPFTU.Base.PageProtection.IsBroken(book);
         internal static bool HasDefinition(LorId id) => accessories.ContainsKey(id);
         internal static AccessoryDef FindAccessory(LorId id) =>
             id != null && accessories.TryGetValue(id, out var definition) && definition.Script != null ? definition : null;

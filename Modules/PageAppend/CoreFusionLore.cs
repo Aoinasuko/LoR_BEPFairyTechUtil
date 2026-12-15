@@ -35,7 +35,7 @@ namespace BEPPageAppend
         }
 
         internal static bool CanUse(DiceCardXmlInfo page) =>
-            page?.Spec != null && page.optionList != null && !page.isError &&
+            page?.Spec != null && page.optionList != null && !page.isError && !BEPFTU.Base.PageProtection.IsBlank(page) &&
             (!string.IsNullOrWhiteSpace(page.Script) || HasSingleUse(page));
 
         // Other mods also report temporary deck removal through IsExhaustOnUse.

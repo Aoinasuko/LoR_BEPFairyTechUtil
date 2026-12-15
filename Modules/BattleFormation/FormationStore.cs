@@ -5,7 +5,6 @@ using System.IO;
 using System.Xml;
 using System.Xml.Serialization;
 using GameSave;
-using HarmonyLib;
 
 namespace BEPSaveBattleFormation
 {
@@ -24,54 +23,79 @@ namespace BEPSaveBattleFormation
         private static readonly XmlSerializer Serializer = new XmlSerializer(typeof(FormationPreset));
         private static readonly string[] CachedXml = new string[Capacity];
         private static readonly FormationPreset[] CachedPresets = new FormationPreset[Capacity];
-        private static string migratedProfile;
-        private static int migratedSlot;
+        private static SaveData profile, legacy;
 
-        internal static void Reset(CustomSaveStorageModel storage)
+        // Native CustomStorage persists across libraries and merges keys on load.
+        // Only the incoming save identifies the current library's profile.
+        internal static void Load(SaveData data)
         {
-            storage.SetStageStorgeData(LegacyKey, new SaveData(SaveDataType.Dictionary));
-            storage.SetStageStorgeData(ProfileKey, new SaveData(""));
-            migratedProfile = null;
+            var storage = data?.GetData("customStorage");
+            profile = storage?.GetData(ProfileKey);
+            legacy = storage?.GetData(LegacyKey);
+            if (profile?.GetDataType() == SaveDataType.String && profile.GetStringSelf() == "") profile = null;
+            if (legacy?.GetDataType() == SaveDataType.Dictionary && legacy.GetDictionarySelf().Count == 0) legacy = null;
             Array.Clear(CachedXml, 0, Capacity);
             Array.Clear(CachedPresets, 0, Capacity);
         }
 
-        // Vanilla keeps its CustomStorage object when starting a new library. Store a small
-        // library identity there, so starting over in the same native slot gets fresh presets.
-        // A legacy save without an identity derives one from its embedded presets. A second
-        // launch before the game saves that identity then resumes the same migration.
-        private static string ProfileFolder(CustomSaveStorageModel storage, bool create)
+        internal static void Save(SaveData data)
         {
-            var id = storage.GetStageStorageData(ProfileKey)?.GetStringSelf();
-            if (!string.IsNullOrEmpty(id) && !Guid.TryParseExact(id, "N", out _))
-                throw new InvalidDataException("Invalid battle formation profile");
-            if (id != null && id.Length != 0 && id == migratedProfile && GamePersistence.ActiveSlot == migratedSlot) return Folder(id);
-            var old = storage.GetStageStorageData(LegacyKey);
-            var slots = old?.GetDictionarySelf();
-            if (string.IsNullOrEmpty(id))
-            {
-                if (slots != null && slots.Count != 0) id = LegacyIdentity(slots);
-                else if (create) id = Guid.NewGuid().ToString("N");
-                else return null;
-                storage.SetStageStorgeData(ProfileKey, new SaveData(id));
-            }
-            var folder = Folder(id);
-            if (slots != null)
-            {
-                for (int index = 0; index < Capacity; ++index)
-                {
-                    if (!slots.TryGetValue(SlotKey(index), out var data)) continue;
-                    var xml = data?.GetStringSelf();
-                    var path = SlotFile(folder, index);
-                    if (xml != null && !File.Exists(path)) WriteXml(path, xml, overwrite: false);
-                }
-            }
-            migratedProfile = id;
-            migratedSlot = GamePersistence.ActiveSlot;
-            return folder;
+            var storage = data.GetData("customStorage");
+            if (storage == null && profile == null && legacy == null) return;
+            if (storage == null) data.AddData("customStorage", storage = new SaveData());
+            storage.GetDictionarySelf().Remove(LegacyKey);
+            storage.GetDictionarySelf().Remove(ProfileKey);
+            if (profile != null) storage.AddData(ProfileKey, profile);
+            if (legacy != null) storage.AddData(LegacyKey, legacy);
         }
 
-        internal static void Migrate(CustomSaveStorageModel storage) => ProfileFolder(storage, false);
+        private static string ProfileId()
+        {
+            if (profile == null) return null;
+            string id = profile.GetStringSelf();
+            if (!Guid.TryParseExact(id, "N", out _)) throw new InvalidDataException("Invalid battle formation profile.");
+            return id;
+        }
+
+        // Derive a stable identity if an older save has no profile yet. When both
+        // formats exist the external preset may be newer than the embedded copy.
+        internal static void Migrate(string root = null)
+        {
+            if (profile == null && legacy == null) return;
+            if (legacy != null && legacy.GetDataType() != SaveDataType.Dictionary)
+                throw new InvalidDataException("Invalid battle formation slots.");
+            var slots = legacy?.GetDictionarySelf();
+            var id = ProfileId() ?? LegacyIdentity(slots);
+            string folder = Folder(id, root);
+            if (slots != null)
+            {
+                foreach (var pair in slots)
+                {
+                    if (!int.TryParse(pair.Key, NumberStyles.None, CultureInfo.InvariantCulture, out int index) ||
+                        index < 0 || index >= Capacity || SlotKey(index) != pair.Key)
+                        throw new InvalidDataException("Invalid battle formation slot.");
+                    var path = SlotFile(folder, index);
+                    if (Read(path, index, out string xml) == null)
+                    {
+                        xml = pair.Value?.GetStringSelf() ?? throw new InvalidDataException("Invalid embedded formation.");
+                        Parse(xml, index);
+                    }
+                    WriteCopies(path, xml);
+                }
+                // A failed or incomplete migration keeps both original keys for retry.
+                profile = new SaveData(id);
+                legacy = null;
+            }
+
+            // The previous external format had one copy per slot and no backup.
+            for (int index = 0; index < Capacity; ++index)
+            {
+                var path = SlotFile(folder, index);
+                var backup = Path.ChangeExtension(path, ".bak");
+                if (File.Exists(path) && !File.Exists(backup) && Read(path, index, out string xml) != null)
+                    WriteXml(backup, xml);
+            }
+        }
 
         private static string LegacyIdentity(Dictionary<string, SaveData> slots)
         {
@@ -90,25 +114,51 @@ namespace BEPSaveBattleFormation
             }
         }
 
-        private static string Folder(string profile) => Path.Combine(BEPFTU.Base.ModPaths.SaveFolder("BattleFormation"),
-            "Slot" + GamePersistence.ActiveSlot.ToString(CultureInfo.InvariantCulture), profile);
+        private static string Folder(string id, string root) => Path.Combine(root ?? BEPFTU.Base.ModPaths.SaveFolder("BattleFormation"),
+            "Slot" + GamePersistence.ActiveSlot.ToString(CultureInfo.InvariantCulture), id);
 
         private static string SlotFile(string folder, int index) => Path.Combine(folder, SlotKey(index) + ".xml");
 
-        private static void WriteXml(string path, string xml, bool overwrite)
+        private static Action WriteCopies(string path, string xml)
         {
+            string backup = Path.ChangeExtension(path, ".bak");
+            string previous = File.Exists(path) ? File.ReadAllText(path) : null;
+            string previousBackup = File.Exists(backup) ? File.ReadAllText(backup) : null;
+            if (previousBackup != xml) WriteXml(backup, xml);
+            try
+            {
+                if (previous != xml) WriteXml(path, xml);
+            }
+            catch
+            {
+                if (previousBackup != xml) WriteXml(backup, previousBackup);
+                throw;
+            }
+            return () =>
+            {
+                if (previous != xml) WriteXml(path, previous);
+                if (previousBackup != xml) WriteXml(backup, previousBackup);
+            };
+        }
+
+        private static void WriteXml(string path, string xml)
+        {
+            if (xml == null) { File.Delete(path); return; }
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             var temp = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
             try
             {
                 // The native legacy payload and XmlSerializer's StringWriter both declare UTF-16.
-                File.WriteAllText(temp, xml, System.Text.Encoding.Unicode);
-                if (overwrite && File.Exists(path)) File.Replace(temp, path, null);
-                else
+                using (var stream = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                using (var writer = new StreamWriter(stream, System.Text.Encoding.Unicode))
                 {
-                    try { File.Move(temp, path); }
-                    catch (IOException) when (!overwrite && File.Exists(path)) { }
+                    writer.Write(xml);
+                    writer.Flush();
+                    stream.Flush(true);
                 }
+                if (File.ReadAllText(temp) != xml) throw new IOException("Formation verification failed.");
+                if (File.Exists(path)) File.Replace(temp, path, null);
+                else File.Move(temp, path);
             }
             finally { if (File.Exists(temp)) File.Delete(temp); }
         }
@@ -119,14 +169,34 @@ namespace BEPSaveBattleFormation
             return index.ToString(CultureInfo.InvariantCulture);
         }
 
-        internal static FormationPreset Get(CustomSaveStorageModel storage, int index)
+        internal static FormationPreset Get(int index, string root = null)
         {
-            SlotKey(index);
-            var folder = ProfileFolder(storage, false);
-            if (folder == null) return null;
-            var path = SlotFile(folder, index);
-            if (!File.Exists(path)) return null;
-            var xml = File.ReadAllText(path);
+            string key = SlotKey(index);
+            string id = ProfileId();
+            if (id == null && legacy == null) return null;
+            // A migration error in another slot should not hide readable presets.
+            if (id == null) id = LegacyIdentity(legacy.GetDictionarySelf());
+            var preset = Read(SlotFile(Folder(id, root), index), index, out _);
+            if (preset != null || legacy?.GetData(key) == null) return preset;
+            return Parse(legacy.GetData(key).GetStringSelf() ?? throw new InvalidDataException("Invalid embedded formation."), index);
+        }
+
+        private static FormationPreset Read(string path, int index, out string xml)
+        {
+            string backup = Path.ChangeExtension(path, ".bak");
+            xml = null;
+            if (!File.Exists(path) && !File.Exists(backup)) return null;
+            try { return Parse(xml = File.ReadAllText(path), index); }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException ||
+                e is InvalidDataException || e is InvalidOperationException || e is XmlException)
+            {
+                if (!File.Exists(backup)) throw;
+                return Parse(xml = File.ReadAllText(backup), index);
+            }
+        }
+
+        private static FormationPreset Parse(string xml, int index)
+        {
             if (CachedXml[index] == xml) return CachedPresets[index];
             FormationPreset preset;
             using (var reader = XmlReader.Create(new StringReader(xml),
@@ -139,33 +209,26 @@ namespace BEPSaveBattleFormation
             return preset;
         }
 
-        internal static Action Put(CustomSaveStorageModel storage, int index, FormationPreset preset)
+        internal static Action Put(int index, FormationPreset preset, string root = null)
         {
             SlotKey(index);
+            if (legacy != null) Migrate(root);
             string serialized;
             using (var writer = new StringWriter(CultureInfo.InvariantCulture))
             {
                 Serializer.Serialize(writer, preset);
                 serialized = writer.ToString();
             }
-            string path = SlotFile(ProfileFolder(storage, true), index);
-            string previous = File.Exists(path) ? File.ReadAllText(path) : null;
-            WriteXml(path, serialized, overwrite: true);
+            string id = ProfileId() ?? Guid.NewGuid().ToString("N");
+            string path = SlotFile(Folder(id, root), index);
+            var previous = profile;
+            var rollback = WriteCopies(path, serialized);
+            profile = new SaveData(id);
             return () =>
             {
-                if (previous == null) File.Delete(path);
-                else WriteXml(path, previous, overwrite: true);
+                profile = previous;
+                rollback();
             };
-        }
-    }
-
-    [HarmonyPatch(typeof(LibraryModel), nameof(LibraryModel.Init))]
-    internal static class NewLibrary
-    {
-        private static void Postfix(LibraryModel __instance)
-        {
-            FormationStore.Reset(__instance.CustomStorage);
-            GamePersistence.ActiveSlot = 1;
         }
     }
 }

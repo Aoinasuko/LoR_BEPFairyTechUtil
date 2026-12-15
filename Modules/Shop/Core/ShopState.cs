@@ -124,12 +124,16 @@ namespace BEPLibraryShop
             if (purchases != null)
             {
                 if (purchases.GetDataType() != SaveDataType.List) throw new InvalidDataException("Invalid purchase history.");
+                var counts = new Dictionary<LorId, int>();
                 foreach (SaveData row in purchases)
                 {
                     var offerId = ReadId(row);
-                    if (state.OfferPurchases.ContainsKey(offerId)) throw new InvalidDataException("Duplicate offer in purchase history.");
-                    state.OfferPurchases.Add(offerId, ReadCount(row));
+                    if (counts.ContainsKey(offerId)) throw new InvalidDataException("Duplicate offer in purchase history.");
+                    counts.Add(offerId, ReadCount(row));
                 }
+                foreach (var offer in ShopCatalog.Products)
+                    if (counts.TryGetValue(offer.OfferId, out int purchased) && offer.HasItemDefinition())
+                        state.OfferPurchases.Add(offer.OfferId, purchased);
             }
             foreach (SaveData row in saved.GetData("owned"))
             {
@@ -175,7 +179,7 @@ namespace BEPLibraryShop
 
         internal static string BookKey(BookModel book, bool checkInventory = true)
         {
-            if (book?.ClassInfo == null) return null;
+            if (!ShopCatalog.IsPresent(book?.ClassInfo)) return null;
             string identity;
             var owner = book.basicBookOwner;
             if (owner != null)

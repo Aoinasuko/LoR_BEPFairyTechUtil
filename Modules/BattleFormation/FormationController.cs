@@ -10,7 +10,7 @@ namespace BEPSaveBattleFormation
 
         internal static FormationPreset GetSlot(int index)
         {
-            try { return FormationStore.Get(LibraryModel.Instance.CustomStorage, index); }
+            try { return FormationStore.Get(index); }
             catch (Exception ex)
             {
                 Debug.LogWarning("[SaveBattleFormation] Reading slot " + (index + 1) + ": " + ex);
@@ -33,7 +33,7 @@ namespace BEPSaveBattleFormation
                 if (preset.Members.Count == 0) throw new InvalidOperationException("No librarians on " + floor);
                 preset.Name = name;
                 preset.Floor = floor;
-                rollback = FormationStore.Put(LibraryModel.Instance.CustomStorage, index, preset);
+                rollback = FormationStore.Put(index, preset);
                 GamePersistence.Save();
             }
             catch (Exception ex)
@@ -49,7 +49,7 @@ namespace BEPSaveBattleFormation
         {
             ChangeEquipment((out Action rollback) =>
             {
-                var preset = FormationStore.Get(LibraryModel.Instance.CustomStorage, index);
+                var preset = FormationStore.Get(index);
                 if (preset == null) throw new InvalidOperationException("Empty slot " + (index + 1));
                 var skipped = FormationEquipment.Apply(floor, preset, out rollback);
                 if (skipped.Count == 0) return L10n.Get("Loaded");

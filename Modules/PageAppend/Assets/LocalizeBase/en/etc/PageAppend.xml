@@ -59,6 +59,8 @@
   <text id="bep.pageappend.FusionDismantlePair">Base Key Page: {0}\nMaterial Key Page: {1}</text>
   <text id="bep.pageappend.FusionDismantleConfirm">Dismantle this fusion and recover both Key Pages?</text>
   <text id="bep.pageappend.FusionDismantleConfirmLegacy">Dismantle this fusion and recover both Key Pages?\nThe Combat Page consumed for its legacy cannot be recovered.</text>
+  <text id="bep.pageappend.FusionSourceMissing">Unavailable ({0})</text>
+  <text id="bep.pageappend.FusionDismantleBroken">Dismantle and recover the available Key Pages?\nMissing pages and the legacy cannot be recovered afterward.</text>
   <text id="bep.pageappend.FusionCannotDismantle">This Key Page cannot be dismantled.</text>
   <text id="bep.pageappend.FusionEquipped">Unequip this Key Page from its librarian before dismantling it.</text>
   <text id="bep.pageappend.FusionAttributed">Remove this Key Page’s normal and extended attributions before dismantling it.</text>

@@ -54,8 +54,8 @@ namespace BEPLibraryShop
             var existing = list.transform.Find(NodeName);
             var slot = existing != null ? existing.GetComponent<AccessorySlot>() : null;
             bool copy = SparringAccessories.IsCopy(book);
-            if (BEPFTU.Base.ExplorationServices.Active || book == null || (copy ? ShopEconomy.Equipped(book) == null :
-                !Singleton<BookInventoryModel>.Instance.GetBookListAll().Contains(book)))
+            if (BEPFTU.Base.ExplorationServices.Active || !ShopCatalog.IsPresent(book?.ClassInfo) ||
+                (copy ? ShopEconomy.Equipped(book) == null : !Singleton<BookInventoryModel>.Instance.GetBookListAll().Contains(book)))
             {
                 if (slot != null) slot.gameObject.SetActive(false);
                 return;

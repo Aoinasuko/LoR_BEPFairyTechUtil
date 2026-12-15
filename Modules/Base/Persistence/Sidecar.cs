@@ -11,6 +11,12 @@ namespace BEPPageAppend
 {
     internal static class Sidecar
     {
+        // PageAppend can provide its localized messages and transaction diagnostics.
+        // The same file format is also usable while this optional feature is off.
+        internal static Func<string, string> Translate;
+        internal static Action<string, string> Trace;
+        internal static string Message(string key) => Translate?.Invoke(key) ?? key;
+
         // The main save only remembers the original slot and the exact snapshot digest.
         // Never substitute another revision, even when restoring an older game backup.
         internal static string Write(int slot, SaveData payload)
@@ -25,28 +31,27 @@ namespace BEPPageAppend
 
         private const long MaxXmlSize = 64 * 1024 * 1024;
 
-        private static string WriteTo(string saveDirectory, int slot, SaveData payload)
+        internal static string WriteTo(string saveDirectory, int slot, SaveData payload, string rootName = "PageAppend")
         {
-            var trace = CreationSaveLog.Attempt;
-            trace?.Stage("save.encodeSidecar", typeof(Sidecar), nameof(Encode));
+            Trace?.Invoke("save.encodeSidecar", nameof(Encode));
             if (payload == null || payload.GetDataType() != SaveDataType.Dictionary)
-                throw new InvalidDataException(L10n.Get("CoreInvalidSaveFormat"));
-            byte[] bytes = Encode(payload);
+                throw new InvalidDataException(Message("CoreInvalidSaveFormat"));
+            byte[] bytes = Encode(payload, rootName);
             string digest;
             using (var stream = new MemoryStream(bytes, false)) digest = Digest(stream);
             string slotName = slot.ToString(CultureInfo.InvariantCulture);
             string directory = Path.Combine(saveDirectory, "slot-" + slotName);
-            trace?.Stage("save.createSidecarDirectory", typeof(Sidecar), nameof(WriteTo));
+            Trace?.Invoke("save.createSidecarDirectory", nameof(WriteTo));
             Directory.CreateDirectory(directory);
             string path = Path.Combine(directory, digest);
-            trace?.Stage("save.publishSidecar", typeof(Sidecar), nameof(Publish));
+            Trace?.Invoke("save.publishSidecar", nameof(Publish));
             Publish(path + ".xml", bytes, digest);
-            trace?.Stage("save.publishSidecarBackup", typeof(Sidecar), nameof(Publish));
+            Trace?.Invoke("save.publishSidecarBackup", nameof(Publish));
             Publish(path + ".bak", bytes, digest);
             return "1." + slotName + "." + digest;
         }
 
-        private static SaveData ReadFrom(string saveDirectory, string token)
+        internal static SaveData ReadFrom(string saveDirectory, string token, string rootName = "PageAppend")
         {
             var parts = (token ?? "").Split('.');
             int slot;
@@ -54,15 +59,15 @@ namespace BEPPageAppend
                 !int.TryParse(parts[1], NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out slot) ||
                 parts[1] != slot.ToString(CultureInfo.InvariantCulture) || parts[2].Length != 64 ||
                 !parts[2].All(c => (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f')))
-                throw new InvalidDataException(L10n.Get("CoreUnknownRevision"));
+                throw new InvalidDataException(Message("CoreUnknownRevision"));
             var path = Path.Combine(saveDirectory, "slot-" + parts[1], parts[2]);
-            try { return ReadVerified(path + ".xml", parts[2]); }
+            try { return ReadVerified(path + ".xml", parts[2], rootName); }
             catch (Exception primary) when (IsFileError(primary))
             {
-                try { return ReadVerified(path + ".bak", parts[2]); }
+                try { return ReadVerified(path + ".bak", parts[2], rootName); }
                 catch (Exception backup) when (IsFileError(backup))
                 {
-                    throw new InvalidDataException(L10n.Format("CoreReadRevisionFailed", path),
+                    throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture, Message("CoreReadRevisionFailed"), path),
                         new AggregateException(primary, backup));
                 }
             }
@@ -99,7 +104,7 @@ namespace BEPPageAppend
                     stream.Write(bytes, 0, bytes.Length);
                     stream.Flush(true);
                     stream.Position = 0;
-                    if (Digest(stream) != digest) throw new IOException(L10n.Get("CoreWriteUnverified"));
+                    if (Digest(stream) != digest) throw new IOException(Message("CoreWriteUnverified"));
                 }
                 // The source and destination are on the same volume. Repairing an existing
                 // corrupt copy is safe because its filename identifies the exact expected bytes.
@@ -129,12 +134,12 @@ namespace BEPPageAppend
             }
         }
 
-        private static SaveData ReadVerified(string path, string digest)
+        private static SaveData ReadVerified(string path, string digest, string rootName)
         {
             using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete))
             {
                 if (stream.Length > MaxXmlSize || Digest(stream) != digest)
-                    throw new InvalidDataException(L10n.Get("CoreVerificationFailed"));
+                    throw new InvalidDataException(Message("CoreVerificationFailed"));
                 stream.Position = 0;
                 var settings = new XmlReaderSettings
                 {
@@ -147,11 +152,11 @@ namespace BEPPageAppend
                     var document = new XmlDocument { PreserveWhitespace = true, XmlResolver = null };
                     document.Load(reader);
                     var root = document.DocumentElement;
-                    if (root == null || root.Name != "PageAppend" || root.NamespaceURI.Length != 0 || root.GetAttribute("version") != "1")
-                        throw new InvalidDataException(L10n.Get("CoreUnsupportedRevision"));
+                    if (root == null || root.Name != rootName || root.NamespaceURI.Length != 0 || root.GetAttribute("version") != "1")
+                        throw new InvalidDataException(Message("CoreUnsupportedRevision"));
                     var map = root["map", string.Empty];
                     if (map == null || root.ChildNodes.OfType<XmlElement>().Skip(1).Any())
-                        throw new InvalidDataException(L10n.Get("CoreInvalidContents"));
+                        throw new InvalidDataException(Message("CoreInvalidContents"));
                     return Decode(map, 0);
                 }
             }
@@ -164,7 +169,7 @@ namespace BEPPageAppend
             using (var stream = new MemoryStream(Encode(data), false)) return Digest(stream);
         }
 
-        private static byte[] Encode(SaveData data)
+        private static byte[] Encode(SaveData data, string rootName = "PageAppend")
         {
             var settings = new XmlWriterSettings
             {
@@ -176,19 +181,19 @@ namespace BEPPageAppend
             {
                 using (var writer = XmlWriter.Create(stream, settings))
                 {
-                    writer.WriteStartElement("PageAppend");
+                    writer.WriteStartElement(rootName);
                     writer.WriteAttributeString("version", "1");
                     EncodeValue(writer, null, data, 0);
                     writer.WriteEndElement();
                 }
-                if (stream.Length > MaxXmlSize) throw new InvalidDataException(L10n.Get("CoreSaveTooLarge"));
+                if (stream.Length > MaxXmlSize) throw new InvalidDataException(Message("CoreSaveTooLarge"));
                 return stream.ToArray();
             }
         }
 
         private static void EncodeValue(XmlWriter writer, string key, SaveData data, int depth)
         {
-            if (depth > 64 || data == null) throw new InvalidDataException(L10n.Get("CoreInvalidStructure"));
+            if (depth > 64 || data == null) throw new InvalidDataException(Message("CoreInvalidStructure"));
             var kind = data.GetDataType();
             string tag;
             switch (kind)
@@ -199,7 +204,7 @@ namespace BEPPageAppend
                 case SaveDataType.UnsignedLong: tag = "ulong"; break;
                 case SaveDataType.String: tag = "string"; break;
                 case SaveDataType.None: tag = "none"; break;
-                default: throw new InvalidDataException(L10n.Get("CoreUnsupportedDataType"));
+                default: throw new InvalidDataException(Message("CoreUnsupportedDataType"));
             }
             writer.WriteStartElement(tag);
             if (key != null) writer.WriteAttributeString("key", key);
@@ -225,7 +230,7 @@ namespace BEPPageAppend
         private static SaveData Decode(XmlElement element, int depth)
         {
             if (depth > 64 || element.NamespaceURI.Length != 0)
-                throw new InvalidDataException(L10n.Get("CoreInvalidStructure"));
+                throw new InvalidDataException(Message("CoreInvalidStructure"));
             switch (element.LocalName)
             {
                 case "map":
@@ -233,7 +238,7 @@ namespace BEPPageAppend
                     foreach (var child in element.ChildNodes.OfType<XmlElement>())
                     {
                         string key = child.GetAttributeNode("key")?.Value;
-                        if (key == null || map.GetData(key) != null) throw new InvalidDataException(L10n.Get("CoreInvalidField"));
+                        if (key == null || map.GetData(key) != null) throw new InvalidDataException(Message("CoreInvalidField"));
                         map.AddData(key, Decode(child, depth + 1));
                     }
                     return map;
@@ -245,7 +250,7 @@ namespace BEPPageAppend
                 case "ulong": return new SaveData(XmlConvert.ToUInt64(element.InnerText));
                 case "string": return new SaveData(element.GetAttribute("nil") == "true" ? null : element.InnerText);
                 case "none": return new SaveData();
-                default: throw new InvalidDataException(L10n.Get("CoreUnsupportedDataType"));
+                default: throw new InvalidDataException(Message("CoreUnsupportedDataType"));
             }
         }
     }

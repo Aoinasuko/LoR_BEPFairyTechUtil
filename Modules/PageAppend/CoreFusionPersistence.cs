@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using BEPFTU.Base;
 using GameSave;
 using HarmonyLib;
 
@@ -12,10 +13,12 @@ namespace BEPPageAppend
         // A LibraryModel load can also construct default books and preview models with
         // matching IDs. Only apply a recipe to the actual serialized inventory row.
         private static readonly Dictionary<SaveData, CoreFusionRecipe> pending = new Dictionary<SaveData, CoreFusionRecipe>();
+        private static readonly Dictionary<SaveData, BookXmlInfo> replacements = new Dictionary<SaveData, BookXmlInfo>();
         private static SaveData pendingInventory;
         internal static void Reset()
         {
             pending.Clear();
+            replacements.Clear();
             pendingInventory = null;
             CoreFusionStore.Recipes.Clear();
         }
@@ -43,6 +46,7 @@ namespace BEPPageAppend
             if (books == null) return records;
             var packages = new SaveProjection.PackageIds(root);
             var savedIds = new Dictionary<int, LorId>();
+            var temporary = new HashSet<int>();
             foreach (SaveData row in books) savedIds[row.GetInt("instanceId")] = packages.Decode(row.GetData("id"));
             foreach (SaveData book in books)
             {
@@ -50,6 +54,8 @@ namespace BEPPageAppend
                 if (!CoreFusionStore.Recipes.TryGetValue(instance, out var recipe) || savedIds[instance] != recipe.Basis) continue;
                 if (!savedIds.TryGetValue(recipe.MaterialInstanceId, out var savedMaterial) || savedMaterial != recipe.Material)
                     throw new InvalidDataException("Missing reserved key page in the save, instance " + recipe.MaterialInstanceId);
+                if (recipe.BasisState == FusionSource.MissingRow) temporary.Add(instance);
+                if (recipe.MaterialState == FusionSource.MissingRow) temporary.Add(recipe.MaterialInstanceId);
                 var stored = new SaveData();
                 stored.AddData("fusionId", new SaveData(recipe.FusionId));
                 stored.AddData("instance", new SaveData(instance));
@@ -84,6 +90,13 @@ namespace BEPPageAppend
                     if (row.GetInt("givebookinstanceid") != instance || row.GetInt("receivebookinstanceid") != instance)
                         kept.AddToList(row);
                 book.GetDictionarySelf()["allpassiveList"] = kept;
+            }
+            if (temporary.Count > 0)
+            {
+                var owned = new SaveData(SaveDataType.List);
+                foreach (SaveData book in books)
+                    if (!temporary.Contains(book.GetInt("instanceId"))) owned.AddToList(book);
+                root.GetData("bookInventory").GetDictionarySelf()["bookList"] = owned;
             }
             var table = root.GetData("packageIdTable");
             if (table != null)
@@ -138,15 +151,64 @@ namespace BEPPageAppend
                     throw new InvalidDataException("Invalid key page fusion recipe.");
                 foreach (SaveData id in list) recipe.Passives.Add(ReadId(id));
                 if (stored.GetData("legend") != null) recipe.Legend = ReadId(stored.GetData("legend"));
-                if (!byInstance.TryGetValue(recipe.InstanceId, out var book) || packages.Decode(book.GetData("id")) != recipe.Basis ||
-                    !byInstance.TryGetValue(recipe.MaterialInstanceId, out var material) ||
-                    packages.Decode(material.GetData("id")) != recipe.Material || equipped.Contains(recipe.MaterialInstanceId)) continue;
+                byInstance.TryGetValue(recipe.InstanceId, out var book);
+                byInstance.TryGetValue(recipe.MaterialInstanceId, out var material);
+                // While fusion was disabled the player may have equipped the donor, or a
+                // different book may have inherited a deleted instance ID. Never claim it.
+                if ((book != null && packages.Decode(book.GetData("id")) != recipe.Basis) ||
+                    (material != null && packages.Decode(material.GetData("id")) != recipe.Material) ||
+                    equipped.Contains(recipe.MaterialInstanceId)) continue;
                 if (!reserved.Add(recipe.InstanceId) || !reserved.Add(recipe.MaterialInstanceId))
                     throw new InvalidDataException("A key page belongs to more than one fusion pair.");
                 CoreFusionStore.Recipes.Add(recipe.InstanceId, recipe);
-                pending.Add(book, recipe);
+                var basis = Resolve(books, ref book, recipe.InstanceId, recipe.Basis, out recipe.BasisState);
+                var donor = Resolve(books, ref material, recipe.MaterialInstanceId, recipe.Material, out recipe.MaterialState);
+                if (PageProtection.IsBroken(donor)) replacements.Add(material, donor);
+                if (PageProtection.IsBroken(basis) || PageProtection.IsBroken(donor) || CoreFusionStore.MissingEffect(recipe))
+                    replacements.Add(book, CoreFusionStore.BrokenDefinition(recipe, basis));
+                else pending.Add(book, recipe);
             }
-            if (pending.Count > 0) pendingInventory = root.GetData("bookInventory");
+            if (CoreFusionStore.Recipes.Count > 0) pendingInventory = root.GetData("bookInventory");
+        }
+
+        private static BookXmlInfo Resolve(SaveData books, ref SaveData row, int instance, LorId id, out FusionSource state)
+        {
+            if (row == null)
+            {
+                // Reserve a lost instance number during native load. Extract strips this
+                // stand-in so no real book is granted when playing without PageAppend.
+                state = FusionSource.MissingRow;
+                row = new SaveData();
+                row.AddData("instanceId", new SaveData(instance));
+                row.AddData("equipedpassivebookinstanceid", new SaveData(-1));
+                books.AddToList(row);
+                return PageProtection.BrokenBook(id);
+            }
+            var info = Singleton<BookXmlList>.Instance.GetData(id, false);
+            if (info == null || info.isError || info.id != id)
+            {
+                state = FusionSource.Unavailable;
+                return PageProtection.BrokenBook(id);
+            }
+            // Exploration already supplies a persistent broken book when disabled.
+            // It is still owned and should be returned as such on dismantling.
+            state = FusionSource.Present;
+            return info;
+        }
+
+        // Replace only the two matched inventory rows, before the game reports an
+        // invalid item. Keep native loading of the four decks, instance ID and links.
+        [HarmonyPatch(typeof(BookModel), nameof(BookModel.LoadFromSaveData))]
+        private static class LoadBrokenBooks
+        {
+            private static bool Prefix(BookModel __instance, SaveData data)
+            {
+                if (!replacements.TryGetValue(data, out var definition)) return true;
+                replacements.Remove(data);
+                CoreFusionStore.SetXmlInfo(__instance, definition);
+                __instance.LoadFromSaveDataExceptId(data);
+                return false;
+            }
         }
 
         // Append the dormant book before SaveManager builds its package ID table. The
@@ -178,17 +240,32 @@ namespace BEPPageAppend
                 if (!ReferenceEquals(data, pendingInventory)) return;
                 pendingInventory = null;
                 pending.Clear();
+                replacements.Clear();
                 foreach (var recipe in CoreFusionStore.Recipes.Values.ToList())
                 {
                     var material = __instance.GetBookByInstanceId(recipe.MaterialInstanceId);
                     var basis = __instance.GetBookByInstanceId(recipe.InstanceId);
                     if (basis?.BookId == recipe.Basis && CoreFusionStore.HoldLoadedMaterial(__instance, recipe, material)) continue;
                     CoreFusionStore.Recipes.Remove(recipe.InstanceId);
+                    // A donor can have acquired an attribution while the feature was off.
+                    // With no recipe to filter them at save time, drop any runtime-only rows.
+                    if (recipe.MaterialState == FusionSource.MissingRow && material?.BookId == recipe.Material)
+                        __instance.RemoveBook(material);
                     if (basis?.BookId != recipe.Basis) continue;
+                    if (recipe.BasisState == FusionSource.MissingRow)
+                    {
+                        __instance.RemoveBook(basis);
+                        continue;
+                    }
                     foreach (SaveData row in data.GetData("bookList"))
                         if (row.GetInt("instanceId") == recipe.InstanceId)
                         {
-                            basis.LoadFromSaveData(row);
+                            if (PageProtection.IsBroken(basis.ClassInfo))
+                            {
+                                CoreFusionStore.SetXmlInfo(basis, CoreFusionStore.OriginalBook(basis.ClassInfo));
+                                basis.LoadFromSaveDataExceptId(row);
+                            }
+                            else basis.LoadFromSaveData(row);
                             break;
                         }
                 }

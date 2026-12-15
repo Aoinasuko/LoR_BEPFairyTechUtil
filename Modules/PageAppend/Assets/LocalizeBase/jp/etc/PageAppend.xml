@@ -59,6 +59,8 @@
   <text id="bep.pageappend.FusionDismantlePair">合成元：{0}\n合成素材：{1}</text>
   <text id="bep.pageappend.FusionDismantleConfirm">合成を解除し、この2冊を元に戻しますか？</text>
   <text id="bep.pageappend.FusionDismantleConfirmLegacy">合成を解除し、この2冊を元に戻しますか？\n伝承に使ったバトルページは戻りません。</text>
+  <text id="bep.pageappend.FusionSourceMissing">復元不可（{0}）</text>
+  <text id="bep.pageappend.FusionDismantleBroken">分解し、復元できるコアページだけを取り出しますか？\n分解後は、見つからない素材と伝承を復元できません。</text>
   <text id="bep.pageappend.FusionCannotDismantle">このページは分解できません。</text>
   <text id="bep.pageappend.FusionEquipped">分解するには、先に司書からこのコアページを外してください。</text>
   <text id="bep.pageappend.FusionAttributed">分解するには、先にこのコアページの帰属・拡張帰属を解除してください。</text>

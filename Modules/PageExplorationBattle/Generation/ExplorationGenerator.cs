@@ -11,7 +11,7 @@ namespace BEPFTU.PageExplorationBattle
 {
     internal static class ExplorationGenerator
     {
-        internal const string PackageId = "bep.fairytechutil.pageexplorationbattle";
+        internal const string PackageId = BEPFTU.Base.PageProtection.ExplorationId;
         private static GeneratedDie[] dice;
         private static ExplorationEffect[] pages, pagesWithBurns, abilities;
         private static double incinerationChance;

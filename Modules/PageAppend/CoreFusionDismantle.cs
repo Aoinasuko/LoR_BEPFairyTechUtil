@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using BEPFTU.Base;
 
 namespace BEPPageAppend
 {
@@ -64,21 +65,33 @@ namespace BEPPageAppend
             var inventory = Singleton<BookInventoryModel>.Instance;
             var recipe = Recipes[book.instanceId];
             var material = recipe.HeldMaterial;
-            var undo = new FusionSnapshot(book, material, recipe.Resistance);
+            var undo = new FusionSnapshot(book, material, recipe.Resistance,
+                recipe.BasisState != FusionSource.Present || recipe.MaterialState != FusionSource.Present);
             Action restorePruned = null;
             try
             {
                 if (!OriginalDefinitions.TryGetValue(book.ClassInfo, out var original))
                     throw new InvalidOperationException(L10n.Get("FusionCannotDismantle"));
-                Definition.SetValue(book, original);
-                book.SetHp(recipe.OriginalHp);
-                if (recipe.Forbidden) book.SetBp(recipe.OriginalBreak);
-                if (recipe.Resistance >= 0) SetResistance(book, recipe.Resistance, recipe.OriginalResistance);
-                RestoreInnatePassives(book);
+                if (recipe.BasisState != FusionSource.Present) undo.Discard(book);
+                else
+                {
+                    // Broken fusions loaded with neutral stats, skin and card restrictions.
+                    // Reinitialize the entire book while keeping its identity and decks.
+                    if (PageProtection.IsBroken(book.ClassInfo)) SetXmlInfo(book, original);
+                    else Definition.SetValue(book, original);
+                    if (!PageProtection.IsBroken(original))
+                    {
+                        book.SetHp(recipe.OriginalHp);
+                        if (recipe.Forbidden) book.SetBp(recipe.OriginalBreak);
+                        if (recipe.Resistance >= 0) SetResistance(book, recipe.Resistance, recipe.OriginalResistance);
+                    }
+                    RestoreInnatePassives(book);
+                }
                 // The donor was hidden during load. Its deserialized passive rows
                 // still lack the reserved data read by isExistGivePassive().
-                InitializePassiveReservations(material);
                 ((List<BookModel>)BookList.GetValue(inventory)).Add(material);
+                if (recipe.MaterialState == FusionSource.Present) InitializePassiveReservations(material);
+                else undo.Discard(material);
                 Recipes.Remove(book.instanceId);
                 restorePruned = CompositionStore.PruneHidden();
                 if (!(save ?? CompositionStore.SaveGame)())

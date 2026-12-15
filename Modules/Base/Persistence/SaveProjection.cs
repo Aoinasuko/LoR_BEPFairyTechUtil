@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Reflection;
+using BEPFTU.Base;
 using GameSave;
 using HarmonyLib;
 
@@ -10,13 +11,17 @@ namespace BEPPageAppend
 {
     internal static class SaveProjection
     {
-        internal const string LegacyRecipes = Entry.PackageId + ".recipes.v1";
-        internal const string OriginalRecipes = Entry.LegacyPackageId + ".recipes.v1";
+        internal const string LegacyRecipes = PageProtection.AppendId + ".recipes.v1";
+        internal const string OriginalRecipes = PageProtection.LegacyAppendId + ".recipes.v1";
         private static readonly string[] DeckKeys = { "deck", "deck2", "deck3", "deck4" };
         private static readonly Dictionary<int, int> UnavailableStock = new Dictionary<int, int>();
         private static readonly FieldInfo ReversePackages = AccessTools.Field(typeof(SaveManager), "_packageIdTableReverse");
 
-        internal static void Reset() { UnavailableStock.Clear(); }
+        internal static void Reset()
+        {
+            UnavailableStock.Clear();
+            PageProtection.ClearAppendPages();
+        }
 
         internal static Action RemoveUnavailable(int slot)
         {
@@ -33,7 +38,7 @@ namespace BEPPageAppend
         internal static bool HasGeneratedPackage(SaveData root)
         {
             var table = root?.GetData("packageIdTable");
-            return table?.GetData(Entry.PackageId) != null || table?.GetData(Entry.LegacyPackageId) != null;
+            return table?.GetData(PageProtection.AppendId) != null || table?.GetData(PageProtection.LegacyAppendId) != null;
         }
 
         // At the Steam save boundary the package table has already been written into this snapshot.
@@ -85,8 +90,8 @@ namespace BEPPageAppend
             }
             root.GetData("customStorage")?.GetDictionarySelf().Remove(LegacyRecipes);
             root.GetData("customStorage")?.GetDictionarySelf().Remove(OriginalRecipes);
-            root.GetData("packageIdTable")?.GetDictionarySelf().Remove(Entry.PackageId);
-            root.GetData("packageIdTable")?.GetDictionarySelf().Remove(Entry.LegacyPackageId);
+            root.GetData("packageIdTable")?.GetDictionarySelf().Remove(PageProtection.AppendId);
+            root.GetData("packageIdTable")?.GetDictionarySelf().Remove(PageProtection.LegacyAppendId);
             var pages = new SaveData();
             pages.AddData("inventory", EncodeStock(counts));
             pages.AddData("decks", decks);
@@ -164,14 +169,20 @@ namespace BEPPageAppend
 
         private static bool Available(int slot)
         {
-            var id = new LorId(Entry.PackageId, slot);
-            return CompositionStore.TryGetRegistered(id, out var page) && !page.isError &&
-                ReferenceEquals(ItemXmlDataList.instance.GetCardItem(id, true), page);
+            var id = new LorId(PageProtection.AppendId, slot);
+            var page = ItemXmlDataList.instance.GetCardItem(id, true);
+            if (page == null || page.isError)
+            {
+                PageProtection.RememberBlank(id);
+                return true;
+            }
+            // Never take over a different mod's real definition on a package collision.
+            return PageProtection.IsBlank(page) || PageProtection.IsRegistered?.Invoke(page) == true;
         }
 
         private static void AddStock(Dictionary<int, int> counts, int slot, int count)
         {
-            if (count < 0) throw new FormatException(L10n.Get("CoreInvalidStockCount"));
+            if (count < 0) throw new FormatException(Sidecar.Message("CoreInvalidStockCount"));
             int previous;
             counts.TryGetValue(slot, out previous);
             counts[slot] = checked(previous + count);
@@ -284,7 +295,7 @@ namespace BEPPageAppend
                 {
                     int pid = pair.Value.GetIntSelf();
                     names[pid] = pair.Key;
-                    if (pair.Key == Entry.PackageId) generatedPid = pid;
+                    if (pair.Key == PageProtection.AppendId) generatedPid = pid;
                 }
             }
 
@@ -292,7 +303,7 @@ namespace BEPPageAppend
             {
                 slot = 0;
                 if (id == null || !names.TryGetValue(id.GetInt("pid"), out string name) ||
-                    (name != Entry.PackageId && name != Entry.LegacyPackageId)) return false;
+                    (name != PageProtection.AppendId && name != PageProtection.LegacyAppendId)) return false;
                 slot = id.GetInt("_id");
                 return true;
             }
@@ -320,10 +331,10 @@ namespace BEPPageAppend
                     var reverse = (Dictionary<int, string>)ReversePackages.GetValue(Singleton<SaveManager>.Instance);
                     generatedPid = 1;
                     while (names.ContainsKey(generatedPid) ||
-                        (reverse.ContainsKey(generatedPid) && reverse[generatedPid] != Entry.PackageId)) generatedPid++;
-                    EnsureNode(root, "packageIdTable").AddData(Entry.PackageId, new SaveData(generatedPid));
-                    reverse[generatedPid] = Entry.PackageId;
-                    names.Add(generatedPid, Entry.PackageId);
+                        (reverse.ContainsKey(generatedPid) && reverse[generatedPid] != PageProtection.AppendId)) generatedPid++;
+                    EnsureNode(root, "packageIdTable").AddData(PageProtection.AppendId, new SaveData(generatedPid));
+                    reverse[generatedPid] = PageProtection.AppendId;
+                    names.Add(generatedPid, PageProtection.AppendId);
                 }
                 var id = new SaveData();
                 id.AddData("_id", new SaveData(slot));

@@ -76,8 +76,8 @@ namespace BEPPageAppend
         private void Select(BookModel book)
         {
             if (!CoreFusionStore.Recipes.TryGetValue(book.instanceId, out var recipe)) return;
-            string basis = SourceName(recipe.Basis);
-            string material = SourceName(recipe.Material);
+            string basis = SourceName(recipe.Basis, recipe.BasisState);
+            string material = SourceName(recipe.Material, recipe.MaterialState);
             string pair = L10n.Format("FusionDismantlePair", basis, material);
             string reason = CoreFusionStore.DismantleError(book);
             var popup = UIAlarmPopup.instance;
@@ -94,12 +94,14 @@ namespace BEPPageAppend
                 panel.UpdateRightPanel();
                 UIControlManager.Instance.SelectSelectableForcely(tab.selectable);
             });
-            AlarmText(popup).text = pair + "\n" + L10n.Get(recipe.Legend == null || recipe.Legend.IsNone()
-                ? "FusionDismantleConfirm" : "FusionDismantleConfirmLegacy");
+            bool missing = recipe.BasisState != FusionSource.Present || recipe.MaterialState != FusionSource.Present;
+            AlarmText(popup).text = pair + "\n" + L10n.Get(missing ? "FusionDismantleBroken" :
+                recipe.Legend == null || recipe.Legend.IsNone() ? "FusionDismantleConfirm" : "FusionDismantleConfirmLegacy");
         }
 
-        private static string SourceName(LorId id)
+        private static string SourceName(LorId id, FusionSource state)
         {
+            if (state != FusionSource.Present) return L10n.Format("FusionSourceMissing", id);
             var info = Singleton<BookXmlList>.Instance.GetData(id);
             return info != null && !info.isError ? info.Name : id.ToString();
         }

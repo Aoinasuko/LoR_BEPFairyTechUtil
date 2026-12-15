@@ -167,9 +167,9 @@ namespace BEPLibraryShop
             ShopSave.Persist(next);
         }
 
-        private static bool Tradable(DiceCardXmlInfo card) => card != null && !card.isError && card.optionList != null &&
+        private static bool Tradable(DiceCardXmlInfo card) => ShopCatalog.IsPresent(card) && card.optionList != null &&
             !card.optionList.Contains(CardOption.Basic) && !card.optionList.Contains(CardOption.NoInventory);
-        private static bool Tradable(BookXmlInfo book) => book != null && !book.isError && !book.canNotEquip &&
+        private static bool Tradable(BookXmlInfo book) => ShopCatalog.IsPresent(book) && !book.canNotEquip &&
             !book.optionList.Contains(BookOption.Basic) && book.id != 102;
         private static DiceCardItemModel PhysicalCard(LorId id) => Stock.Find(row => row?.ClassInfo?.id == id);
         private static int ProjectedCount(int nativeCount, Dictionary<LorId, int> changes, LorId id)
@@ -419,7 +419,7 @@ namespace BEPLibraryShop
         internal static bool CanEditBook(BookModel book)
         {
             if (SparringAccessories.IsCopy(book) || SparringAccessories.IsPreparing) return false;
-            if (ShopState.BookKey(book) == null || book.ClassInfo.isError) return false;
+            if (ShopState.BookKey(book) == null) return false;
             // Roland's special inventory page is Basic, but its basicBookOwner is
             // null. Native IsLockByBluePrimary assumes a default page for every Basic.
             var librarian = book.owner ?? book.basicBookOwner;

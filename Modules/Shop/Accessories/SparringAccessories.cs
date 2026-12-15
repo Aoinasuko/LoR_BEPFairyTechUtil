@@ -24,6 +24,7 @@ namespace BEPLibraryShop
 
         internal override bool Attach(BookModel book, LorId id)
         {
+            if (id != null && book?.ClassInfo != null && !ShopCatalog.IsPresent(book.ClassInfo)) return false;
             if (id != null && (!Entry.Ready || ShopCatalog.FindAccessory(id) == null)) return false;
             // An empty slot must override any accessory declared by the enemy deck XML.
             Slots.Add(book, id ?? LorId.None);

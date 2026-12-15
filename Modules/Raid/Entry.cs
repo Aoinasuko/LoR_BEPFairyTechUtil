@@ -33,7 +33,7 @@ namespace BEPRaidBattle
 
     public static class ExMenuActions
     {
-        public static bool IsAvailable() => Entry.Ready && UI.UIController.Instance != null
+        public static bool IsAvailable() => Entry.Ready && RaidProgress.Readable && UI.UIController.Instance != null
             && UI.UIController.Instance.CurrentUIPhase == UIPhase.Sephirah
             && LibraryModel.Instance.PlayHistory.Start_TheBlueReverberationPrimaryBattle != 1;
 

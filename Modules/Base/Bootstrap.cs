@@ -28,6 +28,7 @@ namespace BEPFTU.Base
                 list.Add(typeof(Bootstrap).Assembly);
                 var assemblies = new Dictionary<string, Assembly>();
                 Features.Loaded("Base");
+                PageProtection.Install();
                 var loadOrder = Features.ForLoading(SelectedModIds()).ToList();
                 // Materialize only enabled files before registration, so peer types resolve regardless of XML display order.
                 foreach (var f in loadOrder)

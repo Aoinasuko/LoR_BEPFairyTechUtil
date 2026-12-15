@@ -277,15 +277,17 @@ internal static class ExplorationChecks
             inventory.Add(card);
             CampaignCatalog.Register(null, card);
         }
+        string catalogFolder = TempCatalog();
         var save = new SaveData();
-        CampaignCatalog.Save(save);
+        CampaignCatalog.Save(save, 1, catalogFolder);
         CampaignCatalog.Reset();
         var print = inventory[added.First(p => p.Value.When == Trigger.Hit && p.Value.Recollection >= 2).Key];
         Program.Require(Page_Keywords.TryGetRecollectionWait(print.id, out int wait) && wait >= 2,
             "Loss of the campaign copy disabled the exploration copy.");
         var burn = inventory[added.First(p => p.Value.When == Trigger.Incinerate).Key].id;
         Program.Require(Page_Keywords.HasIncineration(burn), "Lost the manual burn on the second copy.");
-        CampaignCatalog.Restore(save);
+        try { Program.Require(CampaignCatalog.Restore(save, catalogFolder) == null, "Cannot read campaign file."); }
+        finally { Directory.Delete(catalogFolder, true); }
         inventory.Clear();
         foreach (var pair in added)
         {
@@ -774,10 +776,7 @@ internal static class ExplorationChecks
         CampaignCatalog.Register(book.Page, null);
         foreach (var row in data.Cards) CampaignCatalog.Register(null, row.Page);
         Program.Require(CampaignCatalog.Register(null, card.Page) == null, "Duplicate campaign definition.");
-        var storage = new SaveData();
-        CampaignCatalog.Save(storage);
-        CampaignCatalog.Reset();
-        CampaignCatalog.Restore(storage);
+        CheckCampaignMigration();
         var key = CampaignCatalog.Books[book.Page.Id];
         Program.Require(key.EquipEffect.Hp == book.Page.Hp && key.EquipEffect.Break == book.Page.Break &&
             key.RangeType == book.Page.RangeType && key.speedDiceNumber == 1 &&
@@ -793,6 +792,47 @@ internal static class ExplorationChecks
         }
         CampaignCatalog.Restore(new SaveData());
         Program.Require(CampaignCatalog.Empty, "Campaign definitions crossed save slots.");
+    }
+
+    private static string TempCatalog() =>
+        Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "BEP-Campaign-" + Guid.NewGuid().ToString("N"))).FullName;
+
+    private static void CheckCampaignMigration()
+    {
+        var folder = TempCatalog();
+        try
+        {
+            var old = new SaveData();
+            old.AddData("other", new SaveData(13));
+            var archive = (SaveData)AccessTools.Field(typeof(CampaignCatalog), "archive").GetValue(null);
+            old.AddData(CampaignCatalog.LegacyKey, archive.Copy());
+            Program.Require(CampaignCatalog.Restore(old, folder) == null, "Old campaign failed to load.");
+            CampaignCatalog.Save(old, 2, folder);
+            var token = old.GetString(CampaignCatalog.Key);
+            Program.Require(token.StartsWith("1.2.") && old.GetData(CampaignCatalog.LegacyKey) == null &&
+                old.GetInt("other") == 13 && old.GetDictionarySelf().Count == 2, "Campaign must save a reference only.");
+            string file = Path.Combine(folder, "slot-2", token.Split('.')[2] + ".xml");
+            var original = File.ReadAllBytes(file);
+            File.WriteAllText(file, "broken");
+            Program.Require(CampaignCatalog.Restore(old, folder) == null && !CampaignCatalog.Empty, "Campaign backup failed.");
+            File.Delete(Path.ChangeExtension(file, "bak"));
+            Program.Require(CampaignCatalog.Restore(old, folder) != null && CampaignCatalog.Empty &&
+                CampaignCatalog.Unavailable, "Corrupt campaign must be isolated.");
+            var blocked = false;
+            try { CampaignCatalog.Register(null, new GeneratedCard { Id = 42 }); }
+            catch (InvalidOperationException) { blocked = true; }
+            var preserved = new SaveData();
+            CampaignCatalog.Save(preserved, 2, folder);
+            Program.Require(blocked && preserved.GetString(CampaignCatalog.Key) == token, "Unavailable catalog overwritten.");
+            var malformed = new SaveData();
+            malformed.AddData(CampaignCatalog.LegacyKey, new SaveData("corrupt"));
+            Program.Require(CampaignCatalog.Restore(malformed, folder) != null, "Malformed legacy catalog accepted.");
+            CampaignCatalog.Save(malformed, 2, folder);
+            Program.Require(malformed.GetString(CampaignCatalog.LegacyKey) == "corrupt", "Lost invalid legacy catalog.");
+            File.WriteAllBytes(file, original);
+            Program.Require(CampaignCatalog.Restore(preserved, folder) == null, "Recovered campaign did not load.");
+        }
+        finally { Directory.Delete(folder, true); }
     }
 
     private static void CheckRewards()

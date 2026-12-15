@@ -46,18 +46,6 @@ namespace BEPFTU.PageExplorationBattle
             }
         }
 
-        // Generated pages with a native appearance need no Workshop lookup.
-        [HarmonyPatch(typeof(SdCharacterUtil), nameof(SdCharacterUtil.CreateSkin))]
-        private static class NativeAppearance
-        {
-            private static bool UsesWorkshopSkin(BookModel book) =>
-                book.IsWorkshop && (!LibrarySession.IsGenerated(book.BookId) || book.ClassInfo.skinType == "Custom");
-
-            private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions) =>
-                instructions.MethodReplacer(AccessTools.PropertyGetter(typeof(BookModel), nameof(BookModel.IsWorkshop)),
-                    AccessTools.Method(typeof(NativeAppearance), nameof(UsesWorkshopSkin)));
-        }
-
         // Patching GetCardList at startup can make Mono inline GetBasicCardList
         // before other mods patch it. Filter only the copy sent to the inventory UI.
         [HarmonyPatch(typeof(UIInvenCardListScroll), nameof(UIInvenCardListScroll.SetData))]

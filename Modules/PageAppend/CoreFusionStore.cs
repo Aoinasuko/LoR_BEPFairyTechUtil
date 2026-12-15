@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Xml;
+using BEPFTU.Base;
 using HarmonyLib;
 using LOR_DiceSystem;
 
@@ -13,6 +14,10 @@ namespace BEPPageAppend
     {
         internal static bool AssignedTo(BookModel book) => Assigned.ContainsKey(book);
     }
+
+    // Recompute these on every load. An unavailable definition can return with its mod,
+    // whereas a missing inventory row must never be recreated as a second owned copy.
+    internal enum FusionSource { Present, Unavailable, MissingRow }
 
     internal sealed class CoreFusionRecipe
     {
@@ -24,6 +29,7 @@ namespace BEPPageAppend
         internal string FusionId = Guid.NewGuid().ToString("N");
         internal List<LorId> Passives = new List<LorId>();
         internal BookModel HeldMaterial;
+        internal FusionSource BasisState, MaterialState;
     }
 
     internal static partial class CoreFusionStore
@@ -31,6 +37,8 @@ namespace BEPPageAppend
         internal const int CostLimit = 30;
         internal static readonly Dictionary<int, CoreFusionRecipe> Recipes = new Dictionary<int, CoreFusionRecipe>();
         private static readonly FieldInfo Definition = AccessTools.Field(typeof(BookModel), "_classInfo");
+        internal static readonly Action<BookModel, BookXmlInfo> SetXmlInfo =
+            AccessTools.MethodDelegate<Action<BookModel, BookXmlInfo>>(AccessTools.DeclaredMethod(typeof(BookModel), "SetXmlInfo"));
         private static readonly FieldInfo BookList = AccessTools.Field(typeof(BookInventoryModel), "_bookList");
         private static readonly MethodInfo Clone = AccessTools.Method(typeof(object), "MemberwiseClone");
         private static readonly ConditionalWeakTable<BookXmlInfo, BookXmlInfo> OriginalDefinitions =
@@ -55,7 +63,7 @@ namespace BEPPageAppend
             Singleton<BookInventoryModel>.Instance.GetBookList_equip().Where(EligibleBook).ToList();
 
         private static bool EligibleBook(BookModel book) =>
-            book?.ClassInfo != null && !book.ClassInfo.isError && book.instanceId > 0 &&
+            book?.ClassInfo != null && !book.ClassInfo.isError && !PageProtection.IsBroken(book.ClassInfo) && book.instanceId > 0 &&
             !Recipes.ContainsKey(book.instanceId) && !book.IsBasicBook() && !book.GetLockInventoryState() &&
             book.owner == null && book.basicBookOwner == null && !book.ClassInfo.canNotEquip &&
             Unattributed(book.originData) && Unattributed(book.reservedData) &&
@@ -94,6 +102,22 @@ namespace BEPPageAppend
                 if (passive != null && !passive.isError && passive.id == id) result.Add(id);
             }
             return result;
+        }
+
+        internal static bool MissingEffect(CoreFusionRecipe recipe)
+        {
+            if (ResolvedInnateIds(recipe.Passives).Count != recipe.Passives.Count) return true;
+            if (recipe.Legend == null || recipe.Legend.IsNone()) return false;
+            var card = CompositionStore.ResolveLegacySource(recipe.Legend);
+            return !CoreFusionLore.CanUse(card) || card.id != recipe.Legend;
+        }
+
+        internal static BookXmlInfo BrokenDefinition(CoreFusionRecipe recipe, BookXmlInfo original)
+        {
+            var broken = PageProtection.BrokenBook(recipe.Basis, fusion: true);
+            OriginalDefinitions.Add(broken, original);
+            AppliedRecipes.Add(broken, recipe);
+            return broken;
         }
 
         internal static List<DiceCardXmlInfo> Cards() => CompositionStore.GetAvailable()
@@ -201,7 +225,8 @@ namespace BEPPageAppend
             [HarmonyPriority(Priority.Last)]
             private static void Postfix(BookXmlInfo __instance, ref int __result)
             {
-                if (OriginalDefinitions.TryGetValue(__instance, out var original)) __result = original.Limit;
+                if (OriginalDefinitions.TryGetValue(__instance, out var original))
+                    __result = PageProtection.IsBroken(original) ? int.MaxValue : original.Limit;
             }
         }
 
@@ -212,7 +237,8 @@ namespace BEPPageAppend
             private static void Postfix(BookXmlInfo __instance, ref string __result)
             {
                 if (AppliedRecipes.TryGetValue(__instance, out var recipe))
-                    __result = string.IsNullOrWhiteSpace(recipe.Name) ? L10n.Format("FusionResultName", __result) : recipe.Name;
+                    __result = PageProtection.IsBroken(__instance) ? __instance.InnerName :
+                        string.IsNullOrWhiteSpace(recipe.Name) ? L10n.Format("FusionResultName", __result) : recipe.Name;
             }
         }
 
@@ -354,8 +380,9 @@ namespace BEPPageAppend
             private readonly AtkResist oldResistance;
             private readonly List<PassiveModel> passives;
             private readonly List<BookModel> books;
-            private readonly int position;
+            private readonly int position, basisPosition;
             private readonly CreatedPageInventory.Snapshot stock;
+            private readonly List<BookModel> discarded = new List<BookModel>();
 
             internal FusionSnapshot(BookModel basis, BookModel material, int resistance, bool takesCard = false)
             {
@@ -368,18 +395,40 @@ namespace BEPPageAppend
                 passives = new List<PassiveModel>(basis.GetPassiveModelList());
                 books = (List<BookModel>)BookList.GetValue(library);
                 position = books.IndexOf(material);
+                basisPosition = books.IndexOf(basis);
                 if (takesCard) stock = new CreatedPageInventory.Snapshot(CreatedPageInventory.Stock(Singleton<InventoryModel>.Instance));
+            }
+
+            internal void Discard(BookModel book)
+            {
+                if (!Singleton<BookInventoryModel>.Instance.RemoveBook(book))
+                    throw new InvalidOperationException(L10n.Get("FusionCannotDismantle"));
+                discarded.Add(book);
+                // Leave the decks untouched until the save commits. A rollback can then
+                // restore the inventory counts without having to reconstruct four decks.
+                foreach (var deck in book.GetDeckAll_nocopy())
+                    foreach (var card in deck.GetCardList_nocopy())
+                        if (card != null && !card.isError)
+                            CreatedPageInventory.Add(Singleton<InventoryModel>.Instance, card.id, 1, null);
             }
 
             internal void Restore(BookModel basis, BookModel material)
             {
-                Definition.SetValue(basis, original);
+                if (PageProtection.IsBroken(original)) SetXmlInfo(basis, original);
+                else Definition.SetValue(basis, original);
                 basis.SetHp(oldHp);
                 basis.SetBp(oldBreak);
                 if (resistance >= 0) SetResistance(basis, resistance, oldResistance);
                 var rows = basis.GetPassiveModelList();
                 rows.Clear();
                 rows.AddRange(passives);
+                if (discarded.Count > 0)
+                {
+                    var counts = (BookCountCache)AccessTools.Field(typeof(BookInventoryModel), "_countCache")
+                        .GetValue(Singleton<BookInventoryModel>.Instance);
+                    foreach (var book in discarded) counts.AddBookCount(book.BookId);
+                    if (!books.Contains(basis)) books.Insert(basisPosition, basis);
+                }
                 if (position < 0) books.Remove(material);
                 else if (!books.Contains(material)) books.Insert(position, material);
                 stock?.Restore(Singleton<InventoryModel>.Instance);
