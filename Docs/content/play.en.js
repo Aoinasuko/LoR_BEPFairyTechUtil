@@ -119,8 +119,8 @@ window.BEPDocs["play-en"] = [
 <figure><a href="assets/play/exploration-transfer.png"><img src="assets/play/exploration-transfer.png" width="1600" height="900" loading="lazy" alt="Japanese confirmation dialog after pressing Z over a key page in exploration."></a><figcaption>To bring the combat pages from that deck along, transfer them separately from the combat page list.</figcaption></figure>
 <h2>Capacity and PP</h2>
 <p>You can hold <strong>1,000 key pages and 1,000 combat pages</strong> in exploration. Equipped finds count toward the limits. Starting equipment is exempt. The results show how many excess rewards you lost. Leave space for three key pages and 27 combat pages before a boss battle to keep every reward.</p>
-<p>Each Paperback sells for 1 PP, Hardcover for 2 PP, Limited for 5 PP and Objet d'art for 10 PP. If the <a href="#play-shop">shop</a> is disabled, you receive pending sale proceeds the next time you enter exploration after enabling it.</p>
-<p>With the shop enabled you also earn PP on victory. Add up the sale value of all guests’ combat decks, including duplicates, and multiply by the threat level (1–7). At Urban Legend, decks worth 40 PP earn you 120 PP in addition to the pages.</p>
+<p>Exploration Key Pages and Combat Pages use the <a href="#play-shop">shop price table</a>. If the shop is disabled, you receive pending sale proceeds the next time you enter exploration after enabling it.</p>
+<p>With the shop enabled, you also earn PP for exploration victories. Count every copy in all guests’ decks at 1 point for Paperback, 2 for Hardcover, 5 for Limited and 10 for Objet d’art. Multiply by the exploration threat level (1–7). At Urban Legend, a total of 40 points earns you 120 PP in addition to the pages.</p>
 <h2>Which pages should I keep?</h2>
 <p>Higher threat levels, Light costs and rarities allow more points for dice and abilities. A guest can carry up to three copies of a Paperback or Hardcover, two of a Limited page and one of an Objet d'art page.</p>
 <ul>
@@ -135,12 +135,22 @@ window.BEPDocs["play-en"] = [
     title: "Shop and Accessories",
     html: `
 <p>Sell spare Combat Pages and accessories for PP to spend on new equipment. After clearing the Rats’ reception, press <kbd>N</kbd> in the Library and open <strong>Shop</strong>. Your available PP appears at the top right.</p>
+<h2>Earn PP by winning regular receptions</h2>
+<p>With the shop enabled, win a regular reception to earn PP for guests defeated across all Acts. Losing or leaving early earns no PP. Raids, sparring and exploration are excluded.</p>
+<p>Each defeated guest earns you <strong>3 × (maximum HP + maximum Stagger Resist) + the sale value of every Combat Page in their deck</strong>. Count duplicate copies separately. A guest with 40 HP, 20 Stagger Resist and a deck worth 30 PP earns you 210 PP.</p>
+<p>To see your earnings, switch <strong>Reception PP alerts</strong> to <strong>ON</strong> at the bottom right of the shop’s Buy tab before the reception. On victory the amount appears in the same dialog as book rewards. Alerts default to <strong>OFF</strong>. You still receive the PP with alerts off.</p>
 <h2>Earn PP by selling pages</h2>
 <p>On the Sell tab, select an unequipped Combat Page or accessory. Enter a quantity or adjust it with + and −, then select <strong>Sell for</strong> the displayed PP total at the bottom right. The shop does not accept basic pages or Key Pages. To sell a Key Page you found in exploration, use the <a href="#play-loot">exploration inventory</a> before transferring it.</p>
 <table>
-<thead><tr><th scope="col">Rarity</th><th scope="col">Paperback</th><th scope="col">Hardcover</th><th scope="col">Limited</th><th scope="col">Objet d’art</th></tr></thead>
-<tbody><tr><th scope="row">Per copy</th><td>1 PP</td><td>2 PP</td><td>5 PP</td><td>10 PP</td></tr></tbody>
+<thead><tr><th scope="col">Page or accessory threat level</th><th scope="col">Paperback</th><th scope="col">Hardcover</th><th scope="col">Limited</th><th scope="col">Objet d’art</th></tr></thead>
+<tbody>
+<tr><th scope="row">Canard, Urban Myth or undefined</th><td>1 PP</td><td>2 PP</td><td>5 PP</td><td>10 PP</td></tr>
+<tr><th scope="row">Urban Legend or Urban Plague</th><td>2 PP</td><td>4 PP</td><td>10 PP</td><td>20 PP</td></tr>
+<tr><th scope="row">Urban Nightmare or Star of the City</th><td>3 PP</td><td>6 PP</td><td>20 PP</td><td>50 PP</td></tr>
+<tr><th scope="row">Impuritas Civitatis</th><td>5 PP</td><td>10 PP</td><td>30 PP</td><td>100 PP</td></tr>
+</tbody>
 </table>
+<p>Single and bulk sales use each page or accessory’s own threat level and rarity to price each copy.</p>
 <p>For a bulk sale, filter by name or effect, threat level, or source mod. Choose <strong>Sell all matching pages</strong> to include every matching copy, even those off screen. <strong>With no filters, this includes everything you can sell.</strong> Check the number of copies and total PP before choosing Yes.</p>
 <h2>Unlock and buy items</h2>
 <ol>
@@ -150,7 +160,7 @@ window.BEPDocs["play-en"] = [
 </ol>
 <p><strong>Sold out</strong> means the shop has no more stock. A page can also reach its ownership limit while stock remains. Enabling the shop increases the campaign limit for Combat Pages normally capped at 150 to 99,999 copies of each, including equipped copies. <a href="#play-loot">Exploration inventory limits</a> are separate.</p>
 <p>If the game cannot find an offer or the item it sells when you load a save, the shop resets the purchase count for that offer only. This can happen after disabling a content mod. Sold-out and locked offers keep their counts. You keep your shop inventory and sales history, but spent PP is not refunded.</p>
-<figure><a href="assets/play/Shop.png"><img src="assets/play/Shop.png" width="1600" height="900" loading="lazy" alt="The shop’s Buy tab with the PP balance at the upper right."></a><figcaption>Check the price below each item. The example shows the Japanese interface.</figcaption></figure>
+<figure><a href="assets/play/Shop.png"><img src="assets/play/Shop.png" width="1600" height="900" loading="lazy" alt="The Buy tab with the PP balance at the top right and Reception PP alerts at the bottom right."></a><figcaption>Each item’s price appears below it. The Japanese interface shows Reception PP alerts at the bottom right, set to OFF by default.</figcaption></figure>
 <h2>Unlock a Battle Symbol for all librarians</h2>
 <p>When the shop and <a href="#play-symbols">custom battle symbols</a> are enabled, the <strong>Battle Symbols</strong> tab appears if a compatible mod has an offer visible at your current progress. Filter by source mod, name or effect. Select a symbol, choose <strong>Unlock for all librarians</strong> and close the shop with <strong>Back</strong> to complete the purchase.</p>
 <p>One purchase makes the symbol available to every current and future librarian. Existing owners keep their equipment. You cannot buy the same symbol twice or sell it.</p>

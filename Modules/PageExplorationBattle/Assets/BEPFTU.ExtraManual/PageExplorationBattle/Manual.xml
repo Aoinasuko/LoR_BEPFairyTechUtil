@@ -46,12 +46,12 @@ Key pages you already own remain unchanged.</en>
       </Page>
       <Page>
         <Text>
-          <jp>接待に勝利すると、ゲストのコアページとデッキのバトルページを獲得します。ショップが有効なら、ゲスト全員のデッキの売却額に危険度（1～7）を掛けたPPも獲得します。
+          <jp>探索で勝利すると、ゲストのコアページとデッキのバトルページを獲得します。ショップが有効なら、全デッキを1枚ずつ普及1点、高級2点、限定5点、芸術10点で数え、合計に危険度（1～7）を掛けたPPも獲得します。
 
 所持上限はそれぞれ1,000枚です。装備中のページも含みます。上限を超えた分は獲得できません。
 
 一覧でページにカーソルを合わせて Ctrl を押すと1枚、絞り込み中に Shift + Ctrl を押すと検索結果をまとめて売却できます。確認画面で枚数とPPを確認してください。基本ページと装備中のページは売却できません。</jp>
-          <en>Win to collect the guests’ key pages and decks. With the shop enabled, you also earn the combined sale value of their combat pages multiplied by the threat level (1–7).
+          <en>Win in exploration to collect the guests’ Key Pages and decks. With the shop enabled, count every deck copy at 1 point for Paperback, 2 for Hardcover, 5 for Limited and 10 for Objet d’art. You earn that total multiplied by the threat level (1–7) in PP.
 
 Each inventory holds 1,000 collected copies, including equipped pages. Excess rewards are lost.
 

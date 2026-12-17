@@ -15,6 +15,20 @@ On the Buy tab, hover over an item to read its effects. Select it and choose Buy
       </Page>
       <Page>
         <Text>
+          <jp>ショップを有効にして通常接待に勝利すると、全舞台で倒したゲストの分のPPをまとめて獲得します。敗北や途中退出では獲得できません。
+
+1人あたり（最大体力＋最大混乱抵抗値）×3に、デッキのバトルページ全枚数の売却額を加えます。同じページも枚数分数えます。
+
+獲得額を表示するには、接待前に「購入」タブ右下の「接待のPP獲得通知」をONにします。勝利時に本の入手と同じダイアログに表示されます。初期設定のOFFでもPPは加算されます。</jp>
+          <en>With Shop enabled, win a regular reception to earn PP for guests defeated across all Acts. Losing or leaving early earns no PP.
+
+For each defeated guest, multiply their combined maximum HP and Stagger Resist by 3. Add the sale value of every Combat Page in their deck, including duplicates.
+
+To see the amount in the book reward dialog, turn on Reception PP alerts at the bottom right of the Buy tab before the reception. Alerts default to OFF. You still earn PP with alerts off.</en>
+        </Text>
+      </Page>
+      <Page>
+        <Text>
           <jp>品揃えは図書館の進行に応じて増えます。名前や効果を入力するか、危険度のアイコンを選んで商品を絞り込みます。「リセット」で全商品に戻ります。
 灰色の商品を選ぶと、画面下に解放に必要なバトルページが表示されます。指定された各ページを1枚ずつこのショップで売ると購入できます。購入回数に限りがある商品には残りの点数が表示されます。</jp>
           <en>More items appear as the Library progresses. Enter part of a name or effect, or select a threat level icon to filter the shelves. Reset clears the filters.
@@ -47,11 +61,28 @@ Librarians earn reception rewards individually by fighting. Participation reward
       <Page>
         <Text>
           <jp>「売却」で余っている未装着のバトルページかアクセサリを選びます。下の「売却枚数」を入力するか＋／－で調整し、右下の「合計 … PPで売却」を押します。
-1枚あたり普及は1 PP、高級は2 PP、限定は5 PP、芸術は10 PPです。「戻る」でショップを閉じると、その来店中の売買が保存されます。</jp>
+バトルページとアクセサリの売却額は危険度とレアリティで決まります。「戻る」でショップを閉じると、その来店中の売買が保存されます。</jp>
           <en>On the Sell tab, select a spare, unequipped Combat Page or accessory. Enter a quantity or use + and −, then select Sell for the displayed PP total at the bottom right.
-Each Paperback sells for 1 PP, Hardcover for 2, Limited for 5 and Objet d’art for 10. Choose Back to close the shop and save your trades.</en>
+Combat Page and accessory prices depend on threat level and rarity. Choose Back to close the shop and save your trades.</en>
         </Text>
         <Image>BEPFTU.ExtraManual/ManualImages/Sell.png</Image>
+      </Page>
+      <Page>
+        <Text>
+          <jp>ページとアクセサリの売却額（普及 / 高級 / 限定 / 芸術の順）
+
+あらぬ噂・都市怪談・未定義  1 / 2 / 5 / 10 PP
+都市伝説・都市疾病  2 / 4 / 10 / 20 PP
+都市悪夢・都市の星  3 / 6 / 20 / 50 PP
+不純物  5 / 10 / 30 / 100 PP</jp>
+          <en>Sale prices per page or accessory in PP, in order of rarity
+Paperback / Hardcover / Limited / Objet d’art
+
+Canard, Urban Myth or undefined   1 / 2 / 5 / 10
+Urban Legend or Urban Plague   2 / 4 / 10 / 20
+Urban Nightmare or Star of the City   3 / 6 / 20 / 50
+Impuritas Civitatis   5 / 10 / 30 / 100</en>
+        </Text>
       </Page>
       <Page>
         <Text>

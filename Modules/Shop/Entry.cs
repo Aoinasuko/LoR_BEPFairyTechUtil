@@ -18,6 +18,7 @@ namespace BEPLibraryShop
             var manager = Singleton<ModContentManager>.Instance;
             try
             {
+                ShopSettings.Load();
                 ShopCatalog.Reload();
                 if (!Harmony.HasAnyPatches(PatchId))
                     new Harmony(PatchId).PatchAll(typeof(Entry).Assembly);

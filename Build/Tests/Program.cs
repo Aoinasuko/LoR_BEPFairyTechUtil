@@ -64,6 +64,8 @@ internal static class Program
         SymbolRewardChecks.Run();
         ShopSymbolChecks.Run();
         ShopPurchaseChecks.Run();
+        PageSalePriceChecks.Run();
+        ReceptionPointChecks.Run();
         RaidFormationSaveChecks.Run();
         CoreFusionProtectionChecks.Run();
         PageProtectionChecks.Run();

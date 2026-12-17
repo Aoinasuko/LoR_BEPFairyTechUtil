@@ -11,6 +11,10 @@
   <text id="bep.libraryshop.Sell">Sell</text>
   <text id="bep.libraryshop.Back">Back</text>
   <text id="bep.libraryshop.Balance">Balance  {0:N0} PP</text>
+  <text id="bep.libraryshop.NotifyOn">Reception PP alerts  ON</text>
+  <text id="bep.libraryshop.NotifyOff">Reception PP alerts  OFF</text>
+  <text id="bep.libraryshop.SettingsFailed">Could not save the notification setting.</text>
+  <text id="bep.libraryshop.PointsReceived">You received {0:N0} PP.</text>
   <text id="bep.libraryshop.Price">{0:N0} PP</text>
   <text id="bep.libraryshop.RemainingStock">{0:N0} left</text>
   <text id="bep.libraryshop.SoldOut">Sold out</text>

@@ -11,6 +11,10 @@
   <text id="bep.libraryshop.Sell">売却</text>
   <text id="bep.libraryshop.Back">戻る</text>
   <text id="bep.libraryshop.Balance">所持  {0:N0} PP</text>
+  <text id="bep.libraryshop.NotifyOn">接待のPP獲得通知  ON</text>
+  <text id="bep.libraryshop.NotifyOff">接待のPP獲得通知  OFF</text>
+  <text id="bep.libraryshop.SettingsFailed">通知設定を保存できませんでした。</text>
+  <text id="bep.libraryshop.PointsReceived">{0:N0}PPを入手しました</text>
   <text id="bep.libraryshop.Price">{0:N0} PP</text>
   <text id="bep.libraryshop.RemainingStock">残り{0:N0}点</text>
   <text id="bep.libraryshop.SoldOut">完売</text>
@@ -39,7 +43,7 @@
   <text id="bep.libraryshop.InsufficientPoints">PPが足りません。</text>
   <text id="bep.libraryshop.RequiredPageSales">{0}を売却すると、この商品が解放されます。</text>
   <text id="bep.libraryshop.CannotBuyMore">このページはこれ以上購入できません。</text>
-  <text id="bep.libraryshop.SoldAmount">{0}を{1:N0}枚売却　+{2:N0} PP</text>
+  <text id="bep.libraryshop.SoldAmount">{0}を{1:N0}枚売却  +{2:N0} PP</text>
   <text id="bep.libraryshop.Purchased">購入しました  {0}</text>
   <text id="bep.libraryshop.PurchasedLast">購入しました。{0}</text>
   <text id="bep.libraryshop.KeyPageLimit">このコアページは所持上限に達しています。</text>

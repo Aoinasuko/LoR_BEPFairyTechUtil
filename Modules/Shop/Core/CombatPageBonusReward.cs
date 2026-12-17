@@ -20,7 +20,7 @@ namespace BEPLibraryShop
         private static int AllowedAmount(LorId id, int requested) =>
             Math.Min(requested, CombatPageCapacity.Remaining(id, Singleton<InventoryModel>.Instance.GetCardCount(id)));
 
-        private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, MethodBase __originalMethod)
         {
             var code = instructions.ToList();
             var addCard = typeof(InventoryModel).Method(nameof(InventoryModel.AddCard), new[] { typeof(LorId), typeof(int) });
@@ -44,6 +44,21 @@ namespace BEPLibraryShop
                 new CodeInstruction(loadCount.opcode, loadCount.operand),
                 new CodeInstruction(OpCodes.Brfalse, skipReward)
             });
+            if (__originalMethod.DeclaringType == typeof(StageController))
+            {
+                // Feed the PP line into the native book popup's final display check.
+                // Preserve both its other lines and every branch into that check.
+                var joinLines = typeof(string).Method(nameof(string.Join), new[] { typeof(string), typeof(IEnumerable<string>) });
+                int join = code.FindLastIndex(i => i.Calls(joinLines));
+                if (join < 4 || !code[join - 4].IsLdloc() || !code[join - 1].IsLdloc() ||
+                    (code[join - 3].opcode != OpCodes.Brfalse && code[join - 3].opcode != OpCodes.Brfalse_S))
+                    throw new InvalidOperationException("Could not locate the invitation reward popup.");
+                var lines = code[join - 1];
+                code.InsertRange(join - 3, new[] {
+                    new CodeInstruction(lines.opcode, lines.operand),
+                    new CodeInstruction(OpCodes.Call, typeof(ReceptionPoints).Method(nameof(ReceptionPoints.AppendNotification)))
+                });
+            }
             return code;
         }
     }

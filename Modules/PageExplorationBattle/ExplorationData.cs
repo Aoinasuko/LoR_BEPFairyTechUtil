@@ -182,7 +182,7 @@ namespace BEPFTU.PageExplorationBattle
                 {
                     var page = enemy.Cards.Single(x => x.Id == group.Key);
                     int count = group.Count();
-                    value += count * ExplorationServices.SalePrice(page.Rarity);
+                    value += count * ExplorationServices.BasePoints(page.Rarity);
                     int amount = Math.Min(space, count);
                     if (amount > 0) Cards.Add(new CombatPage { Page = page, Copies = amount });
                     space -= amount;

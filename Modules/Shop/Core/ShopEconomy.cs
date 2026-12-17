@@ -159,7 +159,22 @@ namespace BEPLibraryShop
             session?.State.Slots.Remove(book);
         }
 
-        internal static int SalePrice(Rarity rarity) => BEPFTU.Base.ExplorationServices.SalePrice(rarity);
+        // WinStage runs before the game's result save. Keep a detached cart (failed
+        // checkout) in sync so a later retry cannot overwrite the reward.
+        internal static int CreditReception(long amount)
+        {
+            if (amount <= 0 || !ShopSave.Readable) return 0;
+            var current = ShopSave.Current;
+            int largest = Math.Max(current.Points, session?.State.Points ?? 0);
+            int credited = (int)Math.Min(amount, int.MaxValue - largest);
+            current.Points += credited;
+            if (session != null)
+            {
+                session.State.Points += credited;
+                session.Quote = null;
+            }
+            return credited;
+        }
 
         internal static void DepositExplorationPoints(int amount)
         {
@@ -228,15 +243,13 @@ namespace BEPLibraryShop
             if (!Tradable(card)) return null;
             int count = ProjectedCount(row?.num ?? 0, OpenTrade?.CardChanges, card.id);
             return count <= 0 ? null : new ShopItem { Kind = ShopKind.BattlePage, Id = card.id,
-                Card = card, Count = count, Price = SalePrice(row?.GetRarity() ?? card.Rarity) };
+                Card = card, Count = count, Price = ExplorationServices.PageSalePrice(card.Chapter, row?.GetRarity() ?? card.Rarity) };
         }
 
-        private static ShopItem SaleAccessory(AccessoryDef accessory)
+        private static ShopItem SaleAccessory(AccessoryDef accessory, int count)
         {
-            if (accessory == null) return null;
-            int count = Available(accessory.Id);
-            return count <= 0 ? null : new ShopItem { Kind = ShopKind.Accessory, Id = accessory.Id,
-                Accessory = accessory, Count = count, Price = SalePrice(accessory.Rarity) };
+            return accessory == null || count <= 0 ? null : new ShopItem { Kind = ShopKind.Accessory, Id = accessory.Id,
+                Accessory = accessory, Count = count, Price = ExplorationServices.PageSalePrice(accessory.Chapter, accessory.Rarity) };
         }
 
         internal static IEnumerable<ShopItem> Sellable()
@@ -266,16 +279,15 @@ namespace BEPLibraryShop
             {
                 if (!state.Owned.TryGetValue(accessory.Id, out int owned)) continue;
                 equipped.TryGetValue(accessory.Id, out int used);
-                int loose = owned - used;
-                if (loose > 0) yield return new ShopItem { Kind = ShopKind.Accessory, Id = accessory.Id,
-                    Accessory = accessory, Count = loose, Price = SalePrice(accessory.Rarity) };
+                var sale = SaleAccessory(accessory, owned - used);
+                if (sale != null) yield return sale;
             }
         }
 
         private static ShopItem CurrentSale(ShopItem item)
         {
             if (item?.Id == null || item.Offer != null) return null;
-            if (item.Kind == ShopKind.Accessory) return SaleAccessory(ShopCatalog.FindAccessory(item.Id));
+            if (item.Kind == ShopKind.Accessory) return SaleAccessory(ShopCatalog.FindAccessory(item.Id), Available(item.Id));
             if (item.Kind != ShopKind.BattlePage) return null;
             var row = PhysicalCard(item.Id);
             return SaleCard(row?.ClassInfo ?? ItemXmlDataList.instance.GetCardItem(item.Id, true), row);
@@ -332,7 +344,11 @@ namespace BEPLibraryShop
         {
             if (!ShopSave.Readable) { message = ShopText.Get("SaveUnavailable"); return false; }
             var current = CurrentSale(item);
-            if (amount <= 0 || amount > MaxSale(current)) { message = InvalidItem; return false; }
+            if (current == null || current.Price != item.Price || amount <= 0 || amount > MaxSale(current))
+            {
+                message = InvalidItem;
+                return false;
+            }
             return Submit(current, -amount, out message);
         }
 

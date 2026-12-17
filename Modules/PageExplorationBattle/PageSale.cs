@@ -88,7 +88,6 @@ namespace BEPFTU.PageExplorationBattle
             var books = selected.Distinct().Where(x => Available(session, x)).ToList();
             var sell = new Dictionary<CombatPage, int>();
             var available = session.Data.Cards.ToDictionary(x => x.Page.Id);
-            int points = books.Sum(x => ExplorationServices.SalePrice(x.GetRarity()));
             foreach (var id in ids.Distinct())
             {
                 if (!LibrarySession.IsGenerated(id) || !available.TryGetValue(id.id, out var stock)) continue;
@@ -96,7 +95,6 @@ namespace BEPFTU.PageExplorationBattle
                 if (count <= 0) continue;
                 int amount = bulk ? count : 1;
                 sell.Add(stock, amount);
-                points += amount * ExplorationServices.SalePrice(stock.Page.Rarity);
             }
             int total = books.Count + sell.Values.Sum();
             if (total == 0)
@@ -105,6 +103,7 @@ namespace BEPFTU.PageExplorationBattle
                 return;
             }
             if (!bulk && total != 1) return;
+            int points = SaleTotal(books, sell);
             string title = bulk ? "検索結果のうち、売却できるページを全て" :
                 "「" + (books.Count == 1 ? books[0].GetName() : sell.Keys.Single().Page.Name) + "」を";
             string text = title + "売却しますか？\n" + total + "枚で " + points + " PP を獲得";
@@ -115,8 +114,10 @@ namespace BEPFTU.PageExplorationBattle
                 session.Capture();
                 var loose = session.Data.Loose();
                 if (books.Any(x => !Available(session, x)) ||
-                    sell.Any(x => !loose.TryGetValue(x.Key.Page.Id, out var n) || n < x.Value || (bulk && n != x.Value)))
-                    throw new InvalidOperationException("所持枚数が変わりました。もう一度選択してください。");
+                    sell.Any(x => !loose.TryGetValue(x.Key.Page.Id, out var n) || n < x.Value || (bulk && n != x.Value)) ||
+                    SaleTotal(books, sell) != points)
+                    throw new InvalidOperationException(ExplorationUI.Text("売却内容が変わりました。もう一度選択してください。",
+                        "The sale details have changed. Select the pages again."));
 
                 int pending = checked(session.Data.PendingPoints + points);
                 foreach (var book in books) session.RemoveBook(book);
@@ -126,5 +127,9 @@ namespace BEPFTU.PageExplorationBattle
                 Exploration.Save();
             });
         }
+
+        internal static int SaleTotal(IEnumerable<BookModel> books, Dictionary<CombatPage, int> cards) =>
+            checked(books.Sum(book => ExplorationServices.PageSalePrice(book.ClassInfo.Chapter, book.GetRarity())) +
+                cards.Sum(pair => pair.Value * ExplorationServices.PageSalePrice(pair.Key.Page.Danger, pair.Key.Page.Rarity)));
     }
 }

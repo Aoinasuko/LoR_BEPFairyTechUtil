@@ -33,7 +33,8 @@ namespace BEPLibraryShop
         private ShopSourceFilter source;
         private ShopSaleConfirmation confirmation;
         private CanvasGroup shopControls;
-        private Button sellMatching;
+        private Button sellMatching, notifyPoints;
+        private TextMeshProUGUI notifyLabel;
         private RectTransform page, content, tip;
         private AccessoryHoverPopup accessoryTip;
         private ScrollRect scroll;
@@ -124,7 +125,9 @@ namespace BEPLibraryShop
             BuildShelves();
             chosen = ShopSkin.Label(page, "", 213, 923, 930, 43, 27, ShopSkin.Paper, TextAlignmentOptions.MidlineLeft);
             message = ShopSkin.Label(page, "", 213, 962, 1170, 43, 22, ShopSkin.Gold, TextAlignmentOptions.MidlineLeft);
-            commit = ShopSkin.Action(page, "ConfirmTrade", "", 1322, 930, 390, 48, Trade, out commitLabel);
+            commit = ShopSkin.Action(page, "ConfirmTrade", "", 1322, 916, 390, 48, Trade, out commitLabel);
+            notifyPoints = ShopSkin.Action(page, "NotifyReceptionPoints", NotificationLabel, 1322, 966, 390, 44,
+                ToggleNotification, out notifyLabel);
             quantity = ShopQuantity.Create(page, () => { message.text = ""; UpdateSelection(); });
             search = ShopSearch.Create(page, 203, 129, ShelfWidth, 50, () => ApplyFilter(true));
             source = ShopSourceFilter.Create(page, () => ApplyFilter(true));
@@ -134,6 +137,14 @@ namespace BEPLibraryShop
             sellMatching.gameObject.SetActive(false);
             Refresh(true);
             if (UIControlManager.isControllerInput) buyTab.Select();
+        }
+
+        private static string NotificationLabel => ShopText.Get(ShopSettings.NotifyReceptionPoints ? "NotifyOn" : "NotifyOff");
+
+        private void ToggleNotification()
+        {
+            if (ShopSettings.ToggleNotification()) notifyLabel.text = NotificationLabel;
+            else message.text = ShopText.Get("SettingsFailed");
         }
 
         private void BuildShelves()
@@ -163,7 +174,7 @@ namespace BEPLibraryShop
             quantity.gameObject.SetActive(selling);
             source.gameObject.SetActive(selling || symbols);
             sellMatching.gameObject.SetActive(selling);
-            ((RectTransform)commit.transform).anchoredPosition = new Vector2(1322, selling ? -916 : -930);
+            notifyPoints.gameObject.SetActive(!selling);
             chosen.rectTransform.sizeDelta = new Vector2(selling ? 649 : 930, 43);
             message.rectTransform.sizeDelta = new Vector2(selling ? 1090 : 1170, 43);
             Refresh(true);

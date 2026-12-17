@@ -107,6 +107,8 @@ namespace BEPRaidBattle
             {
                 if (opening != stage || opening == null) return;
                 RaidBattle.stage = __instance.GetStageModel();
+                // The same invitation can also be played normally. Mark only this raid run.
+                RaidBattle.stage.SetStageStorgeData(Entry.PatchId, true);
                 __instance.SetCurrentSephirah(Main);
             }
         }
